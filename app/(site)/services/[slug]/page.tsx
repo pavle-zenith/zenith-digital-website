@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { ORG_ID, personSchema } from "@/lib/schema";
 import { ServicePageHero } from "@/components/sections/service/ServicePageHero";
+import { ShortAnswer } from "@/components/sections/ShortAnswer";
 import { ServicePageWhoFor } from "@/components/sections/service/ServicePageWhoFor";
 import { ServicePageStakes } from "@/components/sections/service/ServicePageStakes";
 import { ServicePageOutcomes } from "@/components/sections/service/ServicePageOutcomes";
@@ -26,6 +27,7 @@ import { ProjectsSlider } from "@/components/sections/ProjectsSlider";
 import { WorkStrip } from "@/components/sections/WorkStrip";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { getServicePage, routableServicePages } from "@/content/service-pages";
+import { servicePageTemplate as t } from "@/content/service-pages/template";
 import { MigrationGuide } from "@/components/sections/migration/MigrationGuide";
 import { getMigrationGuide, migrationGuides } from "@/content/migration-guides";
 import type { MigrationGuideContent } from "@/content/migration-guides";
@@ -143,9 +145,18 @@ export default async function ServiceDetailPage({ params }: Props) {
       <JsonLd data={personSchema} />
 
       <ServicePageHero data={page} />
-      {/* Completed work directly under the hero — the hero's proof stats head
+      {/* Completed work directly under the hero. The hero's proof stats head
           the strip, slider arrows on their right. */}
       <ProjectsSlider stats={page.hero.chips} seed={page.slug} />
+      {/* The quotable short answer, its own band under the projects slider so
+          it sits below the fold rather than in it (owner, 27 Nov 2026). Same
+          block as the industry pages. */}
+      <ShortAnswer
+        label={t.inShortLabel}
+        text={page.inShort}
+        updated={page.updated}
+        updatedLabel={t.updatedLabel}
+      />
       <ServicePageWhoFor data={page} />
       <ClientLogos />
       {/* The arc: where you are, proof it works, what changes, what we do,

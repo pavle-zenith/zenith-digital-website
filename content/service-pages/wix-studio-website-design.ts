@@ -1,4 +1,5 @@
 import type { CtaLink } from "@/lib/types";
+import { pricing } from "@/content/home";
 import type { ServicePageContent } from "./types";
 
 /**
@@ -20,9 +21,24 @@ const ctas: CtaLink[] = [
   },
 ];
 
+// The In short's prices, page counts and timeline are read from the homepage
+// tiers, the source /pricing and the industry pages read, so they can't drift.
+const [minimum, studio] = pricing.tiers;
+if (minimum?.name !== "The Minimum" || studio?.name !== "The Studio") {
+  throw new Error("wix-studio-website-design: pricing.tiers order changed");
+}
+
+/** "2-week delivery" -> "2". */
+function weekCount(timeline: string): string {
+  const m = timeline.match(/(\d+)-week/);
+  if (!m) throw new Error(`wix-studio-website-design: "${timeline}" has no week count`);
+  return m[1];
+}
+
 export const wixStudioWebsiteDesign: ServicePageContent = {
   slug: "wix-studio-website-design",
   publish: true,
+  updated: "2026-11-27",
   seo: {
     title: "Wix Studio Website Design Services | Zenith Digital",
     description:
@@ -39,6 +55,8 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
     chips: ["Wix Legend Partner", "100+ sites shipped", "Live in 2 to 5 weeks"],
     ctas,
   },
+
+  inShort: `Zenith Digital is a Wix Legend Partner that designs and builds Wix Studio websites from a blank canvas, for businesses that have outgrown a template or need to look established before launch. Sites go live in ${weekCount(minimum.timeline)} to ${weekCount(studio.timeline)} weeks on your own Wix account, so your team edits them without a developer. Prices are fixed: ${minimum.price.toLowerCase()} for ${minimum.features[0].toLowerCase()}, or ${studio.price} for ${studio.features[0].toLowerCase()} with copywriting included.`,
 
   whoFor: {
     heading: "Who this is for",

@@ -32,9 +32,13 @@ const ctas: CtaLink[] = [
   },
 ];
 
+/** How long most builds run after scoping: the FAQ and the In short both read it. */
+const buildWeeks = "two to five weeks";
+
 export const wixStudioDevelopment: ServicePageContent = {
   slug: "wix-studio-development",
   publish: true,
+  updated: "2026-11-27",
   seo: {
     title: "Hire a Wix Developer | Velo & Custom Code | Zenith Digital",
     description:
@@ -53,6 +57,9 @@ export const wixStudioDevelopment: ServicePageContent = {
     ],
     ctas,
   },
+
+  // No published starting price on this page, so no number here either.
+  inShort: `Zenith Digital, a Wix Legend Partner, builds what the Wix Studio editor can't: Velo code, CMS architecture, integrations and automations, up to a two-sided marketplace like Yacht Junky, native to the platform. Most builds run ${buildWeeks} after a free scoping call. Each one gets a fixed price in a technical proposal before work starts, and when a brief needs a custom stack instead, we say so and build it in code.`,
 
   whoFor: {
     heading: "When standard Wix runs out of road",
@@ -343,7 +350,7 @@ export const wixStudioDevelopment: ServicePageContent = {
       },
       {
         q: "How long does a custom build take?",
-        a: "Most projects run two to five weeks of build after scoping, with the data architecture in week one. Yacht Junky's full marketplace took four weeks. Integrations and automations are usually faster than platform builds, because the data model already exists.",
+        a: `Most projects run ${buildWeeks} of build after scoping, with the data architecture in week one. Yacht Junky's full marketplace took four weeks. Integrations and automations are usually faster than platform builds, because the data model already exists.`,
       },
       {
         q: "Can you add features to my existing Wix site?",

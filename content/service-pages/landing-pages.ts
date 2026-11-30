@@ -39,9 +39,14 @@ export const landingPriceSteps = {
   maxPages: 3,
 } as const;
 
+/** The published floor and the turnaround: the pricing block, the hero chip and the In short read these. */
+const priceFrom = "From €750";
+const liveIn = "Live in about a week";
+
 export const landingPages: ServicePageContent = {
   slug: "landing-pages",
   publish: true,
+  updated: "2026-11-27",
   seo: {
     title: "Wix Landing Page Design | Live in a Week | Zenith Digital",
     description:
@@ -56,10 +61,12 @@ export const landingPages: ServicePageContent = {
     chips: [
       "15+ campaign pages for MOD",
       "€1M+ campaign revenue",
-      "Live in about a week",
+      liveIn,
     ],
     ctas,
   },
+
+  inShort: `Zenith Digital designs and builds campaign landing pages in Wix Studio, copy included, for businesses running paid ads, with each page's headline matched to the ad that sends the traffic. A page goes ${liveIn.toLowerCase()} from the brief, with forms and conversion tracking tested before launch. Prices are fixed: ${priceFrom.toLowerCase()} for up to two pages and ${landingPriceSteps.threePages} for three.`,
 
   whoFor: {
     heading: "Who needs a dedicated page",
@@ -257,7 +264,7 @@ export const landingPages: ServicePageContent = {
 
   pricing: {
     heading: "What a landing page costs",
-    from: "From €750",
+    from: priceFrom,
     fromNote: "fixed, up to 2 pages",
     note: `Up to two pages, one fixed number, agreed before the brief call ends. Three pages are ${landingPriceSteps.threePages}. Agencies reselling under their own brand pay the partner rate published on the partnerships page instead.`,
     drivers: [

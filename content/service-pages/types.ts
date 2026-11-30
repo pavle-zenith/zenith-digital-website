@@ -137,6 +137,8 @@ export type ServicePageContent = {
    * routing, the hub, and the sitemap, so a half-priced page can't leak.
    */
   publish: boolean;
+  /** ISO date the In short's facts were last checked; renders as "Updated {month year}". */
+  updated: string;
   seo: { title: string; description: string };
 
   hero: {
@@ -147,6 +149,15 @@ export type ServicePageContent = {
     chips: string[];
     ctas: CtaLink[];
   };
+
+  /**
+   * The quotable short answer under the hero (ShortAnswer block), the passage
+   * AI answers lift. 50 to 80 words that stand alone: what Zenith Digital
+   * does here, for whom, on what platform, how long and from what price
+   * (where the page publishes them). Prices and timelines are read from
+   * their source, never retyped.
+   */
+  inShort: string;
 
   /**
    * Renders as accordion tabs with a card panel beside them, so each item needs

@@ -1052,6 +1052,8 @@ export const footer = {
         // Rendered only once the /resources hub has a route (Footer.tsx).
         { label: "All resources", href: "/resources", requiresResources: true },
         { label: "Blog", href: "/blog" },
+        // Rendered only once /glossary has a route (Footer.tsx).
+        { label: "Glossary", href: "/glossary", requiresGlossary: true },
         // Rendered only once the /compare hub has a route (Footer.tsx).
         { label: "Compare platforms", href: "/compare", requiresCompare: true },
         { label: "Free website audit", href: "/free-website-audit" },
@@ -1402,6 +1404,8 @@ export const resourcesMenu = {
   // "All resources" leads Learn, and "Migration guides" opens the hub's
   // moving filter instead of the migration service page.
   resourcesHub: { label: "All resources", href: "/resources", icon: "layers" },
+  // Under Learn once /glossary has a route (lib/glossary-index.ts).
+  glossary: { label: "Glossary", href: "/glossary", icon: "book-a" },
   movingHref: "/resources?topic=moving",
   featured: { label: "Latest article", cta: "Read the article" },
   viewAll: { label: "All articles", href: "/blog", icon: "pen" },

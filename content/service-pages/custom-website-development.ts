@@ -43,9 +43,19 @@ const ctas: CtaLink[] = [
   { label: "Free website audit", href: "/free-website-audit", variant: "secondary" },
 ];
 
+/**
+ * The price and turnaround the hero chips, the pricing block and the In short
+ * all state. Kept here rather than read from content/home's tiers because
+ * content/home imports this file (through ./status), so importing it back
+ * would be circular.
+ */
+const priceFrom = "From €1,250";
+const timeline = "2 to 5 weeks";
+
 export const customWebsiteDevelopment: ServicePageContent = {
   slug: "custom-website-development",
   publish: true,
+  updated: "2026-11-27",
   seo: {
     title: "Custom Website Development | Next.js & Sanity | Zenith Digital",
     description:
@@ -57,9 +67,11 @@ export const customWebsiteDevelopment: ServicePageContent = {
     h1: "Custom-coded websites that load fast, rank, and are yours to keep",
     subhead:
       "Next.js and Sanity from €1,250, the same fixed price as our Wix Studio builds. Your team edits the content, you own the code, and it's live in 2 to 5 weeks.",
-    chips: ["From €1,250, fixed", "Live in 2 to 5 weeks", "Code you own"],
+    chips: [`${priceFrom}, fixed`, `Live in ${timeline}`, "Code you own"],
     ctas,
   },
+
+  inShort: `Zenith Digital is a Wix Studio agency that also builds custom-coded websites in Next.js with Sanity CMS, for teams whose site has outgrown a website builder or who want to own their code. A custom build costs the same as one on Wix Studio, ${priceFrom.toLowerCase()} for up to 5 pages, fixed, and goes live in ${timeline}. Your team edits the content in Sanity Studio, and the code is yours to keep.`,
 
   whoFor: {
     heading: "Who we build custom-coded sites for",
@@ -240,7 +252,7 @@ export const customWebsiteDevelopment: ServicePageContent = {
 
   pricing: {
     heading: "What a custom website costs",
-    from: "From €1,250",
+    from: priceFrom,
     fromNote: "fixed, one-time",
     note: "The same packages as our Wix Studio and Shopify builds: from €1,250 for up to 5 pages, €2,350 for up to 12 pages with a CMS, integrations and copy. Hosting runs on our servers or on an account in your name, and any paid services are billed to you directly.",
     pullQuote:

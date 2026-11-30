@@ -318,6 +318,14 @@ const PATHS: Record<string, React.ReactNode> = {
       <path d="M6 12v5c3 3 9 3 12 0v-5" />
     </>
   ),
+  // lucide:book-a — the glossary (nav, resources card, hub eyebrow)
+  "book-a": (
+    <>
+      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+      <path d="m8 13 4-7 4 7" />
+      <path d="M9.1 11h5.7" />
+    </>
+  ),
   // lucide:house — holiday rentals (travel fit boxes)
   house: (
     <>

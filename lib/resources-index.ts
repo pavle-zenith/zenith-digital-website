@@ -19,6 +19,9 @@ import { costCalculatorPage } from "@/content/tools/website-cost";
 import { priceBook } from "@/content/tools/price-book";
 import { defaultInput, estimate, formatPrice, formatShown, yearOne } from "@/lib/website-cost";
 import { COST_CALCULATOR_PATH, costCalculatorLive, costCalculatorRoutable } from "@/content/tools/status";
+import { glossaryHub } from "@/content/glossary";
+import { glossaryTemplate } from "@/content/glossary/template";
+import { glossaryRoutable, latestUpdated, routableTerms } from "@/lib/glossary-index";
 import { POST_TAG, sanityClient } from "@/sanity/lib/client";
 import { resourcePostsQuery } from "@/sanity/lib/queries";
 
@@ -168,6 +171,22 @@ export async function getResourceEntries(): Promise<ResourceEntry[]> {
             description: costCalculatorPage.seo.description,
             href: COST_CALCULATOR_PATH,
             ...calculatorCover(),
+          } satisfies ResourceEntry,
+        ]
+      : []),
+    // The glossary as ONE card under every topic, not a card per term
+    // (glossary brief, 30 Nov 2026), once the hub has a route. The house
+    // frame carries its title, as a post without a cover does.
+    ...(glossaryRoutable && routableTerms.length
+      ? [
+          {
+            type: "glossary",
+            topics: TOPICS,
+            title: glossaryHub.h1,
+            description: glossaryHub.seo.description,
+            href: glossaryTemplate.path,
+            updated: latestUpdated(routableTerms),
+            art: { kind: "frame", line: glossaryHub.h1 },
           } satisfies ResourceEntry,
         ]
       : []),

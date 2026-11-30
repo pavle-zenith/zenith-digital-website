@@ -46,6 +46,7 @@ export const resourcesHub = {
     { key: "template", label: "Template", icon: "layout-grid" },
     { key: "guide", label: "Guide", icon: "compass" },
     { key: "article", label: "Article", icon: "pen" },
+    { key: "glossary", label: "Glossary", icon: "book-a" },
   ] satisfies { key: ResourceType; label: string; icon: string }[],
 
   filters: {

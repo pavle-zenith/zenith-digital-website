@@ -27,6 +27,9 @@ import { transformationPlacements } from "../transformations";
  */
 export const migrationTimeline = "2 to 4 weeks, then 30 days of monitoring";
 
+/** The published floor: the pricing block and the In short both read it. */
+const priceFrom = "From €1,250";
+
 const ctas: CtaLink[] = [
   { label: "Book a call", href: "/book-a-call", variant: "primary" },
   {
@@ -39,6 +42,7 @@ const ctas: CtaLink[] = [
 export const websiteMigration: ServicePageContent = {
   slug: "website-migration",
   publish: true,
+  updated: "2026-11-27",
   seo: {
     // 25 Nov 2026: 608 impressions, 0 clicks, position 38 in 90 days, nearly
     // all on WordPress queries its guide ranks better for. Service-led title,
@@ -60,6 +64,8 @@ export const websiteMigration: ServicePageContent = {
     ],
     ctas,
   },
+
+  inShort: `Zenith Digital moves websites to Wix Studio from Wix Classic, Squarespace, WordPress, Webflow and other platforms, with every old URL mapped to a permanent redirect so your rankings move with the content. Your current site stays live while we work, and the move takes ${migrationTimeline}. It costs ${priceFrom.toLowerCase()}, fixed, with the audit, redirects, rebuild and monitoring priced as one project.`,
 
   whoFor: {
     heading: "When a migration is the right call",
@@ -286,7 +292,7 @@ export const websiteMigration: ServicePageContent = {
 
   pricing: {
     heading: "What a migration costs",
-    from: "From €1,250",
+    from: priceFrom,
     fromNote: "fixed, one-time",
     note: "Priced as one project covering the audit, the redirect work, the rebuild, and the monitoring window. You get the number before we touch anything.",
     drivers: [

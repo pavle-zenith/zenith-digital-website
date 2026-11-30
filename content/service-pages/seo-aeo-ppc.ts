@@ -1,4 +1,5 @@
 import type { CtaLink } from "@/lib/types";
+import { stats } from "@/content/home";
 import type { ServicePageContent } from "./types";
 
 /**
@@ -20,9 +21,18 @@ const ctas: CtaLink[] = [
   },
 ];
 
+/** The week paid campaigns go live: the process and the In short both read it. */
+const campaignWeek = 4;
+/** How long ranking movement on competitive terms takes: the FAQ and the In short both read it. */
+const rankingTime = "three to six months";
+/** Average ROAS, from the homepage stat strip. */
+const roas = stats.find((s) => s.label.startsWith("Average ROAS"))?.value;
+if (!roas) throw new Error("seo-aeo-ppc: no Average ROAS in content/home stats");
+
 export const seoAeoPpc: ServicePageContent = {
   slug: "seo-aeo-ppc",
   publish: true,
+  updated: "2026-11-27",
   seo: {
     title: "Wix SEO Agency | Search, AEO & PPC | Zenith Digital",
     description:
@@ -41,6 +51,9 @@ export const seoAeoPpc: ServicePageContent = {
     ],
     ctas,
   },
+
+  // No published price on this page, so no number here either.
+  inShort: `Zenith Digital runs SEO, answer-engine optimization and Google and Meta ad campaigns as one engagement for Wix Studio websites that are live but aren't being found on Google or in AI answers. Paid campaigns start in week ${campaignWeek}, once the pages behind them are worth sending traffic to, and ranking movement on competitive terms typically takes ${rankingTime}. Across client campaigns, return on ad spend has averaged ${roas}.`,
 
   whoFor: {
     heading: "Where you probably are right now",
@@ -239,7 +252,7 @@ export const seoAeoPpc: ServicePageContent = {
           "Conversion tracking",
           "Verified before spend",
         ],
-        duration: "Week 4 onward",
+        duration: `Week ${campaignWeek} onward`,
         body: "Paid campaigns launch once the pages behind them are worth sending traffic to. Conversion tracking is verified before the first euro is spent.",
       },
       {
@@ -317,7 +330,7 @@ export const seoAeoPpc: ServicePageContent = {
       },
       {
         q: "How long until SEO results?",
-        a: "Months, not weeks, and anyone promising otherwise is selling something. Technical fixes can show inside four to six weeks. Ranking movement on competitive terms typically takes three to six months, and compounding beyond that. Paid campaigns produce data in days, which is part of why we run both.",
+        a: `Months, not weeks, and anyone promising otherwise is selling something. Technical fixes can show inside four to six weeks. Ranking movement on competitive terms typically takes ${rankingTime}, and compounding beyond that. Paid campaigns produce data in days, which is part of why we run both.`,
       },
       {
         q: "Do you run ads too, or just SEO?",

@@ -10,7 +10,7 @@ import {
   emailLines,
   emailSubject,
 } from "@/lib/projectRequest";
-import { parseAnswers, validateStep, type Step } from "@/lib/projectRequestForm";
+import { parseAnswers, validateAll } from "@/lib/projectRequestForm";
 
 export type ProjectRequestState =
   | { status: "idle" }
@@ -48,12 +48,10 @@ export async function submitProjectRequest(
     (key) => formData.getAll(key).map(String),
   );
 
-  // The form checks each step before moving on; this is the same check, for
-  // anything that reaches the action without it.
-  for (const step of [1, 2, 3, 4] as Step[]) {
-    const problem = validateStep(step, answers)[0];
-    if (problem) return { status: "error", message: problem[1] };
-  }
+  // The form checks each screen before moving on; this is the same check,
+  // for anything that reaches the action without it.
+  const problem = validateAll(answers);
+  if (problem) return { status: "error", message: problem[1][0][1] };
 
   // Validation has passed, so a typed address is one: store it clickable.
   answers.currentUrl = normalizeUrl(answers.currentUrl) ?? "";

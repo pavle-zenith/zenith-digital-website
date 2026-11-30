@@ -130,12 +130,28 @@ const nextConfig: NextConfig = {
   },
 
   async rewrites() {
-    return [
-      {
-        source: "/p/:slug",
-        destination: "/p/:slug.html",
-      },
-    ];
+    return {
+      // The glossary's category filter is a plain link (/glossary?category=wix)
+      // so it works without JavaScript, and each view is prerendered at
+      // /glossary/category/[category]. beforeFiles, because /glossary itself
+      // is a page and would otherwise answer first. Keep the list in step
+      // with glossaryCategories in content/glossary/index.ts; anything else
+      // falls through to the full list.
+      beforeFiles: [
+        {
+          source: "/glossary",
+          has: [{ type: "query", key: "category", value: "(?<category>wix|migration|seo-aeo|build)" }],
+          destination: "/glossary/category/:category",
+        },
+      ],
+      afterFiles: [
+        {
+          source: "/p/:slug",
+          destination: "/p/:slug.html",
+        },
+      ],
+      fallback: [],
+    };
   },
 
   // 301s preserving URL equity from the legacy Wix site (CLAUDE.md §8).

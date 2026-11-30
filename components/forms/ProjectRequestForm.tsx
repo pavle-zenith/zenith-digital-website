@@ -1,9 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  Fragment,
   Suspense,
   startTransition,
   useActionState,
@@ -11,8 +11,8 @@ import {
   useId,
   useRef,
   useState,
+  type CSSProperties,
   type FormEvent,
-  type KeyboardEvent,
   type ReactNode,
 } from "react";
 
@@ -22,35 +22,39 @@ import {
 } from "@/app/project-request/actions";
 import {
   projectRequest as c,
+  type ChoiceOption,
   type ChoiceQuestion,
   type TextQuestion,
 } from "@/content/project-request";
 import { trackLead, trackStep } from "@/lib/analytics";
 import {
-  STORAGE_KEY,
-  TOTAL_STEPS,
+  SCREENS,
   VIA_PATTERN,
   emptyAnswers,
-  firstIncompleteStep,
   isExclusive,
-  parseAnswers,
   prune,
+  screens,
   toggle,
-  validateStep,
+  validateAll,
+  validateScreen,
   visibility,
   type Answers,
   type Field,
-  type MultiField,
-  type Step,
+  type Screen,
 } from "@/lib/projectRequestForm";
 import { cn } from "@/lib/utils";
 
 type Contact = { email: string; whatsapp: string };
 type Errors = Partial<Record<Field, string>>;
+type View = "intro" | Screen;
 /** What a history entry this form pushed carries, beside Next's own keys. */
-type StepEntry = { zdStep?: number; zdPrev?: boolean } | null;
+type Entry = { zdScreen?: View; zdPrev?: boolean } | null;
 
 const initialState: ProjectRequestState = { status: "idle" };
+
+/** The budget slider's stops: every band but "Not sure", which is a pill. */
+const BANDS = c.budget.options.filter((o) => o.value !== "unsure");
+const BUDGET_UNSURE = c.budget.options.find((o) => o.value === "unsure") as ChoiceOption;
 
 /**
  * The server action, with a dropped connection turned into the form's own
@@ -64,72 +68,72 @@ async function send(prev: ProjectRequestState, data: FormData): Promise<ProjectR
     return { status: "error", message: c.errors.failed };
   }
 }
-const STEPS = [1, 2, 3, 4] as const;
 
-// scroll-mb: a focused field scrolls clear of the actions pinned on phones.
-const inputCls =
-  "w-full scroll-mb-28 rounded-btn border border-light-border bg-light-bg px-4 py-3 text-body text-light-text outline-none transition placeholder:text-light-muted focus:border-light-muted aria-invalid:border-negative sm:scroll-mb-0";
-
-// Steps reported this page load. Module level, not a ref: the Suspense
-// fallback below is a second instance of the form, and each step should be
+// Screens reported this page load. Module level, not a ref: the Suspense
+// fallback below is a second instance of the form, and each screen should be
 // counted once however many instances mount.
 const tracked = new Set<number>();
 
 /**
- * The /project-request form (Docs/Project_Request_Handoff.md §6 to §8).
+ * /project-request: four short questions and a contact form, one screen each
+ * (owner, 27 Nov 2026, after averlo.co/booking).
  *
- * One <form>, four steps shown one at a time. Every step stays mounted, so
- * its answers submit and validation can reach it; only a conditional
- * question that is off screen unmounts, and its answer is cleared with it
- * (`prune`), so a hidden question never submits a value. The same rules run
- * on the server (lib/projectRequestForm.ts).
- *
- * - Next checks the visible step only and focuses the first problem.
- * - Every step is a history entry (`?step=2`), so a phone's back gesture
- *   goes back a step instead of leaving the form.
- * - Answers and step autosave to sessionStorage, for a backgrounded tab or a
- *   WhatsApp in-app browser that reloads, and are cleared on success.
- * - Enter in a text field moves on a step; it never sends before step 4.
+ * - Desktop: the flow fills the screen's height inside the site's 1440px
+ *   frame, rails and hairlines as on every page. Phones: the frame is the
+ *   screen, so it is full screen.
+ * - A header with the wordmark and the count ("2 / 5"), a progress line, the
+ *   question at the top of one column, and Back and Continue fixed at the
+ *   foot. Only the column scrolls, if a screen ever needs it.
+ * - The intro (heading, lead, Pavle's byline) is the first screen.
+ * - Options are pills with an icon; the budget is a slider over the bands.
+ * - Continue checks the screen; Send checks every screen and goes back to
+ *   the first with a problem. The server runs the same rules
+ *   (lib/projectRequestForm.ts).
+ * - Every screen is a history entry, so a phone's back gesture steps back.
+ * - Nothing is saved between visits: a refresh starts again at the intro.
  */
-export function ProjectRequestForm({ contact }: { contact: Contact }) {
+export function ProjectRequestForm({ contact, founderImage }: { contact: Contact; founderImage: string }) {
   // useSearchParams needs a Suspense boundary for prerendering; the fallback
   // is the same form with no `via`, as PartnerForm does it.
   return (
-    <Suspense fallback={<RequestForm via="" contact={contact} />}>
-      <WithVia contact={contact} />
+    <Suspense fallback={<Flow via="" contact={contact} founderImage={founderImage} />}>
+      <WithVia contact={contact} founderImage={founderImage} />
     </Suspense>
   );
 }
 
-function WithVia({ contact }: { contact: Contact }) {
+function WithVia({ contact, founderImage }: { contact: Contact; founderImage: string }) {
   const raw = useSearchParams().get("via") ?? "";
-  return <RequestForm via={VIA_PATTERN.test(raw) ? raw : ""} contact={contact} />;
+  return <Flow via={VIA_PATTERN.test(raw) ? raw : ""} contact={contact} founderImage={founderImage} />;
 }
 
-function RequestForm({ via, contact }: { via: string; contact: Contact }) {
+function Flow({ via, contact, founderImage }: { via: string; contact: Contact; founderImage: string }) {
   const [answers, setAnswers] = useState<Answers>(() => ({ ...emptyAnswers, via }));
-  const [step, setStep] = useState<Step>(1);
+  const [view, setView] = useState<View>("intro");
   const [errors, setErrors] = useState<Errors>({});
-  const [ready, setReady] = useState(false);
   const [state, dispatch, pending] = useActionState(send, initialState);
 
-  const cardRef = useRef<HTMLDivElement>(null);
-  const formRef = useRef<HTMLFormElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const doneHeadingRef = useRef<HTMLHeadingElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   // Read by the popstate listener, which is registered once.
   const answersRef = useRef(answers);
   const doneRef = useRef(false);
   // Set the moment a send starts, before `pending` can re-render: a double tap
   // fires two submit events in one frame, and both would see pending false.
   const sendingRef = useRef(false);
-  /** Where focus goes after the next render: the step heading or a question. */
+  /** Where focus goes after the next render: the screen's heading or a field. */
   const focusNext = useRef<"heading" | Field | null>(null);
-  /** Picks cleared by an exclusive option, kept to restore. */
-  const stash = useRef<Record<MultiField, string[]>>({ need: [], find: [], does: [] });
+  /** Picks cleared by "Not sure", kept to restore. */
+  const stash = useRef<string[]>([]);
+
+  const headingId = useId();
+  const hintId = useId();
 
   const v = visibility(answers);
+  const list = screens(answers);
   const done = state.status === "success";
+  const index = view === "intro" ? -1 : list.indexOf(view);
+  const last = view === "details";
 
   useEffect(() => {
     answersRef.current = answers;
@@ -139,112 +143,81 @@ function RequestForm({ via, contact }: { via: string; contact: Contact }) {
     if (!pending) sendingRef.current = false;
   }, [pending]);
 
-  // Restore a saved draft and the step it was on, once.
+  // Every visit starts at the intro: mark this entry as the intro, and drop
+  // the `?step=` an earlier version of the form kept in the address.
   useEffect(() => {
-    let restored: Answers = { ...emptyAnswers, via };
-    let savedStep = 1;
-    try {
-      const raw = window.sessionStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const saved = JSON.parse(raw) as { step?: unknown; answers?: Record<string, unknown> };
-        const o = saved.answers && typeof saved.answers === "object" ? saved.answers : {};
-        const str = (k: string) => (typeof o[k] === "string" ? (o[k] as string) : "");
-        const list = (k: string) =>
-          Array.isArray(o[k]) ? (o[k] as unknown[]).filter((x): x is string => typeof x === "string") : [];
-        // The draft is as untrusted as a submission: same cleaning.
-        restored = parseAnswers((k) => (k === "via" ? via || str("via") : str(k)), list);
-        savedStep = Number(saved.step) || 1;
-      }
-    } catch {
-      // Storage blocked or the draft unreadable: start fresh.
-    }
-
-    // A reload keeps `?step=` in the address; a fresh visit uses the draft's
-    // step. Either way, never past a step that isn't complete.
-    const urlStep = Number(new URLSearchParams(window.location.search).get("step"));
-    const wanted = clampStep(urlStep || savedStep);
-    const to = clampStep(firstIncompleteStep(restored, wanted));
-
-    setAnswers(restored);
-    setStep(to);
-    setReady(true);
-
-    const entry = window.history.state as StepEntry;
-    const prev = Boolean(entry?.zdPrev) && entry?.zdStep === to;
-    window.history.replaceState({ zdStep: to, zdPrev: prev }, "", urlFor(to));
-    // Runs once on mount by design; `via` is fixed for the page's life.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const url = new URL(window.location.href);
+    url.searchParams.delete("step");
+    window.history.replaceState(
+      { ...window.history.state, zdScreen: "intro", zdPrev: false },
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
   }, []);
 
-  // Autosave after every change.
+  // One analytics event per screen reached, numbered in the full order
+  // (need 1 to details 5), so a skipped question never shifts the numbers.
   useEffect(() => {
-    if (!ready || done) return;
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, answers }));
-    } catch {
-      // Private mode or storage full: the form still works, it just won't survive a reload.
-    }
-  }, [ready, done, step, answers]);
+    if (view === "intro" || done) return;
+    const n = SCREENS.indexOf(view) + 1;
+    if (tracked.has(n)) return;
+    tracked.add(n);
+    trackStep(n);
+  }, [view, done]);
 
-  useEffect(() => {
-    if (!ready || done || tracked.has(step)) return;
-    tracked.add(step);
-    trackStep(step);
-  }, [ready, done, step]);
-
-  // The browser's back and forward gestures move between steps.
+  // The browser's back and forward gestures move between screens, never past
+  // one that isn't answered.
   useEffect(() => {
     const onPopState = (event: PopStateEvent) => {
       if (doneRef.current) return;
-      const entry = event.state as StepEntry;
-      const urlStep = Number(new URLSearchParams(window.location.search).get("step"));
-      const target = clampStep(Number(entry?.zdStep) || urlStep || 1);
-      // Forward past a step that was emptied since stops at that step.
-      const to = clampStep(firstIncompleteStep(answersRef.current, target));
-      if (to !== target) window.history.replaceState({ zdStep: to, zdPrev: false }, "", urlFor(to));
+      const target = (event.state as Entry)?.zdScreen ?? "intro";
+      const to = reachable(answersRef.current, target);
+      if (to !== target) {
+        window.history.replaceState({ ...window.history.state, zdScreen: to, zdPrev: false }, "");
+      }
       setErrors({});
       focusNext.current = "heading";
-      setStep(to);
+      setView(to);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
-  // Move focus after a step change or a failed check.
+  // Move focus after a screen change or a failed check.
   useEffect(() => {
     const target = focusNext.current;
     if (!target) return;
     focusNext.current = null;
-    const behavior: ScrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
+    const main = mainRef.current;
     if (target === "heading") {
-      cardRef.current?.scrollIntoView({ block: "start", behavior });
-      headingRef.current?.focus({ preventScroll: true });
+      main?.scrollTo({ top: 0 });
+      main?.querySelector<HTMLElement>("[data-heading]")?.focus({ preventScroll: true });
       return;
     }
-    const question = formRef.current?.querySelector<HTMLElement>(`[data-field="${target}"]`);
-    const control = question?.querySelector<HTMLElement>("input, textarea");
-    question?.scrollIntoView({ block: "start", behavior });
+    const field = main?.querySelector<HTMLElement>(`[data-field="${target}"]`);
+    const control = field?.querySelector<HTMLElement>("input, textarea");
+    field?.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
     control?.focus({ preventScroll: true });
-  }, [step, errors]);
+  }, [view, errors]);
+
+  // A failed send: the button was disabled while it ran, so focus fell to the
+  // page. Put it on the message, which also reads it out.
+  useEffect(() => {
+    if (state.status !== "error" || pending) return;
+    mainRef.current?.querySelector<HTMLElement>("[data-send-error]")?.focus();
+  }, [state, pending]);
 
   useEffect(() => {
     if (!done) return;
     doneRef.current = true;
     trackLead("project-request");
-    try {
-      window.sessionStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Nothing to clear.
-    }
-    window.history.replaceState({ zdStep: null, zdPrev: false }, "", urlFor(1));
-    const behavior: ScrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
-    cardRef.current?.scrollIntoView({ block: "start", behavior });
-    doneHeadingRef.current?.focus({ preventScroll: true });
+    window.history.replaceState({ ...window.history.state, zdScreen: null, zdPrev: false }, "");
+    mainRef.current?.querySelector<HTMLElement>("[data-heading]")?.focus({ preventScroll: true });
   }, [done]);
 
   /** Change answers, re-apply the visibility rules, and clear the edited fields' errors. */
-  const change = (fields: Field[], next: (prev: Answers) => Partial<Answers>) => {
-    setAnswers((prev) => prune({ ...prev, ...next(prev) }));
+  const change = (fields: Field[], next: Partial<Answers>) => {
+    setAnswers((prev) => prune({ ...prev, ...next }));
     setErrors((prev) => {
       if (!fields.some((f) => f in prev)) return prev;
       const rest = { ...prev };
@@ -252,505 +225,523 @@ function RequestForm({ via, contact }: { via: string; contact: Contact }) {
       return rest;
     });
   };
-  const pick = (field: Field) => (value: string) => change([field], () => ({ [field]: value }));
-  // Ticking "Not sure" clears the other picks; unticking it, or picking
+  const pick = (field: Field) => (value: string) => change([field], { [field]: value });
+  const type = (field: Field) => (value: string) => change([field], { [field]: value });
+  // Ticking "Not sure" clears the other needs; unticking it, or picking
   // something else, brings them back, so one tap never loses an answer.
-  const flip = (field: MultiField) => (value: string) => {
-    const before = answers[field];
-    let after = toggle(field, before, value);
-    const wasAlone = before.some((v) => isExclusive(field, v));
-    const isAlone = after.some((v) => isExclusive(field, v));
-    if (!wasAlone && isAlone) stash.current[field] = before;
+  const flipNeed = (value: string) => {
+    const before = answers.need;
+    let after = toggle("need", before, value);
+    const wasAlone = before.some((x) => isExclusive("need", x));
+    const isAlone = after.some((x) => isExclusive("need", x));
+    if (!wasAlone && isAlone) stash.current = before;
     if (wasAlone && !isAlone) {
-      after = [...new Set([...stash.current[field], ...after])];
-      stash.current[field] = [];
+      after = [...new Set([...stash.current, ...after])];
+      stash.current = [];
     }
-    change([field], () => ({ [field]: after }));
+    change(["need"], { need: after });
   };
-  const type = (field: Field) => (value: string) => change([field], () => ({ [field]: value }));
 
-  /**
-   * Flag what's missing, but only on questions the person has already
-   * scrolled to. On a phone Next is pinned to the screen, so it can be tapped
-   * with questions still further down; then it takes them to the next one,
-   * with no red on a question they haven't read yet.
-   */
-  const showProblems = (problems: [Field, string][]) => {
-    const form = formRef.current;
-    const actions = form?.querySelector<HTMLElement>("[data-actions]")?.getBoundingClientRect();
-    const fold = Math.min(window.innerHeight, actions?.top ?? window.innerHeight);
-    const reached = problems.filter(([field]) => {
-      const top = form?.querySelector(`[data-field="${field}"]`)?.getBoundingClientRect().top;
-      return top === undefined || top < fold;
-    });
-    setErrors(Object.fromEntries(reached));
-    focusNext.current = (reached[0] ?? problems[0])[0];
+  const go = (to: View) => {
+    setErrors({});
+    window.history.pushState({ ...window.history.state, zdScreen: to, zdPrev: true }, "");
+    focusNext.current = "heading";
+    setView(to);
+  };
+
+  const fail = (problems: [Field, string][]) => {
+    setErrors(Object.fromEntries(problems));
+    focusNext.current = problems[0][0];
   };
 
   const goNext = () => {
-    const problems = validateStep(step, answers);
-    if (problems.length) return showProblems(problems);
-    const to = clampStep(step + 1);
-    setErrors({});
-    window.history.pushState({ zdStep: to, zdPrev: true }, "", urlFor(to));
-    focusNext.current = "heading";
-    setStep(to);
-  };
+    if (view === "intro") return go(list[0]);
+    const problems = validateScreen(view, answers);
+    if (problems.length) return fail(problems);
+    if (!last) return go(list[index + 1]);
 
-  const goBack = () => {
-    if (step === 1) return;
-    setErrors({});
-    const entry = window.history.state as StepEntry;
-    // The previous step is the previous history entry: let the browser go
-    // there, so the back gesture and this button walk the same stack.
-    if (entry?.zdPrev && entry.zdStep === step) return window.history.back();
-    // Restored mid-form with no entry behind this one: step back in place.
-    const to = clampStep(step - 1);
-    window.history.replaceState({ zdStep: to, zdPrev: false }, "", urlFor(to));
-    focusNext.current = "heading";
-    setStep(to);
-  };
-
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (pending || sendingRef.current) return;
-    if (step < TOTAL_STEPS) return goNext();
-    for (const s of STEPS) {
-      const problems = validateStep(s, answers);
-      if (!problems.length) continue;
-      if (s !== step) {
-        window.history.replaceState({ zdStep: s, zdPrev: false }, "", urlFor(s));
-        setStep(s);
+    // Send: every screen checked again; the first with a problem comes back
+    // on screen with its message.
+    const found = validateAll(answers);
+    if (found) {
+      const [screen, screenProblems] = found;
+      if (screen !== view) {
+        window.history.replaceState({ ...window.history.state, zdScreen: screen, zdPrev: false }, "");
+        setView(screen);
       }
-      return showProblems(problems);
+      return fail(screenProblems);
     }
-    const data = new FormData(event.currentTarget);
     sendingRef.current = true;
+    const data = formDataOf(answers, honeypotRef.current?.value ?? "");
     startTransition(() => dispatch(data));
   };
 
-  // Enter in a one-line field moves on a step, and never sends before step 4.
-  const onKeyDown = (event: KeyboardEvent<HTMLFormElement>) => {
-    if (event.key !== "Enter" || event.nativeEvent.isComposing || step === TOTAL_STEPS) return;
-    const target = event.target;
-    if (!(target instanceof HTMLInputElement)) return;
-    event.preventDefault();
-    if (target.type !== "checkbox" && target.type !== "radio") goNext();
+  const goBack = () => {
+    if (view === "intro") return;
+    setErrors({});
+    const entry = window.history.state as Entry;
+    // The previous screen is the previous history entry: let the browser go
+    // there, so the back gesture and this button walk the same stack.
+    if (entry?.zdPrev && entry.zdScreen === view) return window.history.back();
+    const to: View = index > 0 ? list[index - 1] : "intro";
+    window.history.replaceState({ ...window.history.state, zdScreen: to, zdPrev: false }, "");
+    focusNext.current = "heading";
+    setView(to);
   };
 
-  if (done) {
-    // "Dr. Ana Petrović" is greeted as Ana, not as "Dr.".
-    const names = answers.name.trim().split(/\s+/);
-    const firstName = names.find((n) => !n.endsWith(".")) ?? names[0];
-    return (
-      <div ref={cardRef} role="status" className="mt-10 scroll-mt-6 rounded-card border border-light-border p-6 sm:p-8">
-        <h2
-          ref={doneHeadingRef}
-          tabIndex={-1}
-          className="font-display text-h3 font-medium tracking-tight text-balance focus:outline-none"
-        >
-          {c.success.heading(firstName)}
-        </h2>
-        <p className="mt-3 text-body-lg text-light-muted">
-          {c.success.body(c.success.channel[answers.replyBy] ?? c.success.channel.email)}
-        </p>
-        <p className="mt-6 border-t border-light-border pt-6 text-body">
-          {c.success.more}{" "}
-          <a href={contact.email} className={linkCls}>
-            {c.success.emailLink}
-          </a>
-          <span aria-hidden className="text-light-muted">
-            {" · "}
-          </span>
-          <a href={contact.whatsapp} target="_blank" rel="noopener" className={linkCls}>
-            {c.success.whatsappLink}
-          </a>
-        </p>
-      </div>
-    );
-  }
+  // Continue is the form's submit button, so Enter in a one-line field moves
+  // on (and sends on the last screen); the textarea keeps Enter for new lines.
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (pending || sendingRef.current) return;
+    goNext();
+  };
 
-  const current = c.steps[step - 1];
+  const progress = done ? 1 : view === "intro" ? 0 : (index + 1) / list.length;
+  const question = view === "intro" || view === "details" ? null : QUESTION[view];
 
   return (
-    <div ref={cardRef} className="mt-10 scroll-mt-6 rounded-card border border-light-border p-6 sm:p-8">
-      <div
-        role="progressbar"
-        aria-label={c.progressLabel}
-        aria-valuemin={1}
-        aria-valuemax={TOTAL_STEPS}
-        aria-valuenow={step}
-        aria-valuetext={c.progress(step, TOTAL_STEPS, current.title)}
-        className="grid grid-cols-4 gap-1.5"
-      >
-        {STEPS.map((n) => (
-          <span
-            key={n}
-            className={cn("h-1 rounded-[2px] transition-colors", n <= step ? "bg-light-text" : "bg-light-border")}
+    <div className="tone-light h-dvh bg-light-bg text-light-text">
+      {/* The site's frame: a 1440px column between hairline rails. */}
+      <div className="frame flex h-full flex-col">
+        <header className="flex h-16 shrink-0 items-center justify-between sm:h-20">
+          <Link href="/" className="font-display text-body-lg font-medium lowercase tracking-tight">
+            {c.wordmark}
+          </Link>
+          {view !== "intro" && !done ? (
+            <p className="font-mono text-label tabular-nums text-light-muted">
+              <span aria-hidden>{c.counter(index + 1, list.length)}</span>
+              <span className="sr-only">{c.counterLabel(index + 1, list.length)}</span>
+            </p>
+          ) : null}
+        </header>
+        {/* The header's bottom rule, filling as the screens go by. */}
+        <div
+          role="progressbar"
+          aria-label={c.progressLabel}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress * 100)}
+          className="frame-bleed h-0.5 shrink-0 bg-(--rule)"
+        >
+          <div
+            className="h-full bg-accent transition-[width] duration-500 ease-out motion-reduce:transition-none"
+            style={{ width: `${progress * 100}%` }}
           />
-        ))}
-      </div>
-      {/* One line, as the brief writes it: the count annotates, the title is
-          quiet, and the first question label is the loudest thing in the card. */}
-      <h2
-        ref={headingRef}
-        tabIndex={-1}
-        id="request-step"
-        className="mt-4 flex flex-wrap items-baseline gap-x-2 text-body focus:outline-none"
-      >
-        <span className="font-mono text-label uppercase track-label text-light-muted">
-          {c.stepOf(step, TOTAL_STEPS)}
-        </span>
-        <span aria-hidden className="text-light-muted">
-          ·
-        </span>
-        <span className="sr-only"> · </span>
-        <span className="font-medium text-light-text">{current.title}</span>
-      </h2>
-      {current.intro ? <p className="mt-1 text-body text-light-muted">{current.intro}</p> : null}
+        </div>
 
-      <form
-        ref={formRef}
-        noValidate
-        onSubmit={onSubmit}
-        onKeyDown={onKeyDown}
-        aria-labelledby="request-step"
-        className="mt-8"
-      >
-        {/* Step 1: What you need */}
-        <div hidden={step !== 1} className="space-y-8 sm:space-y-10">
-          <Choice
-            field="need"
-            q={c.need}
-            multiple
-            value={answers.need}
-            onPick={flip("need")}
-            error={errors.need}
-          />
-          <Choice
-            field="hasSite"
-            q={c.hasSite}
-            value={answers.hasSite}
-            onPick={pick("hasSite")}
-            error={errors.hasSite}
-            reveals={{
-              yes: v.currentUrl ? (
+        {done ? (
+          <main id="main" ref={mainRef} className={mainCls}>
+            <div role="status" className={columnCls}>
+              <Success name={answers.name} contact={contact} />
+            </div>
+          </main>
+        ) : (
+          <form noValidate onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
+            <main id="main" ref={mainRef} className={mainCls}>
+              {/* Keyed by screen, so each one arrives with the same short rise. */}
+              <div key={view} className={columnCls}>
+                {view === "intro" ? (
+                  <Intro founderImage={founderImage} />
+                ) : (
+                  <>
+                    <h1 id={headingId} data-heading tabIndex={-1} className={headingCls}>
+                      {question ? question.label : c.contactStep.label}
+                    </h1>
+                    {question?.hint ? (
+                      <p id={hintId} className="mt-3 text-body-lg text-light-muted">
+                        {question.hint}
+                      </p>
+                    ) : null}
+                    <div className="mt-8 sm:mt-10">{body()}</div>
+                  </>
+                )}
+              </div>
+            </main>
+
+            {/* The actions, in the same place on every screen: Back at the left,
+                Continue filling the rest, under a rule across the frame. */}
+            <div className="frame-bleed shrink-0 border-t border-(--rule)">
+              <div className={cn(innerCls, "flex gap-3 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:py-6")}>
+                {view !== "intro" ? (
+                  <button type="button" onClick={goBack} className={backCls}>
+                    {c.buttons.back}
+                  </button>
+                ) : null}
+                <button type="submit" disabled={pending} className={primaryCls}>
+                  {view === "intro"
+                    ? c.buttons.start
+                    : last
+                      ? pending
+                        ? c.buttons.pending
+                        : c.buttons.submit
+                      : c.buttons.next}
+                  <Arrow />
+                </button>
+              </div>
+            </div>
+
+            {/* Honeypot: hidden from people, filled by bots. */}
+            <input
+              ref={honeypotRef}
+              type="text"
+              name="fax"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden
+              className="absolute -left-[9999px] h-0 w-0 opacity-0"
+            />
+          </form>
+        )}
+      </div>
+    </div>
+  );
+
+  /** The current screen's answers. */
+  function body(): ReactNode {
+    const labelled = { labelledBy: headingId, describedBy: question?.hint ? hintId : undefined };
+    switch (view) {
+      case "need":
+        return <Choice field="need" q={c.need} multiple value={answers.need} onPick={flipNeed} error={errors.need} {...labelled} />;
+      case "size":
+        return <Choice field="size" q={c.size} value={answers.size} onPick={pick("size")} error={errors.size} {...labelled} />;
+      case "deadline":
+        return (
+          <Choice field="deadline" q={c.deadline} value={answers.deadline} onPick={pick("deadline")} error={errors.deadline} {...labelled}>
+            {v.deadlineFixed ? (
+              <>
+                <Text
+                  field="deadlineDate"
+                  q={c.deadlineDate}
+                  inputType="date"
+                  min={todayIso()}
+                  value={answers.deadlineDate}
+                  onType={type("deadlineDate")}
+                />
+                <Text
+                  field="deadlineReason"
+                  q={c.deadlineReason}
+                  value={answers.deadlineReason}
+                  onType={type("deadlineReason")}
+                />
+              </>
+            ) : null}
+          </Choice>
+        );
+      case "budget":
+        return <Budget value={answers.budget} onChange={pick("budget")} {...labelled} />;
+      case "details":
+        return (
+          <>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Text
+                field="name"
+                q={c.name}
+                value={answers.name}
+                onType={type("name")}
+                error={errors.name}
+                autoComplete="name"
+                required
+              />
+              <Text
+                field="email"
+                q={c.email}
+                inputType="email"
+                inputMode="email"
+                autoComplete="email"
+                value={answers.email}
+                onType={type("email")}
+                error={errors.email}
+                required
+              />
+              <Text
+                field="company"
+                q={c.company}
+                value={answers.company}
+                onType={type("company")}
+                autoComplete="organization"
+              />
+              <Text
+                field="phone"
+                q={c.phone}
+                inputType="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                value={answers.phone}
+                onType={type("phone")}
+                error={errors.phone}
+              />
+              <div className="sm:col-span-2">
                 <Text
                   field="currentUrl"
                   q={c.currentUrl}
-                  size="field"
+                  inputMode="url"
+                  autoComplete="url"
                   value={answers.currentUrl}
                   onType={type("currentUrl")}
                   error={errors.currentUrl}
-                  inputMode="url"
-                  autoComplete="url"
                 />
-              ) : null,
-            }}
-          />
-          <Text
-            field="business"
-            q={c.business}
-            value={answers.business}
-            onType={type("business")}
-            error={errors.business}
-            required
-          />
-        </div>
-
-        {/* Step 2: Size and features */}
-        <div hidden={step !== 2} className="space-y-8 sm:space-y-10">
-          {v.find ? (
-            <Choice
-              field="find"
-              q={c.find}
-              multiple
-              value={answers.find}
-              onPick={flip("find")}
-              error={errors.find}
-              reveals={{
-                "services-each": v.serviceCount ? (
-                  <Choice
-                    field="serviceCount"
-                    q={c.serviceCount}
-                    size="field"
-                    value={answers.serviceCount}
-                    onPick={pick("serviceCount")}
-                    error={errors.serviceCount}
-                  />
-                ) : null,
-              }}
-            />
-          ) : null}
-          <Choice
-            field="does"
-            q={c.does}
-            multiple
-            value={answers.does}
-            onPick={flip("does")}
-            error={errors.does}
-            reveals={{
-              languages: v.languages ? (
-                <Text field="languages" q={c.languages} size="field" value={answers.languages} onType={type("languages")} />
-              ) : null,
-              tools: v.tools ? (
-                <Text field="tools" q={c.tools} size="field" value={answers.tools} onType={type("tools")} />
-              ) : null,
-              other: v.doesOther ? (
-                <Text field="doesOther" q={c.doesOther} size="field" value={answers.doesOther} onType={type("doesOther")} />
-              ) : null,
-            }}
-          />
-
-          {/* Block A: a store, or payments */}
-          {v.blockA ? (
-            <>
-              <Choice
-                field="productCount"
-                q={c.productCount}
-                value={answers.productCount}
-                onPick={pick("productCount")}
-                error={errors.productCount}
-              />
-              <Choice
-                field="sellsNow"
-                q={c.sellsNow}
-                value={answers.sellsNow}
-                onPick={pick("sellsNow")}
-                error={errors.sellsNow}
-                reveals={{
-                  yes: v.sellsOn ? (
-                    <Text field="sellsOn" q={c.sellsOn} size="field" value={answers.sellsOn} onType={type("sellsOn")} />
-                  ) : null,
-                }}
-              />
-            </>
-          ) : null}
-
-          {/* Block B: a move, or a redesign */}
-          {v.blockB ? (
-            <>
-              <Choice
-                field="platform"
-                q={c.platform}
-                value={answers.platform}
-                onPick={pick("platform")}
-                error={errors.platform}
-              />
-              <Choice
-                field="googleTraffic"
-                q={c.googleTraffic}
-                value={answers.googleTraffic}
-                onPick={pick("googleTraffic")}
-                error={errors.googleTraffic}
-              />
-            </>
-          ) : null}
-
-          {/* Block C: more visitors from Google */}
-          {v.blockC ? (
-            <Choice
-              field="seoGoal"
-              q={c.seoGoal}
-              value={answers.seoGoal}
-              onPick={pick("seoGoal")}
-              error={errors.seoGoal}
-            />
-          ) : null}
-        </div>
-
-        {/* Step 3: What's ready */}
-        <div hidden={step !== 3} className="space-y-8 sm:space-y-10">
-          <Choice field="text" q={c.text} value={answers.text} onPick={pick("text")} error={errors.text} />
-          <Choice field="photos" q={c.photos} value={answers.photos} onPick={pick("photos")} error={errors.photos} />
-          <Choice field="brand" q={c.brand} value={answers.brand} onPick={pick("brand")} error={errors.brand} />
-          <Text field="likes" q={c.likes} value={answers.likes} onType={type("likes")} rows={2} />
-        </div>
-
-        {/* Step 4: Timing and you */}
-        <div hidden={step !== 4} className="space-y-8 sm:space-y-10">
-          <Choice
-            field="deadline"
-            q={c.deadline}
-            value={answers.deadline}
-            onPick={pick("deadline")}
-            error={errors.deadline}
-            reveals={{
-              fixed: v.deadlineFixed ? (
-                <div className="grid gap-4">
-                  <Text
-                    field="deadlineDate"
-                    q={c.deadlineDate}
-                    size="field"
-                    inputType="date"
-                    min={todayIso()}
-                    value={answers.deadlineDate}
-                    onType={type("deadlineDate")}
-                  />
-                  <Text
-                    field="deadlineReason"
-                    q={c.deadlineReason}
-                    size="field"
-                    value={answers.deadlineReason}
-                    onType={type("deadlineReason")}
-                  />
-                </div>
-              ) : null,
-            }}
-          />
-          {v.budget ? (
-            <Choice field="budget" q={c.budget} value={answers.budget} onPick={pick("budget")} />
-          ) : null}
-          <Text field="note" q={c.note} value={answers.note} onType={type("note")} rows={3} />
-
-          <div className="grid gap-5 border-t border-light-border pt-8 sm:grid-cols-2 sm:pt-10">
-            <Text
-              field="name"
-              q={c.name}
-              size="field"
-              value={answers.name}
-              onType={type("name")}
-              error={errors.name}
-              autoComplete="name"
-              required
-            />
-            <Text
-              field="company"
-              q={c.company}
-              size="field"
-              value={answers.company}
-              onType={type("company")}
-              autoComplete="organization"
-            />
-            <Text
-              field="email"
-              q={c.email}
-              size="field"
-              inputType="email"
-              inputMode="email"
-              autoComplete="email"
-              value={answers.email}
-              onType={type("email")}
-              error={errors.email}
-              required
-            />
-            <Text
-              field="phone"
-              q={c.phone}
-              size="field"
-              inputType="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              value={answers.phone}
-              onType={type("phone")}
-              error={errors.phone}
-              required={answers.replyBy === "whatsapp" || answers.replyBy === "phone"}
-            />
-          </div>
-          <Choice
-            field="replyBy"
-            q={c.replyBy}
-            size="field"
-            columns={3}
-            value={answers.replyBy}
-            onPick={pick("replyBy")}
-            error={errors.replyBy}
-          />
-        </div>
-
-        <input type="hidden" name="via" value={answers.via} />
-        {/* Honeypot: hidden from people, filled by bots. */}
-        <input
-          type="text"
-          name="fax"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden
-          className="absolute -left-[9999px] h-0 w-0 opacity-0"
-        />
-
-        {step === TOTAL_STEPS ? (
-          <p className="mt-10 text-body text-light-muted">
-            {c.consent.before}{" "}
-            <Link href={c.consent.href} target="_blank" rel="noopener" className={linkCls}>
-              {c.consent.link}
-            </Link>
-            .
-          </p>
-        ) : null}
-        {step === TOTAL_STEPS && state.status === "error" ? (
-          <p role="alert" className="mt-5 flex items-start gap-2 text-body text-negative-ink">
-            <AlertIcon />
-            <span>{state.message}</span>
-          </p>
-        ) : null}
-
-        {/* The actions. On phones the row is pinned to the bottom of the
-            screen while the form is in view, so Next is always one tap away
-            however long the step; from sm it sits in the flow. Solid ground
-            and a hairline, no blur: it covers flat white, not media. */}
-        <div
-          data-actions
-          className={cn(
-            "sticky bottom-0 z-10 -mx-6 flex gap-3 border-t border-light-border bg-light-bg px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]",
-            "sm:static sm:mx-0 sm:px-0 sm:pt-6 sm:pb-0",
-            step === TOTAL_STEPS ? "mt-6" : "mt-10",
-          )}
-        >
-          {step > 1 ? (
-            <button
-              type="button"
-              onClick={goBack}
-              className="inline-flex shrink-0 items-center justify-center rounded-btn border border-light-border px-4 py-3 text-body sm:px-5 font-medium text-light-text transition hover:bg-light-surface active:scale-[.99]"
-            >
-              {c.buttons.back}
-            </button>
-          ) : null}
-          {/* Distinct keys: Next and Send are different elements, so the
-              click that turns step 3 into step 4 can't land on a submit
-              button and send the form. */}
-          {step < TOTAL_STEPS ? (
-            <button key="next" type="button" onClick={goNext} className={primaryCls}>
-              {c.buttons.next}
-              <Arrow />
-            </button>
-          ) : (
-            <button key="send" type="submit" disabled={pending} className={primaryCls}>
-              {pending ? c.buttons.pending : c.buttons.submit}
-              <Arrow />
-            </button>
-          )}
-        </div>
-      </form>
-    </div>
-  );
+              </div>
+              <div className="sm:col-span-2">
+                <Text field="note" q={c.note} rows={3} value={answers.note} onType={type("note")} />
+              </div>
+            </div>
+            <p className="mt-6 text-body text-light-muted">
+              {c.consent.before}{" "}
+              <Link href={c.consent.href} target="_blank" rel="noopener" className={linkCls}>
+                {c.consent.link}
+              </Link>
+              .
+            </p>
+            {state.status === "error" ? (
+              <p
+                role="alert"
+                tabIndex={-1}
+                data-send-error
+                className="mt-5 flex items-start gap-2 text-body text-negative-ink focus:outline-none"
+              >
+                <AlertIcon />
+                <span>{state.message}</span>
+              </p>
+            ) : null}
+          </>
+        );
+      default:
+        return null;
+    }
+  }
 }
 
-// px-4 on phones: "Send my request" and Back share one row at 360px.
+/* ------------------------------------------------------------------ *
+ * Rules
+ * ------------------------------------------------------------------ */
+
+/** Each question screen's heading and hint. */
+const QUESTION: Record<Exclude<Screen, "details">, { label: string; hint?: string }> = {
+  need: c.need,
+  size: c.size,
+  deadline: c.deadline,
+  budget: c.budget,
+};
+
+/**
+ * Where a back or forward gesture may land: the screen asked for, unless an
+ * earlier one is unanswered (then that one), or the answers no longer show it
+ * (then the nearest shown screen before it).
+ */
+function reachable(a: Answers, target: View): View {
+  if (target === "intro") return "intro";
+  const list = screens(a);
+  let to: Screen | undefined = target;
+  if (!list.includes(target)) {
+    const at = SCREENS.indexOf(target);
+    to = [...list].reverse().find((s) => SCREENS.indexOf(s) < at);
+  }
+  if (!to) return list[0];
+  for (const screen of list) {
+    if (screen === to) break;
+    if (validateScreen(screen, a).length) return screen;
+  }
+  return to;
+}
+
+/** The answers as the server action reads them, hidden questions dropped. */
+function formDataOf(a: Answers, fax: string): FormData {
+  const data = new FormData();
+  for (const [key, value] of Object.entries(prune(a))) {
+    if (Array.isArray(value)) for (const item of value) data.append(key, item);
+    else data.set(key, value);
+  }
+  data.set("fax", fax);
+  return data;
+}
+
+function todayIso(): string {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/* ------------------------------------------------------------------ *
+ * Parts
+ * ------------------------------------------------------------------ */
+
+// The scrolling area spans the frame's rails, so its scrollbar sits on the
+// rail; the column inside puts the frame's gutter back.
+const mainCls = "frame-bleed relative min-h-0 flex-1 overflow-y-auto";
+
+/** The frame's gutter, then the one centred column every screen uses. */
+const innerCls = "mx-auto w-full max-w-[calc(42rem+2*clamp(20px,4vw,64px))] px-[clamp(20px,4vw,64px)]";
+
+const columnCls = cn(innerCls, "pt-10 pb-12 sm:pt-14 lg:pt-12 motion-safe:animate-[wf-rise_.35s_ease-out]");
+
+const headingCls =
+  "font-display text-h2 font-medium leading-tight tracking-tight text-balance text-light-text focus:outline-none";
+
+// scroll-mb: a focused field scrolls clear of the actions at the foot.
+const inputCls =
+  "mt-1.5 w-full scroll-mb-28 rounded-btn border border-light-border bg-light-bg px-4 py-3 text-body text-light-text outline-none transition placeholder:text-light-muted focus:border-light-muted aria-invalid:border-negative";
+
 const primaryCls =
-  "btn-animated group inline-flex flex-1 items-center justify-center gap-2 rounded-btn px-4 py-3 text-body sm:px-6 font-medium text-accent-ink transition active:scale-[.99] disabled:opacity-60 sm:ml-auto sm:flex-none";
+  "btn-animated group inline-flex flex-1 items-center justify-center gap-2 rounded-btn border border-transparent px-6 py-3.5 text-body font-medium text-accent-ink transition active:scale-[.99] disabled:opacity-60";
+
+const backCls =
+  "inline-flex shrink-0 items-center justify-center rounded-btn border border-light-border px-5 py-3.5 text-body font-medium text-light-text transition hover:bg-light-surface active:scale-[.99]";
 
 const linkCls = "font-medium text-light-text underline underline-offset-4 transition hover:text-accent";
 
-// A tile is a real radio or checkbox inside its label. Selected reads as
-// border, fill and the native mark together, never colour alone; the focus
-// ring is drawn on the whole tile rather than on the small box.
-const tileCls = cn(
-  "flex min-h-12 cursor-pointer items-center gap-3 rounded-btn border border-light-border bg-light-bg px-4 py-3 text-body leading-snug transition-colors",
-  // not-has-checked:hover, not an arbitrary :hover: Tailwind's hover variant
-  // only applies where the device can hover, so a tapped tile on a phone
-  // never keeps a grey fill that reads as half-selected.
-  "not-has-checked:hover:bg-light-surface has-checked:border-accent has-checked:bg-accent-subtle",
-  "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus-ring)",
-);
+/**
+ * The first screen: what this is, what happens after it, and who's asking.
+ * Order matters on a phone: the heading, the lead and the three "what happens
+ * next" lines sit above the actions; the founder line, the proof row, one
+ * testimonial and the partner marks follow for anyone who scrolls first.
+ */
+function Intro({ founderImage }: { founderImage: string }) {
+  const t = c.intro.testimonial;
+  return (
+    <>
+      <p className="font-mono text-label uppercase track-label text-light-muted">{c.intro.eyebrow}</p>
+      <h1
+        data-heading
+        tabIndex={-1}
+        className="mt-4 font-display text-h1 font-medium leading-[1.08] tracking-tight text-balance focus:outline-none"
+      >
+        {c.intro.heading}
+      </h1>
+      <p className="mt-5 text-body-lg text-light-muted">{c.intro.lead}</p>
+
+      {/* What happens next */}
+      <h2 className="mt-8 font-mono text-label uppercase track-label text-light-muted">{c.intro.nextLabel}</h2>
+      <ol className="mt-4 space-y-3">
+        {c.intro.next.map((line, i) => (
+          <li key={line} className="flex items-start gap-3 text-body text-light-text">
+            <span
+              aria-hidden
+              className="mt-px inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-btn bg-light-surface font-mono text-label tabular-nums text-light-muted"
+            >
+              {i + 1}
+            </span>
+            <span>{line}</span>
+          </li>
+        ))}
+      </ol>
+
+      {/* Who reads it */}
+      <div className="mt-8 flex items-center gap-3">
+        <Image
+          src={founderImage}
+          alt=""
+          width={80}
+          height={100}
+          className="h-12 w-12 shrink-0 rounded-[6px] object-cover object-top"
+        />
+        <div>
+          <p className="text-body font-medium text-light-text">{c.intro.founder.name}</p>
+          <p className="text-body text-light-muted">{c.intro.founder.credentials}</p>
+        </div>
+      </div>
+      <p className="mt-4 flex items-center gap-2 text-body text-light-muted">
+        <Lock />
+        {c.intro.privacy}
+      </p>
+
+      {/* Proof, for anyone who scrolls before starting */}
+      <div className="mt-10 border-t border-light-border pt-8">
+        <div className="flex items-center gap-4">
+          <div className="flex -space-x-3">
+            {c.intro.proof.avatars.map((src) => (
+              <span key={src} className="relative h-10 w-10 overflow-hidden rounded-[6px] ring-2 ring-light-bg">
+                <Image src={src} alt="" fill sizes="40px" className="object-cover" />
+              </span>
+            ))}
+          </div>
+          <p className="font-display text-body font-medium text-light-text">{c.intro.proof.label}</p>
+        </div>
+
+        <figure className="mt-8">
+          <blockquote className="text-body-lg text-light-text">&ldquo;{t.quote}&rdquo;</blockquote>
+          <figcaption className="mt-4 flex items-center gap-3">
+            <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-[6px]">
+              <Image src={t.avatar} alt="" fill sizes="36px" className="object-cover" />
+            </span>
+            <span className="text-body">
+              <span className="font-medium text-light-text">{t.name}</span>
+              <span className="text-light-muted">, {t.role}</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          {c.intro.logos.map((logo) => (
+            <Image
+              key={logo.src}
+              src={logo.src}
+              alt={logo.alt}
+              width={180}
+              height={40}
+              className={cn(logo.className, "w-auto object-contain opacity-60 invert")}
+            />
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Lock() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
+
+function Success({ name, contact }: { name: string; contact: Contact }) {
+  // "Dr. Ana Petrović" is greeted as Ana, not as "Dr.".
+  const names = name.trim().split(/\s+/);
+  const firstName = names.find((n) => !n.endsWith(".")) ?? names[0];
+  return (
+    <>
+      <h1 data-heading tabIndex={-1} className={headingCls}>
+        {c.success.heading(firstName)}
+      </h1>
+      <p className="mt-4 text-body-lg text-light-muted">{c.success.body}</p>
+      <p className="mt-8 border-t border-light-border pt-6 text-body">
+        {c.success.more}{" "}
+        <a href={contact.email} className={linkCls}>
+          {c.success.emailLink}
+        </a>
+        <span aria-hidden className="text-light-muted">
+          {" · "}
+        </span>
+        <a href={contact.whatsapp} target="_blank" rel="noopener" className={linkCls}>
+          {c.success.whatsappLink}
+        </a>
+      </p>
+    </>
+  );
+}
 
 /**
  * A question answered by tapping: radios, or checkboxes with `multiple`.
- * Anything a tile reveals renders right after that tile, spanning the row, so
- * it is announced next to the answer that opened it, and the screen order
- * stays the DOM order (no dense packing: it moved the next tile up beside the
- * trigger, which made the panel look like it belonged to that tile and sent
- * Tab back up the page).
+ * Pills, one under another, as on averlo.co/booking. An answer that clears
+ * the others ("Not sure yet") sits below a rule, so the either/or reads
+ * before the tap. Fields an option reveals render under the list. Labelled
+ * by the screen's heading.
  */
 function Choice({
   field,
@@ -759,9 +750,9 @@ function Choice({
   onPick,
   error,
   multiple = false,
-  size = "question",
-  columns = 2,
-  reveals,
+  labelledBy,
+  describedBy,
+  children,
 }: {
   field: Field;
   q: ChoiceQuestion;
@@ -769,72 +760,181 @@ function Choice({
   onPick: (value: string) => void;
   error?: string;
   multiple?: boolean;
-  size?: "question" | "field";
-  columns?: 2 | 3;
-  reveals?: Record<string, ReactNode>;
+  labelledBy?: string;
+  describedBy?: string;
+  children?: ReactNode;
 }) {
   const id = useId();
-  const hintId = q.hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const selected = Array.isArray(value) ? value : value ? [value] : [];
 
   return (
-    <fieldset data-field={field} aria-describedby={hintId} className="min-w-0 scroll-mt-6">
-      <legend className={labelCls(size)}>{q.label}</legend>
-      {q.hint ? (
-        <p id={hintId} className="mt-1 text-body text-light-muted">
-          {q.hint}
-        </p>
-      ) : null}
-      <div
-        className={cn("mt-3 grid gap-2", columns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}
-      >
-        {q.options.map((option, i) => {
-          const checked = selected.includes(option.value);
-          const revealed = checked ? reveals?.[option.value] : null;
-          // An answer that clears the others ("Not sure", "Nothing special")
-          // sits below a rule, a full row wide, so the either/or reads before
-          // the tap rather than after it.
-          const firstAlone = option.exclusive && !q.options[i - 1]?.exclusive;
-          return (
-            <Fragment key={option.value}>
-              {firstAlone ? <div aria-hidden className="col-span-full my-1 border-t border-light-border" /> : null}
-              <label className={cn(tileCls, option.exclusive && "col-span-full")}>
-                <input
-                  type={multiple ? "checkbox" : "radio"}
-                  name={field}
-                  value={option.value}
-                  checked={checked}
-                  onChange={() => onPick(option.value)}
-                  required={!multiple}
-                  aria-invalid={error ? true : undefined}
-                  aria-describedby={errorId}
-                  className="h-[18px] w-[18px] shrink-0 scroll-mb-28 accent-accent focus-visible:outline-none sm:scroll-mb-0"
-                />
-                <span>{option.label}</span>
-              </label>
-              {revealed ? (
-                <div className="col-span-full rounded-card bg-light-surface p-4">
-                  {revealed}
-                </div>
-              ) : null}
-            </Fragment>
-          );
-        })}
+    <fieldset data-field={field} aria-labelledby={labelledBy} aria-describedby={describedBy} className="min-w-0">
+      <div className="flex flex-col items-stretch gap-2 sm:items-start">
+        {q.options.map((option, i) => (
+          <div key={option.value} className="contents">
+            {option.exclusive && !q.options[i - 1]?.exclusive ? (
+              <span aria-hidden className="my-2 block w-full border-t border-light-border" />
+            ) : null}
+            <Pill
+              type={multiple ? "checkbox" : "radio"}
+              name={field}
+              option={option}
+              checked={selected.includes(option.value)}
+              onChange={() => onPick(option.value)}
+              invalid={Boolean(error)}
+              describedBy={errorId}
+            />
+          </div>
+        ))}
       </div>
       {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+      {children ? <div className="mt-6 grid max-w-md gap-5">{children}</div> : null}
     </fieldset>
   );
 }
 
-/** A typed answer: one line, or a textarea when given `rows`. */
+/**
+ * The budget, as on averlo.co/booking: the chosen band large, a slider over
+ * the bands under it, and "Not sure" as a pill. Optional, so nothing is
+ * chosen until the slider is touched; touching it anywhere, even where the
+ * handle already rests, picks that band.
+ */
+function Budget({
+  value,
+  onChange,
+  labelledBy,
+  describedBy,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  labelledBy?: string;
+  describedBy?: string;
+}) {
+  const band = BANDS.findIndex((o) => o.value === value);
+  const at = Math.max(band, 0);
+  const pct = band < 0 ? 0 : (at / (BANDS.length - 1)) * 100;
+  const pickAt = (i: number) => onChange(BANDS[i].value);
+  // A first touch on the handle where it already rests changes nothing, so
+  // no change event fires; this picks that band instead.
+  const touch = () => {
+    if (band < 0) pickAt(at);
+  };
+
+  return (
+    <div data-field="budget">
+      <p
+        aria-hidden
+        className={cn(
+          "font-display text-[clamp(2rem,4.5vw,3.25rem)] font-medium leading-none tracking-tight tabular-nums",
+          band < 0 && "text-light-muted",
+        )}
+      >
+        {band < 0 ? c.budget.empty : BANDS[band].label}
+      </p>
+      <input
+        type="range"
+        min={0}
+        max={BANDS.length - 1}
+        step={1}
+        value={at}
+        aria-labelledby={labelledBy}
+        aria-describedby={describedBy}
+        aria-valuetext={band < 0 ? c.budget.empty : BANDS[band].label}
+        onChange={(event) => pickAt(Number(event.target.value))}
+        onPointerDown={touch}
+        onKeyDown={touch}
+        // The site's slider, as on the cost calculator (globals.css
+        // .cost-range): `--fill` is how far the track is filled.
+        className={cn("cost-range mt-8 transition-opacity", value === "unsure" && "opacity-40")}
+        style={{ "--fill": `${pct}%` } as CSSProperties}
+      />
+      <div aria-hidden className="mt-4 flex justify-between text-body text-light-muted">
+        <span>{BANDS[0].label}</span>
+        <span>{BANDS[BANDS.length - 1].label}</span>
+      </div>
+      <span aria-hidden className="mt-8 mb-6 block w-full border-t border-light-border" />
+      <Pill
+        type="checkbox"
+        name="budgetUnsure"
+        option={BUDGET_UNSURE}
+        checked={value === "unsure"}
+        onChange={() => onChange(value === "unsure" ? "" : "unsure")}
+      />
+    </div>
+  );
+}
+
+/**
+ * An option pill: icon and label, a hairline at rest, Midnight Ink with white
+ * text once chosen, plus a tick so the choice never rests on colour alone.
+ * The tick's room is kept while unchosen, so choosing never changes a pill's
+ * width. The real checkbox or radio is inside, visually hidden; the focus
+ * ring is drawn on the whole pill.
+ */
+function Pill({
+  type,
+  name,
+  option,
+  checked,
+  onChange,
+  invalid,
+  describedBy,
+}: {
+  type: "checkbox" | "radio";
+  name: string;
+  option: ChoiceOption;
+  checked: boolean;
+  onChange: () => void;
+  invalid?: boolean;
+  describedBy?: string;
+}) {
+  return (
+    <label className={pillCls}>
+      <input
+        type={type}
+        name={name}
+        value={option.value}
+        checked={checked}
+        onChange={onChange}
+        aria-invalid={invalid ? true : undefined}
+        aria-describedby={describedBy}
+        className="peer sr-only"
+      />
+      {option.icon ? <Icon name={option.icon} /> : null}
+      <span className="mr-auto">{option.label}</span>
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4 shrink-0 opacity-0 transition-opacity group-has-checked:opacity-100"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+      >
+        <path d="M5 13l4 4 10-10" />
+      </svg>
+    </label>
+  );
+}
+
+// relative: the visually hidden input is placed against the pill, so it
+// can't sit outside the scrolling column and stretch the page.
+const pillCls = cn(
+  "group relative inline-flex min-h-12 w-full cursor-pointer select-none items-center gap-3 rounded-full border px-5 py-3 text-body font-medium leading-snug transition-colors sm:w-auto",
+  "border-light-border bg-light-bg text-light-text not-has-checked:hover:bg-light-surface",
+  "has-checked:border-accent has-checked:bg-accent has-checked:text-accent-ink",
+  "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus-ring)",
+);
+
+/** A typed answer with its own label: one line, or a textarea when given `rows`. */
 function Text({
   field,
   q,
   value,
   onType,
   error,
-  size = "question",
   rows,
   inputType = "text",
   inputMode,
@@ -847,7 +947,6 @@ function Text({
   value: string;
   onType: (value: string) => void;
   error?: string;
-  size?: "question" | "field";
   rows?: number;
   inputType?: "text" | "email" | "tel" | "date";
   inputMode?: "url" | "email" | "tel";
@@ -856,9 +955,7 @@ function Text({
   min?: string;
 }) {
   const id = useId();
-  const hintId = q.hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
   const shared = {
     id,
     name: field,
@@ -867,25 +964,20 @@ function Text({
     maxLength: q.maxLength,
     placeholder: q.placeholder,
     "aria-invalid": error ? true : undefined,
-    "aria-describedby": describedBy,
+    "aria-describedby": errorId,
   };
 
   return (
-    <div data-field={field} className="min-w-0 scroll-mt-6">
-      <label htmlFor={id} className={labelCls(size)}>
+    <div data-field={field} className="min-w-0">
+      <label htmlFor={id} className="block text-body font-medium text-light-text">
         {q.label}
       </label>
-      {q.hint ? (
-        <p id={hintId} className="mt-1 text-body text-light-muted">
-          {q.hint}
-        </p>
-      ) : null}
       {rows ? (
         <textarea
           {...shared}
           rows={rows}
           onChange={(event) => onType(event.target.value)}
-          className={cn(inputCls, "resize-y", size === "question" ? "mt-3" : "mt-1.5")}
+          className={cn(inputCls, "resize-none")}
         />
       ) : (
         <input
@@ -900,7 +992,6 @@ function Text({
           onChange={(event) => onType(event.target.value)}
           className={cn(
             inputCls,
-            size === "question" ? "mt-3" : "mt-1.5",
             // iOS draws an empty date field with no height of its own.
             inputType === "date" && "min-h-[50px] appearance-none",
           )}
@@ -911,15 +1002,9 @@ function Text({
   );
 }
 
-function labelCls(size: "question" | "field") {
-  return size === "question"
-    ? "block text-body-lg font-medium leading-snug text-light-text"
-    : "block text-body font-medium text-light-text";
-}
-
 function FieldError({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <p id={id} className="mt-2 flex items-start gap-2 text-body text-negative-ink">
+    <p id={id} className="mt-3 flex items-start gap-2 text-body text-negative-ink">
       <AlertIcon />
       <span>{children}</span>
     </p>
@@ -959,24 +1044,145 @@ function Arrow() {
   );
 }
 
-function clampStep(n: number): Step {
-  return Math.min(TOTAL_STEPS, Math.max(1, Math.round(n) || 1)) as Step;
+/** The pills' icons, keyed off the content's `icon` names. Lucide, drawn in the text colour. */
+function Icon({ name }: { name: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-[18px] w-[18px] shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {ICONS[name] ?? ICONS.help}
+    </svg>
+  );
 }
 
-/** This page's address with `?step=` set (left off for step 1), `via` kept. */
-function urlFor(step: number): string {
-  const url = new URL(window.location.href);
-  if (step === 1) url.searchParams.delete("step");
-  else url.searchParams.set("step", String(step));
-  return `${url.pathname}${url.search}${url.hash}`;
-}
-
-function todayIso(): string {
-  const d = new Date();
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
-function prefersReducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+const ICONS: Record<string, ReactNode> = {
+  // lucide:globe
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+      <path d="M2 12h20" />
+    </>
+  ),
+  // lucide:refresh-cw
+  refresh: (
+    <>
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+      <path d="M21 3v5h-5" />
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+      <path d="M8 16H3v5" />
+    </>
+  ),
+  // lucide:shopping-bag
+  bag: (
+    <>
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </>
+  ),
+  // lucide:target
+  target: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="6" />
+      <circle cx="12" cy="12" r="2" />
+    </>
+  ),
+  // lucide:arrow-right-left
+  transfer: (
+    <>
+      <path d="m16 3 4 4-4 4" />
+      <path d="M20 7H4" />
+      <path d="m8 21-4-4 4-4" />
+      <path d="M4 17h16" />
+    </>
+  ),
+  // lucide:search
+  search: (
+    <>
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </>
+  ),
+  // lucide:circle-help
+  help: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+      <path d="M12 17h.01" />
+    </>
+  ),
+  // lucide:file
+  file: (
+    <>
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    </>
+  ),
+  // lucide:files
+  files: (
+    <>
+      <path d="M20 7h-3a2 2 0 0 1-2-2V2" />
+      <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" />
+      <path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8" />
+    </>
+  ),
+  // lucide:layers
+  layers: (
+    <>
+      <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+      <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+      <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+    </>
+  ),
+  // lucide:zap
+  zap: (
+    <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+  ),
+  // lucide:calendar
+  calendar: (
+    <>
+      <path d="M8 2v4" />
+      <path d="M16 2v4" />
+      <rect width="18" height="18" x="3" y="4" rx="2" />
+      <path d="M3 10h18" />
+    </>
+  ),
+  // lucide:calendar-range
+  range: (
+    <>
+      <rect width="18" height="18" x="3" y="4" rx="2" />
+      <path d="M16 2v4" />
+      <path d="M3 10h18" />
+      <path d="M8 2v4" />
+      <path d="M17 14h-6" />
+      <path d="M13 18H7" />
+      <path d="M7 14h.01" />
+      <path d="M17 18h.01" />
+    </>
+  ),
+  // lucide:hourglass
+  hourglass: (
+    <>
+      <path d="M5 22h14" />
+      <path d="M5 2h14" />
+      <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
+      <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
+    </>
+  ),
+  // lucide:flag
+  flag: (
+    <>
+      <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+      <path d="M4 22v-7" />
+    </>
+  ),
+};

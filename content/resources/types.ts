@@ -17,7 +17,9 @@ export type ResourceType =
   | "checklist"
   | "template"
   | "guide"
-  | "article";
+  | "article"
+  // One card for the whole /glossary hub, not one per term (owner, 30 Nov 2026).
+  | "glossary";
 
 /**
  * What the visitor is trying to do. Drives the main filter. A resource can

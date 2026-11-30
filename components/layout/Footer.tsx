@@ -7,6 +7,7 @@ import { footer } from "@/content/home";
 import { hubRoutable } from "@/content/industries";
 import { compareHubRoutable } from "@/content/comparisons";
 import { costCalculatorRoutable } from "@/content/tools/status";
+import { glossaryRoutable } from "@/lib/glossary-index";
 import { resourcesHubRoutable } from "@/lib/resources-index";
 import { servesRaw } from "@/lib/utils";
 
@@ -74,8 +75,9 @@ export function Footer() {
                       row rather than the 19px line of text. */}
                   <ul className="md:space-y-3">
                     {/* A link marked requiresHub (Industries),
-                        requiresCompare (Compare platforms) or
-                        requiresCalculator waits for its page to have a
+                        requiresCompare (Compare platforms),
+                        requiresCalculator, requiresResources or
+                        requiresGlossary waits for its page to have a
                         route, so the footer never links a 404. */}
                     {col.links
                       .filter(
@@ -83,7 +85,8 @@ export function Footer() {
                           (!("requiresHub" in link) || hubRoutable) &&
                           (!("requiresCompare" in link) || compareHubRoutable) &&
                           (!("requiresCalculator" in link) || costCalculatorRoutable) &&
-                          (!("requiresResources" in link) || resourcesHubRoutable),
+                          (!("requiresResources" in link) || resourcesHubRoutable) &&
+                          (!("requiresGlossary" in link) || glossaryRoutable),
                       )
                       .map((link) => (
                       <li key={link.href}>

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { COST_CALCULATOR_PATH, costCalculatorLive } from "@/content/tools/status";
 import { publishedResources, resourcesHubLive } from "@/content/resources";
 import { resourcesHub } from "@/content/resources/hub";
+import { glossaryHub, glossaryLive } from "@/content/glossary";
 import { customWebsiteDevelopment } from "@/content/service-pages/custom-website-development";
 import { customWebsitesLive, customWebsitesPath } from "@/content/service-pages/status";
 import { SITE } from "@/lib/schema";
@@ -34,8 +35,9 @@ const gated = [
 
 /**
  * The Resources section (resources hub brief, 23 Nov 2026): the hub once it's
- * live and every published free resource, before "## Proof". Nothing here
- * while neither is live.
+ * live and every published free resource, then one line for the glossary hub
+ * once that's live (glossary brief, 30 Nov 2026), before "## Proof". Nothing
+ * here while none of them is live.
  */
 function resourceLines(): string[] {
   const items = [
@@ -45,6 +47,7 @@ function resourceLines(): string[] {
     ...publishedResources.map(
       (r) => `${resourcesHubLive ? "  " : ""}- [${r.card.title}](${SITE}/resources/${r.slug}): ${r.card.description}`,
     ),
+    ...(glossaryLive ? [`- [Glossary](${SITE}/glossary): ${glossaryHub.seo.description}`] : []),
   ];
   return items.length ? ["## Resources", "", ...items, ""] : [];
 }

@@ -1,0 +1,28 @@
+# Rebuilds the production site once a day so date-gated content goes live on
+# its date without a manual deploy: glossary terms with a `releaseDate`
+# (content/glossary), and anything else read at build time.
+#
+# Setup (once): in Vercel, Project Settings > Git > Deploy Hooks, create a hook
+# for the production branch. In GitHub, Settings > Secrets and variables >
+# Actions, add it as VERCEL_DEPLOY_HOOK. Without the secret this job skips.
+name: Daily rebuild
+
+on:
+  schedule:
+    # 05:17 UTC daily, off the top of the hour.
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "VERCEL_DEPLOY_HOOK is not set; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"

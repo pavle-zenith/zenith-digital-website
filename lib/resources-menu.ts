@@ -2,6 +2,7 @@ import { blogCover } from "@/content/blog-covers";
 import { compareMenu, type CompareMenu } from "@/content/comparisons";
 import { resourcesMenu } from "@/content/home";
 import { costCalculatorRoutable } from "@/content/tools/status";
+import { glossaryRoutable } from "@/lib/glossary-index";
 import { resourcesHubRoutable } from "@/lib/resources-index";
 import { POST_TAG, sanityClient } from "@/sanity/lib/client";
 import { latestPostQuery } from "@/sanity/lib/queries";
@@ -16,6 +17,8 @@ export type ResourcesMenu = {
    * until the /resources hub has a route.
    */
   hub: { item: { label: string; href: string; icon: string }; movingHref: string } | null;
+  /** Learn's "Glossary" row; null until /glossary has a route. */
+  glossary: { label: string; href: string; icon: string } | null;
   /** The newest live post; null if there isn't one or Sanity is unreachable. */
   featured: {
     label: string;
@@ -67,6 +70,7 @@ export async function getResourcesMenu(): Promise<ResourcesMenu> {
     compare: compareMenu(),
     calculator: costCalculatorRoutable ? resourcesMenu.calculator : null,
     hub: resourcesHubRoutable ? { item: resourcesMenu.resourcesHub, movingHref: resourcesMenu.movingHref } : null,
+    glossary: glossaryRoutable ? resourcesMenu.glossary : null,
     featured: post
       ? {
           label: resourcesMenu.featured.label,

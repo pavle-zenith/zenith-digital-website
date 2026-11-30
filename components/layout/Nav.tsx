@@ -135,13 +135,14 @@ export function Nav({
   const [audit, quote] = nav.ctas;
   // Resources > Learn: "All resources" first once the /resources hub has a
   // route (with "Migration guides" opening its moving filter), then the
-  // cost calculator once it has one.
+  // glossary and the cost calculator once each has one.
   const hub = resources?.hub ?? null;
   const learnItems: MenuItem[] = [
     ...(hub ? [hub.item] : []),
     ...resourcesMenu.learn.items.map((it) =>
       hub && it.href === "/services/website-migration" ? { ...it, href: hub.movingHref } : it,
     ),
+    ...(resources?.glossary ? [resources.glossary] : []),
     ...(resources?.calculator ? [resources.calculator] : []),
   ];
   // Resources > Compare platforms: every comparison by name, then the hub

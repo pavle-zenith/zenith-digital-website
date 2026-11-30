@@ -7,6 +7,7 @@ import { compareHubLive, publishedComparisons } from "@/content/comparisons";
 import { liveComparisonRedirects } from "@/content/comparisons/status";
 import { COST_CALCULATOR_PATH, costCalculatorLive } from "@/content/tools/status";
 import { publishedResources, resourcesHubLive } from "@/content/resources";
+import { glossaryLive, publishedTerms } from "@/content/glossary";
 import { servicePages } from "@/content/service-pages";
 import { sanityFetchSafe } from "@/sanity/lib/client";
 import { postSlugsQuery } from "@/sanity/lib/queries";
@@ -121,6 +122,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(r.updated),
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    // The /glossary hub once it's live, and every published term
+    // (content/glossary). Never the preview-only set.
+    ...(glossaryLive
+      ? [{ url: `${SITE}/glossary`, changeFrequency: "weekly" as const, priority: 0.6 }]
+      : []),
+    ...publishedTerms.map((term) => ({
+      url: `${SITE}/glossary/${term.slug}`,
+      lastModified: new Date(term.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
     // The cost calculator, only once published (content/tools/status.ts).
     ...(costCalculatorLive

@@ -6,6 +6,7 @@ import { AuditProposalStats, AuditProposalSummary } from "./AuditProposalSummary
 import { AuditProposalFindings } from "./AuditProposalFindings";
 import { AuditProposalMockup } from "./AuditProposalMockup";
 import { AuditProposalProof } from "./AuditProposalProof";
+import { AuditProposalTestimonials } from "./AuditProposalTestimonials";
 import { AuditProposalOffer } from "./AuditProposalOffer";
 import { AuditProposalHandoff } from "./AuditProposalHandoff";
 import { AuditProposalScore } from "./AuditProposalScore";
@@ -41,6 +42,7 @@ export function AuditProposal({ proposal: p }: { proposal: AuditProposalPage }) 
     p.findings,
     ...(p.mockup ? [p.mockup] : []),
     ...(p.proof ? [p.proof] : []),
+    ...(p.testimonials ? [p.testimonials] : []),
     ...(p.offer ? [p.offer] : []),
     ...(p.priorities ? [p.priorities] : []),
     ...(p.handoff ? [p.handoff] : []),
@@ -67,6 +69,7 @@ export function AuditProposal({ proposal: p }: { proposal: AuditProposalPage }) 
       <AuditProposalFindings findings={p.findings} labels={p.labels} hideSeverity={p.hideSeverity} />
       {p.mockup ? <AuditProposalMockup mockup={p.mockup} missingImage={p.labels.missingImage} /> : null}
       {p.proof ? <AuditProposalProof proof={p.proof} linkLabel={p.labels.readCaseStudy} /> : null}
+      {p.testimonials ? <AuditProposalTestimonials testimonials={p.testimonials} /> : null}
       {p.offer ? <AuditProposalOffer offer={p.offer} labels={p.labels} /> : null}
       {p.priorities ? <AuditProposalPriorities priorities={p.priorities} /> : null}
       {p.handoff ? <AuditProposalHandoff handoff={p.handoff} /> : null}

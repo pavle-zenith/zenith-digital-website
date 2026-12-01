@@ -155,7 +155,7 @@ export function Nav({
   return (
     <header
       className={cn(
-        "tone-light sticky top-[var(--announce-h)] z-50 border-b border-light-border text-light-text transition-colors duration-300",
+        "vt-nav tone-light sticky top-[var(--announce-h)] z-50 border-b border-light-border text-light-text transition-colors duration-300",
         // Solid while the drawer is open so the bar never shows page content
         // through the blur above the opaque drawer.
         scrolled && !open ? "bg-light-bg/70 backdrop-blur-xl" : "bg-light-bg",

@@ -3,6 +3,7 @@ import { Nav } from "@/components/layout/Nav";
 import { industryMenu } from "@/content/industries";
 import { getResourcesMenu } from "@/lib/resources-menu";
 import { Footer } from "@/components/layout/Footer";
+import { PageTransitions } from "@/components/layout/PageTransitions";
 
 /**
  * Site chrome for every public route. A route group, so the URLs are
@@ -32,6 +33,8 @@ export default async function SiteLayout({
       <Nav industryMenu={industryMenu()} resources={resources} />
       <main id="main">{children}</main>
       <Footer />
+      {/* After <main>, so its layout effect runs once Next has scrolled the new page. */}
+      <PageTransitions />
     </>
   );
 }

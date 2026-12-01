@@ -69,7 +69,8 @@ export function AuditProposalProof({
             className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-light-border bg-light-border"
           >
             {proof.stats.map((stat) => (
-              <li key={stat.label} className="bg-light-bg px-5 py-4 md:px-6 md:py-5">
+              // An odd last figure spans the row, so no empty cell shows the rule colour.
+              <li key={stat.label} className="bg-light-bg px-5 py-4 md:px-6 md:py-5 [&:last-child:nth-child(odd)]:col-span-2">
                 <StatBlock metric={stat} tone="light" size="h3" className="gap-1 text-body" />
               </li>
             ))}

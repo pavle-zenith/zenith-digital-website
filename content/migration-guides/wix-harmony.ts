@@ -479,8 +479,8 @@ export const wixHarmony: MigrationGuideContent = {
     ctas,
     items: [
       {
-        q: "Can I upgrade my Wix Harmony site to Wix Studio later?",
-        a: "No. Wix states that once you've created a site with the Harmony Editor, it isn't possible to transfer it to either the Wix Editor or the Studio Editor, and that you need to create a new site on the platform you want. Your Premium plan and domain can be reassigned to that new site, but the site itself is rebuilt. This is the single most important thing to know before choosing Harmony, because it makes the choice one-way.",
+        q: "Can I switch from Wix Harmony to the Wix Editor or Wix Studio?",
+        a: "No, not directly. Wix states that once you've created a site with the Harmony Editor, it isn't possible to transfer it to either the Wix Editor or the Studio Editor, and that you need to create a new site on the platform you want. Your Premium plan and domain can be reassigned to that new site, but the site itself is rebuilt. This is the single most important thing to know before choosing Harmony, because it makes the choice one-way.",
       },
       {
         q: "Does Wix Harmony have a CMS, and does Wix Studio?",

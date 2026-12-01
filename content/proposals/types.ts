@@ -207,6 +207,17 @@ export interface AuditProposalPage {
   };
 
   /**
+   * Optional row of client testimonials, in the proof's place before the
+   * offer (Expedite). `quotes` are testimonial ids from
+   * content/testimonials-data.ts: the words are looked up, never retyped.
+   */
+  testimonials?: {
+    id: string;
+    heading: string;
+    quotes: string[];
+  };
+
+  /**
    * One priced offer: what it is, how long, how much, and what it covers.
    * Left out on an audit with no paid offer (Gardner), which then has no
    * price, project or payment wording anywhere, and no timeline or needs.

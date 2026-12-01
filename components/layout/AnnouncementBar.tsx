@@ -25,7 +25,7 @@ export function AnnouncementBar() {
     <section
       id="announcement"
       aria-label={announcement.regionLabel}
-      className="tone-dark sticky top-0 z-50 bg-accent text-accent-ink"
+      className="vt-announce tone-dark sticky top-0 z-50 bg-accent text-accent-ink"
     >
       <div className="flex h-9 items-center justify-center px-4">
         <Link

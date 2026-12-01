@@ -341,6 +341,54 @@ body {
   transform: translateX(4px);
 }
 
+/* Page switches (owner, 1 Dec 2026: "clean snappy", like DesignMe and By
+   Crawford). Started by components/layout/PageTransitions.tsx on internal
+   link clicks only, never on first load.
+
+   The announcement bar and the nav are named, so they leave the page
+   snapshot and hold still: the new bar and nav simply replace the old ones
+   (the active link updates, an open menu closes). Under them the old page
+   fades out and drifts up, quick and accelerating; the new one starts a beat
+   later and settles up into place on an exponential ease-out. No wipe, no
+   curtain. Reduced motion skips the whole thing in the script, and these
+   rules sit behind no-preference as well. */
+.vt-announce {
+  view-transition-name: site-announce;
+}
+.vt-nav {
+  view-transition-name: site-nav;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: vt-page-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-page-in 400ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+  }
+}
+::view-transition-group(site-announce),
+::view-transition-group(site-nav),
+::view-transition-new(site-announce),
+::view-transition-new(site-nav) {
+  animation: none;
+}
+::view-transition-old(site-announce),
+::view-transition-old(site-nav) {
+  display: none;
+}
+@keyframes vt-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes vt-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
 /* Cross-industry graph curve: line draws in, fill fades up (live-site port). */
 @keyframes chart-draw {
   from {

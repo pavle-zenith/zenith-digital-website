@@ -40,7 +40,7 @@ export function AuditProposalSummary({ summary }: { summary: AuditProposalPage["
  * across from `sm`, so they read as two clean rows; any count that doesn't
  * split into threes (four, say) stays two across, so no row is left short.
  */
-export function AuditProposalStats({ stats }: { stats: AuditProposalPage["stats"] }) {
+export function AuditProposalStats({ stats }: { stats: NonNullable<AuditProposalPage["stats"]> }) {
   return (
     <DocSection id={stats.id} tinted>
       <DocHeading heading={stats.heading} />

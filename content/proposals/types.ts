@@ -175,10 +175,12 @@ export interface AuditProposalPage {
     fixesHeading: string;
     fixes: string[];
   };
-  stats: { id: string; heading: string; items: { value: string; label: string }[] };
+  /** Left out where the figures would only repeat the offer (LMFHR). */
+  stats?: { id: string; heading: string; items: { value: string; label: string }[] };
   findings: { id: string; heading: string; intro: string; items: AuditProposalFinding[] };
 
-  mockup: {
+  /** Left out on a proposal with nothing to show yet (LMFHR's care plan). */
+  mockup?: {
     id: string;
     heading: string;
     body: string;
@@ -221,6 +223,12 @@ export interface AuditProposalPage {
     items: string[];
     /** Terms under the offer: tax, payment, what the price leaves out, validity. */
     notes: string[];
+    /**
+     * Duration and price set at card-heading size instead of the display
+     * figure, for wordy values ("$100 / client / month") that would otherwise
+     * shout and wrap (LMFHR).
+     */
+    compactFigures?: boolean;
   };
 
   /**

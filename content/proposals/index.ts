@@ -4,6 +4,7 @@ import { woodstone024 } from "./woodstone-024";
 import { aspireUsa } from "./aspire-usa";
 import { saleswings } from "./saleswings";
 import { gardnerSchool } from "./gardner-school";
+import { lmfhr } from "./lmfhr";
 
 /**
  * Every private proposal page. Adding one is a new content file plus one line
@@ -12,7 +13,7 @@ import { gardnerSchool } from "./gardner-school";
  *
  * Deliberately NOT in `app/sitemap.ts`. These are private documents.
  */
-export const proposals: AnyProposal[] = [pulse, woodstone024, aspireUsa, saleswings, gardnerSchool];
+export const proposals: AnyProposal[] = [pulse, woodstone024, aspireUsa, saleswings, gardnerSchool, lmfhr];
 
 export function getProposal(slug: string): AnyProposal | undefined {
   return proposals.find((p) => p.slug === slug);

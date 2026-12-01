@@ -21,7 +21,7 @@ export function AuditProposalMockup({
   mockup,
   missingImage,
 }: {
-  mockup: AuditProposalPage["mockup"];
+  mockup: NonNullable<AuditProposalPage["mockup"]>;
   missingImage: string;
 }) {
   const wide = mockup.image ? mockup.image.width > mockup.image.height : false;

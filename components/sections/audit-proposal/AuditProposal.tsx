@@ -37,9 +37,9 @@ import { AuditProposalClose, AuditProposalFaq } from "./AuditProposalClose";
 export function AuditProposal({ proposal: p }: { proposal: AuditProposalPage }) {
   const toc = [
     p.summary,
-    p.stats,
+    ...(p.stats ? [p.stats] : []),
     p.findings,
-    p.mockup,
+    ...(p.mockup ? [p.mockup] : []),
     ...(p.proof ? [p.proof] : []),
     ...(p.offer ? [p.offer] : []),
     ...(p.priorities ? [p.priorities] : []),
@@ -63,9 +63,9 @@ export function AuditProposal({ proposal: p }: { proposal: AuditProposalPage }) 
         <JumpBar label={p.labels.jump} heroId="ponuda-hero" items={toc} />
       </div>
       <AuditProposalSummary summary={p.summary} />
-      <AuditProposalStats stats={p.stats} />
+      {p.stats ? <AuditProposalStats stats={p.stats} /> : null}
       <AuditProposalFindings findings={p.findings} labels={p.labels} hideSeverity={p.hideSeverity} />
-      <AuditProposalMockup mockup={p.mockup} missingImage={p.labels.missingImage} />
+      {p.mockup ? <AuditProposalMockup mockup={p.mockup} missingImage={p.labels.missingImage} /> : null}
       {p.proof ? <AuditProposalProof proof={p.proof} linkLabel={p.labels.readCaseStudy} /> : null}
       {p.offer ? <AuditProposalOffer offer={p.offer} labels={p.labels} /> : null}
       {p.priorities ? <AuditProposalPriorities priorities={p.priorities} /> : null}

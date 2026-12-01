@@ -45,11 +45,11 @@ export function AuditProposalOffer({
             <dl className="mt-6 grid grid-cols-2 gap-6 border-t border-light-border pt-5">
               <div>
                 <dt className={TERM}>{labels.duration}</dt>
-                <dd className={FIGURE}>{offer.duration}</dd>
+                <dd className={offer.compactFigures ? FIGURE_COMPACT : FIGURE}>{offer.duration}</dd>
               </div>
               <div>
                 <dt className={TERM}>{labels.price}</dt>
-                <dd className={FIGURE}>
+                <dd className={offer.compactFigures ? FIGURE_COMPACT : FIGURE}>
                   {offer.wasPrice ? (
                     <>
                       {/* Screen readers skip <s>, so the pair is read out as
@@ -89,3 +89,4 @@ export function AuditProposalOffer({
 
 const TERM = "font-mono text-label uppercase track-label text-light-muted";
 const FIGURE = "mt-2 font-display text-h2 font-medium leading-none tracking-tight tabular-nums";
+const FIGURE_COMPACT = "mt-2 font-display text-h3 font-medium leading-snug tracking-tight tabular-nums";

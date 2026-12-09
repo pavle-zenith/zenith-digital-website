@@ -28,6 +28,8 @@ export const woodstone024: AuditProposalPage = {
   slug: "woodstone-024-a77hw",
   client: "Woodstone 024",
   lang: "sr-Latn",
+  // The offer: 850 EUR, "Ponuda važi 30 dana od datuma izrade" (26 October 2026).
+  tracking: { value: 850, currency: "EUR", expiresOn: "2026-11-25" },
   meta: {
     title: "Woodstone 024 - Analiza sajta i predlog saradnje | Zenith Digital",
     description:

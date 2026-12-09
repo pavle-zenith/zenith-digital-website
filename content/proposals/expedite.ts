@@ -49,6 +49,8 @@ export const expedite: AuditProposalPage = {
   slug: "expedite-vk5fv",
   client: "Expedite",
   lang: "en-GB",
+  // The offer: £1,500, "valid for 30 days from the date above" (2 December 2026).
+  tracking: { value: 1500, currency: "GBP", expiresOn: "2027-01-01" },
   meta: {
     title: "Expedite - Website audit and proposal | Zenith Digital",
     description:

@@ -15,8 +15,10 @@
  *   - the Supabase project or region  → "Where your data is held"
  *   - the rate-limit window           → the anti-spam row (currently 1 hour,
  *                                       lib/forms.ts WINDOW_MS)
- *   - the proposal-view beacon        → §"Anonymous view counting on
- *                                       proposals" (lib/proposalViews.ts)
+ *   - the document-view beacon, or    → §"Anonymous view counting on
+ *     what a view stores                proposals and audits"
+ *                                       (lib/proposalViews.ts,
+ *                                       public.document_views)
  *   - Vercel Web Analytics, or the    → "You view a page" row, §"Cookies and
  *     routes it skips                   analytics", Vercel row, basis and
  *                                       retention (components/analytics/
@@ -43,7 +45,7 @@ const EMAIL = "hello@thezenithdigital.com";
 
 export const privacyPolicy: LegalDocument = {
   title: "Privacy policy",
-  updated: "17 November 2026",
+  updated: "9 December 2026",
   intro:
     "This policy explains what this website collects, why, and what you can do about it. It covers thezenithdigital.com and the enquiry forms on it. It is written to be read, not to be survived.",
   sections: [
@@ -107,9 +109,9 @@ export const privacyPolicy: LegalDocument = {
               "To see which pages earn their place",
             ],
             [
-              "You view a proposal we sent you",
-              "Which proposal, the time, your country and your device type. No cookies and no IP address",
-              "Anonymous view counting, so we know the proposal was opened",
+              "You view a proposal or an audit we sent you",
+              "Which document, the time, your country and your device type. No cookies, no IP address and no identifier",
+              "Anonymous view counting, so we know the document was opened",
             ],
             [
               "Any visit",
@@ -129,7 +131,7 @@ export const privacyPolicy: LegalDocument = {
         },
         {
           type: "p",
-          text: "One count runs whatever you answer, because it uses no cookies. Vercel Web Analytics records each page view: the page, the referring site, your country, your device type, browser and operating system. It stores nothing in your browser and keeps no IP address. It tells repeat views on the same day apart using a hash of the request that is discarded after 24 hours, and we only ever see totals, never individual visitors. Proposal pages are left out of it.",
+          text: "One count runs whatever you answer, because it uses no cookies. Vercel Web Analytics records each page view: the page, the referring site, your country, your device type, browser and operating system. It stores nothing in your browser and keeps no IP address. It tells repeat views on the same day apart using a hash of the request that is discarded after 24 hours, and we only ever see totals, never individual visitors. Proposal and audit pages are left out of it.",
         },
         {
           type: "p",
@@ -146,15 +148,15 @@ export const privacyPolicy: LegalDocument = {
       ],
     },
     {
-      heading: "Anonymous view counting on proposals",
+      heading: "Anonymous view counting on proposals and audits",
       blocks: [
         {
           type: "p",
-          text: "When we send a business a proposal, it is a private page on this site under /proposal/. If that page stays open and visible for five seconds, your browser sends us one request saying which proposal was opened.",
+          text: "When we send a business a proposal or an audit, it is a private page on this site under /proposal/ or /audit/. If that page stays open and visible for five seconds, your browser sends us one request saying which document was opened. It is the only request those pages send about your visit.",
         },
         {
           type: "p",
-          text: "From that request we note the time, the country your connection comes from and whether you are on a phone, tablet or computer, and email that to ourselves. Our host works out the country; we never see or store your IP address. The request carries no cookies and no identifier, nothing is saved in your browser, and the email is the only record. We send ourselves at most one email per proposal per hour.",
+          text: "From that request we store which document was opened, when, the country your connection comes from and whether you are on a phone, tablet or computer. Our host works out the country; we never see or store your IP address. We store no cookies and no identifier, nothing is saved in your browser, and nothing links one view to another or to you. We also email ourselves at most one notification per document per hour.",
         },
       ],
     },
@@ -171,17 +173,17 @@ export const privacyPolicy: LegalDocument = {
           rows: [
             [
               "Vercel",
-              "Hosts the site, keeps server logs, counts page views without cookies, and tells us the country a proposal view comes from",
+              "Hosts the site, keeps server logs, counts page views without cookies, and tells us the country a proposal or audit view comes from",
               "Global edge network",
             ],
             [
               "Supabase",
-              "Stores form submissions in a Postgres database",
+              "Stores form submissions and proposal and audit view records in a Postgres database",
               "Frankfurt, Germany (EU)",
             ],
             [
               "Resend",
-              "Delivers notification emails to us, for forms and proposal views",
+              "Delivers notification emails to us, for forms and for proposal and audit views",
               "EU and US",
             ],
             [
@@ -217,7 +219,7 @@ export const privacyPolicy: LegalDocument = {
             "Analytics cookies and session recording: your consent, given through the banner and withdrawable at any time.",
             "Cookieless page view counts: our legitimate interest in knowing which pages get read. They identify no one.",
             "Server logs and rate limiting: our legitimate interest in keeping the site available and free of spam.",
-            "Proposal view counting: our legitimate interest in knowing whether a proposal we sent has been read.",
+            "Proposal and audit view counting: our legitimate interest in knowing whether a document we sent has been read.",
           ],
         },
       ],
@@ -230,7 +232,8 @@ export const privacyPolicy: LegalDocument = {
           items: [
             "Enquiries, audit requests and partner applications: kept while the conversation is live, and for up to 24 months afterwards so we can pick up where we left off. Ask us to delete yours sooner and we will.",
             "Rate-limiting records: up to one hour, and they are lost whenever the site redeploys.",
-            "Proposal view emails: kept in our inbox for up to 24 months, like enquiries. Resend keeps its own delivery log under its own schedule.",
+            "Proposal and audit view records: kept for up to 24 months, like enquiries, then deleted.",
+            "Proposal and audit view emails: kept in our inbox for up to 24 months, like enquiries. Resend keeps its own delivery log under its own schedule.",
             "Analytics: retained by Google under the retention period set on the property.",
             "Page view counts: held by Vercel as totals, under the retention period of our plan.",
             "Server logs: retained by our host under its own schedule.",

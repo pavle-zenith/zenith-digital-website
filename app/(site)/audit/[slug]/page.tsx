@@ -14,6 +14,7 @@ import { AuditOffers } from "@/components/sections/audit-page/AuditOffers";
 import { AuditCeiling } from "@/components/sections/audit-page/AuditCeiling";
 import { AuditProof } from "@/components/sections/audit-page/AuditProof";
 import { AuditClose } from "@/components/sections/audit-page/AuditClose";
+import { DocumentViewBeacon } from "@/components/sections/private-doc/DocumentViewBeacon";
 import { MobileBar } from "@/components/sections/private-doc/MobileBar";
 
 /**
@@ -43,6 +44,10 @@ import { MobileBar } from "@/components/sections/private-doc/MobileBar";
  *
  * No JSON-LD here on purpose: structured data exists to help machines
  * understand a page, and this one is not for them.
+ *
+ * VIEW COUNTING. `DocumentViewBeacon` reports the view once the page has been
+ * visible for five seconds, exactly as on proposals: stored for RAVEN, emailed
+ * at most hourly (lib/proposalViews.ts). Open your own with `?me=1`.
  */
 
 export const dynamicParams = false;
@@ -117,6 +122,7 @@ export default async function AuditRoute({
 
   return (
     <>
+      <DocumentViewBeacon kind="audit" slug={audit.slug} />
       <AuditHero audit={audit} overall={total} pdfSize={pdfSize(audit.hero.pdfHref)} />
       <AuditJumpBar
         items={rows.map((r) => ({ id: r.id, name: r.name, score: r.tally.score, band: r.tally.band }))}

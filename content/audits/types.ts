@@ -12,6 +12,8 @@
  * notice; a computed one cannot.
  */
 
+import type { DocumentTracking } from "../tracking";
+
 export type CheckStatus = "pass" | "partial" | "fail";
 export type AuditPriority = "high" | "medium" | "low";
 export type AuditMark = "yes" | "no" | "partial";
@@ -52,6 +54,8 @@ export interface AuditPage {
   date: string;
   focus: string;
   meta: { title: string; description: string };
+  /** RAVEN's tracking fields. Never rendered: see content/tracking.ts. */
+  tracking?: DocumentTracking;
 
   hero: {
     eyebrow: string;

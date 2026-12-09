@@ -40,6 +40,8 @@ export const aspireUsa: AuditProposalPage = {
   slug: "aspire-usa-g8aj6",
   client: "ASPIRE-USA",
   lang: "en",
+  // The offer: $1,250, "Valid until December 31, 2026."
+  tracking: { value: 1250, currency: "USD", expiresOn: "2026-12-31" },
   meta: {
     title: "ASPIRE-USA - Website review and proposal | Zenith Digital",
     description:

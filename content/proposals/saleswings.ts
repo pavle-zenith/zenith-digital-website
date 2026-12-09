@@ -39,6 +39,8 @@ export const saleswings: AuditProposalPage = {
   slug: "saleswings-fe50n",
   client: "SalesWings",
   lang: "en",
+  // The offer: €2,350, "valid for 30 days from the date above" (9 November 2026).
+  tracking: { value: 2350, currency: "EUR", expiresOn: "2026-12-09" },
   meta: {
     title: "SalesWings - Website proposal | Zenith Digital",
     description:

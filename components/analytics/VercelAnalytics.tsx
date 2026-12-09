@@ -13,11 +13,11 @@ import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
  * after 24 hours. The privacy policy says so (content/legal.ts, "Cookies and
  * analytics"), and the banner's "analytics cookies" wording stays true.
  *
- * Two routes are left out:
+ * Three routes are left out:
  *   /studio     the Sanity admin, which is the owner's own traffic.
- *   /proposal/  private documents. The privacy policy promises the proposal
- *               view beacon is the only request those pages send about a
- *               visit, and a client's name in the slug shouldn't sit in a
+ *   /proposal/  private documents. The privacy policy promises the view
+ *   /audit/     beacon is the only request those pages send about a visit,
+ *               and a client's name in the slug shouldn't sit in a
  *               third-party dashboard either.
  *
  * This is a client component only so it can hold `beforeSend`: a function
@@ -30,7 +30,8 @@ function isExcludedPath(path: string): boolean {
   return (
     path === "/studio" ||
     path.startsWith("/studio/") ||
-    path.startsWith("/proposal/")
+    path.startsWith("/proposal/") ||
+    path.startsWith("/audit/")
   );
 }
 

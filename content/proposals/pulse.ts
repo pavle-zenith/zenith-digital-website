@@ -12,6 +12,9 @@ export const pulse: ProposalPage = {
   client: "Pulse Electrical & Pulse Catering",
   contact: "Mike",
   date: "1 October 2026",
+  // As the investment section states it: both websites, £6,000. The page
+  // gives no validity date, so there is no expiresOn.
+  tracking: { value: 6000, currency: "GBP" },
   meta: {
     title: "Proposal | Pulse Electrical & Pulse Catering | Zenith Digital",
     description:

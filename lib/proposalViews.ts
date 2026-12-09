@@ -1,16 +1,21 @@
 /**
- * Proposal-view notifications: the pure parts, shared by the beacon
- * (components/sections/private-doc/ProposalViewBeacon.tsx) and the route that
+ * Proposal and audit views: the pure parts, shared by the beacon
+ * (components/sections/private-doc/DocumentViewBeacon.tsx) and the route that
  * receives it (app/api/proposal-view/route.ts). No server imports here, so the
  * client can read the constants without pulling Resend into the bundle.
  *
- * WHAT IT IS. When a /proposal/[slug] page has been visible for five seconds,
- * the browser posts the slug once. The route emails us the proposal, the time,
- * the country (from the host's request header) and the device type. Nothing
- * is stored on our side and no IP address is read: the email is the record.
- * Documented in the privacy policy (content/legal.ts) as anonymous view
- * counting; keep the two in step.
+ * WHAT IT IS. When a /proposal/[slug] or /audit/[slug] page has been visible
+ * for five seconds, the browser posts the slug once. The route stores one row in
+ * public.document_views (which document, when, the country from the host's
+ * request header, and the device type) and emails us, at most once per
+ * document per hour. No IP address, user agent string, cookie or identifier
+ * is stored. RAVEN reads the rows to track each document. Documented in the
+ * privacy policy (content/legal.ts) as anonymous view counting; keep the two
+ * in step.
  */
+
+/** Which private document was viewed: /proposal/[slug] or /audit/[slug]. */
+export type DocumentKind = "proposal" | "audit";
 
 /** How long the page must be visible, in total, before it counts as a view. */
 export const VIEW_DELAY_MS = 5000;
@@ -85,6 +90,31 @@ export function isBot(userAgent: string | null | undefined): boolean {
 
 export type Device = "Phone" | "Tablet" | "Desktop";
 
+/** The beacon's body: `{ slug, kind, touch }`. Pages cached before `kind` existed send none: a proposal. */
+export type Beacon = { slug: string; kind: DocumentKind; touch: boolean };
+
+/** Longest body the route reads. A real beacon is under 100 bytes. */
+export const MAX_BODY = 512;
+
+/** The beacon's body, or null for anything that isn't one. */
+export function parseBeacon(raw: string): Beacon | null {
+  if (raw.length > MAX_BODY) return null;
+  let body: { slug?: unknown; kind?: unknown; touch?: unknown };
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!body || typeof body !== "object") return null;
+  const { slug, kind = "proposal", touch } = body;
+  if (typeof slug !== "string" || slug.length === 0 || slug.length > 200) return null;
+  if (kind !== "proposal" && kind !== "audit") return null;
+  return { slug, kind, touch: touch === true };
+}
+
+/** The row stored for one view. `viewed_at` and `id` are the database's. */
+export type ViewRow = { kind: DocumentKind; slug: string; country_code: string | null; device: Device };
+
 /**
  * Coarse device type from the user agent. iPadOS Safari reports itself as a
  * Mac, so the beacon also says whether the screen is a touch screen, which is
@@ -103,15 +133,22 @@ export function deviceType(userAgent: string, touch = false): Device {
  * for 24 hours and refuses a second send under the same key, so this holds
  * across every server instance, not just the one that sent first.
  */
-export function throttleKey(slug: string, now: number): string {
-  return `proposal-view/${slug}/${Math.floor(now / HOUR_MS)}`;
+export function throttleKey(slug: string, now: number, kind: DocumentKind = "proposal"): string {
+  return `${kind}-view/${slug}/${Math.floor(now / HOUR_MS)}`;
+}
+
+/** The two-letter code as Vercel sends it. Unknown, Tor ("T1") and malformed codes give null. */
+export function countryCode(code: string | null | undefined): string | null {
+  if (!code || !/^[A-Z]{2}$/.test(code) || code === "XX" || code === "T1") return null;
+  return code;
 }
 
 /** "DE" to "Germany". Unknown, Tor ("T1") and missing codes give null. */
 export function countryName(code: string | null | undefined): string | null {
-  if (!code || !/^[A-Z]{2}$/.test(code) || code === "XX" || code === "T1") return null;
+  const valid = countryCode(code);
+  if (!valid) return null;
   try {
-    return new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? null;
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(valid) ?? null;
   } catch {
     return null;
   }
@@ -131,6 +168,7 @@ export function formatTime(now: number): string {
 }
 
 export function viewEmail({
+  kind = "proposal",
   client,
   slug,
   url,
@@ -138,6 +176,7 @@ export function viewEmail({
   country,
   device,
 }: {
+  kind?: DocumentKind;
   client: string;
   slug: string;
   url: string;
@@ -146,16 +185,16 @@ export function viewEmail({
   device: Device;
 }): { subject: string; text: string } {
   return {
-    subject: `Proposal opened: ${client} – ${slug}`,
+    subject: `${kind === "audit" ? "Audit" : "Proposal"} opened: ${client} – ${slug}`,
     text: [
-      `${client} opened their proposal.`,
+      `${client} opened their ${kind}.`,
       url,
       "",
       `Time: ${formatTime(now)} (Belgrade time)`,
       `Country: ${country ?? "Unknown"}`,
       `Device: ${device}`,
       "",
-      "Anonymous view count: no cookies, no IP address. At most one email per proposal per hour. Open your own proposals with ?me=1 to skip this.",
+      `Anonymous view count: no cookies, no IP address. Every view is stored for RAVEN; at most one email per ${kind} per hour. Open your own with ?me=1 to skip this.`,
     ].join("\n"),
   };
 }

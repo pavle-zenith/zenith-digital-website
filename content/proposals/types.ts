@@ -11,6 +11,8 @@
  *     the page can be in the client's language rather than English.
  */
 
+import type { DocumentTracking } from "../tracking";
+
 export type Severity = "critical" | "high" | "medium";
 
 export interface ProposalImage {
@@ -33,6 +35,8 @@ export interface ProposalPage {
   contact: string;                // "Mike"
   date: string;
   meta: { title: string; description: string };
+  /** RAVEN's tracking fields. Never rendered: see content/tracking.ts. */
+  tracking?: DocumentTracking;
 
   hero: {
     eyebrow: string;
@@ -131,6 +135,8 @@ export interface AuditProposalPage {
   /** BCP 47 tag for everything the page says, e.g. "sr-Latn". */
   lang: string;
   meta: { title: string; description: string; ogTitle: string; ogLocale: string };
+  /** RAVEN's tracking fields. Never rendered: see content/tracking.ts. */
+  tracking?: DocumentTracking;
   /**
    * A proposal rather than an audit (SalesWings): the findings read "today,
    * then on Wix", so they carry no severity badges and no severity tally.

@@ -16,7 +16,7 @@ import { ProposalInvestment } from "@/components/sections/proposal-page/Proposal
 import { ProposalTimeline } from "@/components/sections/proposal-page/ProposalTimeline";
 import { ProposalClose } from "@/components/sections/proposal-page/ProposalClose";
 import { AuditProposal } from "@/components/sections/audit-proposal/AuditProposal";
-import { ProposalViewBeacon } from "@/components/sections/private-doc/ProposalViewBeacon";
+import { DocumentViewBeacon } from "@/components/sections/private-doc/DocumentViewBeacon";
 
 /**
  * Private proposal pages. A sales document sent to one prospect as a link, not
@@ -45,8 +45,9 @@ import { ProposalViewBeacon } from "@/components/sections/private-doc/ProposalVi
  * No JSON-LD here on purpose: structured data exists to help machines
  * understand a page, and this one is not for them.
  *
- * VIEW NOTIFICATION. `ProposalViewBeacon` emails us when the page has been
- * visible for five seconds (lib/proposalViews.ts); open your own with `?me=1`.
+ * VIEW COUNTING. `DocumentViewBeacon` reports the view once the page has been
+ * visible for five seconds: the route stores it for RAVEN and emails us at
+ * most hourly (lib/proposalViews.ts). Open your own with `?me=1`.
  *
  * TWO SHAPES. A build proposal (Pulse) renders the sections below; an audit
  * proposal (`kind: "audit"`, Woodstone 024) is a site review plus a phased
@@ -114,14 +115,14 @@ export default async function ProposalRoute({
     return (
       <>
         <AuditProposal proposal={proposal} />
-        <ProposalViewBeacon slug={proposal.slug} />
+        <DocumentViewBeacon kind="proposal" slug={proposal.slug} />
       </>
     );
   }
 
   return (
     <>
-      <ProposalViewBeacon slug={proposal.slug} />
+      <DocumentViewBeacon kind="proposal" slug={proposal.slug} />
       <ProposalHero hero={proposal.hero} />
       <JumpBar
         label={proposalTemplate.jumpLabel}

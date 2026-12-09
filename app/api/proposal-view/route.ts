@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 
+import { getAudit } from "@/content/audits";
 import { getProposal } from "@/content/proposals";
 import { storeView } from "@/lib/documentViews";
 import {
@@ -15,8 +16,9 @@ import {
 import { SITE } from "@/lib/schema";
 
 /**
- * Receives the view beacon, stores the view and emails us "Proposal opened".
- * The client half is ProposalViewBeacon; the pure logic, and the reasoning,
+ * Receives the view beacon from a proposal or an audit, stores the view and
+ * emails us "Proposal opened" or "Audit opened". The client half is
+ * DocumentViewBeacon; the pure logic, and the reasoning,
  * is in lib/proposalViews.ts.
  *
  * PRIVACY. Reads the body (`{ slug, kind, touch }`) and two headers: the user
@@ -50,7 +52,8 @@ function findDocument(beacon: Beacon): { client: string; url: string } | null {
     const proposal = getProposal(beacon.slug);
     return proposal ? { client: proposal.client, url: `${SITE}/proposal/${proposal.slug}` } : null;
   }
-  return null;
+  const audit = getAudit(beacon.slug);
+  return audit ? { client: audit.client, url: `${SITE}/audit/${audit.slug}` } : null;
 }
 
 export async function POST(req: Request) {

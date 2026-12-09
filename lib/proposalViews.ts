@@ -1,11 +1,11 @@
 /**
- * Proposal-view notifications: the pure parts, shared by the beacon
- * (components/sections/private-doc/ProposalViewBeacon.tsx) and the route that
+ * Proposal and audit views: the pure parts, shared by the beacon
+ * (components/sections/private-doc/DocumentViewBeacon.tsx) and the route that
  * receives it (app/api/proposal-view/route.ts). No server imports here, so the
  * client can read the constants without pulling Resend into the bundle.
  *
- * WHAT IT IS. When a /proposal/[slug] page has been visible for five seconds,
- * the browser posts the slug once. The route stores one row in
+ * WHAT IT IS. When a /proposal/[slug] or /audit/[slug] page has been visible
+ * for five seconds, the browser posts the slug once. The route stores one row in
  * public.document_views (which document, when, the country from the host's
  * request header, and the device type) and emails us, at most once per
  * document per hour. No IP address, user agent string, cookie or identifier

@@ -49,7 +49,7 @@ export const wixStudio: GlossaryTerm = {
       a: "Wix built Wix Studio for agencies and freelancers. Businesses benefit when they want a designer-built site their own team can still edit, without moving off Wix.",
     },
   ],
-  related: ["wix-harmony", "editor-x", "301-redirect"],
+  related: ["wix-harmony", "editor-x", "301-redirect", "wix-cms", "responsive-design"],
   audit: {
     heading: "Is your Wix site doing its job?",
     paragraph:

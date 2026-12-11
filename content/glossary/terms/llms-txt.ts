@@ -48,7 +48,7 @@ export const llmsTxt: GlossaryTerm = {
       a: "A Markdown heading with your site's name, an optional short summary, then sections listing links to your key pages with a note on each. The proposal requires only the heading.",
     },
   ],
-  related: ["aeo", "schema-markup"],
+  related: ["aeo", "schema-markup", "ai-overviews"],
   audit: {
     heading: "Not sure what AI tools see on your site?",
     paragraph:

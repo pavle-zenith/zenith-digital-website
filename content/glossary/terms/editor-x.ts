@@ -48,7 +48,7 @@ export const editorX: GlossaryTerm = {
       a: "Yes, as long as you keep renewing it. Wix says the plan stays connected to the site, and switching to a Studio plan is optional but may mean losing some existing features.",
     },
   ],
-  related: ["wix-studio", "wix-harmony"],
+  related: ["wix-studio", "wix-harmony", "responsive-design"],
   audit: {
     heading: "Still running a site that began in Editor X?",
     paragraph:

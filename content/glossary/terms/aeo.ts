@@ -44,7 +44,7 @@ export const aeo: GlossaryTerm = {
       a: "Start by letting OpenAI's search crawler in. OpenAI says sites that opt out of OAI-SearchBot won't be shown in ChatGPT search answers. After that, it's clear, specific content that answers the question.",
     },
   ],
-  related: ["llms-txt", "schema-markup", "website-audit"],
+  related: ["llms-txt", "schema-markup", "website-audit", "ai-overviews"],
   audit: {
     heading: "Is your site visible to AI search?",
     paragraph:

@@ -44,7 +44,7 @@ export const velo: GlossaryTerm = {
       a: "Yes. Corvid was Velo's earlier name; Wix's help article for Velo still sits at an address that says \"corvid\".",
     },
   ],
-  related: ["wix-studio", "wix-harmony", "headless-cms"],
+  related: ["wix-studio", "wix-harmony", "headless-cms", "wix-headless", "wix-app-market"],
   audit: {
     heading: "Hit the limits of your Wix site?",
     paragraph:

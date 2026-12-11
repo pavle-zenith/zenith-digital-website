@@ -15,6 +15,22 @@ import { wixHarmony } from "./terms/wix-harmony";
 import { wixPremiumPlans } from "./terms/wix-premium-plans";
 import { wixStudio } from "./terms/wix-studio";
 import { wixStudioTwo } from "./terms/wix-studio-two";
+import { error404 } from "./terms/404-error";
+import { aiOverviews } from "./terms/ai-overviews";
+import { canonicalTag } from "./terms/canonical-tag";
+import { conversionRateOptimization } from "./terms/conversion-rate-optimization";
+import { coreWebVitals } from "./terms/core-web-vitals";
+import { domainTransfer } from "./terms/domain-transfer";
+import { googleBusinessProfile } from "./terms/google-business-profile";
+import { googleIndexing } from "./terms/google-indexing";
+import { googleSearchConsole } from "./terms/google-search-console";
+import { responsiveDesign } from "./terms/responsive-design";
+import { websiteMaintenance } from "./terms/website-maintenance";
+import { wixAppMarket } from "./terms/wix-app-market";
+import { wixCms } from "./terms/wix-cms";
+import { wixHeadless } from "./terms/wix-headless";
+import { wixMultilingual } from "./terms/wix-multilingual";
+import { xmlSitemap } from "./terms/xml-sitemap";
 
 export type * from "./types";
 
@@ -40,6 +56,23 @@ export const allTerms: GlossaryTerm[] = [
   schemaMarkup,
   headlessCms,
   landingPage,
+  // Second batch (16), 11 Dec 2026.
+  error404,
+  aiOverviews,
+  canonicalTag,
+  conversionRateOptimization,
+  coreWebVitals,
+  domainTransfer,
+  googleBusinessProfile,
+  googleIndexing,
+  googleSearchConsole,
+  responsiveDesign,
+  websiteMaintenance,
+  wixAppMarket,
+  wixCms,
+  wixHeadless,
+  wixMultilingual,
+  xmlSitemap,
 ];
 
 /** Today in UTC as YYYY-MM-DD, fixed when the site is built. */

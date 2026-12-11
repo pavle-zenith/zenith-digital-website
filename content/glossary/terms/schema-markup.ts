@@ -46,7 +46,7 @@ export const schemaMarkup: GlossaryTerm = {
       a: "No. Google says there's no special schema.org structured data you need to add to appear in AI Overviews or AI Mode.",
     },
   ],
-  related: ["aeo", "llms-txt", "website-audit"],
+  related: ["aeo", "llms-txt", "website-audit", "google-business-profile", "ai-overviews"],
   audit: {
     heading: "Not sure your structured data is right?",
     paragraph:

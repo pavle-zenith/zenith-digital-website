@@ -47,7 +47,7 @@ export const wixHarmony: GlossaryTerm = {
       a: "Only snippets. Wix Harmony doesn't support site code such as page code, backend code, routers or scheduled jobs, though you can add HTML, JavaScript and CSS snippets as custom code.",
     },
   ],
-  related: ["wix-studio", "editor-x"],
+  related: ["wix-studio", "editor-x", "wix-cms"],
   audit: {
     heading: "Built your site in Wix Harmony?",
     paragraph:

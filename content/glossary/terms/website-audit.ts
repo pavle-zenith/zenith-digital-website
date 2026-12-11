@@ -46,7 +46,7 @@ export const websiteAudit: GlossaryTerm = {
       a: "Usually because pages aren't indexed, are blocked from crawling, or don't answer what people search for. Google says a page must be indexed and eligible for a snippet to appear in Search and its AI features.",
     },
   ],
-  related: ["aeo", "schema-markup", "website-migration"],
+  related: ["aeo", "schema-markup", "website-migration", "conversion-rate-optimization", "core-web-vitals"],
   audit: {
     heading: "Want one for your site?",
     paragraph:

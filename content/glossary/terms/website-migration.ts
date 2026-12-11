@@ -44,7 +44,7 @@ export const websiteMigration: GlossaryTerm = {
       a: "For a small site with few pages, no store or members and little search traffic, often yes. The more pages, stored data and Google traffic a site has, the more a mistake costs, and the more it's worth having someone who has done it before.",
     },
   ],
-  related: ["301-redirect", "website-audit", "wix-studio"],
+  related: ["301-redirect", "website-audit", "wix-studio", "domain-transfer", "404-error"],
   audit: {
     heading: "Planning a move?",
     paragraph:

@@ -49,7 +49,7 @@ export const landingPage: GlossaryTerm = {
       a: "Yes. Wix Studio handles single-page campaigns well, including forms connected to Wix's CRM. For very high-traffic or heavily tested campaigns, a custom-coded page can be faster.",
     },
   ],
-  related: ["headless-cms", "website-audit"],
+  related: ["headless-cms", "website-audit", "conversion-rate-optimization"],
   audit: {
     heading: "Ads getting clicks but no enquiries?",
     paragraph:

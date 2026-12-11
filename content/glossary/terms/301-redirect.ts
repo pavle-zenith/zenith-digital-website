@@ -48,7 +48,7 @@ export const redirect301: GlossaryTerm = {
       a: "Not by itself. Rankings usually drop when URLs change without 301 redirects or when pages are merged or cut in the rebuild, not because of the new design.",
     },
   ],
-  related: ["wix-studio"],
+  related: ["wix-studio", "404-error", "canonical-tag"],
   audit: {
     heading: "Redesigning or moving your site?",
     paragraph:

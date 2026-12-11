@@ -46,7 +46,7 @@ export const headlessCms: GlossaryTerm = {
       a: "Only if you need what it gives: a custom-coded front end, content reused across several channels, or a site that has outgrown a builder. For most small business sites, a builder is simpler and cheaper to run.",
     },
   ],
-  related: ["velo", "wix-studio-two", "landing-page"],
+  related: ["velo", "wix-studio-two", "landing-page", "wix-headless"],
   audit: {
     heading: "Wondering if your site has outgrown its builder?",
     paragraph:

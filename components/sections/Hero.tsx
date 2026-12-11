@@ -68,7 +68,7 @@ export function Hero() {
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           {/* Left: headline, subhead, CTAs */}
           <div className="max-w-4xl">
-            <h1 className="font-display text-h1 font-medium leading-[1.08] tracking-tight">
+            <h1 className="font-display text-h1 font-medium leading-[1.08] tracking-tight text-balance">
               {hero.headline}
             </h1>
             <p className="mt-6 max-w-xl text-body-lg font-medium leading-relaxed text-light-muted">

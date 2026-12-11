@@ -34,9 +34,10 @@ export const hero = {
    * Same URL as founderCore.links, which also feeds Organization sameAs.
    */
   badgeHref: "https://www.wix.com/studio/community/partners/zenith-digital",
-  headline: "Wix Studio websites for businesses that outgrow templates.",
+  // Owner, 11 Dec 2026: outcome-led hero ahead of the January growth offer.
+  headline: "Stop losing clients to a website that doesn't sell.",
   subhead:
-    "We design, build, and launch results-driven Wix Studio websites. And when you outgrow Wix, we build custom.",
+    "Website strategy and design for businesses that want more enquiries, sales and reach. Built on Wix Studio, or custom-coded when you need more. Live in weeks, at a fixed price.",
   proof: {
     label: "100+ websites launched",
     avatars: [
@@ -143,40 +144,47 @@ export const logos = {
   ],
 };
 
-// 4. Why they chose Zenith — dark bento grid. `art` selects the line-art visual;
-// `span` sets the column width (3 across the top, 2 wider on the bottom).
+// 4. Why Zenith Digital (owner brief, 11 Dec 2026; structure after Flowout's
+// "Why Flowout"): one heading in two tones, then six reasons. The heading is
+// split so its last clause can sit in the muted colour without markup in the
+// string. The old "100% SEO & AEO retention" claim is gone on purpose: nobody
+// can guarantee Google's output, so the copy promises the work (redirects,
+// monitoring), not the result.
 export const whyZenith = {
-  heading: "The reasons businesses pick us, and stay",
-  intro:
-    "We're not the cheapest and we're not trying to be. We're the team that ships in 3-4 weeks, protects the traffic you've already earned, and has 100+ Wix Studio builds behind it.",
+  eyebrow: "Why Zenith Digital",
+  heading: "A team that learns your business, ships in weeks,",
+  headingMuted: "and is still there after launch",
   cta: { label: "Book a call", href: "/book-a-call" },
-  // Center image between the header and the cards.
-  image: "/why-zenith-highlight.webp",
   items: [
     {
-      icon: "migrate",
-      title: "Migration without headaches",
-      body: "We've moved sites from WordPress, Webflow, Squarespace, Framer, and custom HTML without any surprises.",
+      icon: "user",
+      title: "You work with the people building it",
+      body: "No account managers in between. You talk to the designer and developer doing the work, from the first call to launch day.",
+    },
+    {
+      icon: "receipt",
+      title: "A fixed price before we start",
+      body: "Scope, price and timeline are agreed in writing up front, so the number you approve is the number you pay.",
+    },
+    {
+      icon: "calendar",
+      title: "Live in weeks, not months",
+      body: "Most sites launch in 3 to 4 weeks, with a design to approve before anything is built.",
     },
     {
       icon: "search",
-      title: "100% SEO & AEO retention",
-      body: "We protect the organic visibility you've already earned, and set you up for answer engines (AEO) from day one, so ChatGPT and Perplexity can cite you too.",
+      title: "Your rankings protected on every move",
+      body: "Every old URL is mapped and redirected before launch, and we watch Search Console afterwards until things settle.",
     },
     {
-      icon: "grid",
-      title: "Cross-industry experience",
-      body: "SaaS startups, consulting firms, e-commerce brands, event agencies, course platforms, real estate platforms & more.",
+      icon: "chart",
+      title: "Built to bring in enquiries",
+      body: "Tracking, clear calls to action and pages written for the searches your clients make, plus AI search from day one.",
     },
     {
-      icon: "award",
-      title: "Building since 2019, Wix Studio since 2021",
-      body: "Pavle started building sites for businesses in 2019. Zenith Digital followed in 2021, and the work has run on Wix Studio ever since. Long enough to know exactly what the platform does, and exactly where it stops.",
-    },
-    {
-      icon: "globe",
-      title: "Europe based, pragmatically raised",
-      body: "Based in Belgrade. Operating across the UK, EU, and US. We run lean, communicate clearly, and make sure your budget goes into the actual work.",
+      icon: "lock",
+      title: "You own everything",
+      body: "Your site, domain and accounts sit in your name from the start, with a handover walkthrough so your team can run it.",
     },
   ],
 };

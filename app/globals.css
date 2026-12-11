@@ -347,11 +347,17 @@ body {
 
    The announcement bar and the nav are named, so they leave the page
    snapshot and hold still: the new bar and nav simply replace the old ones
-   (the active link updates, an open menu closes). Under them the old page
-   fades out and drifts up, quick and accelerating; the new one starts a beat
-   later and settles up into place on an exponential ease-out. No wipe, no
-   curtain. Reduced motion skips the whole thing in the script, and these
-   rules sit behind no-preference as well. */
+   (the active link updates, an open menu closes).
+
+   A DISSOLVE, NOT A FADE-OUT-THEN-IN (owner, 11 Dec 2026: "you see a dark
+   colour... it looks a bit choppy"). The body's ground is navy, and the first
+   version let it show: the old page faded out before the new one had faded
+   in, and drifted up, uncovering a strip at the bottom. Now the old page
+   stays fully opaque and still underneath while the new one fades in over it
+   with a small rise, so nothing behind them is ever visible. Both blend
+   normally: the browser's default for a crossfade is plus-lighter, which
+   would brighten the overlap instead. Reduced motion skips the whole thing
+   in the script, and these rules sit behind no-preference as well. */
 .vt-announce {
   view-transition-name: site-announce;
 }
@@ -359,11 +365,15 @@ body {
   view-transition-name: site-nav;
 }
 @media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
   ::view-transition-old(root) {
-    animation: vt-page-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
+    animation: none;
   }
   ::view-transition-new(root) {
-    animation: vt-page-in 400ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+    animation: vt-page-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 ::view-transition-group(site-announce),
@@ -376,16 +386,10 @@ body {
 ::view-transition-old(site-nav) {
   display: none;
 }
-@keyframes vt-page-out {
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-}
 @keyframes vt-page-in {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(8px);
   }
 }
 

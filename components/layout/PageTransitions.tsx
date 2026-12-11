@@ -12,10 +12,10 @@ const MAX_WAIT = 1500;
 
 /**
  * PAGE SWITCHES (owner, 1 Dec 2026: "clean snappy", like DesignMe and By
- * Crawford). The announcement bar and nav hold still; the page under them
- * fades out and drifts up in about 160ms, and the new one fades up into
- * place. The motion lives in globals.css (::view-transition-*); this only
- * starts it.
+ * Crawford). The announcement bar and nav hold still; under them the new
+ * page dissolves in over the old one with a small rise, in about 320ms (owner,
+ * 11 Dec 2026: no dark flash). The motion lives in globals.css
+ * (::view-transition-*); this only starts it.
  *
  * HOW. The browser's View Transitions API, no library: a click on an
  * internal link is taken over before Next's <Link> sees it (Link skips a

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Image from "next/image";
 
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -9,7 +9,9 @@ import { whyZenith } from "@/content/home";
  * "Why Flowout", our own type, colours and icons): the eyebrow, one heading
  * in two tones (its last clause in the muted colour, same size and weight),
  * then six reasons in a quiet grid, three across on desktop, two on tablet,
- * one on phones. Book a call closes it as a text link.
+ * one on phones. No call to action (owner, 11 Dec 2026): the section ends on
+ * the grid, and the old highlight image runs full width beneath it, rail to
+ * rail, as the gap before the next section.
  *
  * NO CARDS. Each reason hangs off a thin dashed rule on its left instead of
  * sitting in a box. DESIGN.md keeps dashes for measurement grids; this is the
@@ -18,36 +20,42 @@ import { whyZenith } from "@/content/home";
  */
 export function Problem() {
   return (
-    <Section tone="light" frameClassName="!py-14 md:!py-24">
-      <Eyebrow>{whyZenith.eyebrow}</Eyebrow>
-      <h2 className="max-w-4xl font-display text-statement font-medium leading-[1.1] tracking-tight text-balance">
-        {whyZenith.heading} <span className="text-light-muted">{whyZenith.headingMuted}</span>
-      </h2>
+    <>
+      <Section tone="light" frameClassName="!py-14 md:!py-24">
+        <Eyebrow>{whyZenith.eyebrow}</Eyebrow>
+        <h2 className="max-w-4xl font-display text-statement font-medium leading-[1.1] tracking-tight text-balance">
+          {whyZenith.heading} <span className="text-light-muted">{whyZenith.headingMuted}</span>
+        </h2>
 
-      <ul role="list" className="mt-12 grid gap-x-10 gap-y-12 md:mt-16 md:grid-cols-2 md:gap-y-14 lg:grid-cols-3">
-        {whyZenith.items.map((item) => (
-          <li key={item.title} className="border-l border-dashed border-(--rule) pl-6">
-            <span className="flex h-6 items-center text-light-text">
-              <ReasonIcon name={item.icon} />
-            </span>
-            <h3 className="mt-5 font-display text-h3 font-medium leading-snug tracking-tight text-balance">
-              {item.title}
-            </h3>
-            <p className="mt-2 max-w-md text-body leading-relaxed text-light-muted text-pretty">{item.body}</p>
-          </li>
-        ))}
-      </ul>
+        <ul role="list" className="mt-12 grid gap-x-10 gap-y-12 md:mt-16 md:grid-cols-2 md:gap-y-14 lg:grid-cols-3">
+          {whyZenith.items.map((item) => (
+            <li key={item.title} className="border-l border-dashed border-(--rule) pl-6">
+              <span className="flex h-6 items-center text-light-text">
+                <ReasonIcon name={item.icon} />
+              </span>
+              <h3 className="mt-5 font-display text-h3 font-medium leading-snug tracking-tight text-balance">
+                {item.title}
+              </h3>
+              <p className="mt-2 max-w-md text-body leading-relaxed text-light-muted text-pretty">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <Link
-        href={whyZenith.cta.href}
-        className="group mt-12 inline-flex items-center gap-1.5 text-body-lg font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text md:mt-16"
-      >
-        {whyZenith.cta.label}
-        <span aria-hidden className="btn-arrow">
-          &rarr;
-        </span>
-      </Link>
-    </Section>
+      {/* The image band: edge to edge of the frame, shown whole at 16:9. Its
+          section draws the top rule; the next section draws the one below. */}
+      <Section tone="light" frameClassName="!py-0">
+        <div className="frame-bleed relative aspect-[16/9] overflow-hidden bg-bg">
+          <Image
+            src={whyZenith.image.src}
+            alt={whyZenith.image.alt}
+            fill
+            sizes="(max-width: 1440px) 100vw, 1440px"
+            className="object-cover"
+          />
+        </div>
+      </Section>
+    </>
   );
 }
 

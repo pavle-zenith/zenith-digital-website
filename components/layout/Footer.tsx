@@ -141,17 +141,31 @@ export function Footer() {
             {/* Phones: a 3-up grid. Free wrapping left MOD alone on a third
                 row (2-2-1). */}
             <div className="mt-6 grid grid-cols-3 items-center gap-x-6 gap-y-6 sm:flex sm:flex-wrap sm:gap-x-12">
-              {footer.partners.map((p) => (
-                <Image
-                  key={p.alt}
-                  src={p.src}
-                  unoptimized={servesRaw(p.src)}
-                  alt={p.alt}
-                  width={180}
-                  height={40}
-                  className={`${p.className} w-auto object-contain invert`}
-                />
-              ))}
+              {footer.partners.map((p) => {
+                const logo = (
+                  <Image
+                    src={p.src}
+                    // SVGs skip the optimizer, which won't process them.
+                    unoptimized={servesRaw(p.src) || p.src.endsWith(".svg")}
+                    alt={p.alt}
+                    width={180}
+                    height={40}
+                    // White marks are inverted to black; a coloured mark
+                    // (`mono`) is flattened to the same black instead.
+                    className={`${p.className} w-auto object-contain ${p.mono ? "brightness-0" : "invert"}`}
+                  />
+                );
+                // A listing that asks for a link back gets one, in a new tab.
+                return p.href ? (
+                  <a key={p.alt} href={p.href} target="_blank" rel="noopener" className="flex transition-opacity hover:opacity-70">
+                    {logo}
+                  </a>
+                ) : (
+                  <span key={p.alt} className="flex">
+                    {logo}
+                  </span>
+                );
+              })}
             </div>
           </div>
 

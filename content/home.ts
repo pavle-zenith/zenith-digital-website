@@ -154,7 +154,17 @@ export const whyZenith = {
   eyebrow: "Why Zenith Digital",
   heading: "A team that learns your business, ships in weeks,",
   headingMuted: "and is still there after launch",
-  cta: { label: "Book a call", href: "/book-a-call" },
+  /**
+   * Full width under the section, as the gap before the next one (owner,
+   * 11 Dec 2026): no call to action here, just the picture. 16:9 artwork,
+   * shown whole.
+   */
+  image: {
+    src: "/why-zenith-highlight.webp",
+    alt: "Two pages of The Scottish Luxury Experience website, built by Zenith Digital, beside Zenith Digital's Wix Studio Web Designer, Wix Partner Legend and Wix Studio Developer badges.",
+    width: 2400,
+    height: 1350,
+  },
   items: [
     {
       icon: "user",
@@ -1089,6 +1099,16 @@ export const footer = {
     { src: "/logos-white/capacity.png", alt: "Capacity", className: "h-6" },
     { src: "/logos-white/techtonnik.png", alt: "Techtonnik", className: "h-6" },
     { src: "/logos-white/mod.png", alt: "MOD Digital", className: "h-5" },
+    // Our DesignRush listing (owner, 11 Dec 2026). The one linked logo: its
+    // alt text is the link's anchor text. A purple mark, so it's set in the
+    // strip's black (`mono`) rather than inverted, which would turn it green.
+    {
+      src: "/logos-dark/designrush.svg",
+      alt: "Listed on DesignRush",
+      className: "h-6",
+      href: "https://www.designrush.com/agency/website-design-development",
+      mono: true,
+    },
   ],
   audit: {
     heading: "Free website audit",

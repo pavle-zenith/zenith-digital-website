@@ -29,7 +29,10 @@ import type { AuditProposalPage } from "./types";
  * a new one on first login: OWNER, keep that, it's true of any move.
  *
  * Owner's additions: AI visibility (finding 5) and promoting the book
- * (finding 6).
+ * (finding 6). She is also hiring someone for her brand: the page says we
+ * work alongside them and the site doesn't wait (finding 4, timeline, needs,
+ * FAQ). OWNER: the FAQ promises the new logo, colours and fonts are applied
+ * at no extra cost up to the end of the 30 days of support.
  *
  * CHECKED AGAINST THE LIVE SITE, 14 Dec 2026 (built-in browser, 1440 wide and
  * 375 phone):
@@ -78,8 +81,8 @@ export const enlightenmentCodes: AuditProposalPage = {
   slug: "enlightenment-codes-q4m8t",
   client: "Enlightenment Codes",
   lang: "en-GB",
-  // The offer: €1,500, "valid for 30 days from the date above" (14 December 2026).
-  tracking: { value: 1500, currency: "EUR", expiresOn: "2027-01-13" },
+  // The offer: €1,500, "valid until 31 December 2026" (owner).
+  tracking: { value: 1500, currency: "EUR", expiresOn: "2026-12-31" },
   meta: {
     title: "Enlightenment Codes - Website proposal | Zenith Digital",
     description:
@@ -249,7 +252,7 @@ export const enlightenmentCodes: AuditProposalPage = {
         ],
         proposal: [
           [
-            "A fresh visual direction from your gold and light tones, approved on the homepage first",
+            "A visual direction built to carry your new brand, shared with your brand designer from the start and approved on the homepage first",
             "Real text over images, in readable type with room to breathe",
             "Long teachings broken into sections, with quotes and testimonials between them",
             "Designed for phones first, then laptops",
@@ -347,7 +350,7 @@ export const enlightenmentCodes: AuditProposalPage = {
       "Payment in two parts: €750 to start, and €750 before the site goes live.",
       "By bank transfer, with a non-VAT invoice.",
       "Hosting, domain and any Wix plan or app fees aren't included.",
-      "This offer is valid for 30 days from the date above.",
+      "This offer is valid until 31 December 2026.",
     ],
   },
 
@@ -386,7 +389,7 @@ export const enlightenmentCodes: AuditProposalPage = {
       },
       {
         what: "Homepage design",
-        description: "A new visual direction on the homepage, refined until you love it",
+        description: "The homepage direction, shaped together with your brand designer and refined until you love it",
         when: "week 1",
       },
       {
@@ -420,7 +423,8 @@ export const enlightenmentCodes: AuditProposalPage = {
       "Access to SureCart, so we can export your clients, members and orders",
       "A Wix account in your name, or we create one and transfer it to you",
       "Your book's cover, its formats and where each one is sold",
-      "Your logo, colours and any photos you'd like to use",
+      "Your brand designer's contact, so we can work together from week 1",
+      "Your current logo, colours and any photos you'd like to use, until the new brand is ready",
       "Which offerings matter most to you right now",
     ],
   },
@@ -432,6 +436,10 @@ export const enlightenmentCodes: AuditProposalPage = {
       {
         q: "Do I need to rewrite my content?",
         a: "No. We move your words across and break long pages into readable sections. If we suggest shortening anything, you approve it first.",
+      },
+      {
+        q: "I'm getting a new brand made. Does the website have to wait?",
+        a: "No. We'll work alongside your brand designer from week 1 and share the page layouts early, so the brand is designed with the site in mind. The structure, content, member area and data move don't depend on the brand, so they start straight away. Colours, fonts and logo are set in one place on the site, so your new brand flows through every page at once, and applying it is included whether it arrives before launch or during your 30 days of support.",
       },
       {
         q: "Will people still find me on Google?",

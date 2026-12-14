@@ -33,7 +33,9 @@ export function AuditProposalProof({
   linkLabel?: string;
 }) {
   const card = caseStudyCards.find((c) => proof.href === `/case-studies/${c.slug}`);
-  const quote = testimonial(proof.quote);
+  // Optional: a study with no testimonial of its own (Katie Hailey) shows
+  // the card alone rather than borrowing another client's words.
+  const quote = proof.quote ? testimonial(proof.quote) : null;
 
   return (
     <DocSection id={proof.id}>
@@ -90,6 +92,7 @@ export function AuditProposalProof({
         </div>
       </article>
 
+      {quote ? (
       <figure className="mt-10 text-center break-inside-avoid md:mt-12">
         <blockquote className="font-display text-h3 font-medium leading-snug tracking-tight text-balance">
           &ldquo;{quote.quote}&rdquo;
@@ -107,6 +110,7 @@ export function AuditProposalProof({
           </span>
         </figcaption>
       </figure>
+      ) : null}
     </DocSection>
   );
 }

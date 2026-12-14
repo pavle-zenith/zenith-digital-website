@@ -200,7 +200,7 @@ export interface AuditProposalPage {
    * case study as proof. `href` is the study's own page (/case-studies/slug),
    * and its image and industry come from that study's card. `quote` is a
    * testimonial id from content/testimonials-data.ts: the words are looked
-   * up, never retyped here.
+   * up, never retyped here. Optional: never borrow another client's quote.
    */
   proof?: {
     id: string;
@@ -209,7 +209,8 @@ export interface AuditProposalPage {
     line: string;
     stats: { value: string; label: string }[];
     href: string;
-    quote: string;
+    /** Left out when the study has no testimonial of its own (Katie Hailey). */
+    quote?: string;
   };
 
   /**

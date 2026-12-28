@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -80,7 +81,7 @@ export function FounderSection({
                 key={p}
                 className="mt-5 max-w-[68ch] text-body-lg leading-relaxed text-light-muted"
               >
-                {p}
+                {keepLast(p)}
               </p>
             ))}
 
@@ -96,7 +97,7 @@ export function FounderSection({
                   <li key={point} className="flex items-start gap-3">
                     <CheckMark />
                     <span className="text-body leading-relaxed text-light-text">
-                      {point}
+                      {keepLast(point)}
                     </span>
                   </li>
                 ))}
@@ -165,7 +166,7 @@ export function FounderSection({
               key={p}
               className="mt-5 max-w-[68ch] text-body leading-relaxed text-light-muted"
             >
-              {p}
+              {keepLast(p)}
             </p>
           ))}
 

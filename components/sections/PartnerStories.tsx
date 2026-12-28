@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { StatMedia } from "@/components/ui/StatMedia";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
@@ -26,7 +27,7 @@ export function PartnerStories() {
           {pStories.heading}
         </h2>
         <p className="max-w-md text-body-lg font-medium text-light-muted md:justify-self-end md:text-right">
-          {pStories.intro}
+          {keepLast(pStories.intro)}
         </p>
       </div>
 
@@ -74,7 +75,7 @@ export function PartnerStories() {
                 {s.title}
               </h3>
               <p className="mt-3 max-w-xl text-body leading-relaxed text-light-muted">
-                {s.story}
+                {keepLast(s.story)}
               </p>
 
               {/* CTAs: case study primary, partnership apply secondary */}
@@ -114,7 +115,7 @@ export function PartnerStories() {
                           : "text-body text-light-text",
                       )}
                     >
-                      &ldquo;{s.quote.text}&rdquo;
+                      &ldquo;{keepLast(s.quote.text)}&rdquo;
                     </blockquote>
                     {s.quote.name ? (
                       <figcaption className="mt-4 flex items-center gap-3">

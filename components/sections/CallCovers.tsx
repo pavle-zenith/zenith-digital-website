@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { CoverIcon } from "@/components/ui/CoverIcon";
 import { callCovers } from "@/content/book-a-call";
@@ -25,7 +26,7 @@ export function CallCovers() {
               {item.title}
             </h3>
             <p className="mt-3 max-w-md text-body leading-snug text-light-muted">
-              {item.body}
+              {keepLast(item.body)}
             </p>
           </article>
         ))}

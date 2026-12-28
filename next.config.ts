@@ -126,6 +126,14 @@ const nextConfig: NextConfig = {
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
+      // Steps 2 and 3 of the free audit: same layers, two exact paths. The
+      // landing page, /free-website-audit, stays indexed.
+      {
+        source: "/free-website-audit/:step(details|thank-you)",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
     ];
   },
 
@@ -160,6 +168,15 @@ const nextConfig: NextConfig = {
   // /branding has no page of its own, so it goes to the nearest live target.
   async redirects() {
     return [
+      // Pavle's bio link (audit brief, 28 Dec 2026). Temporary, so the short
+      // link can point elsewhere later. Exact path only: /audit/[slug] is the
+      // private client audits route and must keep working. The query string
+      // (?from=instagram) passes through.
+      {
+        source: "/audit",
+        destination: "/free-website-audit",
+        permanent: false,
+      },
       {
         source: "/webdesign",
         destination: "/services/wix-studio-website-design",

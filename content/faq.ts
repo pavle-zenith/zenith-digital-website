@@ -182,5 +182,4 @@ export const fFinalCta = {
     "A free 20-minute call. We'll tell you honestly what's holding your site back, and what it would take to fix it.",
   cta: { label: "Book a call", href: "/book-a-call" },
   ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-  image: "/textures/studio-texture.jpg",
 };

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Pill } from "@/components/ui/Pill";
@@ -284,7 +285,7 @@ function LongForm({
               </div>
 
               <p className={cn("mt-4 text-body leading-relaxed", muted)}>
-                {item.body}
+                {keepLast(item.body)}
               </p>
 
               {item.points?.length ? (
@@ -463,7 +464,7 @@ function GuideGlance({ data }: { data: MigrationGuideContent }) {
         </h2>
         {glance.intro ? (
           <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-            {glance.intro}
+            {keepLast(glance.intro)}
           </p>
         ) : null}
       </div>
@@ -540,7 +541,7 @@ function GuideBenefits({ data }: { data: MigrationGuideContent }) {
           {benefits.heading}
         </h2>
         <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-          {benefits.intro}
+          {keepLast(benefits.intro)}
         </p>
       </div>
 
@@ -594,7 +595,7 @@ function GuideRoutes({ data }: { data: MigrationGuideContent }) {
           {routes.heading}
         </h2>
         <p className="mt-4 text-body-lg font-medium leading-relaxed text-text-muted">
-          {routes.intro}
+          {keepLast(routes.intro)}
         </p>
       </div>
 
@@ -681,7 +682,8 @@ function GuideAuditCta({ data }: { data: MigrationGuideContent }) {
         ...(secondary
           ? { ctaSecondary: { label: secondary.label, href: secondary.href } }
           : {}),
-        image: "/textures/studio-texture.jpg",
+        // The page closes on the other mountain.
+        scene: "range",
       }}
     />
   );
@@ -725,7 +727,7 @@ function GuideCost({ data }: { data: MigrationGuideContent }) {
             </p>
           </div>
           <p className="mt-6 text-body leading-relaxed text-text-muted">
-            {cost.note}
+            {keepLast(cost.note)}
           </p>
           <div className="flex-1" aria-hidden />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -896,7 +898,7 @@ function GuideRelated({ data }: { data: MigrationGuideContent }) {
           {related.heading}
         </h2>
         <p className="max-w-md text-body-lg font-medium text-light-muted md:justify-self-end md:text-right">
-          {related.intro}
+          {keepLast(related.intro)}
         </p>
       </div>
 

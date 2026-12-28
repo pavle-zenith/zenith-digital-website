@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
@@ -174,7 +175,7 @@ export function TransfersTable({ data }: { data: MigrationGuideContent }) {
                         {row.item}
                       </dt>
                       <dd className="mt-2 hidden pl-[30px] text-[0.875rem] leading-relaxed text-light-muted group-data-[details=on]/details:block">
-                        {row.note}
+                        {keepLast(row.note)}
                       </dd>
                     </div>
                   ))}

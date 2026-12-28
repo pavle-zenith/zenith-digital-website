@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
 import { cn, servesRaw } from "@/lib/utils";
@@ -146,7 +147,7 @@ function Card({ card, onPlay }: { card: WallCard; onPlay: () => void }) {
               <VerifiedCheck className="text-white" />
             </div>
             <div className="text-body text-white/70">
-              {[card.role, card.company].filter(Boolean).join(" - ")}
+              {keepLast([card.role, card.company].filter(Boolean).join(" - "))}
             </div>
           </div>
           <span className="inline-flex w-fit items-center rounded-full border border-white/15 bg-bg/55 px-3 py-1.5 backdrop-blur-md">
@@ -196,7 +197,7 @@ function Card({ card, onPlay }: { card: WallCard; onPlay: () => void }) {
               <VerifiedCheck className="text-light-text" />
             </span>
             <span className="block text-body text-accent">
-              {[card.role, card.company].filter(Boolean).join(" - ")}
+              {keepLast([card.role, card.company].filter(Boolean).join(" - "))}
             </span>
           </span>
         </figcaption>
@@ -208,7 +209,7 @@ function Card({ card, onPlay }: { card: WallCard; onPlay: () => void }) {
               : "text-light-text",
           )}
         >
-          {card.quote}
+          {keepLast(card.quote)}
         </blockquote>
         {card.tag ? (
           <Link
@@ -234,7 +235,7 @@ function Card({ card, onPlay }: { card: WallCard; onPlay: () => void }) {
           </span>
         </div>
         <blockquote className="mt-4 text-body-lg leading-snug text-light-text">
-          {card.line}
+          {keepLast(card.line)}
         </blockquote>
       </figure>
     );
@@ -250,7 +251,7 @@ function Card({ card, onPlay }: { card: WallCard; onPlay: () => void }) {
           &ldquo;
         </span>
         <blockquote className="mt-2 font-display text-body-lg sm:text-h3 font-medium italic leading-snug text-balance">
-          {card.line}
+          {keepLast(card.line)}
         </blockquote>
         <figcaption className="mt-4 flex items-center justify-center gap-1.5 text-body text-light-muted">
           {card.attribution}

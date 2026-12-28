@@ -607,7 +607,6 @@ export const wordpress: MigrationGuideContent = {
       "Send us your WordPress site. We'll tell you how many posts import cleanly, which plugins are load-bearing, and what the rebuild would cost. Free, and useful even if you decide to stay put.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

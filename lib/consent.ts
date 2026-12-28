@@ -1,10 +1,10 @@
 /**
  * Analytics consent, persisted in localStorage.
  *
- * "unknown" means the visitor hasn't answered yet, which is what puts the
- * banner on screen. Until they answer, Google Consent Mode keeps
- * `analytics_storage` denied (GA still sends cookieless pings) and PostHog
- * never initializes at all.
+ * "unknown" means the visitor hasn't answered yet, which is what lets the
+ * banner show (useBannerCue decides when). Until they answer, Google Consent
+ * Mode keeps `analytics_storage` denied (GA still sends cookieless pings) and
+ * PostHog never initializes at all.
  */
 export type ConsentStatus = "unknown" | "granted" | "denied";
 

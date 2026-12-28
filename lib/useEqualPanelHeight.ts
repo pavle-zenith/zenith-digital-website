@@ -3,13 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Reserves the height of the tallest panel in an auto-advancing accordion, so
- * advancing never resizes the section.
+ * Reserves the height of the tallest panel in a list where one row is always
+ * open (components/ui/MorphList), so changing row never resizes the section.
  *
- * WHY THIS EXISTS. These accordions expand the open panel with a 0fr/1fr grid
- * row. That is correct for a click-driven accordion: the reader asked for the
- * panel, so the page growing under them is expected. It is wrong the moment a
- * timer drives it. Bodies differ in length, so each auto-advance resized the
+ * WHY THIS EXISTS. These lists expand the open panel with a 0fr/1fr grid row.
+ * Left to their own heights they resize the page on every change, worst when
+ * a timer drives it. Bodies differ in length, so each auto-advance resized the
  * section and shoved everything below it up and down while the reader was
  * looking at something else. On a phone, where the panels stack and the copy
  * rewraps to more lines, the swing is several hundred pixels.
@@ -20,13 +19,16 @@ import { useEffect, useRef, useState } from "react";
  * phones jumping. Measuring the real rendered bodies is correct at every width
  * and survives an editor rewriting the text.
  *
- * Usage: spread `ref` on the element wrapping the panels, mark each panel's
- * content element with `data-panel-body`, and apply `minHeight` to each panel's
- * inner (clipped) wrapper.
+ * Usage: put `ref` on the element wrapping the list, mark each panel's content
+ * element with `data-panel-body` and each title row with `data-panel-row`, and
+ * apply `minHeight` to a wrapper INSIDE each panel's clip. On the clip itself
+ * it holds the opening row at full height from the first frame, while the old
+ * row is still closing, and the page jumps. `rows` are the title rows' heights.
  */
 export function useEqualPanelHeight<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [minHeight, setMinHeight] = useState<number>();
+  const [rows, setRows] = useState<number[]>();
 
   useEffect(() => {
     const root = ref.current;
@@ -40,6 +42,8 @@ export function useEqualPanelHeight<T extends HTMLElement>() {
         .querySelectorAll<HTMLElement>("[data-panel-body]")
         .forEach((el) => (max = Math.max(max, el.offsetHeight)));
       setMinHeight(max || undefined);
+      const heights = [...root.querySelectorAll<HTMLElement>("[data-panel-row]")].map((el) => el.offsetHeight);
+      setRows(heights.length ? heights : undefined);
     };
 
     measure();
@@ -50,5 +54,5 @@ export function useEqualPanelHeight<T extends HTMLElement>() {
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  return { ref, minHeight };
+  return { ref, minHeight, rows };
 }

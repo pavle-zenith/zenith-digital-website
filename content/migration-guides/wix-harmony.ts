@@ -571,7 +571,6 @@ export const wixHarmony: MigrationGuideContent = {
       "Tell us what your Harmony site can't do. We'll tell you straight whether Wix is likely to fix it, or whether it's structural and worth rebuilding for, and what that would cost. Free, and the answer is often that you should wait.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

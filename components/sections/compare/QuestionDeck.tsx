@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Button } from "@/components/ui/Button";
 import { CARD_LIFT, CardWash } from "@/components/sections/pricing/cardStyles";
 import { cn } from "@/lib/utils";
@@ -256,7 +257,7 @@ export function QuestionDeck({
 
                   {item.detail ? (
                     <p className="mt-5 max-w-[68ch] text-[0.875rem] leading-relaxed text-light-muted">
-                      {item.detail}
+                      {keepLast(item.detail)}
                     </p>
                   ) : null}
                 </section>

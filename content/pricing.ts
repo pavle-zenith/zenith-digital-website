@@ -381,7 +381,6 @@ export const pricingPage = {
       "A free 20-minute call. Tell us what the site has to do, and you'll leave with a fixed price and a launch date.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 };
 

@@ -12,7 +12,7 @@ import { WorkStrip } from "@/components/sections/WorkStrip";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { VideoTestimonials } from "@/components/sections/VideoTestimonials";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { founderServices } from "@/content/founder";
 import { aboutFaq, aboutFinalCta, aboutVideo } from "@/content/about";
 import { ORG_ID, SITE, personSchema } from "@/lib/schema";
@@ -99,7 +99,7 @@ export default function AboutPage() {
 
       <Faq data={aboutFaq} />
 
-      <CtaBanner data={aboutFinalCta} />
+      <ClosingCta data={aboutFinalCta} />
     </>
   );
 }

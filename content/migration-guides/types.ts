@@ -322,7 +322,6 @@ export type MigrationGuideContent = {
     paragraph: string;
     cta: { label: string; href: string };
     ctaSecondary: { label: string; href: string };
-    image: string;
   };
 
   /** Service schema. */

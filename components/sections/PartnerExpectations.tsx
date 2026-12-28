@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { pExpectations } from "@/content/partnerships";
 
@@ -21,7 +22,7 @@ export function PartnerExpectations() {
                 className="flex items-start gap-3 py-5 text-body-lg font-medium leading-snug"
               >
                 <CircleCheck />
-                {item}
+                {keepLast(item)}
               </li>
             ))}
           </ul>

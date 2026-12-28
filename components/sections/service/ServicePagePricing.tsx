@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { pricingTerms } from "@/lib/pricingTerms";
@@ -68,7 +69,7 @@ export function ServicePagePricing({
           {data.pricing.heading}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-body-lg font-medium text-light-muted">
-          {data.pricing.note}
+          {keepLast(data.pricing.note)}
         </p>
       </div>
 
@@ -144,7 +145,7 @@ export function ServicePagePricing({
                       featured ? "text-white/60" : "text-light-muted",
                     )}
                   >
-                    {tier.summary}
+                    {keepLast(tier.summary)}
                   </p>
 
                   {/* Price alone up top (a unit like "of project value"
@@ -189,7 +190,7 @@ export function ServicePagePricing({
                       className="flex items-start gap-3 text-body text-light-text"
                     >
                       <CircleCheck />
-                      <span>{f}</span>
+                      <span>{keepLast(f)}</span>
                     </li>
                   ))}
                 </ul>

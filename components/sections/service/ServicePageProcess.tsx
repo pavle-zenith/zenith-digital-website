@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import type { ServicePageContent } from "@/content/service-pages";
@@ -29,7 +30,7 @@ export function ServicePageProcess({ data }: { data: ServicePageContent }) {
               {process.heading}
             </h2>
             <p className="mt-4 max-w-md text-body-lg font-medium text-light-muted md:mt-5">
-              {process.intro}
+              {keepLast(process.intro)}
             </p>
             <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-card border border-light-border bg-light-surface">
               <Image
@@ -65,7 +66,7 @@ export function ServicePageProcess({ data }: { data: ServicePageContent }) {
                   {step.title}
                 </h3>
                 <p className="mt-4 max-w-2xl text-body leading-relaxed text-light-muted">
-                  {step.body}
+                  {keepLast(step.body)}
                 </p>
                 {step.focus && step.focus.length > 0 ? (
                   <ul className="mt-5 flex flex-wrap gap-2">
@@ -94,7 +95,7 @@ export function ServicePageProcess({ data }: { data: ServicePageContent }) {
           {process.heading}
         </h2>
         <p className="max-w-md text-body-lg font-medium text-light-muted md:justify-self-end md:text-right">
-          {process.intro}
+          {keepLast(process.intro)}
         </p>
       </div>
 
@@ -118,7 +119,7 @@ export function ServicePageProcess({ data }: { data: ServicePageContent }) {
               </p>
             </div>
             <p className="max-w-2xl text-body leading-relaxed text-light-muted">
-              {step.body}
+              {keepLast(step.body)}
             </p>
           </li>
         ))}

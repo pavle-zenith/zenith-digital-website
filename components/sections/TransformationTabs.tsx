@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
+import { MorphPanels, TabMarker } from "@/components/ui/Morph";
 import { cn, servesRaw } from "@/lib/utils";
 
 export type TransformationView = {
@@ -111,9 +113,10 @@ export function TransformationTabs({
           // names in 335px would wrap each to four lines), narrow enough that
           // the third tab peeks in to show the row goes on; from md up it's
           // an even row of equal cells, one per client.
-          className="flex snap-x snap-mandatory overflow-x-auto border-b border-light-border [scrollbar-width:none] md:grid md:overflow-visible [&::-webkit-scrollbar]:hidden"
+          className="relative isolate flex snap-x snap-mandatory overflow-x-auto border-b border-light-border [scrollbar-width:none] md:grid md:overflow-visible [&::-webkit-scrollbar]:hidden"
           style={{ gridTemplateColumns: `repeat(${views.length}, minmax(0, 1fr))` }}
         >
+          <TabMarker line active={active} />
           {views.map((v, i) => {
             const on = i === active;
             return (
@@ -123,45 +126,41 @@ export function TransformationTabs({
                 role="tab"
                 id={`${id}-tab-${i}`}
                 aria-selected={on}
+                data-tab-on={on || undefined}
                 aria-controls={`${id}-panel-${i}`}
                 tabIndex={on ? 0 : -1}
                 onClick={() => select(i)}
                 className={cn(
-                  "relative flex w-36 shrink-0 snap-start items-center justify-center border-l border-light-border px-3 py-5 text-center font-display text-body font-medium leading-snug text-balance transition first:border-l-0 focus-visible:-outline-offset-2 md:w-auto md:min-w-0 md:py-6",
+                  "flex w-36 shrink-0 snap-start items-center justify-center border-l border-light-border px-3 py-5 text-center font-display text-body font-medium leading-snug text-balance transition-colors duration-300 first:border-l-0 focus-visible:-outline-offset-2 md:w-auto md:min-w-0 md:py-6",
                   on
                     ? "bg-light-surface text-light-text"
                     : "bg-light-bg text-light-muted hover:bg-light-surface/60 hover:text-light-text",
                 )}
               >
                 {v.client}
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-x-0 bottom-0 h-0.5 transition-colors",
-                    on ? "bg-accent" : "bg-transparent",
-                  )}
-                />
               </button>
             );
           })}
         </div>
       ) : null}
 
-      {views.map((v, i) => (
-        <div
-          key={v.slug}
-          id={`${id}-panel-${i}`}
-          hidden={i !== active}
-          {...(tabbed ? { role: "tabpanel", "aria-labelledby": `${id}-tab-${i}` } : {})}
-          className={cn(
-            "grid",
-            !compact && "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]",
-          )}
-        >
-          <Media view={v} sizes={sizes} round={round} compact={compact} />
-          <Project view={v} compact={compact} />
-        </div>
-      ))}
+      <MorphPanels active={active}>
+        {views.map((v, i) => (
+          <div
+            key={v.slug}
+            id={`${id}-panel-${i}`}
+            hidden={i !== active}
+            {...(tabbed ? { role: "tabpanel", "aria-labelledby": `${id}-tab-${i}` } : {})}
+            className={cn(
+              "grid",
+              !compact && "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]",
+            )}
+          >
+            <Media view={v} sizes={sizes} round={round} compact={compact} />
+            <Project view={v} compact={compact} />
+          </div>
+        ))}
+      </MorphPanels>
     </div>
   );
 }
@@ -278,7 +277,7 @@ function Project({
           </span>
         )}
       </h3>
-      <p className="mt-4 text-body-lg leading-snug text-light-muted">{v.summary}</p>
+      <p className="mt-4 text-body-lg leading-snug text-light-muted">{keepLast(v.summary)}</p>
 
       <ol className="mt-8 divide-y divide-light-border border-t border-light-border">
         {v.points.map((point, i) => (
@@ -290,7 +289,7 @@ function Project({
               {i + 1}
             </span>
             {/* pt-0.5 sets the first line level with the chip. */}
-            <p className="pt-0.5 text-body leading-relaxed text-light-text">{point}</p>
+            <p className="pt-0.5 text-body leading-relaxed text-light-text">{keepLast(point)}</p>
           </li>
         ))}
       </ol>

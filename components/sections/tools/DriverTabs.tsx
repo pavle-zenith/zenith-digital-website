@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useId, useRef, useState } from "react";
 
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
+import { MorphPanels, TabMarker } from "@/components/ui/Morph";
+import { TAB_OFF, TAB_ON } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 
 export type Driver = {
@@ -52,8 +54,9 @@ export function DriverTabs({ items, label }: { items: Driver[]; label: string })
         role="tablist"
         aria-orientation="vertical"
         aria-label={label}
-        className="grid gap-1 rounded-card border border-light-border bg-light-bg p-1"
+        className="relative isolate grid gap-1 rounded-card border border-light-border bg-light-bg p-1"
       >
+        <TabMarker active={active} />
         {items.map((item, i) => {
           const on = i === active;
           return (
@@ -66,18 +69,19 @@ export function DriverTabs({ items, label }: { items: Driver[]; label: string })
               role="tab"
               id={`${uid}-tab-${i}`}
               aria-selected={on}
+              data-tab-on={on || undefined}
               aria-controls={`${uid}-panel-${i}`}
               tabIndex={on ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
-                "flex w-full items-center gap-3 rounded-[6px] px-3 py-2.5 text-left transition-colors",
-                on ? "tone-dark bg-accent text-accent-ink" : "text-light-text hover:bg-light-surface",
+                "flex w-full items-center gap-3 rounded-[6px] px-3 py-2.5 text-left",
+                on ? cn("tone-dark", TAB_ON) : cn(TAB_OFF, "text-light-text hover:bg-light-surface"),
               )}
             >
               <span
                 className={cn(
-                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border",
+                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border transition-colors duration-300",
                   on ? "border-white/20 bg-white/5" : "border-light-border bg-light-surface",
                 )}
               >
@@ -89,34 +93,36 @@ export function DriverTabs({ items, label }: { items: Driver[]; label: string })
         })}
       </div>
 
-      {items.map((item, i) => (
-        <div
-          key={item.title}
-          role="tabpanel"
-          id={`${uid}-panel-${i}`}
-          aria-labelledby={`${uid}-tab-${i}`}
-          hidden={i !== active}
-          className="mt-6 px-1"
-        >
-          <p className="text-body leading-relaxed text-light-muted">{item.body}</p>
-          {item.links.length ? (
-          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-            {item.links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="group inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
-              >
-                {link.label}
-                <span aria-hidden className="btn-arrow">
-                  &rarr;
-                </span>
-              </Link>
-            ))}
+      <MorphPanels active={active}>
+        {items.map((item, i) => (
+          <div
+            key={item.title}
+            role="tabpanel"
+            id={`${uid}-panel-${i}`}
+            aria-labelledby={`${uid}-tab-${i}`}
+            hidden={i !== active}
+            className="px-1 pt-6"
+          >
+            <p className="text-body leading-relaxed text-light-muted">{item.body}</p>
+            {item.links.length ? (
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+              {item.links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="group inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
+                >
+                  {link.label}
+                  <span aria-hidden className="btn-arrow">
+                    &rarr;
+                  </span>
+                </Link>
+              ))}
+            </div>
+            ) : null}
           </div>
-          ) : null}
-        </div>
-      ))}
+        ))}
+      </MorphPanels>
     </div>
   );
 }

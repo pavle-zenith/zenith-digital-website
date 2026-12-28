@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { CompareColumns } from "@/components/ui/CompareColumns";
@@ -60,7 +61,7 @@ export function ServicePageUnique({ data }: { data: ServicePageContent }) {
                     {unique.heading}
                   </h2>
                   <p className="mt-4 text-body-lg font-medium leading-relaxed text-text-muted">
-                    {unique.intro}
+                    {keepLast(unique.intro)}
                   </p>
                 </>
               }
@@ -70,7 +71,7 @@ export function ServicePageUnique({ data }: { data: ServicePageContent }) {
                 {unique.footnote.title}
               </h3>
               <p className="mt-2 text-body leading-relaxed text-text-muted">
-                {unique.footnote.body}
+                {keepLast(unique.footnote.body)}
               </p>
             </div>
           </>
@@ -80,7 +81,7 @@ export function ServicePageUnique({ data }: { data: ServicePageContent }) {
               {unique.heading}
             </h2>
             <p className="mt-4 text-body-lg font-medium leading-relaxed text-text-muted">
-              {unique.intro}
+              {keepLast(unique.intro)}
             </p>
           </div>
         )}
@@ -94,7 +95,7 @@ export function ServicePageUnique({ data }: { data: ServicePageContent }) {
                     {side.title}
                   </h3>
                   <p className="mt-4 text-body leading-relaxed text-text-muted">
-                    {side.body}
+                    {keepLast(side.body)}
                   </p>
                 </div>
               ))}
@@ -180,7 +181,7 @@ export function ServicePagePlatforms({ data }: { data: ServicePageContent }) {
             {unique.heading}
           </h2>
           <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-            {unique.intro}
+            {keepLast(unique.intro)}
           </p>
         </div>
 
@@ -216,7 +217,7 @@ export function ServicePagePlatforms({ data }: { data: ServicePageContent }) {
                   {item.name}
                 </h3>
                 <p className="mt-3 text-body leading-relaxed text-light-muted">
-                  {item.desc}
+                  {keepLast(item.desc)}
                 </p>
 
                 {item.href ? (

@@ -20,7 +20,7 @@ import { ServicePageTradeoffs } from "@/components/sections/service/ServicePageT
 import { Transformation } from "@/components/sections/Transformation";
 import { founderServices } from "@/content/founder";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FounderSection } from "@/components/sections/FounderSection";
 import { ClientLogos } from "@/components/sections/ClientLogos";
 import { ProjectsSlider } from "@/components/sections/ProjectsSlider";
@@ -191,7 +191,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <ServicePageTradeoffs data={page} />
       <Faq data={page.faq} />
       <ServicePageRelated data={page} />
-      <CtaBanner data={page.finalCta} />
+      <ClosingCta data={page.finalCta} />
     </>
   );
 }

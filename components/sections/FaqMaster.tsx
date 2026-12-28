@@ -4,7 +4,9 @@ import Link from "next/link";
 
 import { useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
+import { MORPH } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 import { fCategories, fContact } from "@/content/faq";
 
@@ -32,7 +34,7 @@ export function FaqMaster() {
               {fContact.heading}
             </h2>
             <p className="mt-3 max-w-md text-body-lg font-medium leading-relaxed text-light-muted">
-              {fContact.text}
+              {keepLast(fContact.text)}
             </p>
             <div className="mt-8 flex flex-col gap-3">
               <a
@@ -93,11 +95,12 @@ function CategoryBlock({
                 onClick={() => setOpen(isOpen ? null : i)}
               >
                 <span className="font-display text-body-lg font-medium">
-                  {item.q}
+                  {keepLast(item.q)}
                 </span>
                 <span
                   className={cn(
-                    "shrink-0 text-h3 leading-none text-light-text transition-transform duration-200",
+                    "shrink-0 text-h3 leading-none text-light-text transition-transform",
+                    MORPH,
                     isOpen && "rotate-45",
                   )}
                   aria-hidden
@@ -107,13 +110,19 @@ function CategoryBlock({
               </button>
               <div
                 className={cn(
-                  "grid transition-[grid-template-rows] duration-300",
+                  "grid transition-[grid-template-rows]",
+                  MORPH,
                   isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
                 )}
               >
                 <div className="overflow-hidden">
-                  <p className="px-6 pb-6 text-body leading-relaxed text-light-muted">
-                    {item.a}
+                  <p
+                    className={cn(
+                      "px-6 pb-6 text-body leading-relaxed text-light-muted transition-opacity",
+                      isOpen ? "delay-100 duration-300" : "opacity-0 duration-200",
+                    )}
+                  >
+                    {keepLast(item.a)}
                   </p>
                 </div>
               </div>

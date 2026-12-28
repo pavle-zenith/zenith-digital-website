@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { ProjectSlider } from "@/components/sections/industry/ProjectSlider";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ShortAnswer } from "@/components/sections/ShortAnswer";
 import { RelatedCards } from "@/components/sections/RelatedCards";
 import { QuestionDeck } from "@/components/sections/compare/QuestionDeck";
@@ -55,13 +56,12 @@ export function ComparePage({ data }: { data: ComparisonContent }) {
       <Faq data={{ ...data.faq, ctas: [] }} />
       <RelatedCards heading={data.related.heading} items={data.related.items} />
       <Sources data={data} />
-      <CtaBanner
+      <ClosingCta
         data={{
           heading: t.finalCta.heading(data.rival.name),
           paragraph: t.finalCta.paragraph,
           cta: t.finalCta.cta,
           ctaSecondary: t.finalCta.ctaSecondary,
-          image: t.finalCta.image,
         }}
       />
     </>
@@ -193,7 +193,7 @@ function CompareTable({ data }: { data: ComparisonContent }) {
           {data.table.heading}
         </h2>
         <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-          {data.table.intro}
+          {keepLast(data.table.intro)}
         </p>
       </div>
 
@@ -246,7 +246,7 @@ function FiveQuestions({ data }: { data: ComparisonContent }) {
           {data.questions.heading}
         </h2>
         <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-          {data.questions.intro}
+          {keepLast(data.questions.intro)}
         </p>
       </div>
       <div className="mt-8 md:mt-10">
@@ -463,7 +463,7 @@ function Sources({ data }: { data: ComparisonContent }) {
           />
         </summary>
         <p className="mt-4 max-w-3xl text-body leading-relaxed text-light-muted">
-          {t.sources.intro}
+          {keepLast(t.sources.intro)}
         </p>
         <ul className="type-card mt-6 grid border-t border-light-border md:grid-cols-2 md:gap-x-12">
           {data.sources.map((source) => (
@@ -480,7 +480,7 @@ function Sources({ data }: { data: ComparisonContent }) {
                 </span>
               </a>
               <p className="mt-0.5 text-[0.8125rem] leading-snug text-light-muted">
-                {source.note}
+                {keepLast(source.note)}
               </p>
             </li>
           ))}

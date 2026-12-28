@@ -610,7 +610,6 @@ export const squarespace: MigrationGuideContent = {
       "Send us your site. We'll tell you how many URLs are in play, how much of it the XML actually covers, and what the move would cost. Free, and worth having even if you decide to stay.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

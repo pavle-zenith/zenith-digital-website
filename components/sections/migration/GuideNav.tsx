@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { announcementHeight, useActiveSection } from "@/lib/useActiveSection";
+import { MORPH } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 
 /**
@@ -88,7 +89,8 @@ export function GuideNav({
           </button>
           <div
             className={cn(
-              "grid transition-[grid-template-rows] duration-300",
+              "grid transition-[grid-template-rows]",
+              MORPH,
               open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
             )}
           >

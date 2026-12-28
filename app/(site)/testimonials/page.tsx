@@ -5,7 +5,7 @@ import { TestimonialsHero } from "@/components/sections/TestimonialsHero";
 import { VideoTestimonials } from "@/components/sections/VideoTestimonials";
 import { WallOfLove } from "@/components/sections/WallOfLove";
 import { ClientLogos } from "@/components/sections/ClientLogos";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import {
   tFinalCta,
   tVideos,
@@ -55,7 +55,7 @@ export default function TestimonialsPage() {
       />
       <WallOfLove />
       <ClientLogos />
-      <CtaBanner data={tFinalCta} />
+      <ClosingCta data={tFinalCta} />
     </>
   );
 }

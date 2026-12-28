@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { SnapSlider } from "@/components/ui/SnapSlider";
 import { cn } from "@/lib/utils";
@@ -112,10 +113,10 @@ function Card({ option: o, tone }: { option: CompareOption; tone: "dark" | "ligh
       <h3 className="mt-6 font-display text-h3 font-medium leading-tight tracking-tight">{o.name}</h3>
       {o.headline ? (
         <p className="mt-3 font-display text-[clamp(1.375rem,2.2vw,1.875rem)] font-medium leading-tight tracking-tight">
-          {o.headline}
+          {keepLast(o.headline)}
         </p>
       ) : null}
-      {o.sub ? <p className={cn("mt-1.5 text-body", muted)}>{o.sub}</p> : null}
+      {o.sub ? <p className={cn("mt-1.5 text-body", muted)}>{keepLast(o.sub)}</p> : null}
       {o.visual ? <div className="mt-5">{o.visual}</div> : null}
 
       <ul className={cn("mt-6 divide-y border-t", rule, white || tone === "light" ? "border-light-border" : "border-border")}>
@@ -127,7 +128,7 @@ function Card({ option: o, tone }: { option: CompareOption; tone: "dark" | "ligh
                 <p className={cn("font-mono text-label uppercase track-label", muted)}>{row.label}</p>
               ) : null}
               <p className={cn("text-body leading-snug", row.label && "mt-1", !white && row.mark !== "good" && tone === "dark" && "text-text/90")}>
-                {row.text}
+                {keepLast(row.text)}
               </p>
             </div>
           </li>

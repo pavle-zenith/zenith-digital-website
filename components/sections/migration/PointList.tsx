@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { cn } from "@/lib/utils";
 import type { Tone } from "@/lib/types";
 
@@ -53,7 +54,7 @@ export function PointList({
             >
               {`${point.label}:`}
             </strong>{" "}
-            {point.body}
+            {keepLast(point.body)}
           </p>
         </li>
       ))}

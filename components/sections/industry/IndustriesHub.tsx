@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
@@ -8,7 +9,7 @@ import { LogoMarquee } from "@/components/ui/LogoMarquee";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import {
   caseStudyCards,
   detailSlugs,
@@ -48,7 +49,7 @@ export function IndustriesHub() {
           items: hub.faq.items,
         }}
       />
-      <CtaBanner
+      <ClosingCta
         data={{
           heading: hub.finalCta.heading,
           paragraph: hub.finalCta.paragraph,
@@ -94,7 +95,7 @@ function HubHero() {
           {hub.hero.h1}
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted">
-          {hub.hero.line}
+          {keepLast(hub.hero.line)}
         </p>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
@@ -164,7 +165,7 @@ function IndustryList() {
           {hub.list.heading}
         </h2>
         <p className="mt-4 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted">
-          {hub.list.intro}
+          {keepLast(hub.list.intro)}
         </p>
       </div>
 
@@ -281,7 +282,7 @@ function Principles() {
             {p.heading}
           </h2>
           <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-            {p.intro}
+            {keepLast(p.intro)}
           </p>
         </div>
         <Link
@@ -302,7 +303,7 @@ function Principles() {
               {item.title}
             </h3>
             <p className="mt-3 text-body leading-relaxed text-light-muted">
-              {item.body}
+              {keepLast(item.body)}
             </p>
           </li>
         ))}

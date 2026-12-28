@@ -8,6 +8,8 @@ import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import type { PricePackage } from "@/content/pricing";
 import { CARD_LIFT, CardWash } from "@/components/sections/pricing/cardStyles";
 import { pricingTerms } from "@/lib/pricingTerms";
+import { MorphPanels, TabMarker } from "@/components/ui/Morph";
+import { TAB_OFF, TAB_ON } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 
 /**
@@ -80,8 +82,9 @@ export function PackageExplorer({
                 role="tablist"
                 aria-labelledby={`pricing-group-${group.key}`}
                 aria-orientation="vertical"
-                className="overflow-hidden rounded-card border border-light-border divide-y divide-light-border"
+                className="relative isolate divide-y divide-light-border overflow-hidden rounded-card border border-light-border"
               >
+                <TabMarker active={active} className="!rounded-none" />
                 {items.map((p) => {
                   const selected = p.key === active;
                   const price = splitFrom(p.price);
@@ -95,20 +98,21 @@ export function PackageExplorer({
                       role="tab"
                       id={`pricing-tab-${p.key}`}
                       aria-selected={selected}
+                      data-tab-on={selected || undefined}
                       aria-controls={`pricing-panel-${p.key}`}
                       tabIndex={selected ? 0 : -1}
                       onClick={() => setActive(p.key)}
                       onKeyDown={(e) => onKeyDown(e, p.key)}
                       className={cn(
-                        "flex w-full items-center gap-4 px-4 py-4 text-left transition-colors sm:px-5",
+                        "flex w-full items-center gap-4 px-4 py-4 text-left sm:px-5",
                         selected
-                          ? "tone-dark bg-accent text-accent-ink"
-                          : "bg-light-bg text-light-text hover:bg-light-surface",
+                          ? cn("tone-dark", TAB_ON)
+                          : cn(TAB_OFF, "text-light-text hover:bg-light-surface"),
                       )}
                     >
                       <span
                         className={cn(
-                          "flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border",
+                          "flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border transition-colors duration-300",
                           selected
                             ? "border-white/20 bg-white/5"
                             : "border-light-border bg-light-surface",
@@ -155,80 +159,82 @@ export function PackageExplorer({
 
       {/* The selected package */}
       <div className="lg:sticky lg:top-[calc(6rem+var(--announce-h))] lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        {packages.map((p) => {
-          const price = splitFrom(p.price);
-          const terms = pricingTerms(p.priceNote, p.timeline);
-          return (
-            <div
-              key={p.key}
-              role="tabpanel"
-              id={`pricing-panel-${p.key}`}
-              aria-labelledby={`pricing-tab-${p.key}`}
-              tabIndex={0}
-              hidden={p.key !== active}
-              className={cn("type-card relative overflow-hidden rounded-card border border-light-border bg-light-bg p-6 md:p-8", CARD_LIFT)}
-            >
-              <CardWash />
-              <div className="relative flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-light-border bg-light-bg/80 px-3 py-1 font-mono text-label uppercase track-label text-light-muted">
-                  {p.billing}
-                </span>
-                {p.badge ? (
-                  <span className="rounded-full bg-accent px-3 py-1 font-mono text-label uppercase track-label text-accent-ink">
-                    {p.badge}
+        <MorphPanels active={active}>
+          {packages.map((p) => {
+            const price = splitFrom(p.price);
+            const terms = pricingTerms(p.priceNote, p.timeline);
+            return (
+              <div
+                key={p.key}
+                role="tabpanel"
+                id={`pricing-panel-${p.key}`}
+                aria-labelledby={`pricing-tab-${p.key}`}
+                tabIndex={0}
+                hidden={p.key !== active}
+                className={cn("type-card relative overflow-hidden rounded-card border border-light-border bg-light-bg p-6 md:p-8", CARD_LIFT)}
+              >
+                <CardWash />
+                <div className="relative flex flex-wrap items-center gap-2">
+                  <span className="rounded-full border border-light-border bg-light-bg/80 px-3 py-1 font-mono text-label uppercase track-label text-light-muted">
+                    {p.billing}
                   </span>
-                ) : null}
-              </div>
-              <h3 className="relative mt-4 font-display text-h3 font-medium leading-snug tracking-tight">
-                {p.name}
-              </h3>
-              <p className="relative mt-2 max-w-xl text-body leading-relaxed text-light-muted">{p.summary}</p>
-
-              <p className="relative mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                {price.from ? (
-                  <span className="text-body-lg font-medium text-light-muted">{price.from}</span>
-                ) : null}
-                <span className="font-display text-[clamp(2.5rem,4vw,3.25rem)] font-medium leading-none tracking-tight tabular-nums">
-                  {price.amount}
-                </span>
-                {terms.unit ? (
-                  <span className="text-body text-light-muted">{terms.unit}</span>
-                ) : null}
-              </p>
-
-              <div className="mt-6">
-                <Button cta={p.cta} tone="light" className="sm:!w-full" />
-              </div>
-
-              <div className="mt-8 border-t border-light-border pt-6">
-                <p className="font-mono text-label uppercase track-label text-light-muted">
-                  {p.featuresLabel}
-                </p>
-                <ul className="mt-3 divide-y divide-light-border">
-                  {/* The payment terms and delivery time lead the list
-                      (pricingTerms), rather than crowding the price. */}
-                  {[...terms.terms, ...p.features].map((f) => (
-                    <li key={f} className="flex items-start gap-3 py-2.5 text-body text-light-text">
-                      <FeatureIcon name="check" className="mt-1 h-4 w-4 shrink-0 text-light-text" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                {p.href ? (
-                  <Link
-                    href={p.href}
-                    className="group mt-5 inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
-                  >
-                    {serviceLinkLabel}
-                    <span aria-hidden className="btn-arrow">
-                      &rarr;
+                  {p.badge ? (
+                    <span className="rounded-full bg-accent px-3 py-1 font-mono text-label uppercase track-label text-accent-ink">
+                      {p.badge}
                     </span>
-                  </Link>
-                ) : null}
+                  ) : null}
+                </div>
+                <h3 className="relative mt-4 font-display text-h3 font-medium leading-snug tracking-tight">
+                  {p.name}
+                </h3>
+                <p className="relative mt-2 max-w-xl text-body leading-relaxed text-light-muted">{p.summary}</p>
+
+                <p className="relative mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  {price.from ? (
+                    <span className="text-body-lg font-medium text-light-muted">{price.from}</span>
+                  ) : null}
+                  <span className="font-display text-[clamp(2.5rem,4vw,3.25rem)] font-medium leading-none tracking-tight tabular-nums">
+                    {price.amount}
+                  </span>
+                  {terms.unit ? (
+                    <span className="text-body text-light-muted">{terms.unit}</span>
+                  ) : null}
+                </p>
+
+                <div className="mt-6">
+                  <Button cta={p.cta} tone="light" className="sm:!w-full" />
+                </div>
+
+                <div className="mt-8 border-t border-light-border pt-6">
+                  <p className="font-mono text-label uppercase track-label text-light-muted">
+                    {p.featuresLabel}
+                  </p>
+                  <ul className="mt-3 divide-y divide-light-border">
+                    {/* The payment terms and delivery time lead the list
+                        (pricingTerms), rather than crowding the price. */}
+                    {[...terms.terms, ...p.features].map((f) => (
+                      <li key={f} className="flex items-start gap-3 py-2.5 text-body text-light-text">
+                        <FeatureIcon name="check" className="mt-1 h-4 w-4 shrink-0 text-light-text" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  {p.href ? (
+                    <Link
+                      href={p.href}
+                      className="group mt-5 inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
+                    >
+                      {serviceLinkLabel}
+                      <span aria-hidden className="btn-arrow">
+                        &rarr;
+                      </span>
+                    </Link>
+                  ) : null}
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </MorphPanels>
       </div>
 
       {aside ? <div className="lg:col-start-1 lg:row-start-2">{aside}</div> : null}

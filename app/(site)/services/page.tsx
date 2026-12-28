@@ -8,7 +8,7 @@ import { ServiceSection } from "@/components/sections/ServiceSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Process } from "@/components/sections/Process";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { logos } from "@/content/home";
 import { sFaq, sFinalCta, sServices } from "@/content/services";
 
@@ -84,7 +84,7 @@ export default function ServicesPage() {
       <Process />
       <Testimonials />
       <Faq data={sFaq} />
-      <CtaBanner data={sFinalCta} />
+      <ClosingCta data={sFinalCta} />
     </>
   );
 }

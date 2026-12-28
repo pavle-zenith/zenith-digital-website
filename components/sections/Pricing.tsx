@@ -5,7 +5,9 @@ import { Section } from "@/components/ui/Section";
 import { pricingTerms } from "@/lib/pricingTerms";
 import { cn } from "@/lib/utils";
 import type { Tone } from "@/lib/types";
-import { pricing as homePricing } from "@/content/home";
+import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { glassRimNight } from "@/components/sections/free-audit/ShowcaseCard";
+import { pricing as homePricing, type pricingScenery } from "@/content/home";
 import { costCalculatorRoutable } from "@/content/tools/status";
 
 /**
@@ -28,6 +30,7 @@ export function Pricing({
   data: pricing = homePricing,
   showWhiteLabel = true,
   tone = "dark",
+  scenery,
   className,
 }: {
   data?: PricingData;
@@ -46,20 +49,28 @@ export function Pricing({
    * the light shell so the pricing block sits in their white rhythm.
    */
   tone?: Tone;
+  /**
+   * The homepage's look (owner, 28 Dec 2026): dark ice across the whole section
+   * and the plans on frosted white, each with a solid block for the name and
+   * price like the panels on the free audit page. Dark tone only.
+   */
+  scenery?: typeof pricingScenery;
 } = {}) {
   const dark = tone === "dark";
+  const text = scenery ? keepLast : (t: string) => t;
   const whiteLabel = showWhiteLabel ? pricing.whiteLabel : undefined;
 
-  return (
+  const section = (
     <Section
       tone={tone}
       frameClassName="relative !pt-0 !pb-14 md:!pb-24"
       id="pricing"
-      className={className}
+      className={cn(scenery && "!bg-transparent", className)}
     >
       {/* Texture confined to the frame column, not the viewport, the same
           treatment the page heroes use: the ground stops at the side rails
           rather than bleeding past them. */}
+      {scenery ? null : (
       <div
         className="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden
@@ -84,6 +95,7 @@ export function Pricing({
           />
         )}
       </div>
+      )}
 
       <div className="relative">
         {/* Header band: heading + intro left, CTA right */}
@@ -95,10 +107,10 @@ export function Pricing({
             <p
               className={cn(
                 "mt-4 text-body-lg font-medium",
-                dark ? "text-text-muted" : "text-light-muted",
+                scenery ? "text-white/85" : dark ? "text-text-muted" : "text-light-muted",
               )}
             >
-              {pricing.intro}
+              {text(pricing.intro)}
             </p>
             {/* Every price on one page (pricing brief, 20 Nov 2026), and the
                 cost calculator beside it once it has a route. */}
@@ -113,7 +125,7 @@ export function Pricing({
                   className={cn(
                     "group inline-flex items-center gap-1.5 text-body font-medium underline underline-offset-4 transition",
                     dark
-                      ? "text-text decoration-border hover:decoration-text"
+                      ? cn("text-text hover:decoration-text", scenery ? "decoration-white/40" : "decoration-border")
                       : "text-light-text decoration-light-border hover:decoration-light-text",
                   )}
                 >
@@ -157,12 +169,14 @@ export function Pricing({
                   // section, so it owns the light focus-ring colour. Without
                   // it the CTAs below inherit the section's near-white ring
                   // and focus is invisible on white.
-                  "type-card tone-light flex flex-col overflow-hidden rounded-[8px] bg-light-bg text-light-text",
+                  "type-card tone-light flex flex-col text-light-text",
+                  scenery ? cn(glassRimNight, "p-1.5") : "overflow-hidden rounded-[8px] bg-light-bg",
                   // White outline so the featured card's dark header keeps a
                   // defined edge against the dark section behind it.
                   // The featured card's dark header needs a defined edge
                   // against whichever ground it sits on.
                   featured &&
+                    !scenery &&
                     (dark
                       ? "ring-1 ring-white/60"
                       : "ring-1 ring-light-border"),
@@ -173,16 +187,27 @@ export function Pricing({
                 <div
                   className={cn(
                     "relative overflow-hidden",
+                    scenery && "rounded-btn",
                     // The featured header is a navy ground inside the white
                     // card, so it takes the dark tone back for its focus ring.
                     featured
                       ? "tone-dark bg-bg text-white"
-                      : i > 1
+                      : i > 1 && !scenery
                         ? "bg-light-surface"
                         : "bg-light-bg",
                   )}
                 >
-                  {featured ? (
+                  {scenery ? (
+                    featured ? (
+                      <Image
+                        src={scenery.featured}
+                        alt=""
+                        fill
+                        sizes="(max-width: 767px) 120vw, 40vw"
+                        className="pointer-events-none object-cover object-[60%_0%] opacity-75"
+                      />
+                    ) : null
+                  ) : featured ? (
                     <Image
                       src="/textures/studio-texture.jpg"
                       alt=""
@@ -202,7 +227,7 @@ export function Pricing({
                     />
                   ) : null}
 
-                  <div className="relative p-8">
+                  <div className={cn("relative", scenery ? "p-5 lg:p-7" : "p-8")}>
                     <div className="flex h-8 items-center justify-between">
                       <span
                         className={featured ? "text-white" : "text-light-muted"}
@@ -222,10 +247,10 @@ export function Pricing({
                     <p
                       className={cn(
                         "mt-2 min-h-[52px] text-body",
-                        featured ? "text-white/60" : "text-light-muted",
+                        featured ? (scenery ? "text-white/75" : "text-white/60") : "text-light-muted",
                       )}
                     >
-                      {tier.summary}
+                      {text(tier.summary)}
                     </p>
 
                     {/* Price alone up top: the payment terms and delivery
@@ -259,8 +284,18 @@ export function Pricing({
                 </div>
 
                 {/* Checklist zone */}
-                <div className="flex-1 border-t border-light-border px-8 py-8">
-                  <p className="font-mono text-label uppercase track-label text-light-muted">
+                <div
+                  className={cn(
+                    "flex-1",
+                    scenery ? "px-5 pb-6 pt-7 lg:px-7 lg:pb-7" : "border-t border-light-border px-8 py-8",
+                  )}
+                >
+                  <p
+                    className={cn(
+                      "font-mono text-label uppercase track-label",
+                      scenery ? "text-balance text-light-text/75" : "text-light-muted",
+                    )}
+                  >
                     {tier.featuresLabel}
                   </p>
                   <ul className="mt-5 flex flex-col gap-3">
@@ -270,7 +305,18 @@ export function Pricing({
                         className="flex items-start gap-3 text-body text-light-text"
                       >
                         <CircleCheck />
-                        <span>{f}</span>
+                        <span className={cn(scenery && "md:max-xl:text-balance")}>
+                          {/* "on-page" stays in one piece */}
+                          {text(f).split(/([^\s]+-[^\s]+)/).map((part, j) =>
+                            j % 2 ? (
+                              <span key={j} className="whitespace-nowrap">
+                                {part}
+                              </span>
+                            ) : (
+                              part
+                            ),
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -285,7 +331,14 @@ export function Pricing({
               shading); the tint gradient keeps the copy on the left readable
               while the shading opens up on the right. */}
         {whiteLabel ? (
-          <div className="type-card tone-light relative mt-4 overflow-hidden rounded-[8px] bg-light-bg text-light-text">
+          <div
+            className={cn(
+              "type-card tone-light relative mt-4 text-light-text",
+              scenery ? glassRimNight : "overflow-hidden rounded-[8px] bg-light-bg",
+            )}
+          >
+            {scenery ? null : (
+              <>
             <Image
               src="/textures/studio-texture.jpg"
               alt=""
@@ -302,13 +355,27 @@ export function Pricing({
               }}
               aria-hidden
             />
-            <div className="relative flex min-h-[300px] flex-col justify-end gap-10 px-8 py-10 md:min-h-[380px] md:flex-row md:items-end md:justify-between md:px-12 md:py-12">
+              </>
+            )}
+            <div
+              className={cn(
+                "relative flex flex-col justify-end md:flex-row md:justify-between",
+                scenery
+                  ? "gap-7 p-6 md:items-center md:gap-10 md:p-8 lg:px-9 lg:py-10"
+                  : "min-h-[300px] gap-10 px-8 py-10 md:min-h-[380px] md:items-end md:px-12 md:py-12",
+              )}
+            >
               <div className="max-w-3xl">
                 <h3 className="font-display text-h3 font-medium leading-tight tracking-tight text-balance md:text-[1.75rem]">
                   {whiteLabel.heading}
                 </h3>
-                <p className="mt-4 max-w-2xl text-body-lg font-medium text-light-muted">
-                  {whiteLabel.paragraph}
+                <p
+                  className={cn(
+                    "mt-4 max-w-2xl text-body-lg font-medium",
+                    scenery ? "text-light-text/75" : "text-light-muted",
+                  )}
+                >
+                  {text(whiteLabel.paragraph)}
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -336,6 +403,14 @@ export function Pricing({
         ) : null}
       </div>
     </Section>
+  );
+
+  if (!scenery) return section;
+  return (
+    <div className="relative isolate overflow-hidden bg-night">
+      <Image src={scenery.ground} alt="" fill sizes="(min-width: 768px) 130vw, 300vw" quality={60} className="-z-10 object-cover opacity-60" />
+      {section}
+    </div>
   );
 }
 

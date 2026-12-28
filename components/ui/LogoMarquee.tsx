@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { servesRaw } from "@/lib/utils";
+import type { Tone } from "@/lib/types";
+import { cn, servesRaw } from "@/lib/utils";
 
 type Logo = { src: string; alt: string };
 
@@ -12,9 +13,15 @@ type Logo = { src: string; alt: string };
 export function LogoMarquee({
   logos,
   caption,
+  tone = "light",
+  className,
 }: {
   logos: Logo[];
   caption?: string;
+  /** `dark` for a dark ground: the same logo files, turned solid white. */
+  tone?: Tone;
+  /** For the row itself, e.g. tighter padding. */
+  className?: string;
 }) {
   // Duplicate the set so the -50% translate loops seamlessly.
   const track = [...logos, ...logos];
@@ -22,11 +29,21 @@ export function LogoMarquee({
   return (
     // Top rule only — whatever follows (featured grid, section divide) owns
     // the bottom separator, so bands never stack into a double hairline.
-    <div className="frame-bleed border-t border-light-border">
+    <div className={cn("frame-bleed border-t", tone === "dark" ? "border-border" : "border-light-border")}>
       {/* Single cell: caption and logos share one row, divided by the marquee mask. */}
-      <div className="flex flex-col items-center gap-6 px-[clamp(20px,4vw,64px)] py-8 lg:flex-row lg:gap-10">
+      <div
+        className={cn(
+          "flex flex-col items-center gap-6 px-[clamp(20px,4vw,64px)] py-8 lg:flex-row lg:gap-10",
+          className,
+        )}
+      >
         {caption ? (
-          <p className="shrink-0 font-display text-body font-medium text-light-muted">
+          <p
+            className={cn(
+              "shrink-0 font-display text-body font-medium max-lg:text-center max-lg:text-balance",
+              tone === "dark" ? "text-white" : "text-light-muted",
+            )}
+          >
             {caption}
           </p>
         ) : null}
@@ -48,7 +65,10 @@ export function LogoMarquee({
                   alt={i < logos.length ? logo.alt : ""}
                   width={140}
                   height={32}
-                  className="h-6 w-auto object-contain opacity-70 transition hover:opacity-100"
+                  className={cn(
+                    "h-6 w-auto object-contain transition hover:opacity-100",
+                    tone === "dark" ? "opacity-85 brightness-0 invert" : "opacity-70",
+                  )}
                   aria-hidden={i >= logos.length}
                 />
               </div>

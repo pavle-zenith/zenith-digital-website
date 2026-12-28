@@ -132,7 +132,6 @@ export const compareTemplate = {
       "A free 20-minute call. Tell us who runs the site and what it has to do, and we'll tell you which we'd build on, even when it's not one we build on.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 };
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
 import { cn, servesRaw } from "@/lib/utils";
@@ -73,11 +74,11 @@ export function QuoteBand({ data = quoteBand }: { data?: QuoteBandData }) {
               />
               {"placeholder" in item && item.placeholder ? (
                 <p className="mt-8 text-body-lg italic leading-snug text-text-muted">
-                  {item.quote}
+                  {keepLast(item.quote)}
                 </p>
               ) : (
                 <blockquote className="mt-8 text-body-lg leading-snug text-text">
-                  &ldquo;{item.quote}&rdquo;
+                  &ldquo;{keepLast(item.quote)}&rdquo;
                 </blockquote>
               )}
               <figcaption className="mt-auto flex items-center gap-3 pt-8">

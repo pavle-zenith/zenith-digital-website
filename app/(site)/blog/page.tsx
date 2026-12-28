@@ -3,7 +3,7 @@ import Image from "next/image";
 
 import { Section } from "@/components/ui/Section";
 import { BlogIndex } from "@/components/sections/blog/BlogIndex";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { blogIndex } from "@/content/blog";
 import { sanityFetchSafe } from "@/sanity/lib/client";
 import { postsQuery } from "@/sanity/lib/queries";
@@ -73,7 +73,7 @@ export default async function BlogPage() {
       </Section>
 
       <BlogIndex posts={posts} />
-      <CtaBanner data={blogIndex.cta} />
+      <ClosingCta data={blogIndex.cta} />
     </>
   );
 }

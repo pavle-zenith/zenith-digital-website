@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { bookContact } from "@/content/book-a-call";
@@ -46,7 +47,7 @@ export function ContactIntro({ compact = false }: { compact?: boolean }) {
             : "mt-4 max-w-md text-body-lg font-medium text-light-muted"
         }
       >
-        {bookContact.paragraph}
+        {keepLast(bookContact.paragraph)}
       </p>
 
       {/* Icon chips, matching the founder section's profile links. The

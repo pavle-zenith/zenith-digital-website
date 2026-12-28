@@ -1,7 +1,7 @@
 import { Section } from "@/components/ui/Section";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroTexture } from "@/components/sections/compare/ComparePage";
 import { ResourceCard } from "@/components/sections/resources/ResourceCard";
 import { ResourceFilter } from "@/components/sections/resources/ResourceFilter";
@@ -58,7 +58,7 @@ export function ResourcesHub({ entries }: { entries: ResourceEntry[] }) {
       </Section>
 
       <Faq data={{ heading: c.faq.heading, subhead: c.faq.subhead, items: c.faq.items, ctas: [] }} />
-      <CtaBanner data={c.closing} />
+      <ClosingCta data={c.closing} />
     </>
   );
 }

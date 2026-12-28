@@ -371,7 +371,6 @@ export const landingPages: ServicePageContent = {
       "Tell us the offer and where the traffic comes from. We'll tell you what the page needs and what it costs, on a 20-minute call.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

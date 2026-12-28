@@ -25,8 +25,8 @@ export const AUDIT: CtaLink = {
 
 // 1. Hero
 export const hero = {
-  badgePrefix: "Legend Partner of",
-  badgeBrand: "Wix Studio",
+  // The linked half of the hero pill. "Wix Studio" is already in the h1 beside it.
+  badgeLabel: "Legend Partner",
   /**
    * The badge links out to the Wix Partner directory. It is the site's most
    * important credential and was previously an unlinked image, so the one
@@ -35,15 +35,27 @@ export const hero = {
    */
   badgeHref: "https://www.wix.com/studio/community/partners/zenith-digital",
   /**
-   * The page's only <h1>: a small label above the big headline, so the
-   * homepage's heading names the service a searcher types (SEO brief,
-   * 28 Dec 2026). The outcome-led headline below renders as a <p>.
+   * The page's only <h1>, set inside the hero pill, so the homepage's heading
+   * names the service a searcher types (SEO brief, 28 Dec 2026). The
+   * outcome-led headline below renders as a <p>.
    */
-  h1: "Wix Studio web design agency",
+  // Capitalised on purpose, unlike the site's other headings (owner, 28 Dec 2026).
+  h1: "Wix Studio Web Design Agency",
   // Owner, 11 Dec 2026: outcome-led hero ahead of the January growth offer.
   headline: "Stop losing clients to a website that doesn't sell.",
   subhead:
     "Website strategy and design for businesses that want more enquiries, sales and reach. Built on Wix Studio, or custom-coded when you need more. Live in weeks, at a fixed price.",
+  /**
+   * The night behind the hero: a mountain on the left and one on the right, with
+   * the text in the gap between them (owner, 28 Dec 2026). AI-generated, so never
+   * caption it as a real place. `poster` is the video's first frame; `phone` is a
+   * tall still of the same scene for phones and tablets, where there's no video.
+   */
+  backdrop: {
+    poster: "/home/hero-two-peaks.webp",
+    phone: "/home/hero-two-peaks-phone.webp",
+    video: "/home/hero-two-peaks.mp4",
+  },
   proof: {
     label: "100+ websites launched",
     avatars: [
@@ -53,14 +65,14 @@ export const hero = {
     ],
   },
   /**
-   * The three Wix credentials, in the hero's bottom-right proof slot. Real alt
+   * The three Wix credentials, in the hero's proof line above the logos. Real alt
    * text rather than empty: these are the checkable claims the positioning
    * rests on, so they belong in the accessibility tree and to a crawler
    * reading the page, not just to sighted visitors.
    *
    * Sources were two white-background JPEGs and one transparent PNG; all three
    * ship as trimmed WebP with the background keyed out, so they sit on the
-   * hero's texture without a white box behind them. `width` is each badge's
+   * hero's backdrop without a white box behind them. `width` is each badge's
    * real width at the shared 240px height, so next/image reserves the right
    * box and nothing shifts on load.
    */
@@ -139,7 +151,8 @@ export const stats: Metric[] = [
 // 3. Client logo strip
 export const logos = {
   caption: "Trusted by businesses across the UK, EU, and US.",
-  // Dark/blue marks that read on the white hero strip.
+  // Dark/blue marks that read on a white strip. LogoMarquee turns them white on
+  // a dark one (the homepage hero).
   items: [
     { src: "/logos-dark/knode.png", alt: "Knode" },
     { src: "/logos-dark/techtonnik.png", alt: "Techtonnik" },
@@ -151,58 +164,106 @@ export const logos = {
 };
 
 // 4. Why Zenith Digital (owner brief, 11 Dec 2026; structure after Flowout's
-// "Why Flowout"): one heading in two tones, then six reasons. The heading is
-// split so its last clause can sit in the muted colour without markup in the
-// string. The old "100% SEO & AEO retention" claim is gone on purpose: nobody
+// "Why Flowout"): one heading in two tones, then six reasons, in three tabs
+// since 28 Dec 2026. The heading is split so its last clause can sit in the
+// muted colour without markup in the string. The old "100% SEO & AEO retention" claim is gone on purpose: nobody
 // can guarantee Google's output, so the copy promises the work (redirects,
 // monitoring), not the result.
 export const whyZenith = {
   eyebrow: "Why Zenith Digital",
   heading: "A team that learns your business, ships in weeks,",
   headingMuted: "and is still there after launch",
+  tabsLabel: "How we work with you",
   /**
-   * Full width under the section, as the gap before the next one (owner,
-   * 11 Dec 2026): no call to action here, just the picture. 16:9 artwork,
-   * shown whole.
+   * Three tabs, one per stage, matching the heading's three clauses (owner,
+   * 28 Dec 2026): two reasons each on the right and, on the left, a mountain
+   * with a small project screen that acts them out. The screens show how a
+   * project runs. They are drawings, so they carry no client and no result.
+   * The photos are AI-generated. No real places.
    */
-  image: {
-    src: "/why-zenith-highlight.webp",
-    alt: "Two pages of The Scottish Luxury Experience website, built by Zenith Digital, beside Zenith Digital's Wix Studio Web Designer, Wix Partner Legend and Wix Studio Developer badges.",
-    width: 2400,
-    height: 1350,
-  },
-  items: [
+  tabs: [
     {
-      icon: "user",
-      title: "You work with the people building it",
-      body: "No account managers in between. You talk to the designer and developer doing the work, from the first call to launch day.",
+      label: "Before we start",
+      image: "/free-audit/cards/ridgeline.webp",
+      imageClassName: "object-[22%_50%]",
+      screen: {
+        icon: "clipboard",
+        title: "Your proposal",
+        rows: [
+          { name: "Scope", note: "Every page and feature listed", status: "Agreed", done: true },
+          { name: "Price", note: "One number, in writing", status: "Fixed", done: true },
+          { name: "Timeline", note: "With a launch date", status: "Agreed", done: true },
+        ],
+      },
+      reasons: [
+        {
+          icon: "user",
+          title: "You work with the people building it",
+          body: "No account managers in between. You talk to the designer and developer doing the work, from the first call to launch day.",
+        },
+        {
+          icon: "receipt",
+          title: "A fixed price before we start",
+          body: "Scope, price and timeline are agreed in writing up front, so the number you approve is the number you pay.",
+        },
+      ],
     },
     {
-      icon: "receipt",
-      title: "A fixed price before we start",
-      body: "Scope, price and timeline are agreed in writing up front, so the number you approve is the number you pay.",
+      label: "While we build",
+      image: "/free-audit/cards/spindrift.webp",
+      imageClassName: "object-[45%_50%]",
+      screen: {
+        icon: "rocket",
+        title: "Launch plan",
+        rows: [
+          { name: "Design", note: "You see it first", status: "Approved", done: true },
+          { name: "Redirects", note: "Every old URL mapped", status: "Done", done: true },
+          { name: "Launch", note: "In 3 to 4 weeks", status: "Next", done: false },
+        ],
+      },
+      reasons: [
+        {
+          icon: "calendar",
+          title: "Live in weeks, not months",
+          body: "Most sites launch in 3 to 4 weeks, with a design to approve before anything is built.",
+        },
+        {
+          icon: "search",
+          title: "Your rankings protected on every move",
+          body: "Every old URL is mapped and redirected before launch, and we watch Search Console afterwards until things settle.",
+        },
+      ],
     },
     {
-      icon: "calendar",
-      title: "Live in weeks, not months",
-      body: "Most sites launch in 3 to 4 weeks, with a design to approve before anything is built.",
-    },
-    {
-      icon: "search",
-      title: "Your rankings protected on every move",
-      body: "Every old URL is mapped and redirected before launch, and we watch Search Console afterwards until things settle.",
-    },
-    {
-      icon: "chart",
-      title: "Built to bring in enquiries",
-      body: "Tracking, clear calls to action and pages written for the searches your clients make, plus AI search from day one.",
-    },
-    {
-      icon: "lock",
-      title: "You own everything",
-      body: "Your site, domain and accounts sit in your name from the start, with a handover walkthrough so your team can run it.",
+      label: "After launch",
+      image: "/free-audit/cards/peak.webp",
+      // Larger than its box and pulled up, so the summit clears the screen.
+      imageClassName: "!-top-[14%] !h-[128%] object-[34%_50%]",
+      screen: {
+        icon: "handshake",
+        title: "Handover",
+        rows: [
+          { name: "Site, domain, accounts", note: "All in your name", status: "Yours", done: true },
+          { name: "Walkthrough", note: "So your team can run it", status: "Done", done: true },
+          { name: "Enquiry tracking", note: "Set up on your forms", status: "Live", done: true },
+        ],
+      },
+      reasons: [
+        {
+          icon: "chart",
+          title: "Built to bring in enquiries",
+          body: "Tracking, clear calls to action and pages written for the searches your clients make, plus AI search from day one.",
+        },
+        {
+          icon: "lock",
+          title: "You own everything",
+          body: "Your site, domain and accounts sit in your name from the start, with a handover walkthrough so your team can run it.",
+        },
+      ],
     },
   ],
+  /** The bar along the top of every project screen. */
+  screenLabel: "Your project",
 };
 
 // 5. Comparison matrix — last column is the highlighted Zenith column.
@@ -391,14 +452,34 @@ export const caseStudiesCta = {
   heading: ["The websites behind", "100+ business wins"],
   paragraph:
     "Browse the full portfolio of Wix Studio and custom builds, with the numbers behind each one.",
+  checks: ["Fixed price", "Live in 3-4\u00a0weeks", "You own everything"],
   cta: { label: "View all case studies", href: "/case-studies" },
-  image: "/textures/studio-texture.jpg",
 };
 
-// 6c. Cross-industry client grid (copied 1:1 from the live site)
+// 6c. Cross-industry clients: the first half of `items` slides along the top, the
+// second half along the bottom, and between them the heading and three results
+// sit on dark ice (owner, 28 Dec 2026). Client texts are from the live site.
 export const crossIndustry = {
   heading: "Seven years of cross-industry projects, put to work on yours",
-  // logo paths are placeholders; swap for the real marks. Names kept so it's clear which logo goes where.
+  image: "/home/glacier-dark.webp",
+  labels: { clients: "Some of our clients", more: "More of our clients" },
+  results: [
+    {
+      icon: "megaphone",
+      title: "Your ad clicks turn into clients",
+      text: "Landing pages that match the ad and ask for one thing. The campaigns we manage average 5.96x return on ad spend.",
+    },
+    {
+      icon: "answer",
+      title: "ChatGPT knows who to recommend",
+      text: "Your services, prices and proof are written so ChatGPT, Gemini and Perplexity can read them and name you in the answer.",
+    },
+    {
+      icon: "bookmark",
+      title: "People remember your brand",
+      text: "One clear message and a look that's only yours, so when someone is ready to buy, yours is the name they already know.",
+    },
+  ],
   items: [
     {
       name: "Knode",
@@ -432,7 +513,7 @@ export const crossIndustry = {
     },
     {
       name: "Stilby",
-      logo: "/logos-dark/stilby.png",
+      logo: "/logos-dark/stilby-mark.png",
       text: "Developed and launched two websites to expand into Montenegro & Slovakia markets.",
     },
     {
@@ -538,6 +619,14 @@ export const industries = {
     "We know the buyers, the objections, and the pages that convert in each of these markets.",
   /** Beside the heading; shown only once the /industries hub has a route. */
   allLink: { label: "See all industries", href: "/industries" },
+  /** The mountain behind the slider. AI-generated: never caption it as a real place. */
+  image: "/home/layers-night.webp",
+  labels: { slider: "Industries", prev: "Previous industry", next: "Next industry" },
+  /**
+   * `usps`: three short points per industry, each one something that
+   * industry's own page promises (/industries, /partnerships). `imageClassName`
+   * keeps the subject in both crops: 3:2, and 3:4 on phones.
+   */
   items: [
     {
       name: "SaaS & tech",
@@ -545,6 +634,8 @@ export const industries = {
         "Product sites and web apps that turn launches into pipeline. Knode's carried them into a Series A.",
       industry: "saas" as IndustrySlug,
       image: "/industries/saas-tech.jpg",
+      imageClassName: "object-[62%_50%]",
+      usps: ["Clear in one screen", "Built to book demos", "Ready for your raise or release"],
     },
     {
       name: "Travel & hospitality",
@@ -552,6 +643,8 @@ export const industries = {
         "Booking-ready sites for transfers, stays, and experiences. Bel'Istria grew impressions 257%.",
       industry: "travel" as IndustrySlug,
       image: "/industries/travel-hospitality.jpg",
+      imageClassName: "object-[25%_50%]",
+      usps: ["Takes direct bookings", "Works with your booking system", "Live before the season"],
     },
     {
       name: "Coaches & speakers",
@@ -559,6 +652,8 @@ export const industries = {
         "Lead-capture pages built to sell seats and sessions for experts and public speakers.",
       industry: "coaches" as IndustrySlug,
       image: "/industries/coaches-speakers.jpg",
+      imageClassName: "object-[50%_45%]",
+      usps: ["Your offer made clear", "Bookings and calendar connected", "Grows your email list"],
     },
     {
       name: "Marketing & agencies",
@@ -566,6 +661,8 @@ export const industries = {
         "Campaign landing pages and white-label builds. MOD's drove €1M+ in client revenue.",
       industry: "agencies" as IndustrySlug,
       image: "/industries/marketing-agencies.jpg",
+      imageClassName: "object-[48%_50%]",
+      usps: ["Unbranded, under NDA", "Dedicated project manager", "Partner pricing"],
     },
     {
       name: "E-commerce & retail",
@@ -573,6 +670,8 @@ export const industries = {
         "Storefronts and brand sites built to convert, launched across new markets.",
       industry: "ecommerce" as IndustrySlug,
       image: "/industries/ecommerce-retail.jpg",
+      imageClassName: "object-[50%_62%]",
+      usps: ["Wix Studio or Shopify", "Payments and shipping set up", "Your product photos up front"],
     },
     {
       name: "Clothing & fashion brands",
@@ -580,6 +679,8 @@ export const industries = {
         "Brand-led storefronts and lookbooks that make new labels look established from day one.",
       industry: "ecommerce" as IndustrySlug,
       image: "/industries/clothing.jpg",
+      imageClassName: "object-[50%_72%]",
+      usps: ["Drops, pre-orders and countdowns", "Sizing on the product page", "More than one language"],
     },
     {
       name: "Creatives & personal brands",
@@ -587,6 +688,8 @@ export const industries = {
         "Portfolio and personal-brand sites for videographers, photographers, and creators who need to stand out.",
       industry: "creative" as IndustrySlug,
       image: "/industries/creatives.jpg", // TODO: image coming later
+      imageClassName: "object-[50%_18%]",
+      usps: ["Reels that load fast", "Work clients can filter", "Quote requests with a brief"],
     },
     {
       name: "Professional services",
@@ -594,12 +697,16 @@ export const industries = {
         "Credible, conversion-ready sites for firms that win work on trust and expertise.",
       industry: "services" as IndustrySlug,
       image: "/industries/professional-services.jpg",
+      imageClassName: "object-[50%_30%]",
+      usps: ["Credentials up front", "Consultations booked online", "In English, German or Serbian"],
     },
   ],
 };
 
 // 8b. "Everything included" — tabbed feature grid. Three tabs, three boxes each.
 export const included = {
+  // The ridge by day behind the tabs and cards. AI-generated, no real place.
+  image: "/home/ridge-day.webp",
   heading: "Everything you'd expect in a website",
   intro:
     "No gimmicks. No lock-ins. The things every site needs, built in rather than sold back to you as extras.",
@@ -667,9 +774,8 @@ export const included = {
   ],
 };
 
-// 9. Named process — interactive "happiness curve" (Lightdash-style). Five steps
-// plotted along a rising curve; the active step highlights its part of the curve
-// and shows its heading + bullets. Auto-advances on a timer, loops, clickable.
+// 9. Named process: a climb. One camp per step on the ridge, and the mist
+// clears up to the open one (Process.tsx). Exactly five steps.
 export const processSection = {
   name: "The Zenith Sprint",
   heading: "The Zenith Sprint: from first call to a site that performs",
@@ -678,6 +784,7 @@ export const processSection = {
     href: "/book-a-call",
     variant: "primary",
   } as CtaLink,
+  labels: { prev: "Previous step", next: "Next step", of: "of 5" },
   steps: [
     {
       step: "Step 1",
@@ -917,10 +1024,10 @@ export const partnerships = {
 };
 
 // 15. Free website audit
-// Free-audit — split section (Lightdash style): heading + CTA + 3 accordion
-// tabs left, a mock audit-report visual right. Light mode, no background image.
+// Heading, three accordion rows and the website field left; right, an example
+// audit playing in front of a mountain.
 export const audit = {
-  heading: "A free audit that actually tells you something",
+  heading: "A free SEO, AI Search, performance and conversion audit of your website",
   intro:
     "Drop your site in and we'll review it by hand, then send a short video walkthrough of the highest-impact fixes. No auto-generated PDF, no obligation.",
   cta: { label: "Get my free audit", href: "/free-website-audit" },
@@ -932,23 +1039,73 @@ export const audit = {
     },
     {
       title: "The three things costing you the most",
-      body: "We flag the highest-impact fixes first, the ones holding back conversions, rankings, and speed, so you know exactly where to start.",
+      body: "We flag the highest-impact fixes first, the ones holding back conversions, rankings and speed.",
     },
     {
       title: "Yours to keep, no strings",
       body: "You get the walkthrough whether or not we ever work together. No pitch, no obligation, no signup wall.",
     },
   ],
-  // Mock audit-report card shown on the right.
-  report: {
-    label: "Site audit",
-    score: "62",
-    scoreLabel: "Performance score",
-    delta: "18 issues found",
-    findings: [
-      { text: "Largest Contentful Paint over 4s", severity: "high" },
-      { text: "Missing meta descriptions on 9 pages", severity: "med" },
-      { text: "No structured data for search", severity: "med" },
+  // The mountain behind the report; the free audit page's own (AI-generated).
+  image: "/free-audit/north-summit.webp",
+  /**
+   * The animated example in front of the mountain: the audit page's made-up
+   * website, and a report on it that changes as each check in the heading finds
+   * its problem and then fixes it. `part` is what the corner marks close on.
+   * The scores are made up for a made-up site, so the card always says "Example".
+   */
+  example: {
+    name: "Example audit of a made-up website",
+    window: "Example website",
+    label: "Example audit",
+    outOf: 100,
+    fixed: "All fixed",
+    controls: { play: "Play the example", pause: "Pause the example" },
+    checks: [
+      {
+        part: "headline",
+        name: "SEO score",
+        score: [38, 94],
+        issues: "7 issues found",
+        findings: [
+          { text: "Headline nobody searches for", fix: "Headline says what you do", severity: "high" },
+          { text: "No page descriptions", fix: "Every page described", severity: "med" },
+          { text: "Photos without alt text", fix: "Alt text on every photo", severity: "med" },
+        ],
+      },
+      {
+        part: "services",
+        name: "AI Search score",
+        score: [24, 91],
+        issues: "4 issues found",
+        findings: [
+          { text: "No prices for AI to quote", fix: "Prices AI can quote", severity: "high" },
+          { text: "No structured data", fix: "Structured data added", severity: "med" },
+          { text: "Services not explained", fix: "Every service explained", severity: "med" },
+        ],
+      },
+      {
+        part: "photo",
+        name: "Performance score",
+        score: [41, 97],
+        issues: "4 issues found",
+        findings: [
+          { text: "Main photo takes 4.8s", fix: "Main photo loads in 0.9s", severity: "high" },
+          { text: "Images far too large", fix: "Images sized to fit", severity: "med" },
+          { text: "Page jumps as it loads", fix: "Nothing moves as it loads", severity: "med" },
+        ],
+      },
+      {
+        part: "button",
+        name: "Conversion score",
+        score: [36, 92],
+        issues: "3 issues found",
+        findings: [
+          { text: "Button says Learn more", fix: "Button books a free call", severity: "high" },
+          { text: "Booking is hard to find", fix: "Booking in the menu too", severity: "high" },
+          { text: "Reviews hidden in the footer", fix: "Reviews beside the button", severity: "med" },
+        ],
+      },
     ],
   },
 };
@@ -1041,7 +1198,15 @@ export const finalCta = {
   paragraph:
     "A free 20-minute call. We'll tell you honestly what's holding your site back, and what it would take to fix it.",
   cta: { label: "Book a call", href: "/book-a-call" },
-  image: "/textures/studio-texture.jpg",
+};
+
+/**
+ * The homepage's pricing over dark ice, with rock on the featured plan (owner's
+ * pictures, 28 Dec 2026). AI-generated, so never caption them as a real place.
+ */
+export const pricingScenery = {
+  ground: "/home/ice-night.webp",
+  featured: "/home/rock-night.webp",
 };
 
 // 18. Footer (light; live-site layout: mission + city clocks, link columns,

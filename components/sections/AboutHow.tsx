@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { aboutHow, type AboutHowVisual } from "@/content/about";
@@ -27,10 +28,10 @@ export function AboutHow() {
               <Visual visual={item.visual} />
             </div>
             <h3 className="font-display text-h3 font-medium leading-tight tracking-tight">
-              {item.title}
+              {keepLast(item.title)}
             </h3>
             <p className="mt-3 max-w-[56ch] text-body-lg leading-relaxed text-light-muted">
-              {item.body}
+              {keepLast(item.body)}
             </p>
           </div>
         ))}

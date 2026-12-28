@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { ServiceShowcase } from "@/components/sections/ServiceShowcase";
@@ -40,7 +41,7 @@ export function ServiceSection({
           </h2>
 
           <p className="mt-4 max-w-xl text-body-lg font-medium leading-relaxed">
-            {data.when}
+            {keepLast(data.when)}
           </p>
 
           {/* Section CTAs — primary button (white fill on dark sections, the
@@ -63,10 +64,10 @@ export function ServiceSection({
               </span>
             </Link>
 
-            {data.pageSlug && servicePageSlugs.has(data.pageSlug) ? (
+            {data.pageLabel && data.pageSlug && servicePageSlugs.has(data.pageSlug) ? (
               <Button
                 cta={{
-                  label: `How ${data.title.toLowerCase()} works`,
+                  label: data.pageLabel,
                   href: `/services/${data.pageSlug}`,
                   variant: "secondary",
                 }}
@@ -93,7 +94,7 @@ export function ServiceSection({
                 <span className={cn("font-mono text-label", muted)}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                {d}
+                <span>{keepLast(d)}</span>
               </li>
             ))}
           </ol>

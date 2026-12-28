@@ -1,0 +1,22 @@
+// 5. Who's behind your audit (navy; approved exception, see BehindAudit.tsx)
+export const auditBehind = {
+  heading: "Who's behind your audit",
+  body: "Zenith Digital is a web design and development studio run by Pavle Maodus. We go through your site the way we'd go through a client's, and Pavle checks every audit himself before it goes out.",
+  points: [
+    "Wix Legend Partner with 100+ websites shipped",
+    "Any platform, not only Wix",
+    "No sales sequence afterwards. You reply if you want help",
+  ],
+  portraitAlt: "Pavle Maodus, founder of Zenith Digital",
+  clientsLabel: "Clients who started with an audit",
+  // Heights balance the marks optically: a bold wordmark sits smaller than a
+  // thin serif one.
+  clients: [
+    { src: "/logos-white/stilby.png", alt: "Stilby", width: 814, height: 160, className: "h-4 md:h-[18px]" },
+    { src: "/logos-white/belistria.png", alt: "Bel'Istria", width: 804, height: 160, className: "h-5 md:h-6" },
+    { src: "/logos-white/genroks.png", alt: "Genroks", width: 890, height: 160, className: "h-4 md:h-5" },
+    { src: "/logos-white/capacity.png", alt: "Capacity", width: 640, height: 200, className: "h-6 md:h-7" },
+    { src: "/logos-white/techtonnik.png", alt: "Techtonnik", width: 717, height: 160, className: "h-5 md:h-[22px]" },
+  ],
+};
+

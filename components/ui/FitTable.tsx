@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -70,7 +71,7 @@ export function FitTable({
           </h2>
           {intro ? (
             <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-              {intro}
+              {keepLast(intro)}
             </p>
           ) : null}
         </div>
@@ -90,7 +91,7 @@ export function FitTable({
                     <FeatureIcon name={goodIcons?.[i] ?? ""} />
                   </span>
                   <span className="text-body-lg leading-snug text-light-text">
-                    {point}
+                    {keepLast(point)}
                   </span>
                 </li>
               ))}
@@ -112,7 +113,7 @@ export function FitTable({
                       <XMark className="h-3.5 w-3.5" />
                     </span>
                     <span className="text-body-lg leading-snug text-light-muted">
-                      {point}
+                      {keepLast(point)}
                     </span>
                   </li>
                 ))}
@@ -141,7 +142,7 @@ export function FitTable({
         </h2>
         {intro ? (
           <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-            {intro}
+            {keepLast(intro)}
           </p>
         ) : null}
       </div>
@@ -158,7 +159,7 @@ export function FitTable({
           <div key={point} className="flex items-start gap-3 bg-light-bg p-5">
             <VerifiedCheck className="mt-0.5 shrink-0 text-positive-ink" />
             <span className="text-body font-medium leading-snug text-light-text">
-              {point}
+              {keepLast(point)}
             </span>
           </div>
         ))}
@@ -171,7 +172,7 @@ export function FitTable({
           <div key={point} className="flex items-start gap-3 bg-light-bg p-5">
             <XMark className="mt-0.5 shrink-0 text-light-muted" />
             <span className="text-body leading-snug text-light-muted">
-              {point}
+              {keepLast(point)}
             </span>
           </div>
         ))}

@@ -268,7 +268,6 @@ export const aboutFinalCta = {
     "A free 20-minute call. We'll tell you honestly what your site needs, whether or not that turns into a project.",
   cta: { label: "Book a call", href: "/book-a-call" },
   ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-  image: "/textures/studio-texture.jpg",
 };
 
 /**

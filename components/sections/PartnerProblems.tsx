@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { pProblems } from "@/content/partnerships";
 
@@ -44,7 +45,7 @@ export function PartnerProblems() {
                 {item.title}
               </h3>
               <p className="mt-3 text-body-lg leading-snug text-white/80">
-                {item.body}
+                {keepLast(item.body)}
               </p>
             </div>
           </article>

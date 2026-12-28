@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { StatMedia } from "@/components/ui/StatMedia";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
@@ -122,7 +123,7 @@ export function WorkStrip({
               </h3>
               {row.story ? (
                 <p className="mt-3 max-w-xl text-body leading-relaxed text-light-muted">
-                  {row.story}
+                  {keepLast(row.story)}
                 </p>
               ) : null}
 
@@ -163,7 +164,7 @@ export function WorkStrip({
                   <div className="flex-1" aria-hidden />
                   <figure className="type-card mt-8 rounded-[8px] bg-light-surface p-6">
                     <blockquote className="text-body leading-relaxed text-light-text">
-                      &ldquo;{row.quote.quote}&rdquo;
+                      &ldquo;{keepLast(row.quote.quote)}&rdquo;
                     </blockquote>
                     <figcaption className="mt-4 flex items-center gap-3">
                       {row.quote.avatar ? (

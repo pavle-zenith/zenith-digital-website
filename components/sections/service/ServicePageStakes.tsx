@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import type { ServicePageContent } from "@/content/service-pages";
@@ -29,7 +30,7 @@ export function ServicePageStakes({ data }: { data: ServicePageContent }) {
           </h2>
           {stakes.intro ? (
             <p className="max-w-md text-body-lg font-medium text-light-muted md:justify-self-end md:text-right">
-              {stakes.intro}
+              {keepLast(stakes.intro)}
             </p>
           ) : null}
         </div>
@@ -46,7 +47,7 @@ export function ServicePageStakes({ data }: { data: ServicePageContent }) {
                 {item.title}
               </h3>
               <p className="mt-3 text-body leading-relaxed text-light-muted">
-                {item.body}
+                {keepLast(item.body)}
               </p>
             </article>
           ))}

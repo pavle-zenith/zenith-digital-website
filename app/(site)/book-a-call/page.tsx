@@ -8,7 +8,7 @@ import { Transformation } from "@/components/sections/Transformation";
 import { QuoteBand } from "@/components/sections/QuoteBand";
 import { FounderSection } from "@/components/sections/FounderSection";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { bookFaq, bookFinalCta, transformation } from "@/content/book-a-call";
 import { founderBookACall } from "@/content/founder";
 
@@ -45,7 +45,7 @@ export default function BookACallPage() {
       {/* The contact form sits beside the calendar in BookHero since 20 Nov
           2026 (a conversion test). To go back: render <ContactSection /> here
           and drop the form column from BookHero. */}
-      <CtaBanner data={bookFinalCta} />
+      <ClosingCta data={bookFinalCta} />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { pricingTerms } from "@/lib/pricingTerms";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,7 @@ export function PartnerPricing() {
           {pPricing.heading}
         </h2>
         <p className="max-w-md text-body-lg font-medium text-light-muted md:justify-self-end md:text-right">
-          {pPricing.intro}
+          {keepLast(pPricing.intro)}
         </p>
       </div>
 
@@ -83,7 +84,7 @@ export function PartnerPricing() {
                       featured ? "text-white/60" : "text-light-muted",
                     )}
                   >
-                    {tier.summary}
+                    {keepLast(tier.summary)}
                   </p>
 
                   {/* Price alone up top, a unit beside it; any payment
@@ -127,7 +128,7 @@ export function PartnerPricing() {
                       className="flex items-start gap-3 text-body text-light-text"
                     >
                       <CircleCheck />
-                      <span>{f}</span>
+                      <span>{keepLast(f)}</span>
                     </li>
                   ))}
                 </ul>

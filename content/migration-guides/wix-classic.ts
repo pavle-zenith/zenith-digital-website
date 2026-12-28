@@ -688,7 +688,6 @@ export const wixClassic: MigrationGuideContent = {
       "Send us your Wix Classic site. We'll tell you which pages are actually earning, whether they're worth mapping across, and what the rebuild would cost either way. Free, and useful even if you decide to stay put.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

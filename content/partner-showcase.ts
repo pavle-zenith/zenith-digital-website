@@ -29,7 +29,7 @@ export interface PartnerShowcase {
   services: { heading: string; intro: string; items: ShowcaseService[] };  // exactly 5
   together: { heading: string; steps: { title: string; body: string }[] }; // exactly 3
   tech: { heading: string; line: string; groups: { label: string; items: { name: string; logo?: string }[] }[] };
-  process: { name: string; heading: string;
+  process: { name: string; heading: string; labels: { prev: string; next: string; of: string };
              steps: { step: string; label: string; heading: string; points: string[] }[] };
   projects: { heading: string; intro: string };
   close: { heading: string; paragraph: string };
@@ -215,6 +215,7 @@ export const partnerShowcase: PartnerShowcase = {
   process: {
     name: "The Zenith Sprint",
     heading: "From first call to live, in five steps",
+    labels: { prev: "Previous step", next: "Next step", of: "of 5" },
     steps: [
       { step: "Step 1", label: "Discovery", heading: "We learn your business and your campaigns first", points: ["Free strategy call", "Goals, buyers and offers mapped"] },
       { step: "Step 2", label: "Research", heading: "Competitors, keywords and what actually converts", points: ["Market and competitor teardown", "Input from your ads partner"] },

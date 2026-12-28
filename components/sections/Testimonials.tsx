@@ -48,15 +48,16 @@ export function Testimonials({ showStats = true }: { showStats?: boolean }) {
         >
           {/* Left cell: key stats. Outer (left) padding matches the frame gutter
               so content lines up with the rest of the site; inner padding sets
-              the gap to the divider. */}
+              the gap to the divider. Below md the band doesn't bleed, so the
+              frame's own gutter is enough, and the three stand side by side. */}
           {showStats && (
-            <div className="flex flex-col justify-center gap-10 py-12 pl-[clamp(20px,4vw,64px)] pr-8 lg:pr-12">
+            <div className="grid grid-cols-3 gap-4 py-10 max-lg:border-b max-lg:border-light-border md:px-[clamp(20px,4vw,64px)] lg:flex lg:flex-col lg:justify-center lg:gap-10 lg:py-12 lg:pr-12">
               {testimonials.stats.map((s) => (
                 <div key={s.label}>
                   <div className="font-display text-h2 font-medium leading-none tracking-tight">
                     {s.value}
                   </div>
-                  <div className="mt-2 text-body text-light-muted">
+                  <div className="mt-2 text-label leading-snug text-light-muted sm:text-body">
                     {s.label}
                   </div>
                 </div>
@@ -87,9 +88,8 @@ export function Testimonials({ showStats = true }: { showStats?: boolean }) {
             <div
               className={cn(
                 "grid min-h-[320px] flex-1 py-10 text-center",
-                showStats
-                  ? "pl-8 pr-[clamp(20px,4vw,64px)] lg:pl-12"
-                  : "px-[clamp(20px,4vw,64px)]",
+                "md:px-[clamp(20px,4vw,64px)]",
+                showStats && "lg:pl-12",
               )}
             >
               {testimonials.items.map((item, i) => (
@@ -202,7 +202,7 @@ export function Testimonials({ showStats = true }: { showStats?: boolean }) {
         {/* Rating bar — full-width row, edge-to-edge top rule; content inset
             to the frame gutter on both sides. The platform name links to the
             profile: the site never names it without linking out. */}
-        <div className="flex border-t border-light-border px-[clamp(20px,4vw,64px)] py-6">
+        <div className="flex border-t border-light-border py-6 md:px-[clamp(20px,4vw,64px)]">
           {/* Two variants, chosen by whether a score is actually published.
               The stars only ever appear NEXT TO a number: five filled stars
               with no figure behind them is the unbacked claim this site exists

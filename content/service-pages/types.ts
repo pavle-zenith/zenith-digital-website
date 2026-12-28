@@ -298,7 +298,8 @@ export type ServicePageContent = {
     paragraph: string;
     cta: { label: string; href: string };
     ctaSecondary: { label: string; href: string };
-    image: string;
+    /** The promises under the button, where the usual three (content/cta.ts) don't hold. */
+    checks?: string[];
   };
 
   /** Service schema. `priceFrom` only where a price is actually published. */

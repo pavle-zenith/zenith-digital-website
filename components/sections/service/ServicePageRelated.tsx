@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
@@ -72,7 +73,7 @@ export function ServicePageRelated({ data }: { data: ServicePageContent }) {
                 {item.label}
               </h3>
               <p className="mt-2 max-w-md text-body leading-snug text-light-muted">
-                {item.desc}
+                {keepLast(item.desc)}
               </p>
               {/* Secondary-button styling on a span, not a nested <a>: the whole
                   card is already the link, and an anchor inside an anchor is

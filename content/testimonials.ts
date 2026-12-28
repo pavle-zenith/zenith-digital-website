@@ -52,7 +52,15 @@ const homepageVideoIds = [
   "flynn-blackie",
 ];
 
+// Closer in where a still has something at its edge. Flynn's has another
+// company's watermark across the bottom right corner.
+const homepageCrops: Record<string, string | undefined> = {
+  "flynn-blackie": "origin-top-left scale-[1.4]",
+};
+
 export const videoTestimonials = {
+  // A mountain face at night (owner, 28 Dec 2026). AI-generated, no real place.
+  backdrop: "/home/rock-night.webp",
   heading: "Hear it from the business owners who hired us",
   intro:
     "We don't ask for testimonials until the work is done and the results are in. These are real clients who came to us with a site that wasn't even pulling its weight, and left with one that does.",
@@ -66,6 +74,7 @@ export const videoTestimonials = {
       logo: t.logo ?? "",
       poster: t.poster ?? "",
       video: t.video ?? "",
+      crop: homepageCrops[id],
     };
   }),
 };
@@ -181,5 +190,4 @@ export const tFinalCta = {
     "A free 20-minute call. We'll tell you honestly what's holding your site back, and what it would take to fix it.",
   cta: { label: "Book a call", href: "/book-a-call" },
   ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-  image: "/textures/studio-texture.jpg",
 };

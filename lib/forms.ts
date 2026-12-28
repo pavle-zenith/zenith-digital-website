@@ -15,10 +15,10 @@ const WINDOW_MS = 60 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
 const submissions = new Map<string, number[]>();
 
-export function rateLimited(ip: string): boolean {
+export function rateLimited(ip: string, max = MAX_PER_WINDOW): boolean {
   const now = Date.now();
   const recent = (submissions.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (recent.length >= MAX_PER_WINDOW) return true;
+  if (recent.length >= max) return true;
   recent.push(now);
   submissions.set(ip, recent);
   return false;

@@ -439,7 +439,6 @@ export const websiteMigration: ServicePageContent = {
       "Send us the current site and we'll tell you how many URLs are in play, what's at risk, and what the move would cost. Free, and useful even if you stay put.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

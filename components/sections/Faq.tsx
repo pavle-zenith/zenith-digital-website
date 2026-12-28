@@ -1,12 +1,14 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { Button } from "@/components/ui/Button";
 import { faqSection } from "@/content/home";
 import type { CtaLink } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 type FaqData = {
   heading: string[];
-  subhead: string;
+  subhead?: string;
   ctas: CtaLink[];
   items: { q: string; a: string }[];
 };
@@ -17,10 +19,23 @@ type FaqData = {
  * expands to reveal the answer. Feeds FAQPage JSON-LD on the page. Defaults to
  * the homepage content; other pages pass their own `data` (e.g. /book-a-call).
  */
-export function Faq({ data = faqSection }: { data?: FaqData }) {
+export function Faq({
+  data = faqSection,
+  frameClassName = "!py-12 md:!py-20",
+}: {
+  data?: FaqData;
+  /** The section's vertical padding, for a page with its own rhythm. */
+  frameClassName?: string;
+}) {
   return (
-    <Section tone="light" frameClassName="!py-12 md:!py-20">
-      <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <Section tone="light" frameClassName={frameClassName}>
+      {/* With only a heading above it, the list sits closer on phones */}
+      <div
+        className={cn(
+          "grid lg:grid-cols-[0.85fr_1.15fr] lg:gap-16",
+          data.subhead || data.ctas.length > 0 ? "gap-12" : "gap-6 md:gap-12",
+        )}
+      >
         {/* Left: sticky heading */}
         <div className="lg:sticky lg:top-[calc(6rem+var(--announce-h))] lg:self-start">
           <h2 className="font-display text-h2 font-medium leading-tight tracking-tight">
@@ -30,9 +45,11 @@ export function Faq({ data = faqSection }: { data?: FaqData }) {
               </span>
             ))}
           </h2>
-          <p className="mt-6 max-w-md text-body-lg font-medium text-light-muted">
-            {data.subhead}
-          </p>
+          {data.subhead ? (
+            <p className="mt-6 max-w-md text-body-lg font-medium text-light-muted">
+              {keepLast(data.subhead)}
+            </p>
+          ) : null}
           {data.ctas.length > 0 ? (
             <div className="mt-8 flex flex-wrap gap-3">
               {data.ctas.map((cta) => (

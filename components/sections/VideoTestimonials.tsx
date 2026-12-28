@@ -4,6 +4,8 @@ import Image from "next/image";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { glassMuted, glassRimNight } from "@/components/sections/free-audit/ShowcaseCard";
 import { Section } from "@/components/ui/Section";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
 import { cn, servesRaw } from "@/lib/utils";
@@ -18,6 +20,8 @@ type VideoItem = {
   logo: string;
   poster: string;
   video: string;
+  /** Classes that crop the still, for the homepage's square one. */
+  crop?: string;
   /** A short line placing the speaker ("The partner behind ..."). */
   context?: string;
 };
@@ -78,7 +82,13 @@ function Arrows({
 }
 
 /** Heading and intro are optional: the bare slider on /testimonials has neither. */
-type VideoData = { heading?: string; intro?: string; items: VideoItem[] };
+type VideoData = {
+  heading?: string;
+  intro?: string;
+  items: VideoItem[];
+  /** A dark photo behind the section, in place of the studio texture. */
+  backdrop?: string;
+};
 
 /**
  * Video testimonials on a faint textured navy background with the white hairline
@@ -195,8 +205,12 @@ export function VideoTestimonials({
 
   return (
     <div className="relative isolate overflow-hidden">
-      {/* Faint texture background — dark tone only */}
-      {dark ? (
+      {/* Dark tone only: the mountain (homepage), or the faint studio texture */}
+      {dark && data.backdrop ? (
+        <div className="absolute inset-0 -z-10 bg-night">
+          <Image src={data.backdrop} alt="" fill sizes="100vw" className="object-cover object-[50%_0%] opacity-70" aria-hidden />
+        </div>
+      ) : dark ? (
         <div className="absolute inset-0 -z-10 bg-bg">
           <Image
             src="/textures/studio-texture.jpg"
@@ -221,7 +235,7 @@ export function VideoTestimonials({
         {/* Header: heading left, intro right (plus arrows in slider mode).
             Skipped entirely when the section has no heading or intro. */}
         {hasHeader ? (
-          <div className="grid gap-8 md:grid-cols-2 md:items-start">
+          <div className="grid gap-4 md:grid-cols-2 md:items-start md:gap-8">
             {data.heading ? (
               <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">
                 {data.heading}
@@ -236,10 +250,11 @@ export function VideoTestimonials({
                 <p
                   className={cn(
                     "max-w-xl text-body-lg font-medium",
-                    dark ? "text-text-muted" : "text-light-muted",
+                    // Brighter over the mountain, where the slope behind it is paler.
+                    data.backdrop ? "text-white/85" : dark ? "text-text-muted" : "text-light-muted",
                   )}
                 >
-                  {data.intro}
+                  {keepLast(data.intro)}
                 </p>
               ) : null}
               {ownArrows ? <Arrows onScroll={scrollByCard} dark={dark} /> : null}
@@ -256,14 +271,14 @@ export function VideoTestimonials({
           ref={trackRef}
           id={trackId}
           className={cn(
-            hasHeader ? "mt-12" : trackId || feature ? "mt-0" : "mt-6",
+            hasHeader ? "mt-8 md:mt-12" : trackId || feature ? "mt-0" : "mt-6",
             feature
               ? "grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-20"
               : slider
               ? "flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               : quotesColumn
                 ? "grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3"
-                : "grid grid-cols-1 gap-6 md:grid-cols-3",
+                : "gap-3 max-md:swipe-row md:grid md:grid-cols-3 md:gap-6",
           )}
         >
           {data.items.map((item, i) =>
@@ -273,6 +288,8 @@ export function VideoTestimonials({
               // In the quotes-column layout the written ones render together
               // in their own column, after the videos.
               quotesColumn ? null : <QuoteCard key={item.name} item={item} />
+            ) : data.backdrop ? (
+              <GlassVideoCard key={item.name} item={item} onOpen={() => setActive(i)} />
             ) : (
             <Fragment key={item.name}>
             <button
@@ -369,7 +386,7 @@ export function VideoTestimonials({
                 {/* In the feature layout the quote is set beside the card. */}
                 {feature ? null : (
                   <p className="font-display text-body-lg font-medium leading-snug tracking-tight">
-                    {fullQuotes ? item.quote : firstSentence(item.quote)}
+                    {keepLast(fullQuotes ? item.quote : firstSentence(item.quote))}
                   </p>
                 )}
                 <div>
@@ -503,6 +520,73 @@ export function VideoTestimonials({
 }
 
 /**
+ * The video card in front of the homepage's mountain (owner, 28 Dec 2026): a
+ * frosted white panel like the free audit page's, holding the video's still, with
+ * the quote and the name in ink under it instead of over the face.
+ */
+function GlassVideoCard({ item, onOpen }: { item: VideoItem; onOpen: () => void }) {
+  return (
+    <button
+      data-card
+      type="button"
+      onClick={onOpen}
+      className={cn(
+        // tone-light: a white ground in a dark section, so it takes the ink focus ring back.
+        "tone-light group flex flex-col p-1.5 text-left text-light-text transition-colors hover:border-white/60",
+        glassRimNight,
+      )}
+    >
+      <span className="sr-only">Play video: </span>
+      <span className="relative block aspect-square w-full overflow-hidden rounded-[4px] bg-surface">
+        <span className={cn("absolute inset-0", item.crop)}>
+          <Image
+            src={item.poster}
+            alt=""
+            fill
+            sizes="(max-width: 767px) 80vw, 40vw"
+            className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+          />
+        </span>
+        {/* For the white client logos */}
+        <span className="absolute inset-x-0 top-0 h-1/3 bg-linear-to-b from-scrim/70 to-transparent" />
+        <span className="absolute left-4 top-4 text-white">
+          {item.logo ? (
+            <Image
+              src={item.logo}
+              unoptimized={servesRaw(item.logo)}
+              alt={item.company}
+              width={160}
+              height={40}
+              className="h-7 w-auto object-contain md:max-lg:h-5"
+            />
+          ) : (
+            <span className="font-display font-medium">{item.company}</span>
+          )}
+        </span>
+        <span
+          aria-hidden
+          className="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-btn bg-white/85 text-accent backdrop-blur-md transition-colors group-hover:bg-white"
+        >
+          <span className="ml-0.5 border-y-[6px] border-l-[10px] border-y-transparent border-l-current" />
+        </span>
+      </span>
+      <span className="flex flex-1 flex-col px-3 pb-3 pt-4 lg:px-4 lg:pb-4 lg:pt-5">
+        <span className="mb-5 block font-display text-body-lg font-medium leading-snug tracking-tight md:max-lg:text-body">
+          {keepLast(firstSentence(item.quote))}
+        </span>
+        <span className="mt-auto flex items-center gap-1.5 font-display text-body font-medium">
+          {item.name}
+          <VerifiedCheck className="text-accent" />
+        </span>
+        <span className={cn("block text-body md:max-lg:text-label", glassMuted)}>
+          {item.company ? `${item.role} - ${item.company}` : item.role}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+/**
  * A written testimonial in the video grid: the same dark card and type as
  * the video cards (logo top-left, quote, name with the verified check, role
  * and company), but a figure rather than a button, with no play control and
@@ -513,7 +597,7 @@ function FeatureQuote({ item, dark }: { item: VideoItem; dark: boolean }) {
   return (
     <figure className="m-0">
       <blockquote className="font-display text-h3 font-medium leading-snug tracking-tight text-balance md:text-[clamp(1.5rem,2.6vw,2.25rem)]">
-        {item.quote}
+        {keepLast(item.quote)}
       </blockquote>
       <figcaption className="mt-8">
         <span className="flex items-center gap-1.5 font-display text-body-lg font-medium">
@@ -564,7 +648,7 @@ function QuoteCard({
           compact ? "text-body" : "text-body-lg",
         )}
       >
-        &ldquo;{item.quote}&rdquo;
+        &ldquo;{keepLast(item.quote)}&rdquo;
       </blockquote>
       <figcaption>
         {item.context ? (

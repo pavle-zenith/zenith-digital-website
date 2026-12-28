@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { WhoForScene } from "@/components/sections/service/who-for-scenes";
+import { MorphStack } from "@/components/ui/Morph";
+import { MorphList } from "@/components/ui/MorphList";
 import { cn } from "@/lib/utils";
-import { useEqualPanelHeight } from "@/lib/useEqualPanelHeight";
+import { useAutoCycle } from "@/lib/useAutoCycle";
 import type { ServicePageContent, WhoForCard } from "@/content/service-pages";
 
 const CYCLE_MS = 6000;
@@ -24,21 +27,7 @@ const DOT: Record<string, string> = {
  * in one pass and see their own symptoms spelled out beside the description.
  */
 export function ServicePageWhoFor({ data }: { data: ServicePageContent }) {
-  const [open, setOpen] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const count = data.whoFor.items.length;
-  const panels = useEqualPanelHeight<HTMLDivElement>();
-
-  // `open` is a dependency so clicking a tab restarts the clock: the scene
-  // that opens gets a full cycle to play rather than whatever was left of the
-  // previous tab's.
-  useEffect(() => {
-    if (paused || count < 2) return;
-    const id = setInterval(() => setOpen((o) => (o + 1) % count), CYCLE_MS);
-    return () => clearInterval(id);
-  }, [paused, count, open]);
-
-  const item = data.whoFor.items[open];
+  const { active: open, select: setOpen, setPaused } = useAutoCycle(data.whoFor.items.length, CYCLE_MS);
 
   return (
     <Section tone="light" frameClassName="!py-14 md:!py-24">
@@ -53,80 +42,39 @@ export function ServicePageWhoFor({ data }: { data: ServicePageContent }) {
             {data.whoFor.heading}
           </h2>
           <p className="mt-4 max-w-md text-body-lg font-medium text-light-muted md:mt-5">
-            {data.whoFor.intro}
+            {keepLast(data.whoFor.intro)}
           </p>
 
-          <div ref={panels.ref} className="mt-10 border-r border-t border-light-border">
-            {data.whoFor.items.map((item, i) => {
-              const isOpen = open === i;
-              return (
-                <div key={item.title} className="border-b border-light-border">
-                  <button
-                    type="button"
-                    onClick={() => setOpen(i)}
-                    aria-expanded={isOpen}
-                    className={cn(
-                      "flex w-full items-center border-l-2 py-5 pl-5 pr-4 text-left transition",
-                      isOpen
-                        ? "border-accent"
-                        : "border-light-border hover:pl-6",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "font-display text-body-lg font-medium transition",
-                        isOpen ? "text-light-text" : "text-light-muted",
-                      )}
-                    >
-                      {item.title}
-                    </span>
-                  </button>
-                  <div
-                    className={cn(
-                      "grid transition-[grid-template-rows] duration-300",
-                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-                    )}
-                  >
-                    <div
-                      className="overflow-hidden"
-                      // Only while OPEN. An unconditional min-height gives the
-                      // 0fr row a floor it cannot shrink past, which pinned
-                      // every panel open. Exactly one panel is open at a time,
-                      // so reserving the tallest on that one alone still keeps
-                      // the section a constant height as it advances.
-                      style={
-                        isOpen && panels.minHeight
-                          ? { minHeight: panels.minHeight }
-                          : undefined
-                      }
-                    >
-                      <p
-                        data-panel-body
-                        className="border-l-2 border-accent pb-6 pl-5 pr-4 text-body leading-relaxed text-light-muted"
-                      >
-                        {item.body}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <MorphList items={data.whoFor.items} open={open} onSelect={setOpen} className="mt-10" />
         </div>
 
-        {/* Right: the open situation's animated scene where content names
-            one (keyed by tab so it replays per reveal), else its static
-            diagnostic card. */}
+        {/* Right: each situation's animated scene where content names one,
+            else its static diagnostic card. All of them share one box, so it
+            keeps its height from tab to tab; a scene plays from the start
+            each time its tab opens. */}
         <div className="flex items-center justify-center rounded-[8px] bg-light-surface p-5 sm:p-8 lg:p-12">
-          {item?.anim ? (
-            <WhoForScene key={open} name={item.anim} />
-          ) : item?.card ? (
-            <SituationCard card={item.card} />
-          ) : null}
+          <MorphStack active={open} className="w-full items-center" panelClassName="flex justify-center">
+            {data.whoFor.items.map((item, i) => (
+              <Replay key={item.title} on={i === open}>
+                {item.anim ? <WhoForScene name={item.anim} /> : item.card ? <SituationCard card={item.card} /> : null}
+              </Replay>
+            ))}
+          </MorphStack>
         </div>
       </div>
     </Section>
   );
+}
+
+/** Mounts its content afresh each time it comes on, so a CSS animation replays. */
+function Replay({ on, children }: { on: boolean; children: React.ReactNode }) {
+  const [was, setWas] = useState(on);
+  const [run, setRun] = useState(0);
+  if (on !== was) {
+    setWas(on);
+    if (on) setRun(run + 1);
+  }
+  return <Fragment key={run}>{children}</Fragment>;
 }
 
 /**

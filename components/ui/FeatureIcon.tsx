@@ -128,6 +128,8 @@ const PATHS: Record<string, React.ReactNode> = {
       <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01" />
     </>
   ),
+  // lucide:bookmark — being remembered
+  bookmark: <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />,
   // lucide:megaphone — campaign management
   megaphone: (
     <>

@@ -431,7 +431,6 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
       "A free 20-minute call, then scope, price, and a launch date in writing the same day. If a rebuild isn't what you need, we'll tell you that instead.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

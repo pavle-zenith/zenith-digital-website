@@ -1,193 +1,211 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { LogoMarquee } from "@/components/ui/LogoMarquee";
+import { PeakVideo } from "@/components/ui/PeakVideo";
 import { hero, logos } from "@/content/home";
+import { cn } from "@/lib/utils";
 
 /**
- * Section 1 — Hero (Trueform layout). Compact left-aligned block: pill badge with
- * the Wix Studio partner lockup, a smaller two-line headline, subhead, two rounded
- * buttons. Then the logo marquee, then a 2x2 grid of highlighted case studies that
- * flows straight out of the hero.
+ * Section 1 — Hero (owner, 28 Dec 2026): the promise centred in the night sky
+ * between two mountains, then the proof line, the client logos and the
+ * highlighted case studies as glass cards, high enough that the first two start
+ * on the first screen.
+ *
+ * Column order: glass label with the service name (the H1) and the Wix partner
+ * tier, the outcome headline, subhead, two buttons, then clients' faces with the
+ * count beside the Wix credentials.
  */
+
+/**
+ * Frosted glass for this section: a lit top edge over a cool, see-through fill.
+ * The night underneath the tint keeps small text readable where snow is behind.
+ */
+const glass =
+  "border border-white/15 border-t-white/40 bg-night/45 bg-linear-to-b from-text-muted/30 to-text-muted/10 backdrop-blur-xl";
+
 export function Hero() {
   return (
-    <Section tone="light" divide={false} frameClassName="!py-0">
-      {/* Hero content — on the inverted studio texture, confined to the frame
-          column (rail to rail via frame-bleed) and ending at the marquee rule */}
+    <Section
+      tone="dark"
+      divide={false}
+      // Nav looks for this: the bar stays dark while it is over the hero.
+      id="night-hero"
+      className="relative isolate overflow-hidden !bg-night"
+      frameClassName="!py-0"
+    >
       <div className="relative">
-        <div
-          className="frame-bleed pointer-events-none absolute inset-0 overflow-hidden"
-          aria-hidden
-        >
-          <Image
-            src="/textures/studio-texture.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            // Above the fold and behind the H1, so it is the LCP candidate.
-            // Without priority it sat in the lazy queue with all 88 other
-            // images and was invisible to the browser's preload scanner.
-            priority
-            className="object-cover opacity-[0.28] invert"
-          />
+        <NightBackdrop />
+
+        {/* The space above and below the text follows the screen's height, so
+            the cards start above the fold on a laptop and a tall monitor isn't
+            left with everything pushed to the top. */}
+        <div className="flex flex-col items-center pt-7 text-center md:pt-[clamp(2.5rem,calc(50svh-24rem),7rem)]">
+          {/* The page's only <h1>, which names the service, then the partner tier
+              linking out to the Wix Partner directory so it can be verified rather
+              than just asserted. The h1 sits outside the link so the heading isn't
+              somebody else's anchor text. */}
           <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, color-mix(in srgb, var(--color-light-bg) 92%, transparent) 0%, color-mix(in srgb, var(--color-light-bg) 55%, transparent) 60%, color-mix(in srgb, var(--color-light-bg) 20%, transparent) 100%)",
-            }}
-          />
-        </div>
-
-        <div className="relative flex flex-col justify-end pb-10 pt-10 md:pb-14 md:pt-20">
-        {/* Eyebrow: the partner badge, linking out to the Wix Partner
-            directory so the tier can be verified rather than just asserted. */}
-        <a
-          href={hero.badgeHref}
-          target="_blank"
-          rel="noopener"
-          className="group mb-8 inline-flex w-fit items-center gap-2 rounded-full bg-light-surface px-3 py-1.5 text-label font-medium transition hover:bg-light-border"
-        >
-          <span className="text-light-muted">{hero.badgePrefix}</span>
-          <Image
-            src="/logos-white/wix-studio.png"
-            unoptimized
-            alt={hero.badgeBrand}
-            width={100}
-            height={24}
-            className="h-7 w-auto object-contain invert"
-          />
-          <span aria-hidden className="btn-arrow text-light-muted">
-            &rarr;
-          </span>
-        </a>
-
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          {/* Left: headline, subhead, CTAs */}
-          <div className="max-w-4xl">
-            {/* The page's only <h1> names the service; the big outcome-led
-                headline under it is a <p> with the display styling. */}
-            <h1 className="mb-4 font-mono text-label uppercase track-label text-light-muted">
+            className={cn(
+              // Two lines below 360px, where one would cut the partner tier.
+              "inline-flex w-fit max-w-full items-stretch overflow-hidden max-[359px]:flex-col rounded-[6px] text-label font-medium tracking-normal",
+              glass,
+            )}
+          >
+            <h1 className="flex items-center justify-center whitespace-nowrap py-2 pl-3 pr-2.5 font-medium text-white sm:pl-3.5 sm:pr-3">
               {hero.h1}
             </h1>
-            <p className="font-display text-h1 font-medium leading-[1.08] tracking-tight text-balance">
-              {hero.headline}
-            </p>
-            <p className="mt-6 max-w-xl text-body-lg font-medium leading-relaxed text-light-muted">
-              {hero.subhead}
-            </p>
-            {/* CTAs with the proof badge alongside them: the faces and the
-                count now vouch for "See our work" at the moment of the click,
-                instead of sitting off in the far corner of the hero. Phones
-                stack, so the badge lands under the two full-width buttons. */}
-            <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center">
-              <div className="flex flex-col gap-3 sm:flex-row">
-                {hero.ctas.map((cta) => (
-                  <Button key={cta.href} cta={cta} tone="light" />
-                ))}
-              </div>
-
-              {/* Avatars first, then the count. */}
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-3">
-                  {hero.proof.avatars.map((src) => (
-                    <span
-                      key={src}
-                      className="relative h-9 w-9 overflow-hidden rounded-[6px] ring-2 ring-light-bg"
-                    >
-                      <Image
-                        src={src}
-                        alt=""
-                        fill
-                        sizes="36px"
-                        className="object-cover"
-                      />
-                    </span>
-                  ))}
-                </div>
-                <span className="font-display font-medium text-light-text">
-                  {hero.proof.label}
-                </span>
-              </div>
-            </div>
+            <a
+              href={hero.badgeHref}
+              target="_blank"
+              rel="noopener"
+              className="group flex items-center justify-center gap-1.5 whitespace-nowrap border-white/15 py-2 max-[359px]:border-t min-[360px]:border-l pl-2.5 pr-3 text-white/80 transition hover:bg-white/10 hover:text-white sm:pl-3 sm:pr-3.5"
+            >
+              {hero.badgeLabel}
+              {/* Dropped on the narrowest phones, where the label would be cut. */}
+              <span aria-hidden className="btn-arrow max-[374px]:!hidden">
+                &rarr;
+              </span>
+            </a>
           </div>
 
-          {/* Bottom-right: the Wix credentials, in the slot the proof badge
-              vacated. Backgrounds are keyed out, so they read as badges on the
-              texture rather than three white tiles. */}
-          <ul className="flex shrink-0 items-end gap-4 lg:pb-2">
-            {hero.certifications.map((c) => (
-              <li key={c.src}>
-                <Image
-                  src={c.src}
-                  alt={c.alt}
-                  width={c.width}
-                  height={240}
-                  // Served straight from the CDN, no optimizer pass. These are
-                  // already trimmed, background-keyed WebP at 8-16KB for a box
-                  // that is never taller than 80px, so a transform costs a
-                  // quota unit and saves nothing. It also stops Next emitting a
-                  // srcset that asked for the same badge at six widths up to
-                  // 3840px.
-                  unoptimized
-                  className="h-16 w-auto object-contain sm:h-20"
-                />
-              </li>
+          {/* Styled as the page title, but a <p>: the <h1> is in the label. */}
+          <p className="mt-4 max-w-[12em] font-display text-h1 font-medium leading-[1.08] tracking-tight text-balance text-white md:mt-6">
+            {hero.headline}
+          </p>
+          <p className="mt-3 text-body-lg font-medium text-balance text-white/80 max-sm:leading-normal max-md:max-w-[24em] md:mt-4 md:max-w-[48rem] md:max-lg:text-body">
+            {hero.subhead}
+          </p>
+
+          {/* White fill first: the accent disappears on this ground */}
+          <div className="mt-5 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:gap-3 md:mt-7">
+            {hero.ctas.map((cta) => (
+              <Button
+                key={cta.href}
+                cta={cta}
+                tone="dark"
+                className={
+                  cta.variant === "secondary"
+                    ? "!border-white/30 hover:!bg-white/10"
+                    : "!bg-white !bg-none !text-bg hover:!bg-white/90"
+                }
+              />
             ))}
-          </ul>
+          </div>
+
+          {/* Who vouches for us, right above the clients' logos */}
+          <div className="flex items-center justify-center gap-4 pb-3.5 pt-4 sm:gap-7 md:pb-[clamp(1.75rem,calc(50svh-24.5rem),8rem)] md:pt-8">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="flex -space-x-3">
+                {hero.proof.avatars.map((src) => (
+                  <span
+                    key={src}
+                    className="relative h-8 w-8 overflow-hidden rounded-[6px] ring-2 ring-white sm:h-9 sm:w-9"
+                  >
+                    <Image src={src} alt="" fill sizes="36px" className="object-cover" />
+                  </span>
+                ))}
+              </div>
+              <span className="font-display font-medium text-white max-sm:max-w-[6.5em] max-sm:text-left max-sm:text-label max-sm:leading-tight">
+                {hero.proof.label}
+              </span>
+            </div>
+            <ul className="flex shrink-0 items-center gap-2 sm:gap-3">
+              {hero.certifications.map((c) => (
+                <li key={c.src}>
+                  {/* Unoptimized: already trimmed, background-keyed WebP at
+                      8-16KB, so a transform would cost quota and save nothing. */}
+                  <Image
+                    src={c.src}
+                    alt={c.alt}
+                    width={c.width}
+                    height={240}
+                    unoptimized
+                    className="h-10 w-auto object-contain sm:h-13"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        </div>
+
+        <LogoMarquee
+          tone="dark"
+          logos={logos.items}
+          caption={logos.caption}
+          className="!gap-3 !pb-4 !pt-3.5 lg:!gap-10 lg:!py-6"
+        />
       </div>
 
-      {/* Logo marquee band — bleeds to the frame side rails */}
-      <LogoMarquee logos={logos.items} caption={logos.caption} />
-
-      {/* 2x2 highlighted case studies — flows out of the hero. The 1px grid gaps on a
-          rule-colored background render as hairlines that touch the frame rails.
-          The phone spacing is PADDING on this wrapper, not a margin on the grid:
-          the section runs at !py-0, so a margin here collapses straight out of
-          the section and shows a navy strip of <body> between sections. */}
-      <div className="max-md:py-6">
-      <div className="type-card frame-bleed-md grid grid-cols-1 gap-px bg-light-border max-md:overflow-hidden max-md:rounded-card max-md:border max-md:border-light-border sm:grid-cols-2 md:border-t md:border-light-border">
-        {hero.featured.map((c, i) => (
+      {/* 2x2 highlighted case studies, a swipe row on phones. The name and
+          result lead each card, so they are what shows at the fold, not the
+          top of a screenshot. */}
+      <div className="type-card gap-3 pb-8 max-sm:swipe-row sm:grid sm:grid-cols-2 sm:gap-4 md:pb-14 lg:gap-6">
+        {hero.featured.map((c) => (
           <Link
             key={c.client}
             href={c.href}
-            className="group flex flex-col gap-4 bg-light-bg p-6 transition hover:bg-light-surface"
+            className={cn(
+              "group flex flex-col rounded-card p-2.5 transition hover:border-white/35 md:p-3",
+              glass,
+            )}
           >
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] border border-light-border bg-light-surface">
+            <div className="flex items-baseline justify-between gap-3 px-1.5 pb-3 pt-1">
+              <div>
+                <span className="block font-display text-body font-medium text-white">{c.client}</span>
+                <span className="mt-0.5 block text-label font-medium text-white/90">{c.metric}</span>
+              </div>
+              <span className="font-mono text-label uppercase track-label text-white/80">{c.tag}</span>
+            </div>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-surface">
               <Image
                 src={c.image}
                 alt={`${c.client} website`}
                 fill
-                sizes="(max-width: 640px) 100vw, 50vw"
-                // The top row of the 2x2 is above the fold on desktop and is
-                // the first card on phones. The bottom row stays lazy.
-                priority={i < 2}
+                sizes="(max-width: 640px) 75vw, 50vw"
                 className="object-cover object-center transition duration-500 group-hover:scale-[1.03]"
               />
-            </div>
-            {/* Title row and metric are one block so the card's gap-4 sets
-                the space below the IMAGE only. The metric reads as a caption
-                under the client name, not a second equal-weight line. */}
-            <div>
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="font-display font-medium">{c.client}</span>
-                <span className="font-mono text-label uppercase track-label text-light-muted">
-                  {c.tag}
-                </span>
-              </div>
-              <span className="mt-1 block text-label font-medium text-light-text">
-                {c.metric}
-              </span>
             </div>
           </Link>
         ))}
       </div>
-      </div>
     </Section>
+  );
+}
+
+/**
+ * The two mountains, behind everything above the cards (the parent) and a little
+ * way behind the first cards. From lg the video's frame covers that whole area.
+ * Below it, a tall still of the same scene sits on the area's floor at the
+ * screen's width: its top 60% is empty sky, so the peaks stay under the text.
+ *
+ * The scrim sinks the slopes from the proof line down, so the logos and card
+ * text read whatever the footage is doing. The still is the page's largest paint
+ * and loads first; PeakVideo lays the moving version over it afterwards.
+ */
+function NightBackdrop() {
+  const { poster, phone, video } = hero.backdrop;
+  const shared = { alt: "", sizes: "100vw", quality: 70 };
+  const wide = getImageProps({ ...shared, src: poster, width: 1920, height: 1080 }).props;
+  const { srcSet: tall, ...img } = getImageProps({ ...shared, src: phone, width: 1080, height: 1920 }).props;
+  const crop = "object-[50%_45%]";
+
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute -bottom-16 left-1/2 -z-10 w-screen -translate-x-1/2 md:-bottom-40 lg:top-0"
+    >
+      <div className="relative aspect-[9/16] w-full [mask-image:linear-gradient(180deg,transparent_0%,black_20%,black_78%,transparent_100%)] lg:aspect-auto lg:h-full">
+        <picture>
+          <source media="(min-width: 1024px)" srcSet={wide.srcSet} sizes="100vw" />
+          <source srcSet={tall} sizes="100vw" />
+          <img {...img} alt="" loading="eager" fetchPriority="high" className={cn("absolute inset-0 h-full w-full object-cover", crop)} />
+        </picture>
+        <PeakVideo src={video} media="(min-width: 1024px)" className={crop} />
+      </div>
+      <div className="absolute inset-x-0 bottom-0 h-[13rem] bg-linear-to-b from-transparent via-night/70 via-55% to-night md:h-[19rem]" />
+    </div>
   );
 }

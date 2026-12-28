@@ -32,6 +32,7 @@ export type SpamCheck = {
 };
 
 export type SpamReason =
+  | "honeypot"
   | "no-timestamp"
   | "too-fast"
   | "link-in-name"

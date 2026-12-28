@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqHero } from "@/components/sections/FaqHero";
 import { FaqMaster } from "@/components/sections/FaqMaster";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { fCategories, fFinalCta } from "@/content/faq";
 
 export const metadata: Metadata = {
@@ -47,7 +47,7 @@ export default function FaqPage() {
 
       <FaqHero />
       <FaqMaster />
-      <CtaBanner data={fFinalCta} />
+      <ClosingCta data={fFinalCta} />
     </>
   );
 }

@@ -10,7 +10,7 @@ import { WorkGallery } from "@/components/sections/WorkGallery";
 import { ClientLogos } from "@/components/sections/ClientLogos";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { ComparisonTable } from "@/components/sections/ComparisonTable";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Faq } from "@/components/sections/Faq";
 import {
   caseStudyCards,
@@ -74,7 +74,7 @@ export default function CaseStudiesPage() {
       <ComparisonTable />
       {/* FAQPage JSON-LD stays on the homepage only — same items, no duplicate markup. */}
       <Faq />
-      <CtaBanner data={csFinalCta} />
+      <ClosingCta data={csFinalCta} />
     </>
   );
 }

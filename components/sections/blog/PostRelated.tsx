@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { PostTile } from "@/components/sections/blog/PostCard";
 import { post as furniture } from "@/content/blog";
@@ -19,7 +20,7 @@ export function PostRelated({ posts }: { posts: PostCard[] }) {
           {furniture.related.heading}
         </h2>
         <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-          {furniture.related.intro}
+          {keepLast(furniture.related.intro)}
         </p>
       </div>
 

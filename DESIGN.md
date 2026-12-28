@@ -170,7 +170,7 @@ Against all that geometry sits one material: a photographic studio texture, held
 - SF Pro Display set tight (`-0.02em`) at Medium for headings; Saans Mono, uppercase, for labels only
 - Restrained radii: 6px on controls, 8px on surfaces, full-round reserved for pills
 - Numbers are typographic events, set in the display face at headline scale
-- Motion is slow and mechanical: 35–70s marquees, 0.5s gradient pans, 0.3s arrow nudges
+- Motion is slow and mechanical: 35–70s logo marquees (130s where a row carries text to read), 0.5s gradient pans, 0.3s arrow nudges, and one 0.5s morph for everything that swaps
 
 ## Colors
 
@@ -184,6 +184,7 @@ Two full grounds and a single ink, plus faint tints for polish. The system carri
 ### Neutral
 - **Deep Navy** (`#0a1020`): The dark ground. Also serves as `light-text` on white sections, so the two grounds are literally the same two values inverted. That reciprocity is why the alternation feels engineered rather than decorative.
 - **Navy Surface** (`#111a2e`) and **Navy Surface Raised** (`#1a2540`): Elevated and nested fills on dark. `surface-2` is the hover state for secondary buttons and slider arrows on navy.
+- **Night** (`#04070f`, `--color-night`): the ground of the homepage hero only, matched to the top of its night sky so the picture has no edge. Not a third section ground.
 - **Rail White** (`rgba(255,255,255,0.09)`): The hairline on dark. Every rail, rule, and grid gap on a navy section.
 - **Near White** (`#f6f8fc`): Body ink on dark.
 - **Cool Grey-Blue** (`#97a3bc`): Muted copy on dark. Section intros, stat captions, metadata.
@@ -217,7 +218,7 @@ The `-ink` values clear 4.5:1 against **both** light grounds, white and `light-s
 ### Hierarchy
 - **Display** (500, `clamp(2.75rem, 6vw, 5.5rem)`, 1.05): Hero headline only. One per page.
 - **Headline** (500, `clamp(2.25rem, 4.5vw, 3.75rem)`, 1.08): Page-level H1 on interior pages, and the value in every `StatBlock`, which is why a metric reads with the same weight as a page title.
-- **Statement** (500, `clamp(2rem, 3.5vw, 3rem)`, 1.1, `text-statement`): Page H1 on the five hub pages whose heading runs long or sits over a lead paragraph: `/services`, `/about`, `/case-studies`, `/blog`, `/free-website-audit`. 48px desktop, 32px phone. Every other page H1 stays Headline.
+- **Statement** (500, `clamp(2rem, 3.5vw, 3rem)`, 1.1, `text-statement`): Page H1 on the five pages whose heading runs long or sits over a lead paragraph: `/services`, `/about`, `/case-studies`, `/blog`, `/free-website-audit`. 48px desktop, 32px phone (the audit page's drops to Title size on phones, where it needs three lines). Every other page H1 stays Headline.
 - **Title** (600, `clamp(1.75rem, 3vw, 2.5rem)`, 1.12): Section headings via `SectionHeader`. Set with `text-balance`.
 - **Subtitle** (500, `1.5rem`, 1.2): Card and sub-section headings; also the mobile drawer's nav items.
 - **Body Large** (400, `1.125rem`, 1.6): Section intros and lead paragraphs. Rendered in the muted token, never full-strength ink.
@@ -230,17 +231,19 @@ The `-ink` values clear 4.5:1 against **both** light grounds, white and `light-s
 
 **The Earned Eyebrow Rule.** `Eyebrow` returns `null` when empty, and that is the default state. A label goes above a heading only when it genuinely orients the reader. "Our Services" above a services section is the exact failure this rule exists to prevent.
 
+**The Full Lines Rule** (owner, 28 Dec 2026). Left-aligned body text fills its column: each line runs as far as the next word allows. `text-balance` is for headings and centred text only, and body text takes neither it nor `text-pretty`, because Safari ends lines early with both and a phone shows a third of the column empty. To keep a paragraph from ending on a lone word, join the last words with a no-break space (`keepLast()` in `components/sections/free-audit/keepLast.ts`): two words at least, 13 characters at least. Not in narrow table cells, where the joined words can be wider than the cell. Older pages still have balanced paragraphs; change them when you next work on them.
+
 **The Numbers-Are-Headings Rule.** A metric is set in the display face at headline scale with `leading-none`, and its caption sits directly beneath in mono. Numbers are the loudest typography on the page after the hero, because the proof is the pitch.
 
 ## Layout
 
 Content lives in a centered `.frame` column: `max-width: 1440px`, horizontal padding of `clamp(20px, 4vw, 64px)`, and a 1px border on both inline edges. Section dividers are a top rule on the same frame (`.frame-divide`), so the vertical rails and horizontal rules form one continuous drawing down the page. The rule color is set by the section's tone (`--rule`: `rgba(255,255,255,.1)` on dark, `rgba(10,16,32,.1)` on light) so lines read correctly against both grounds without being restated per component.
 
-Vertical rhythm is `--section-py: clamp(56px, 10vw, 160px)`, overridden per-section through `frameClassName` (e.g. `!py-14 md:!py-24`) where a band should sit tighter. Mobile padding is always smaller than desktop; a section that uses one value at both ends is a bug.
+Vertical rhythm is `--section-py: clamp(56px, 10vw, 160px)`, overridden per-section through `frameClassName` (e.g. `!py-14 md:!py-24`) where a band should sit tighter. Mobile padding is always smaller than desktop; a section that uses one value at both ends is a bug. `/free-website-audit` sets one value for all its sections in `components/sections/free-audit/rhythm.ts`: 40px on phones, 80px from 768px, with 24px under a section heading on phones.
 
 Two bleed utilities cancel the frame's padding so a block can reach the rails. `.frame-bleed` applies at every viewport and is for continuous strips only: horizontal rules, logo marquees, image tracks, CTA banners. `.frame-bleed-md` bleeds from 768px up and keeps the site gutter on phones, and it is the correct choice for anything card-, tab-, or grid-shaped. Content inside a bled block re-applies the gutter with `px-[clamp(20px,4vw,64px)]`.
 
-Grids are hairline grids: `grid gap-px` over a rule-colored background with solid-filled cells, so the 1px gaps become the rules. Spacing follows a 4px base (`4, 8, 12, 16, 24, 32, 48, 64, 96, 128`). Breakpoints are Tailwind defaults; `md` (768px) is the significant one, where the nav swaps from drawer to inline and `frame-bleed-md` engages. Section headers cap at `max-w-3xl` with `mb-12`; heading-to-paragraph spacing stays tight at `mt-3`/`mt-4`.
+Grids are hairline grids: `grid gap-px` over a rule-colored background with solid-filled cells, so the 1px gaps become the rules. Spacing follows a 4px base (`4, 8, 12, 16, 24, 32, 48, 64, 96, 128`). Breakpoints are Tailwind defaults; `md` (768px) is the significant one, where `frame-bleed-md` engages. The nav swaps from drawer to inline at `lg` (1024px): its row doesn't fit a tablet. Section headers cap at `max-w-3xl` with `mb-12`; heading-to-paragraph spacing stays tight at `mt-3`/`mt-4`.
 
 ### Named Rules
 
@@ -259,6 +262,29 @@ The single escape hatch is overlay: content that genuinely floats above the page
 **The Zero Lift Rule.** No component casts a shadow at rest or on hover. If a design feels like it needs elevation, it needs a hairline or a surface tint instead. The only things allowed above the page plane are true overlays, and they announce themselves with a scrim, not a shadow.
 
 **The Glass Is For Media Rule.** `backdrop-blur` exists to keep text legible over a photograph or over scrolling content. It is never a surface treatment on a card, a section, or a panel over flat color.
+
+Approved exception (audit brief, 28 Dec 2026): on the free audit pages the showcase cards' panels, the audit checklist and step 2's privacy note are blurred white panels (`bg-light-bg/70` to `/85` with `backdrop-blur-xl`, the scrolled nav's values), because they sit over the mountain photo. Keep them; they are the rule applied to a photo, not a surface treatment.
+
+Approved exception (owner, 28 Dec 2026): in the homepage hero the label above the headline and the four case-study cards are dark glass over the night mountains. One recipe for both (`glass` in `Hero.tsx`): Night at 45% under a faint Cool Grey-Blue fill, `backdrop-blur-xl`, a white hairline brighter along the top. That section only.
+
+Approved exception (owner, 28 Dec 2026): over a mountain photo, the homepage's white panels are `glassRim` (day photos) or `glassRimNight` (dark photos), both in `ShowcaseCard.tsx`: white at 85%, `backdrop-blur-xl`, and a soft 3px rim of half-clear white in place of the hairline. "Night" also lifts the dark behind it, because white over near-black turns grey. Used by the video testimonials, "Everything you'd expect in a website", the audit report, the project screen in "Why Zenith Digital" and the three results in "Seven years of cross-industry projects". Only over a photo. On glacier ice, darker than any of them, the panels go to 90% white and lift the dark further.
+
+## Motion
+
+One clock for everything that swaps: 500ms on `ease-morph` (`cubic-bezier(0.22, 1, 0.36, 1)`), kept in `lib/morph.ts` as `MORPH`. The owner asked for the audit section's change to be used site-wide (28 Dec 2026).
+
+### Named Rules
+
+**The Morph Rule.** When a tab, a filter or an accordion row changes, the page below doesn't jump. The marker slides from the old tab to the new one, the old content fades into the new in the same place, and the box around it keeps its size or glides to the next. Cards that hold the content stay put; only what's inside them changes. With reduced motion it switches at once.
+
+Use these pieces, never a new version:
+- **`TabMarker`** (`components/ui/Morph.tsx`): the sliding fill, or a 2px `line` under underline tabs. The row needs `relative isolate`, the open tab `data-tab-on`. The marker is the fill: open tabs wear `TAB_ON` and closed ones `TAB_OFF` (`lib/morph.ts`), never a fill of their own, or the old one lingers and the hover colour covers the new one. Check it with a real mouse, because the pointer is still on the tab.
+- **`MorphStack`** (same file): every panel shares one cell as tall as the tallest, so nothing moves. The first choice.
+- **`MorphIcon`** (same file): an icon square that stays while its symbol changes. Inside the stack it would blink.
+- **`MorphPanels`** (same file): for panels too different in height to share a cell. The height glides.
+- **`MorphList`** (`components/ui/MorphList.tsx`): one row open at a time, with an accent bar that slides to it and rows of equal height.
+
+A long filtered grid (case studies, blog, resources) only fades: gliding thousands of pixels is worse than a cut. Lists that turn by themselves stop for good after a click.
 
 ## Shapes
 
@@ -289,7 +315,7 @@ Icons are inline Lucide SVG paths kept in a local `Record<string, ReactNode>` ma
 
 ### Filter Tabs
 - **Style:** 6px radius (deliberately a control, not a pill), 1px border, `px-4 py-2`, body face at Medium, `shrink-0 whitespace-nowrap` so an overflowing row scrolls rather than compressing.
-- **Active:** Midnight Ink border and fill with white text. **Inactive:** rule border, section text, `light-surface` on hover.
+- **Active:** Midnight Ink border and fill with white text; the fill slides between tabs (the Morph Rule). **Inactive:** rule border, section text, `light-surface` on hover.
 - **Accessibility:** carries `aria-pressed`. Shared by the case-study grid and the blog index so the two filter bars are one control.
 
 ### Cards
@@ -298,8 +324,8 @@ Icons are inline Lucide SVG paths kept in a local `Record<string, ReactNode>` ma
 - **Padding:** `p-6` on phones, `p-8` from `sm`.
 
 ### Inputs
-- **Style:** Full width, 6px radius, 1px `light-border`, white fill, `px-4 py-3`, muted placeholder.
-- **Focus:** border shifts to `light-muted`; the global `:focus-visible` rule additionally draws a 2px Midnight Ink outline at 2px offset. **Label:** body face at Medium, `mb-1.5` above the field.
+- **Style:** Full width, 6px radius, 1px `light-border`, white fill, `px-4 py-3`, muted placeholder. The free audit's fields, there and on the homepage, take a soft 3px edge instead (`softRim` in `ShowcaseCard.tsx`; owner, 28 Dec 2026: 1px was too thin), and the demo window on that page a 4px glass one.
+- **Focus:** border shifts to `light-muted`, or darkens on a soft edge; the global `:focus-visible` rule additionally draws a 2px Midnight Ink outline at 2px offset. **Label:** body face at Medium, `mb-1.5` above the field.
 - **Error:** message in Signal Red Ink beneath the field with `role="alert"`, plus `aria-invalid` and `aria-describedby` on the input. The error names the problem and the recovery ("That doesn't look like a web address. Try yourwebsite.com"), never just "invalid".
 - **Spam:** the three server-action forms (`contact`, `audit`, `partner`) carry an offscreen honeypot field and a per-IP rate limit. The inline single-field prompts that only route to a full form, like the homepage audit bar, do not: they submit nothing, so there is nothing to protect.
 
@@ -320,9 +346,61 @@ Icons are inline Lucide SVG paths kept in a local `Record<string, ReactNode>` ma
 ### Verified Check
 - **Style:** A scalloped 18px badge in `currentColor`, sitting beside every testimonial name on the site. Defaults to dark-section ink; a passed color class overrides it. This is the system's one piece of iconographic branding and it appears in exactly one context.
 
+### Mountain
+- **Style:** `/textures/zenith-texture.jpg`, full-bleed behind the frame (the rails run over it), `object-cover`, masked to fade to white at its top and bottom.
+- **Where:** the custom tier on the `/pricing` band, the backdrop of all three free audit pages (`/free-website-audit`, `/details`, `/thank-you`; approved exception, audit brief, 28 Dec 2026), and the closing call to action of every page (owner, 28 Dec 2026; see Calls to Action).
+- **It moves** in the audit page's hero, behind step 2's form and in every closing call to action, where cloud drifts over it (`components/ui/PeakVideo.tsx`, which takes the file, and also serves the homepage hero below). The still is the first frame and loads first; the video loads after the page, is downloaded once however many places show it, plays only while on screen, and never with reduced motion or data saver. The thank-you page keeps it still.
+- **The made-up website in that hero** (`components/sections/free-audit/demo`) has its own serif and blue. They belong to the example and aren't brand values. The same site is in the homepage's audit section, and nowhere else. Its "Example score" is the owner's call (28 Dec 2026): made-up numbers for a made-up site, always labelled "Example". Never show a score for a visitor's own site.
+- **Mountain photos on `/free-website-audit`** (owner, 28 Dec 2026): the four showcase cards (`/free-audit/cards/`), the photo half of "What does a free website audit cover?" (`north-summit.webp`), the CTA banner (`range-dusk.webp`) and the "Audit performed by" panel (`snow-ridges.webp`). All seven were generated with Higgsfield on 28 Dec 2026: slate blue, steel grey and white by day, navy at dusk, no people, buildings or sun. They show no real place, so never caption them as one. Four are used again elsewhere: three card photos in "Why Zenith Digital", `range-dusk` in banners, `north-summit` behind the blog's audit report.
+- **Homepage photos** (`public/home/`, owner, 28 Dec 2026), AI-generated too: two peaks at night (hero), rock at night (testimonials, featured plan), ridge by day ("Everything you'd expect"), ice at night (pricing), peak at night (banners), layers at night (industries). A changed picture needs a new file name: the site keeps resized copies for 31 days.
+
+### Homepage Hero
+- **Style:** `components/sections/Hero.tsx` (owner, 28 Dec 2026). A night sky with a mountain either side and everything centred in the gap: glass label, headline, subhead, two buttons, proof line (faces and count, then the Wix badges), logo strip, then the 2x2 case-study cards. It replaces the studio texture on this page's hero.
+- **The fold:** the first two cards must start on the first screen from 1280x720 up. The space above and below the text follows the screen's height to keep that true, and each card leads with the client and the result, because that's the part that shows.
+- **Backdrop:** the owner's two-mountain video (`hero-two-peaks.mp4`) over its still. Phones get a taller still of their own and no video. AI-generated, so never caption it as a real place. It fades into Night at the top, and a scrim sinks the slopes from the proof line down so the logos and card text always read. No text over a summit. The buttons are a white fill and a white outline; Midnight Ink disappears here.
+- **Logos on dark:** `LogoMarquee tone="dark"` turns the same files white. Don't add a second set of logo files.
+
+### Homepage on Phones
+Owner, 28 Dec 2026: equal margins, no wasted height, still clean.
+- **Rows that swipe** (`swipe-row` in `globals.css`): the hero's case studies and the video testimonials are one row each, edge to edge of the screen, a card at 82% of the width with the next one showing. Stacked, they took a screen a card. Use it where each card stands alone; not for things people compare or read in order.
+- **Services** are one row each in a single box: a 96px picture, then the title and line. The before/after becomes the finished site, since it's too small to drag.
+- **Testimonial figures** stand three across, and the band keeps the page's own gutter.
+- **Heading to intro** is 16px, not the desktop's column gap.
+
+### Homepage Sections on Rock, Ridge and Ice
+All owner, 28 Dec 2026.
+- **"Hear it from the business owners who hired us":** darkened rock (`opacity-70`) with white glass over each video.
+- **"Real examples of how our websites helped businesses drive growth":** the panel beside each screenshot is the same rock, cut four ways so no two look alike, with Night rising from the foot behind the text.
+- **"Why Zenith Digital":** three underline tabs (Before we start, While we build, After launch). Left, a mountain with one glass project screen on it; right, two cards. Three photos crossfade; the screen and cards stay and their contents change. The screen is an illustration under "Your project", not a client's.
+- **"Seven years of cross-industry projects, put to work on yours":** one section for the clients and what they get. Sixteen clients (logo over one line on the work) in two rows on plain white, split by hairlines: the top row drifts left, the bottom one right, slowly enough to read, and a row holds still under the pointer. Between them, rail to rail, dark glacier ice with the heading and three results on glass: ads, AI answers, brand. The ice never runs behind the rows. With reduced motion the rows stand still and scroll by hand.
+- **"Industries we work with":** after the owner's reference. The heading on white, then mountain layers at night to the section's end. In front, one industry picture in a white glass frame, in focus; the ones before and after it at nine tenths, faded, cut by the section's edges. Name, one line and three ticks at the picture's bottom left, over Night rising behind them; at the sides only the name shows. It goes round without an end, turns by itself while on screen, follows a finger, and stops for good once someone picks a card. A line shows the place, two white arrows sit beside it. The ticks repeat what that industry's own page promises.
+- **"A free SEO, AI Search, performance and conversion audit of your website":** on a mountain, the audit page's made-up website in a glass window with a scorecard under it (`AuditScene`), centred. It goes through the four checks in the heading: the corner marks close on a part of the site, the score, count and three findings show what's wrong, then the part is fixed and they change with it. 4.6s a problem, 3.8s a fix. It plays only on screen, holds under the pointer, has a pause, and waits to be started with reduced motion. It is the only thing in the section that moves by itself: the rows on the left wait for a click. Always labelled "Example". The blog's audit panel keeps the still report (`AuditReport`).
+- **Pricing (homepage only, through the `scenery` prop):** the three plans on ice (`opacity-60`), the featured plan's header on rock (`opacity-75`).
+- **"Everything you'd expect in a website":** the ridge sits only behind the tabs and cards, inside the section's borders. The heading stays on white.
+
+The second set of textures (cloud sea, flank, frost, glacier, ridges, snow, spindrift): three or four across the whole page at most, never on two sections in a row. Only glacier is used so far.
+
+### Calls to Action
+Three pieces, chosen by where the ask sits (owner, 28 Dec 2026). Copy lives in each page's content file, shared parts in `content/cta.ts`.
+- **`ClosingCta`** ends a page: heading, one line, one or two buttons and the ticks, centred over the mountain with drifting cloud.
+- **`CtaBanner`** sits between two sections: a mountain edge to edge of the frame, Wix badges at the top, the text at the foot and a white button beside it. Night `peak` by default; a page with two banners gives one of them the dusk `range`.
+- **`CtaBand variant="banner"`** is the small one inside a guide or article.
+- **The ticks** (`CtaChecks`) follow the button: a call promises one set, the audit another. A page whose offer differs lists its own, as the SEO page does because it isn't a fixed price. Never tick a promise that isn't true of that page.
+- **Contrast:** the scrim is stronger on phones, and up to `xl` on the dusk picture, because the text crosses the lit ridge there.
+- **Left out:** `/partnerships`, which ends in its application form, and the private client pages.
+
+### Showcase Card
+- **Style:** `components/sections/free-audit/ShowcaseCard.tsx`, after the owner's reference (28 Dec 2026). A mountain photo at 8px radius with frosted white panels centred on it, both ways; then a Subtitle heading and one muted line under the photo, straight on the page. No card around it, no border, no shadow.
+- **Glass:** white at 70%, `backdrop-blur-xl`, a white hairline. Text on it is ink, or ink at 75% for the quieter side; `light-muted` is too pale. One row in a panel may be solid white: the thing to look at.
+- **Audit checklist:** the same glass, larger (29rem), on the photo half of the split section after the cards. Two real checks for each of the five subjects in the list beside it, under that list's icons (`icons.tsx`), ticked off in turn once in view. It lists what we go through. Never show it as a result for the visitor's own site.
+- **Photo:** cropped with the summit high, so it shows above the panel. 3:2, 6:5 on phones, square from 768 to 1023px. The card is a `type-card`, so its text is 14px and its title 18px on phones.
+- **Motion:** each panel acts out its card once when it scrolls into view, then rests on the finished picture; the mouse plays it again (`panels.module.css`, `usePanelPlay.ts`). One thing moves at a time in a panel. The typed question is the one approved letter-by-letter text, because it stands for someone typing. With reduced motion or no JavaScript the finished picture is simply there.
+- **Rule:** the panels never show a finding, score or answer about the visitor's own site. The AI question and answer are about "Example & Co", the made-up firm in the hero.
+- **Where:** "What we'll be looking for" on `/free-website-audit`, two by two.
+
 ### Studio Texture
 - **Style:** `/textures/studio-texture.jpg` at `opacity-[0.28]`, `invert` on light sections, `object-cover`, `aria-hidden`, `pointer-events-none`, confined to the frame column via `frame-bleed`.
-- **Where:** page heroes and the pricing band. On light sections it carries a left-to-right `color-mix` gradient scrim (92% → 55% → 20% ground) so headline copy stays legible against the busy side.
+- **Where:** page heroes (not the homepage's), the `/pricing` band and behind some screenshots. Never in a call to action. On light sections it carries a left-to-right `color-mix` gradient scrim (92% → 55% → 20% ground) so headline copy stays legible against the busy side.
 - **Rule:** content over the texture is never transparent. Cards sitting on a textured band take a solid fill.
 
 ## Do's and Don'ts
@@ -341,7 +419,7 @@ Icons are inline Lucide SVG paths kept in a local `Record<string, ReactNode>` ma
 
 ### Don't:
 - **Don't** add a `box-shadow`. Not on cards, not on hover, not "subtle." Overlays get a scrim and a blur; everything else stays flat.
-- **Don't** use decorative gradients: no multi-stop or purple/blue "AI" gradients, no gradient text, no mesh gradients, no glowing orbs, no aurora or starfield grounds, no glassmorphism as a surface treatment. The single-hue button pan and the texture's ground scrim are the only exceptions.
+- **Don't** use decorative gradients: no multi-stop or purple/blue "AI" gradients, no gradient text, no mesh gradients, no glowing orbs, no aurora or starfield grounds, no glassmorphism as a surface treatment (glass over a mountain photo is the approved exception). The single-hue button pan and the texture's ground scrim are the only exceptions.
 - **Don't** put `border-y` on a band that sits at a section boundary. Top rule only; the element below owns the separator.
 - **Don't** default to three equal cards in a row. Vary composition, use the divided-list row pattern where the content is list-shaped, and prefer editorial asymmetry over centered-everything.
 - **Don't** ship stock-AI visuals: no floating 3D shapes, isometric illustrations, neon grids, generic stock hero photography, or emoji as icons. Real client screenshots, real logos, real team photos only.

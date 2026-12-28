@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Button } from "@/components/ui/Button";
 import { guideAsideRow } from "@/components/sections/migration/GuideAside";
 import { post as furniture } from "@/content/blog";
@@ -148,7 +149,7 @@ export function PostChapters({
             {chapters.cta.heading}
           </p>
           <p className="mt-2 text-body leading-relaxed text-light-muted">
-            {chapters.cta.paragraph}
+            {keepLast(chapters.cta.paragraph)}
           </p>
           {/* The shared button, forced full width: it is `sm:w-auto` by
               default, which shrinks it to a stub inside a 380px column. */}

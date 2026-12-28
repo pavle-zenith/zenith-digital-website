@@ -1,3 +1,5 @@
+import { Glass, glassMuted, glassSolid } from "@/components/sections/free-audit/ShowcaseCard";
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { cn } from "@/lib/utils";
 
 type Report = {
@@ -19,6 +21,45 @@ const SEVERITY: Record<string, string> = {
   med: "bg-warning-ink",
   low: "bg-positive-ink",
 };
+
+/**
+ * The same report as one frosted panel over a photo, after the panels on the
+ * free audit page: the score is the solid part, the findings sit on the glass.
+ */
+export function GlassAuditReport({ report }: { report: Report }) {
+  const label = "font-mono text-label uppercase track-label";
+  return (
+    <Glass rim className="type-card w-full max-w-md p-1.5 text-light-text">
+      <div className={cn("flex flex-wrap items-center justify-between gap-x-4 gap-y-3 p-4 sm:p-5", glassSolid)}>
+        <div>
+          <p className={cn(label, "text-light-muted")}>{report.label}</p>
+          <p className="mt-3 font-display text-display font-medium leading-none tracking-tight">
+            {report.score}
+            <span className="text-h3 text-light-muted">/100</span>
+          </p>
+          <p className="mt-2 text-body text-light-muted">{report.scoreLabel}</p>
+        </div>
+        <span className={cn(label, "whitespace-nowrap rounded-btn bg-negative-ink/10 px-2.5 py-1 text-negative-ink")}>
+          {report.delta}
+        </span>
+      </div>
+      <div className="px-4 pb-1.5 pt-5 sm:px-5">
+        <p className={cn(label, glassMuted)}>Top findings</p>
+        <ul className="mt-2">
+          {report.findings.map((f, i) => (
+            <li
+              key={f.text}
+              className={cn("flex items-center gap-3 py-3 text-body leading-snug", i > 0 && "border-t border-light-text/10")}
+            >
+              <span aria-hidden className={cn("h-2 w-2 shrink-0 rounded-full", SEVERITY[f.severity])} />
+              {keepLast(f.text)}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Glass>
+  );
+}
 
 /**
  * Mock audit-report card: score card + top-findings list with severity dots.
@@ -60,7 +101,7 @@ export function AuditReport({ report }: { report: Report }) {
                   SEVERITY[f.severity],
                 )}
               />
-              <span className="text-body text-light-text">{f.text}</span>
+              <span className="text-body text-light-text">{keepLast(f.text)}</span>
             </li>
           ))}
         </ul>

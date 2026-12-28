@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
+import { MorphPanels, TabMarker } from "@/components/ui/Morph";
+import { TAB_OFF, TAB_ON } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 import type { ServicePageContent } from "@/content/service-pages";
 
@@ -19,7 +22,6 @@ import type { ServicePageContent } from "@/content/service-pages";
 export function ServicePageIncluded({ data }: { data: ServicePageContent }) {
   const groups = groupItems(data.included.items);
   const [active, setActive] = useState(0);
-  const tab = groups[Math.min(active, groups.length - 1)];
   const showTabs = groups.length > 1;
 
   return (
@@ -29,28 +31,30 @@ export function ServicePageIncluded({ data }: { data: ServicePageContent }) {
           {data.included.heading}
         </h2>
         <p className="mt-4 text-body-lg font-medium text-light-muted md:mt-5">
-          {data.included.intro}
+          {keepLast(data.included.intro)}
         </p>
       </div>
 
       {showTabs ? (
         <div
           className={cn(
-            "mb-6 grid gap-4",
+            "relative isolate mb-6 grid gap-4",
             groups.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3",
           )}
         >
+          <TabMarker active={active} />
           {groups.map((g, i) => (
             <button
               key={g.label}
               type="button"
               onClick={() => setActive(i)}
               aria-pressed={i === active}
+              data-tab-on={i === active || undefined}
               className={cn(
-                "rounded-[6px] border px-6 py-4 text-center font-display text-body-lg font-medium transition",
+                "rounded-[6px] border px-6 py-4 text-center font-display text-body-lg font-medium",
                 i === active
-                  ? "border-accent bg-accent text-accent-ink"
-                  : "border-light-border text-light-text hover:bg-light-surface",
+                  ? cn(TAB_ON, "border-transparent")
+                  : cn(TAB_OFF, "border-light-border text-light-text hover:bg-light-surface"),
               )}
             >
               {g.label}
@@ -59,31 +63,37 @@ export function ServicePageIncluded({ data }: { data: ServicePageContent }) {
         </div>
       ) : null}
 
-      {/* Boxes for the open tab. Two-item tabs run two across rather than
-          leaving a hole in a three-column row. */}
-      <div
-        className={cn(
-          "grid gap-4",
-          tab.items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3",
-        )}
-      >
-        {tab.items.map((item) => (
+      {/* The boxes, every tab's in the HTML. Two-item tabs run two across
+          rather than leaving a hole in a three-column row. */}
+      <MorphPanels active={active}>
+        {groups.map((group, i) => (
           <div
-            key={item.title}
-            className="type-card flex flex-col rounded-[8px] border border-light-border bg-light-surface p-8"
+            key={group.label}
+            className={cn(
+              "grid gap-4",
+              i !== active && "hidden",
+              group.items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3",
+            )}
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-accent text-accent-ink">
-              <FeatureIcon name={item.icon ?? ""} />
-            </span>
-            <h3 className="mt-10 font-display text-body-lg font-medium">
-              {item.title}
-            </h3>
-            <p className="mt-2 text-body leading-snug text-light-muted">
-              {item.body}
-            </p>
+            {group.items.map((item) => (
+              <div
+                key={item.title}
+                className="type-card flex flex-col rounded-[8px] border border-light-border bg-light-surface p-8"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-accent text-accent-ink">
+                  <FeatureIcon name={item.icon ?? ""} />
+                </span>
+                <h3 className="mt-10 font-display text-body-lg font-medium">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-body leading-snug text-light-muted">
+                  {keepLast(item.body)}
+                </p>
+              </div>
+            ))}
           </div>
         ))}
-      </div>
+      </MorphPanels>
     </Section>
   );
 }

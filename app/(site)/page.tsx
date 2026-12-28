@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { Hero } from "@/components/sections/Hero";
 import { CaseStudies } from "@/components/sections/CaseStudies";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Services } from "@/components/sections/Services";
 import { Transformation } from "@/components/sections/Transformation";
@@ -14,7 +15,7 @@ import { Included } from "@/components/sections/Included";
 import { Process } from "@/components/sections/Process";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
-import { caseStudiesCta, faqSection, finalCta, industries, transformation } from "@/content/home";
+import { caseStudiesCta, faqSection, finalCta, industries, pricingScenery, transformation } from "@/content/home";
 import { hubRoutable, industryHref } from "@/content/industries";
 
 const faqSchema = {
@@ -48,10 +49,10 @@ export default function HomePage() {
       <Transformation {...transformation} />
       <Process />
       <Audit />
-      <Pricing />
+      <Pricing scenery={pricingScenery} />
       <Included />
       <Testimonials />
-      <CtaBanner data={finalCta} />
+      <ClosingCta data={finalCta} />
       <Faq />
     </>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { AskAi } from "@/components/layout/AskAi";
 import { FooterClock } from "@/components/layout/FooterClock";
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { footer } from "@/content/home";
 import { migrationGuides } from "@/content/migration-guides";
 import { hubRoutable } from "@/content/industries";
@@ -24,7 +25,7 @@ export function Footer() {
     <footer className="tone-light overflow-hidden bg-light-bg text-light-text">
       {/* Mission + city clocks — top rule confined to the frame column */}
       <div className="frame frame-divide flex flex-col justify-between gap-10 pb-12 pt-16 md:flex-row md:items-start">
-        <p className="max-w-md text-body-lg">{footer.mission}</p>
+        <p className="max-w-md text-body-lg">{keepLast(footer.mission)}</p>
         <div className="flex gap-12">
           {footer.clocks.map((c) => (
             <FooterClock key={c.city} city={c.city} tz={c.tz} />

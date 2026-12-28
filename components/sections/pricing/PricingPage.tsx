@@ -1,10 +1,11 @@
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FitTable } from "@/components/ui/FitTable";
 import { HeroTexture } from "@/components/sections/compare/ComparePage";
 import { PackageExplorer } from "@/components/sections/pricing/PackageExplorer";
@@ -45,7 +46,7 @@ export function PricingPage() {
       <Services />
       <CostsAndPayment />
       <Faq data={{ heading: c.faq.heading, subhead: c.faq.subhead, items: c.faq.items, ctas: [] }} />
-      <CtaBanner data={c.finalCta} />
+      <ClosingCta data={c.finalCta} />
     </>
   );
 }
@@ -67,7 +68,7 @@ function Hero() {
           {c.hero.h1}
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted">
-          {c.hero.lead}
+          {keepLast(c.hero.lead)}
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
@@ -288,7 +289,7 @@ function Services() {
                   {row.drivers.map((d) => (
                     <li key={d} className="flex items-start gap-2.5 text-body text-light-text">
                       <FeatureIcon name="check" className="mt-1 h-4 w-4 shrink-0" />
-                      {d}
+                      {keepLast(d)}
                     </li>
                   ))}
                 </ul>
@@ -361,7 +362,7 @@ function CostsAndPayment() {
           <figure className="mx-auto max-w-3xl text-center">
             <p className="font-mono text-label uppercase track-label text-light-muted">{c.worthIt.heading}</p>
             <blockquote className="mt-4 font-display text-[clamp(1.5rem,2.6vw,2rem)] font-medium leading-snug tracking-tight text-balance text-light-text">
-              {c.worthIt.text}
+              {keepLast(c.worthIt.text)}
             </blockquote>
           </figure>
         </Section>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { ShortAnswer } from "@/components/sections/ShortAnswer";
 import { Button } from "@/components/ui/Button";
@@ -13,7 +14,7 @@ import { Faq } from "@/components/sections/Faq";
 import { GuideTabs } from "@/components/sections/migration/GuideTabs";
 import { ServicePagePricing } from "@/components/sections/service/ServicePagePricing";
 import { StepScene } from "@/components/sections/industry/step-scenes";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { VideoTestimonials } from "@/components/sections/VideoTestimonials";
 import {
   caseStudyCards,
@@ -91,7 +92,7 @@ export function IndustryPage({ data }: { data: IndustryPageContent }) {
         }}
       />
       <Related data={data} />
-      <CtaBanner
+      <ClosingCta
         data={{
           heading: data.finalCta.heading,
           paragraph: data.finalCta.paragraph,
@@ -238,7 +239,7 @@ function Familiar({ data }: { data: IndustryPageContent }) {
           ))}
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted text-pretty">
-          {familiar.intro}
+          {keepLast(familiar.intro)}
         </p>
       </div>
 
@@ -252,7 +253,7 @@ function Familiar({ data }: { data: IndustryPageContent }) {
               {item.title}
             </h3>
             <p className="mt-3 text-body leading-relaxed text-light-muted">
-              {item.body}
+              {keepLast(item.body)}
             </p>
             {item.sources?.length ? (
               <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[0.8125rem] text-light-muted">
@@ -343,7 +344,7 @@ function Work({ data }: { data: IndustryPageContent }) {
         </h2>
         {data.work.intro ? (
           <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-            {data.work.intro}
+            {keepLast(data.work.intro)}
           </p>
         ) : null}
         <Link
@@ -391,7 +392,7 @@ function Related({ data }: { data: IndustryPageContent }) {
               </span>
             </h3>
             <p className="mt-3 text-body leading-relaxed text-light-muted">
-              {item.desc}
+              {keepLast(item.desc)}
             </p>
           </Link>
         ))}

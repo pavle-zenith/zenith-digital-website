@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { TAB_OFF, TAB_ON } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -25,29 +26,32 @@ type Props = {
  * are controls, and they read as controls when they share the shape of every
  * other button on the site. Body face throughout, never the mono label style,
  * because a tab is something you click rather than a caption you read.
+ *
+ * Its row carries a TabMarker (and so `relative isolate`): the accent fill
+ * slides from the old tab to the new one.
  */
 export function FilterTab({ active, children, className, ...action }: Props) {
   const cls = cn(
     // shrink-0 so a row that scrolls does exactly that, rather than
     // squeezing every tab onto one line.
-    "shrink-0 whitespace-nowrap rounded-[6px] border px-4 py-2 text-body font-medium transition",
+    "shrink-0 whitespace-nowrap rounded-[6px] border px-4 py-2 text-body font-medium",
     active
-      ? "border-accent bg-accent text-accent-ink"
-      : "border-light-border text-light-text hover:bg-light-surface",
+      ? cn(TAB_ON, "border-transparent")
+      : cn(TAB_OFF, "border-light-border text-light-text hover:bg-light-surface"),
     className,
   );
 
   if (action.href !== undefined) {
     return (
       // scroll={false}: the filter sits mid-page, and the view changes under it.
-      <Link href={action.href} scroll={false} aria-current={active ? "true" : undefined} className={cls}>
+      <Link href={action.href} scroll={false} aria-current={active ? "true" : undefined} data-tab-on={active || undefined} className={cls}>
         {children}
       </Link>
     );
   }
 
   return (
-    <button type="button" onClick={action.onClick} aria-pressed={active} className={cls}>
+    <button type="button" onClick={action.onClick} aria-pressed={active} data-tab-on={active || undefined} className={cls}>
       {children}
     </button>
   );

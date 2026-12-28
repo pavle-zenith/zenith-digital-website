@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free website audit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"SF Pro Display";font-weight:500;src:url("../../app/fonts/sfpro/SFProDisplay-Medium.woff2") format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:400;src:url("../../app/fonts/inter-display/InterDisplay-Regular.woff2") format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:500;src:url("../../app/fonts/inter-display/InterDisplay-Medium.woff2") format("woff2")}
+@font-face{font-family:"Saans Mono";font-weight:400;src:url("../../app/fonts/saans/SaansMono-Regular.woff2") format("woff2")}
+body{margin:0}
+a{color:#0a1020}a:hover{color:#14134f}
+h1,h2,h3,.d{font-family:"SF Pro Display",ui-sans-serif,system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+input::placeholder{color:#59637a}
+:focus-visible{outline:2px solid #02013a;outline-offset:2px}
+.mono{font-family:"Saans Mono",ui-monospace,monospace;font-size:13px;line-height:1.4;letter-spacing:.04em;text-transform:uppercase}
+.go{background:#02013a;color:#fff;border:0;border-radius:6px;min-height:48px;padding:12px 24px;font-weight:500;transition:background .3s}
+.go:hover{background:#14134f}
+.field{box-sizing:border-box;width:100%;min-height:48px;border:1px solid #e6e9f1;border-radius:6px;background:#fff;color:#0a1020;padding:12px 16px;font-size:16px}
+.site{overflow-wrap:anywhere}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+</style>
+</helmet>
+<div style="font-family: 'Inter Display', ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #0a1020; background: #ffffff; overflow: hidden; -webkit-font-smoothing: antialiased">
+
+<header style="position: relative; z-index: 2; max-width: 1312px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px); height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="https://www.thezenithdigital.com" class="d" style="font-size: 20px; text-decoration: none">zenith digital</a>
+<a href="https://www.thezenithdigital.com/book-a-call" style="font-size: 16px; font-weight: 500; text-decoration: none; padding: 10px 0">Book a call instead</a>
+</header>
+
+<sc-if value="{{ isAudit }}" hint-placeholder-val="{{ true }}">
+<main>
+
+<section id="audit" style="position: relative; margin-top: -64px; padding: clamp(112px, 11vw, 152px) clamp(20px, 4vw, 64px) clamp(230px, 38vw, 510px)">
+<sc-if value="{{ peak }}" hint-placeholder-val="{{ true }}">
+<img src="../../public/textures/zenith-texture.jpg" alt="" style="position: absolute; left: 0; top: 320px; width: 100%; height: calc(100% - 320px); object-fit: cover; object-position: 44% 0%; mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 78%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 78%, transparent 100%)">
+</sc-if>
+<sc-if value="{{ studio }}" hint-placeholder-val="{{ false }}">
+<img src="../../public/textures/studio-texture.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: invert(1); opacity: .28; mask-image: linear-gradient(180deg, #000 70%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%)">
+</sc-if>
+
+<div style="position: relative; max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div style="display: inline-flex; align-items: center; gap: 10px; padding: 5px 16px 5px 5px; border-radius: 999px; background: #ffffff; border: 1px solid #e6e9f1">
+<img src="assets/pavle-face.png" alt="Pavle Maodus" style="width: 32px; height: 32px; border-radius: 999px; object-fit: cover">
+<span style="font-size: 14px; font-weight: 500; line-height: 1.35; text-align: left">{{ hello }}</span>
+</div>
+<h1 style="margin-top: 24px; font-size: clamp(36px, 5vw, 60px); line-height: 1.06">Free website audit, reviewed by hand</h1>
+<p style="margin-top: 20px; max-width: 580px; font-size: clamp(16px, 1.5vw, 18px); font-weight: 500; color: #3f4860; text-wrap: balance">Send us your website. We'll go through it like a customer would, then record you a short video: what's costing you business, and what we'd fix first.</p>
+
+<div style="margin-top: 32px; width: 100%; max-width: 680px; box-sizing: border-box; padding: clamp(10px, 1.6vw, 14px); border-radius: 12px; border: 1px solid rgba(255,255,255,.9); background: rgba(255,255,255,.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); text-align: left">
+
+<form onSubmit="{{ submitSite }}" style="display: flex; flex-wrap: wrap; gap: 10px">
+<input class="field" aria-label="Your website address" type="text" inputmode="url" autocomplete="url" autocapitalize="none" placeholder="yourwebsite.com" value="{{ raw }}" onChange="{{ onRaw }}" style="flex: 1 1 260px; width: auto">
+<button class="go" type="submit" style="flex: 1 0 auto">Get my free audit <span aria-hidden="true">&rarr;</span></button>
+</form>
+
+<sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="padding: 10px 10px 4px; font-weight: 500; color: #c2262b">{{ error }}</p>
+</sc-if>
+</div>
+
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; padding: 8px 16px 8px 8px; border-radius: 8px; background: rgba(255,255,255,.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px)">
+<div style="display: flex">
+<img src="../../public/avatars/ivan-belobrajdic.jpg" alt="" style="width: 32px; height: 32px; border-radius: 6px; border: 2px solid #fff">
+<img src="../../public/avatars/flynn-blackie.jpg" alt="" style="width: 32px; height: 32px; border-radius: 6px; border: 2px solid #fff; margin-left: -10px">
+<img src="../../public/avatars/gemma-sole.jpg" alt="" style="width: 32px; height: 32px; border-radius: 6px; border: 2px solid #fff; margin-left: -10px">
+</div>
+<span style="font-size: 15px; font-weight: 500; text-wrap: balance">97+ websites analyzed. Yours takes 2 business days.</span>
+</div>
+</div>
+</section>
+
+<section style="position: relative; max-width: 1312px; margin: 0 auto; box-sizing: border-box; padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 64px) clamp(56px, 8vw, 112px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px">
+<h2 style="flex: 1 1 420px; max-width: 620px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12">What we'll be looking for on <span class="site">{{ site }}</span></h2>
+<div style="flex: 0 1 auto">
+<p style="font-size: 15px; font-weight: 500; color: #59637a">You want more</p>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tabs }}" as="g" hint-placeholder-count="4">
+<button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="min-height: 44px; padding: 8px 16px; border-radius: 6px; border: 1px solid {{ g.line }}; background: {{ g.bg }}; color: {{ g.ink }}; font-weight: 500">{{ g.label }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="margin-top: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px">
+
+<article style="border-radius: 8px; overflow: hidden; background: #f4f6fa; display: flex; flex-direction: column">
+<div style="position: relative; height: clamp(300px, 28vw, 340px); overflow: hidden">
+<img src="../../public/textures/zenith-texture.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 20% 85%">
+<div style="position: absolute; left: 8%; right: 8%; top: 36px; bottom: -8px; border-radius: 8px; background: #fff; border: 1px solid #e6e9f1; display: flex; flex-direction: column">
+<div style="padding: 10px 14px; border-bottom: 1px solid #e6e9f1; display: flex; align-items: center; gap: 10px">
+<span style="flex: 1; min-width: 0; padding: 4px 12px; border-radius: 6px; background: #f4f6fa; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ site }}</span>
+</div>
+<div style="padding: 20px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 18px; width: 74%; border-radius: 4px; background: #d5dae6"></div>
+<div style="height: 18px; width: 52%; border-radius: 4px; background: #d5dae6"></div>
+<div style="height: 10px; width: 62%; border-radius: 4px; background: #e6e9f1; margin-top: 4px"></div>
+<div style="height: 34px; width: 112px; border-radius: 6px; background: #d5dae6; margin-top: 8px"></div>
+</div>
+</div>
+<div style="position: absolute; right: 4%; top: 108px; max-width: 210px; padding: 10px 14px; border-radius: 8px; background: #02013a; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.4">Would I know what you do in five seconds?</div>
+<div style="position: absolute; right: 9%; bottom: 28px; max-width: 230px; padding: 10px 14px; border-radius: 8px; background: #02013a; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.4">{{ buttonNote }}</div>
+</div>
+<div style="padding: 24px clamp(20px, 2.4vw, 32px) 32px">
+<h3 style="font-size: 24px; line-height: 1.2">We'll meet you as strangers</h3>
+<p style="margin-top: 10px; color: #59637a">We open <span class="site">{{ site }}</span> like someone who has never heard of you, and tell you the exact moment we'd have left.</p>
+</div>
+</article>
+
+<article style="border-radius: 8px; overflow: hidden; background: #f4f6fa; display: flex; flex-direction: column">
+<div style="position: relative; height: clamp(300px, 28vw, 340px); overflow: hidden">
+<img src="../../public/textures/zenith-texture.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 0%">
+<ol style="position: absolute; left: 8%; right: 8%; top: 50%; transform: translateY(-50%); margin: 0; padding: 0; list-style: none; border-radius: 8px; overflow: hidden; background: #fff; border: 1px solid #e6e9f1">
+<sc-for list="{{ path }}" as="p" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; border-top: 1px solid {{ p.rule }}; font-weight: 500">
+<span class="site">{{ p.t }}</span>
+<span style="flex: none; font-size: 14px; color: #59637a">{{ p.q }}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+<div style="padding: 24px clamp(20px, 2.4vw, 32px) 32px">
+<h3 style="font-size: 24px; line-height: 1.2">We'll try to {{ verb }}</h3>
+<p style="margin-top: 10px; color: #59637a">On a phone, the way most of your visitors would. Every extra tap, dead end and unclear button goes in the video.</p>
+</div>
+</article>
+</div>
+
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+
+<article style="border-radius: 8px; overflow: hidden; background: #f4f6fa; display: flex; flex-direction: column">
+<div style="height: 220px; box-sizing: border-box; padding: 28px 24px 0; display: flex; flex-direction: column; gap: 10px; justify-content: center">
+<div style="align-self: flex-end; max-width: 88%; padding: 10px 14px; border-radius: 8px; background: #02013a; color: #fff; font-size: 14px; line-height: 1.45; font-weight: 500">What does <span class="site">{{ site }}</span> do, and who is it for?</div>
+<div style="align-self: flex-start; max-width: 88%; padding: 10px 14px; border-radius: 8px; background: #fff; border: 1px solid #e6e9f1; font-size: 14px; line-height: 1.45">We'll show you what ChatGPT and Google answer.</div>
+</div>
+<div style="padding: 24px 24px 32px">
+<h3 style="font-size: 24px; line-height: 1.2">We'll ask Google and AI about you</h3>
+<p style="margin-top: 10px; color: #59637a">Can they tell what you do, where you do it, and why someone should pick you?</p>
+</div>
+</article>
+
+<article style="border-radius: 8px; overflow: hidden; background: #f4f6fa; display: flex; flex-direction: column">
+<div style="height: 220px; box-sizing: border-box; padding: 28px 24px 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; font-size: 14px; font-weight: 500">
+<div style="display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 12px"><span>Text</span><span style="height: 12px; width: 26%; border-radius: 3px; background: #02013a"></span></div>
+<div style="display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 12px"><span>Images</span><span style="height: 12px; width: 84%; border-radius: 3px; background: #02013a"></span></div>
+<div style="display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 12px"><span>Scripts</span><span style="height: 12px; width: 62%; border-radius: 3px; background: #97a3bc"></span></div>
+<div style="display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 12px"><span>Fonts</span><span style="height: 12px; width: 38%; border-radius: 3px; background: #97a3bc"></span></div>
+</div>
+<div style="padding: 24px 24px 32px">
+<h3 style="font-size: 24px; line-height: 1.2">We'll time it on a phone</h3>
+<p style="margin-top: 10px; color: #59637a">If it's slow, we'll tell you what's causing it and whether it's worth fixing.</p>
+</div>
+</article>
+
+<article style="position: relative; border-radius: 8px; overflow: hidden; background: #0a1020; color: #f6f8fc; display: flex; flex-direction: column">
+<img src="../../public/textures/zenith-texture.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; opacity: .2">
+<div style="position: relative; height: 220px; box-sizing: border-box; padding: 28px 24px 0; display: flex; flex-direction: column; justify-content: center">
+<div style="background: #fff; color: #0a1020; border-radius: 8px; padding: 4px 18px; font-weight: 500">
+<div style="padding: 10px 0; display: flex; gap: 14px"><span class="d">1</span><span>Fix this before anything else</span></div>
+<div style="padding: 10px 0; display: flex; gap: 14px; border-top: 1px solid #e6e9f1"><span class="d">2</span><span>Then this</span></div>
+<div style="padding: 10px 0; display: flex; gap: 14px; border-top: 1px solid #e6e9f1"><span class="d">3</span><span>This can wait a month</span></div>
+</div>
+</div>
+<div style="position: relative; padding: 24px 24px 32px">
+<h3 style="font-size: 24px; line-height: 1.2">You'll get three fixes, in order</h3>
+<p style="margin-top: 10px; color: #c9d1e2">Not a list of 40 issues. The three changes we'd make first if <span class="site">{{ site }}</span> were ours.</p>
+</div>
+</article>
+</div>
+</section>
+
+<section style="border-top: 1px solid #e6e9f1">
+<div style="max-width: 1312px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 8vw, 112px) clamp(20px, 4vw, 64px); display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center">
+<div style="flex: 1 1 320px">
+<h2 style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12">A video made for you, not a PDF from a tool</h2>
+<p style="margin-top: 16px; max-width: 460px; font-size: 18px; color: #59637a">You'll see your own site on screen while we talk you through it, 5 to 10 minutes long. Forward it to your developer or whoever runs your website. It's yours either way.</p>
+<a href="#audit" class="go" style="margin-top: 28px; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; color: #fff">Get mine &nbsp;<span aria-hidden="true">&rarr;</span></a>
+</div>
+<div style="flex: 1.3 1 340px; min-width: 0; border: 1px solid #e6e9f1; border-radius: 8px; overflow: hidden">
+<div style="padding: 18px 20px; display: flex; gap: 14px; align-items: center; border-bottom: 1px solid #e6e9f1">
+<img src="assets/pavle-face.png" alt="" style="flex: none; width: 44px; height: 44px; border-radius: 6px; object-fit: cover">
+<div style="min-width: 0"><p style="font-weight: 500; line-height: 1.4">Pavle from Zenith Digital</p><p class="site" style="font-size: 15px; line-height: 1.4; color: #59637a">Your audit of {{ site }}</p></div>
+</div>
+<div style="padding: 20px">
+<p>Hi, we went through <span class="site">{{ site }}</span> this morning. There's a lot here we'd keep. Three things we'd change, starting with the one that makes it hard to {{ verb }}:</p>
+<div style="position: relative; margin-top: 18px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #0a1020">
+<img src="../../public/textures/studio-texture.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .3">
+<div style="position: absolute; left: 7%; right: 25%; top: 12%; bottom: 0; background: #fff; border-radius: 8px 8px 0 0; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px">
+<span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ site }}</span>
+<span style="height: 14px; width: 80%; background: #d5dae6; border-radius: 4px"></span><span style="height: 14px; width: 56%; background: #d5dae6; border-radius: 4px"></span>
+</div>
+<img src="assets/pavle-portrait.png" alt="Pavle recording the walkthrough" style="position: absolute; right: 5%; bottom: 8%; width: 24%; aspect-ratio: 1; border-radius: 8px; object-fit: cover; border: 2px solid #fff">
+<span style="position: absolute; left: 41%; top: 62%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 8px; background: #02013a; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"></path></svg></span>
+</div>
+<p style="margin-top: 12px; font-size: 14px; color: #59637a">Example of the email you'll get</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #0a1020; color: #f6f8fc">
+<div style="max-width: 1312px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 8vw, 112px) clamp(20px, 4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center">
+<div style="position: relative; flex: 0 1 380px; margin: 0 auto">
+<img src="assets/pavle-portrait.png" alt="Pavle Maodus, founder of Zenith Digital" style="display: block; width: 100%; aspect-ratio: 4 / 5; box-sizing: border-box; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,.14)">
+<img src="../../public/signature-pavle.png" alt="" style="position: absolute; right: 12px; bottom: 12px; width: 150px; filter: brightness(0) invert(1)">
+</div>
+<div style="flex: 1 1 340px">
+<h2 style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12">Who's behind your audit</h2>
+<p style="margin-top: 16px; max-width: 540px; font-size: 18px; color: #c9d1e2">Zenith Digital is a web design and development studio run by Pavle Maodus. We go through your site the way we'd go through a client's, and Pavle checks every audit himself before it goes out.</p>
+<ul style="margin: 28px 0 0; padding: 0; list-style: none; font-weight: 500">
+<li style="padding: 14px 0; border-top: 1px solid rgba(255,255,255,.14)">Wix Legend Partner with 100+ websites shipped</li>
+<li style="padding: 14px 0; border-top: 1px solid rgba(255,255,255,.14)">Any platform, not only Wix</li>
+<li style="padding: 14px 0; border-top: 1px solid rgba(255,255,255,.14)">No sales sequence afterwards. You reply if you want help</li>
+</ul>
+</div>
+</div>
+<div style="margin-top: clamp(40px, 6vw, 72px); padding-top: 28px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; align-items: center; gap: 20px 44px">
+<p style="font-weight: 500">Clients who started with an audit</p>
+<img src="../../public/logos-white/stilby.png" alt="Stilby" style="height: 20px">
+<img src="../../public/logos-white/belistria.png" alt="Bel'Istria" style="height: 24px">
+<img src="../../public/logos-white/genroks.png" alt="Genroks" style="height: 20px">
+<img src="../../public/logos-white/capacity.png" alt="Capacity" style="height: 26px">
+<img src="../../public/logos-white/techtonnik.png" alt="Techtonnik" style="height: 22px">
+</div>
+</div>
+</section>
+
+<section>
+<div style="max-width: 1312px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 8vw, 112px) clamp(20px, 4vw, 64px); display: flex; flex-wrap: wrap; gap: 32px 72px">
+<h2 style="flex: 1 1 280px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12">Before you hand over a URL</h2>
+<div style="flex: 2 1 360px">
+<sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+<details style="border-top: 1px solid #e6e9f1">
+<summary style="padding: 18px 0; display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 500">{{ f.q }}<span class="plus" aria-hidden="true" style="font-size: 24px; line-height: 1.1; transition: transform .3s">+</span></summary>
+<p style="padding: 0 32px 20px 0; color: #59637a">{{ f.a }}</p>
+</details>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="position: relative; border-top: 1px solid #e6e9f1; text-align: center; padding: clamp(64px, 9vw, 120px) clamp(20px, 4vw, 64px)">
+<img src="../../public/textures/studio-texture.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: invert(1); opacity: .16">
+<div style="position: relative">
+<h2 style="font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12">Let us take a look at <span class="site">{{ site }}</span></h2>
+<a href="#audit" class="go" style="margin-top: 28px; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; color: #fff">Get my free audit &nbsp;<span aria-hidden="true">&rarr;</span></a>
+</div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{ isDetails }}" hint-placeholder-val="{{ false }}">
+<main>
+<section style="position: relative; margin-top: -64px; padding: clamp(104px, 10vw, 136px) clamp(20px, 4vw, 64px) clamp(120px, 14vw, 180px)">
+<sc-if value="{{ peak }}" hint-placeholder-val="{{ true }}">
+<img src="../../public/textures/zenith-texture.jpg" alt="" style="position: absolute; left: 0; top: 140px; width: 100%; height: calc(100% - 140px); object-fit: cover; object-position: 44% 30%; mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 80%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 80%, transparent 100%)">
+</sc-if>
+<sc-if value="{{ studio }}" hint-placeholder-val="{{ false }}">
+<img src="../../public/textures/studio-texture.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: invert(1); opacity: .28; mask-image: linear-gradient(180deg, #000 70%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%)">
+</sc-if>
+<div style="position: relative; max-width: 640px; margin: 0 auto">
+<div style="text-align: center">
+<h1 style="font-size: clamp(32px, 4vw, 48px); line-height: 1.1">Where should we send your video?</h1>
+<p style="margin-top: 14px; font-size: clamp(16px, 1.5vw, 18px); font-weight: 500; color: #3f4860">Last step. It takes about 30 seconds.</p>
+</div>
+
+<form onSubmit="{{ send }}" novalidate="" style="margin-top: 32px; box-sizing: border-box; padding: clamp(20px, 3.4vw, 36px); border-radius: 12px; border: 1px solid #e6e9f1; background: #ffffff; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 8px 6px 16px; border-radius: 6px; background: #f4f6fa">
+<span class="site" style="font-weight: 500">{{ siteShown }}</span>
+<button type="button" onClick="{{ change }}" style="flex: none; min-height: 44px; padding: 0 8px; border: 0; background: none; color: #0a1020; font-weight: 500; text-decoration: underline; text-underline-offset: 4px">Change</button>
+</div>
+
+<div>
+<label for="audit-email" style="display: block; font-weight: 500">Your email</label>
+<input id="audit-email" class="field" type="email" autocomplete="email" placeholder="you@company.com" value="{{ email }}" onChange="{{ onEmail }}" style="margin-top: 6px">
+<sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin-top: 8px; font-weight: 500; color: #c2262b">{{ error }}</p>
+</sc-if>
+</div>
+
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; font-weight: 500">What do you want more of?</legend>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tabs }}" as="g" hint-placeholder-count="4">
+<button type="button" onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="min-height: 44px; padding: 8px 16px; border-radius: 6px; border: 1px solid {{ g.line }}; background: {{ g.bg }}; color: {{ g.ink }}; font-weight: 500">{{ g.label }}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<div>
+<label for="audit-note" style="display: block; font-weight: 500">Anything we should know? <span style="font-weight: 400; color: #59637a">Optional</span></label>
+<textarea id="audit-note" class="field" rows="4" placeholder="Nobody fills in the contact form, or we're planning a redesign this spring" value="{{ note }}" onChange="{{ onNote }}" style="margin-top: 6px; display: block; font-family: inherit; line-height: 1.5; resize: vertical"></textarea>
+</div>
+
+<button class="go" type="submit" style="width: 100%">Send it to Zenith Digital <span aria-hidden="true">&rarr;</span></button>
+</form>
+
+<div style="margin: 20px auto 0; width: fit-content; max-width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 8px; background: rgba(255,255,255,.86)">
+<img src="assets/pavle-face.png" alt="Pavle Maodus" style="flex: none; width: 36px; height: 36px; border-radius: 6px; object-fit: cover">
+<span style="font-size: 15px; font-weight: 500; line-height: 1.4">We only use your email to send the audit. No newsletter.</span>
+</div>
+</div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{ isThanks }}" hint-placeholder-val="{{ false }}">
+<main>
+<section style="position: relative; margin-top: -64px; padding: clamp(112px, 11vw, 152px) clamp(20px, 4vw, 64px) clamp(48px, 6vw, 80px)">
+<sc-if value="{{ peak }}" hint-placeholder-val="{{ true }}">
+<img src="../../public/textures/zenith-texture.jpg" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(300px, 46vw, 560px); object-fit: cover; object-position: 44% 30%; mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 70%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 70%, transparent 100%)">
+</sc-if>
+<sc-if value="{{ studio }}" hint-placeholder-val="{{ false }}">
+<img src="../../public/textures/studio-texture.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: invert(1); opacity: .28; mask-image: linear-gradient(180deg, #000 70%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%)">
+</sc-if>
+<div style="position: relative; max-width: 760px; margin: 0 auto; text-align: center">
+<h1 style="font-size: clamp(36px, 5vw, 60px); line-height: 1.06">Thanks. We've got <span class="site">{{ site }}</span>.</h1>
+<p style="margin: 20px auto 0; max-width: 560px; font-size: clamp(16px, 1.5vw, 18px); font-weight: 500; color: #3f4860; text-wrap: pretty">Your video will be in your inbox by <strong style="font-weight: 500; color: #0a1020">{{ due }}</strong>. We'll start with how easy it is to {{ verb }}.</p>
+<div style="position: relative; margin: 40px auto 0; max-width: 560px; height: clamp(250px, 44vw, 315px); border-radius: 8px; overflow: hidden; background: #0a1020">
+<img src="assets/pavle-portrait.png" alt="Pavle Maodus" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%">
+<span style="position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 6px; background: #02013a; color: #fff; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"></path></svg>[Your 30-second hello video]</span>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1312px; margin: 0 auto; box-sizing: border-box; padding: 0 clamp(20px, 4vw, 64px) clamp(56px, 8vw, 112px)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px">
+
+<article style="border-radius: 8px; background: #0a1020; color: #f6f8fc; padding: clamp(24px, 3vw, 40px)">
+<h2 style="font-size: 24px; line-height: 1.2">One question while you're here</h2>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}">
+<p style="margin-top: 10px; color: #c9d1e2">How do most of your customers find you today? It helps us judge your site for the right visitor.</p>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ channels }}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{ c.pick }}" style="min-height: 48px; padding: 10px 18px; border-radius: 6px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #f6f8fc; font-weight: 500">{{ c.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin-top: 10px; color: #c9d1e2">{{ channelReply }}</p>
+</sc-if>
+</article>
+
+<article style="border-radius: 8px; background: #f4f6fa; padding: clamp(24px, 3vw, 40px)">
+<h2 style="font-size: 24px; line-height: 1.2">What happens next</h2>
+<ol style="margin: 16px 0 0; padding: 0; list-style: none">
+<li style="padding: 14px 0; border-top: 1px solid #d5dae6"><span style="font-weight: 500">We go through your site.</span> <span style="color: #59637a">On a phone first, then a laptop.</span></li>
+<li style="padding: 14px 0; border-top: 1px solid #d5dae6"><span style="font-weight: 500">We record your video.</span> <span style="color: #59637a">5 to 10 minutes, with the three fixes we'd make first.</span></li>
+<li style="padding: 14px 0 0; border-top: 1px solid #d5dae6"><span style="font-weight: 500">It arrives from hello@thezenithdigital.com.</span> <span style="color: #59637a">If it isn't there by {{ due }}, check spam or email us there.</span></li>
+</ol>
+</article>
+
+<article style="border-radius: 8px; border: 1px solid #e6e9f1; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; align-items: flex-start">
+<h2 style="font-size: 24px; line-height: 1.2">Follow along in the meantime</h2>
+<p style="margin-top: 10px; color: #59637a">We share what we learn from building and fixing websites.</p>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px">
+<a href="https://www.instagram.com/" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 10px 18px; border-radius: 6px; border: 1px solid #c9d1e2; font-weight: 500; text-decoration: none">Instagram [@handle]</a>
+<a href="https://www.youtube.com/" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 10px 18px; border-radius: 6px; border: 1px solid #c9d1e2; font-weight: 500; text-decoration: none">YouTube [@handle]</a>
+</div>
+</article>
+
+<article style="border-radius: 8px; border: 1px solid #e6e9f1; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; align-items: flex-start">
+<h2 style="font-size: 24px; line-height: 1.2">Already know you need a new site?</h2>
+<p style="margin-top: 10px; color: #59637a">Skip the wait. Book a call and we'll have looked at <span class="site">{{ site }}</span> before we speak.</p>
+<a href="https://www.thezenithdigital.com/book-a-call" class="go" style="margin-top: 20px; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; color: #fff">Book a call &nbsp;<span aria-hidden="true">&rarr;</span></a>
+</article>
+</div>
+</section>
+</main>
+</sc-if>
+
+<footer style="border-top: 1px solid #e6e9f1">
+<div style="max-width: 1312px; margin: 0 auto; box-sizing: border-box; padding: 24px clamp(20px, 4vw, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 14px; color: #59637a">
+<span>&copy; 2026 Zenith Digital, Belgrade</span>
+<a href="https://www.thezenithdigital.com/privacy" style="color: #59637a">Privacy</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["audit","details","thanks"],"default":"audit"},"backdrop":{"editor":"enum","options":["peak","studio"],"default":"peak"},"from":{"editor":"enum","options":["direct","instagram","youtube"],"default":"direct"},"$preview":{"width":1280,"height":4560}}'>
+class Component extends DCLogic {
+state = { raw: '', screen: '', goal: 'enquiries', email: '', note: '', error: '', channel: '' };
+clean(v) {
+return String(v || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[\/?#\s]/)[0];
+}
+valid(v) { return /^[^\s.@]+(\.[^\s.@]+)+$/.test(this.clean(v)); }
+due() {
+const d = new Date();
+let n = 2;
+while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 !== 0) n--; }
+return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+}
+renderVals() {
+const s = this.state;
+const set = (k) => (e) => this.setState({ [k]: e.target.value, error: '' });
+const site = this.valid(s.raw) ? this.clean(s.raw) : 'your website';
+const G = {
+enquiries: { label: 'Enquiries', verb: 'get in touch', note: 'What do you want me to do next?', path: [['Lands on ' + site, 'Right place?'], ['Finds the right page', 'Easy to find?'], ['Looks for proof', 'Any reviews?'], ['Gets in touch', 'How many taps?']] },
+bookings: { label: 'Bookings', verb: 'book with you', note: 'Can I book from here, right now?', path: [['Lands on ' + site, 'Right place?'], ['Checks prices', 'Are they there?'], ['Reads about you', 'Any reviews?'], ['Books', 'How many taps?']] },
+sales: { label: 'Sales', verb: 'buy from you', note: 'Where do I start shopping?', path: [['Lands on ' + site, 'Right place?'], ['Finds a product', 'Easy to find?'], ['Checks delivery', 'Any surprises?'], ['Pays', 'How many taps?']] },
+found: { label: 'Visitors', verb: 'find you on Google', note: 'Would Google know what this page is about?', path: [['Searches on Google', 'Do you show up?'], ['Reads your result', 'Worth a click?'], ['Lands on ' + site, 'Right place?'], ['Stays and reads', 'Or goes back?']] }
+};
+const cur = G[s.goal];
+const look = (on) => ({ bg: on ? '#02013a' : '#ffffff', ink: on ? '#ffffff' : '#0a1020', line: on ? '#02013a' : '#d5dae6', on: on ? 'true' : 'false' });
+const tabs = Object.keys(G).map((k) => ({ label: G[k].label, ...look(k === s.goal), pick: () => this.setState({ goal: k }) }));
+const screen = s.screen || this.props.screen || 'audit';
+const go = (to) => { this.setState({ screen: to, error: '' }); window.scrollTo(0, 0); };
+const from = this.props.from;
+const replies = { 'Google': "Good to know. We'll check what they see in the search results before they ever reach you.", 'Social media': "Good to know. We'll judge it on a phone, straight from a post, the way they'd see it.", 'Word of mouth': "Good to know. Those people arrive half convinced, so we'll check your site doesn't talk them out of it.", 'Ads': "Good to know. We'll check the page matches what an ad would promise, since you're paying for every visit.", 'Honestly, not sure': "That's useful too. We'll check whether your site is set up to tell you." };
+return {
+raw: s.raw, email: s.email, note: s.note, error: s.error, site, tabs, siteShown: this.valid(s.raw) ? site : 'yourwebsite.com',
+verb: cur.verb, buttonNote: cur.note,
+path: cur.path.map((p, i) => ({ t: p[0], q: p[1], rule: i ? '#e6e9f1' : 'transparent' })),
+onRaw: set('raw'), onEmail: set('email'), onNote: set('note'),
+change: () => go('audit'),
+submitSite: (e) => { e.preventDefault(); this.valid(s.raw) ? go('details') : this.setState({ error: "That doesn't look like a web address. Try yourwebsite.com" }); },
+send: (e) => {
+e.preventDefault();
+if (!/^\S+@\S+\.\S+$/.test(s.email.trim())) return this.setState({ error: "That doesn't look like an email address. We need one to send the video to." });
+go('thanks');
+},
+isAudit: screen === 'audit', isDetails: screen === 'details', isThanks: screen === 'thanks',
+peak: this.props.backdrop !== 'studio', studio: this.props.backdrop === 'studio',
+hello: from === 'instagram' ? 'Came from Instagram? Good to see you here' : from === 'youtube' ? 'Came from YouTube? Good to see you here' : 'Reviewed by people, not by a tool',
+due: this.due(),
+channels: Object.keys(replies).map((label) => ({ label, pick: () => this.setState({ channel: label }) })),
+asking: !s.channel, answered: !!s.channel, channelReply: replies[s.channel] || '',
+faqs: [
+{ q: "Is it actually free? What's the catch?", a: "Yes. No hidden costs and no paid upgrade. We review your site, record the video and send it over. That's the whole thing." },
+{ q: 'What happens after I get it?', a: "Nothing, unless you want it to. Make the changes yourself, pass the video to your developer, or reply if you'd like our help." },
+{ q: 'Do you only review Wix websites?', a: "No, we'll review any site on any platform. If it leads to a project, Wix Studio is what we build on most." },
+{ q: 'I run an agency. Can I send a client site?', a: "Yes. Say so in the details box and we'll frame the feedback for your pitch or brief." }
+]
+};
+}
+}
+</script>
+</body>
+</html>

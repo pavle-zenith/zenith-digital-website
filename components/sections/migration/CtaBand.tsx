@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/Button";
+import { ctaScenes } from "@/content/cta";
 import { cn, isInternal } from "@/lib/utils";
 import type { CtaLink, Tone } from "@/lib/types";
 
@@ -18,7 +19,7 @@ import type { CtaLink, Tone } from "@/lib/types";
  * guides use, where an ask interrupts a technical explanation and should not
  * shout over it.
  *
- * `banner` is the miniature of the sitewide CtaBanner: same photograph, same
+ * `banner` is the miniature of the sitewide CtaBanner: its dusk mountain, same
  * bottom-heavy scrim, same bottom-anchored white text with the button off to
  * the right, at a fraction of the height. The blog uses it, so a post's asks
  * read as the site's asks rather than as boxes in an article. It is
@@ -35,31 +36,28 @@ export function CtaBand({
   ctas,
   tone,
   variant = "card",
-  image = "/textures/studio-texture.jpg",
 }: {
   heading: string;
   paragraph: string;
   ctas: CtaLink[];
   tone: Tone;
   variant?: "card" | "banner";
-  /** Banner only. Defaults to the texture the sitewide banner uses. */
-  image?: string;
 }) {
   if (variant === "banner") {
     return (
       <div className="relative isolate overflow-hidden">
         <Image
-          src={image}
+          src={ctaScenes.range.image}
           alt=""
           fill
           sizes="(max-width: 1024px) 100vw, 900px"
           className="object-cover"
           aria-hidden
         />
-        {/* Bottom-heavy, exactly as the full-size banner, so the text sitting
-            low against it reads at any crop. */}
+        {/* Bottom-heavy, as on the full-size banner, so the text sitting low
+            against it reads at any crop. */}
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/25"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/60 to-transparent"
           aria-hidden
         />
 

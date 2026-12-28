@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { cn } from "@/lib/utils";
 import type { AboutTimelineItem } from "@/content/about";
@@ -145,7 +146,7 @@ export function AboutTimelineList({
 
             <div className={CELL}>
               <p className="max-w-[60ch] text-body-lg leading-relaxed text-text-muted">
-                {item.body}
+                {keepLast(item.body)}
               </p>
               {item.selfEvident ? (
                 <p className="mt-6 font-mono text-label uppercase track-label text-text">

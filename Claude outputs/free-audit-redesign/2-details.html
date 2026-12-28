@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 2: email and details (design reference)</title>
+<style>
+@font-face{font-family:"SF Pro Display";font-weight:500;src:url("../../app/fonts/sfpro/SFProDisplay-Medium.woff2") format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:400;src:url("../../app/fonts/inter-display/InterDisplay-Regular.woff2") format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:500;src:url("../../app/fonts/inter-display/InterDisplay-Medium.woff2") format("woff2")}
+@font-face{font-family:"Saans Mono";font-weight:400;src:url("../../app/fonts/saans/SaansMono-Regular.woff2") format("woff2")}
+body{margin:0}
+a{color:#0a1020}a:hover{color:#14134f}
+h1,h2,h3,.d{font-family:"SF Pro Display",ui-sans-serif,system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+input::placeholder{color:#59637a}
+:focus-visible{outline:2px solid #02013a;outline-offset:2px}
+.mono{font-family:"Saans Mono",ui-monospace,monospace;font-size:13px;line-height:1.4;letter-spacing:.04em;text-transform:uppercase}
+.go{background:#02013a;color:#fff;border:0;border-radius:6px;min-height:48px;padding:12px 24px;font-weight:500;transition:background .3s}
+.go:hover{background:#14134f}
+.field{box-sizing:border-box;width:100%;min-height:48px;border:1px solid #e6e9f1;border-radius:6px;background:#fff;color:#0a1020;padding:12px 16px;font-size:16px}
+.site{overflow-wrap:anywhere}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+</style>
+</head>
+<body>
+<div style='font-family: "Inter Display", ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: rgb(10, 16, 32); background: rgb(255, 255, 255); overflow: hidden; -webkit-font-smoothing: antialiased;'><header style="position: relative; z-index: 2; max-width: 1312px; margin: 0px auto; padding: 0px clamp(20px, 4vw, 64px); height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;"><a class="d" href="https://www.thezenithdigital.com" style="font-size: 20px; text-decoration: none;">zenith digital</a>
+<a href="https://www.thezenithdigital.com/book-a-call" style="font-size: 16px; font-weight: 500; text-decoration: none; padding: 10px 0px;">Book a call instead</a></header>
+<main><section style="position: relative; margin-top: -64px; padding: clamp(104px, 10vw, 136px) clamp(20px, 4vw, 64px) clamp(120px, 14vw, 180px);"><img alt="" src="../../public/textures/zenith-texture.jpg" style="position: absolute; left: 0px; top: 140px; width: 100%; height: calc(100% - 140px); object-fit: cover; object-position: 44% 30%; mask-image: linear-gradient(transparent 0%, rgb(0, 0, 0) 34%, rgb(0, 0, 0) 80%, transparent 100%);"/><div style="position: relative; max-width: 640px; margin: 0px auto;"><div style="text-align: center;"><h1 style="font-size: clamp(32px, 4vw, 48px); line-height: 1.1;">Where should we send your video?</h1>
+<p style="margin-top: 14px; font-size: clamp(16px, 1.5vw, 18px); font-weight: 500; color: rgb(63, 72, 96);">Last step. It takes about 30 seconds.</p>
+</div>
+<form novalidate="" style="margin-top: 32px; box-sizing: border-box; padding: clamp(20px, 3.4vw, 36px); border-radius: 12px; border: 1px solid rgb(230, 233, 241); background: rgb(255, 255, 255); display: flex; flex-direction: column; gap: 24px;"><div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 8px 6px 16px; border-radius: 6px; background: rgb(244, 246, 250);"><span class="site" style="font-weight: 500;">yourwebsite.com</span><button style="flex: 0 0 auto; min-height: 44px; padding: 0px 8px; border: 0px; background: none; color: rgb(10, 16, 32); font-weight: 500; text-decoration: underline; text-underline-offset: 4px;" type="button">Change</button></div>
+<div><label for="audit-email" style="display: block; font-weight: 500;">Your email</label>
+<input autocomplete="email" class="field" id="audit-email" placeholder="you@company.com" style="margin-top: 6px;" type="email" value=""/></div>
+<fieldset style="margin: 0px; padding: 0px; border: 0px;"><legend style="padding: 0px; font-weight: 500;">What do you want more of?</legend><div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px;"><button aria-pressed="true" style="min-height: 44px; padding: 8px 16px; border-radius: 6px; border: 1px solid rgb(2, 1, 58); background: rgb(2, 1, 58); color: rgb(255, 255, 255); font-weight: 500;" type="button">Enquiries</button><button aria-pressed="false" style="min-height: 44px; padding: 8px 16px; border-radius: 6px; border: 1px solid rgb(213, 218, 230); background: rgb(255, 255, 255); color: rgb(10, 16, 32); font-weight: 500;" type="button">Bookings</button><button aria-pressed="false" style="min-height: 44px; padding: 8px 16px; border-radius: 6px; border: 1px solid rgb(213, 218, 230); background: rgb(255, 255, 255); color: rgb(10, 16, 32); font-weight: 500;" type="button">Sales</button><button aria-pressed="false" style="min-height: 44px; padding: 8px 16px; border-radius: 6px; border: 1px solid rgb(213, 218, 230); background: rgb(255, 255, 255); color: rgb(10, 16, 32); font-weight: 500;" type="button">Visitors</button></div>
+</fieldset><div><label for="audit-note" style="display: block; font-weight: 500;">Anything we should know? <span style="font-weight: 400; color: rgb(89, 99, 122);">Optional</span></label>
+<textarea class="field" id="audit-note" placeholder="Nobody fills in the contact form, or we're planning a redesign this spring" rows="4" style="margin-top: 6px; display: block; font-family: inherit; line-height: 1.5; resize: vertical;"></textarea></div>
+<button class="go" style="width: 100%;" type="submit">Send it to Zenith Digital <span aria-hidden="true">→</span></button></form>
+<div style="margin: 20px auto 0px; width: fit-content; max-width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.86);"><img alt="Pavle Maodus" src="assets/pavle-face.png" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 6px; object-fit: cover;"/><span style="font-size: 15px; font-weight: 500; line-height: 1.4;">We only use your email to send the audit. No newsletter.</span></div>
+</div>
+</section>
+</main><footer style="border-top: 1px solid rgb(230, 233, 241);"><div style="max-width: 1312px; margin: 0px auto; box-sizing: border-box; padding: 24px clamp(20px, 4vw, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 14px; color: rgb(89, 99, 122);"><span>© 2026 Zenith Digital, Belgrade</span>
+<a href="https://www.thezenithdigital.com/privacy" style="color: rgb(89, 99, 122);">Privacy</a></div>
+</footer>
+</div>
+
+</body>
+</html>

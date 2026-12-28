@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { SliderArrows } from "@/components/ui/SliderArrows";
 import { tHero } from "@/content/testimonials";
@@ -46,7 +47,7 @@ export function TestimonialsHero() {
           {tHero.heading}
         </h1>
         <p className="mt-6 max-w-xl text-body-lg font-medium leading-relaxed text-light-muted">
-          {tHero.support}
+          {keepLast(tHero.support)}
         </p>
       </div>
 

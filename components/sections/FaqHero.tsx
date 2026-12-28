@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { fHero } from "@/content/faq";
 
@@ -42,7 +43,7 @@ export function FaqHero() {
           {fHero.heading}
         </h1>
         <p className="mt-6 max-w-xl text-body-lg font-medium leading-relaxed text-light-muted">
-          {fHero.support}
+          {keepLast(fHero.support)}
         </p>
       </div>
     </Section>

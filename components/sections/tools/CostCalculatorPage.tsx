@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroTexture } from "@/components/sections/compare/ComparePage";
 import { ShortAnswer } from "@/components/sections/ShortAnswer";
 import { RelatedCards } from "@/components/sections/RelatedCards";
@@ -79,7 +79,7 @@ export function CostCalculatorPage() {
         <RelatedCards heading={c.related.heading} items={[c.related.hub, ...resourceCardsFor("planning")]} />
       ) : null}
       <Faq data={{ heading: c.faq.heading, subhead: c.faq.subhead, items: c.faq.items, ctas: [] }} />
-      <CtaBanner data={c.finalCta} />
+      <ClosingCta data={c.finalCta} />
       <HowWeEstimate />
     </>
   );

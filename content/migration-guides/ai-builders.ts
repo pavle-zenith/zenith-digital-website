@@ -641,7 +641,6 @@ export const aiBuilders: MigrationGuideContent = {
       "Send us the URL. We'll tell you what Google sees, what your content model would need to look like, whether it's a website or an app, and what a move would cost. Free, and sometimes the answer is that you should stay put.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

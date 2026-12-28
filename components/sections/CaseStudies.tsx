@@ -1,40 +1,49 @@
 import Image from "next/image";
-import { servesRaw } from "@/lib/utils";
+import { cn, servesRaw } from "@/lib/utils";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { caseStudies } from "@/content/home";
 import { detailSlugs } from "@/content/case-studies";
+
+/** Four cuts of one picture, for the panels in turn. */
+const CUTS = [
+  "object-[50%_0%]",
+  "object-[50%_100%] -scale-x-100",
+  "object-[50%_55%]",
+  "object-[50%_8%] -scale-x-100",
+];
 
 /**
  * Case studies showcase (ported from the live site). Section header (heading left,
  * intro right), then a single column of rows. Each row is TWO SEPARATE cards side by
  * side: a website thumbnail card on the left, and a per-client branded panel card on
- * the right (ray texture, logo, title, two stats, and a "View case study" button —
+ * the right (rock, logo, title, two stats, and a "View case study" button —
  * pointing at the study's detail page once it ships one, the live site until then).
  */
 export function CaseStudies() {
   return (
     <Section tone="light" frameClassName="!py-12 md:!py-20">
       {/* Header */}
-      <div className="mb-8 grid md:mb-12 gap-8 md:grid-cols-2 md:items-start">
+      <div className="mb-8 grid gap-4 md:mb-12 md:grid-cols-2 md:items-start md:gap-8">
         <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">
           {caseStudies.heading}
         </h2>
         <p className="text-body-lg font-medium text-light-muted">
-          {caseStudies.intro}
+          {keepLast(caseStudies.intro)}
         </p>
       </div>
 
       {/* Column of rows; each row = two separate cards with a gap between them */}
-      <div className="flex flex-col gap-8">
-        {caseStudies.items.map((cs) => (
+      <div className="flex flex-col gap-10 lg:gap-8">
+        {caseStudies.items.map((cs, i) => (
           <div
             key={cs.client}
-            className="grid gap-4 lg:min-h-[420px] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)]"
+            className="grid gap-3 lg:min-h-[420px] lg:gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)]"
           >
             {/* Left card: thumbnail */}
-            <div className="relative min-h-[280px] overflow-hidden rounded-[8px] border border-light-border bg-light-surface">
+            <div className="relative aspect-[4/3] overflow-hidden sm:aspect-video lg:aspect-auto lg:min-h-[280px] rounded-[8px] border border-light-border bg-light-surface">
               <Image
                 src={cs.thumb}
                 unoptimized={servesRaw(cs.thumb)}
@@ -45,28 +54,20 @@ export function CaseStudies() {
               />
             </div>
 
-            {/* Right card: panel with a texture image under a navy gradient
-                tint. Taller on phones so the stacked content breathes. */}
-            <div className="type-card tone-dark relative flex min-h-[420px] flex-col justify-between gap-8 overflow-hidden rounded-[8px] bg-bg p-8 text-white lg:min-h-0">
-              {/* The sitewide studio texture, same as every other dark band.
-                  Carried at 0.3 rather than the usual 0.14 because the gradient
-                  below mutes it again, hard at the bottom where the text sits. */}
+            {/* Right card: the dark rock of the testimonials above (owner,
+                28 Dec 2026), cut differently for each so no two look alike. */}
+            <div className="type-card tone-dark relative flex flex-col justify-between gap-16 overflow-hidden rounded-[8px] bg-night p-5 text-white sm:p-8 lg:gap-8">
               <Image
-                src="/textures/studio-texture.jpg"
+                src={caseStudies.panelImage}
                 alt=""
                 fill
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="pointer-events-none object-cover opacity-30"
+                sizes="(max-width: 1023px) 640px, (min-width: 1440px) 860px, 60vw"
+                className={cn("pointer-events-none object-cover", CUTS[i % CUTS.length])}
                 aria-hidden
               />
-              {/* Gradient tint over the texture: solid navy at the bottom for
-                  readable text, fading to translucent at the top so the texture shows */}
+              {/* Night rising from the foot, where the text sits */}
               <div
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(0deg, var(--color-scrim) 9.76905153508772%, color-mix(in srgb, var(--color-accent) 30%, transparent) 100%)",
-                }}
+                className="pointer-events-none absolute inset-0 bg-linear-to-t from-night via-night/50 to-night/5"
                 aria-hidden
               />
 
@@ -89,7 +90,7 @@ export function CaseStudies() {
               </div>
 
               {/* Title + stats + button pinned bottom */}
-              <div className="relative flex flex-col gap-8">
+              <div className="relative flex flex-col gap-6 sm:gap-8">
                 <h3 className="max-w-2xl font-display text-h3 font-medium leading-[1.25] tracking-tight text-balance sm:text-[1.75rem] sm:leading-[1.2]">
                   {cs.title}
                 </h3>

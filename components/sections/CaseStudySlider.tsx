@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { cn, servesRaw } from "@/lib/utils";
 import { detailSlugs, type CaseStudyCard } from "@/content/case-studies";
@@ -198,7 +199,7 @@ function SliderCard({ study: c }: { study: CaseStudyCard }) {
           {c.client}
         </h3>
         <p className="mt-2 text-body leading-snug text-light-muted">
-          {c.story}
+          {keepLast(c.story)}
         </p>
       </div>
     </>

@@ -171,6 +171,5 @@ export const compareHub = {
       "A free 20-minute call. Tell us who will run the site and what it has to do, and we'll say which we'd build on, and why.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 };

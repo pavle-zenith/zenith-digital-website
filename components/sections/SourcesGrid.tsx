@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { formatLongDate } from "@/lib/utils";
@@ -63,7 +64,7 @@ export function SourcesGrid({
               </span>
             </h3>
             <p className="mt-2 text-body leading-relaxed text-light-muted">
-              {source.note}
+              {keepLast(source.note)}
             </p>
           </a>
         ))}

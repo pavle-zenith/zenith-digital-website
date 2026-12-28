@@ -56,6 +56,8 @@ export type ServiceEntry = {
    * unfinished page can't be linked into from the hub.
    */
   pageSlug?: string;
+  /** The link to that page. One line on a phone: up to about 34 characters. */
+  pageLabel?: string;
   title: string;
   when: string;
   deliverables: string[];
@@ -70,6 +72,7 @@ export const sServices: ServiceEntry[] = [
   {
     id: "website-design-development",
     pageSlug: "wix-studio-website-design",
+    pageLabel: "How website design works",
     title: "Website design & development",
     when: "You've outgrown a template or DIY builder, or your current site looks fine but doesn't convert. You need a site that sells, not a brochure.",
     deliverables: [
@@ -141,6 +144,7 @@ export const sServices: ServiceEntry[] = [
   {
     id: "website-migrations",
     pageSlug: "website-migration",
+    pageLabel: "How website migrations work",
     title: "Website migrations",
     when: "You're on WordPress, Webflow, Squarespace, or Framer and want out. But you're terrified of losing the rankings you've earned. That fear is justified. That's why migration is a discipline, not a copy-paste.",
     deliverables: [
@@ -209,6 +213,7 @@ export const sServices: ServiceEntry[] = [
   {
     id: "landing-pages",
     pageSlug: "landing-pages",
+    pageLabel: "How landing pages work",
     title: "Landing pages",
     when: "You're paying for ads or launching a campaign, and sending that traffic to your homepage. Dedicated pages convert; homepages introduce.",
     deliverables: [
@@ -263,6 +268,7 @@ export const sServices: ServiceEntry[] = [
   {
     id: "seo-aeo-ppc",
     pageSlug: "seo-aeo-ppc",
+    pageLabel: "How SEO, AEO & PPC work",
     title: "SEO, AEO & PPC campaigns",
     when: "The site is live but invisible. You're not ranking, you're not showing up in AI answers, and paid campaigns land on pages that leak.",
     deliverables: [
@@ -314,6 +320,7 @@ export const sServices: ServiceEntry[] = [
   {
     id: "wix-studio-development",
     pageSlug: "wix-studio-development",
+    pageLabel: "How Wix Studio development works",
     title: "Wix Studio development",
     when: "You've hit the edge of what standard Wix can do. Custom features, complex CMS, automations, or a web app alongside the marketing site.",
     deliverables: [
@@ -443,6 +450,7 @@ function customWebsitesEntry(): ServiceEntry {
   return {
     id: custom.slug,
     pageSlug: custom.slug,
+    pageLabel: "How custom websites work",
     title: custom.hero.name,
     when: custom.hero.subhead,
     deliverables: custom.included.items.slice(0, 5).map((i) => i.title),
@@ -510,5 +518,4 @@ export const sFinalCta = {
     "A free 20-minute call. Tell us where the website is failing you and we'll map the shortest route to fixing it.",
   cta: { label: "Book a call", href: "/book-a-call" },
   ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-  image: "/textures/studio-texture.jpg",
 };

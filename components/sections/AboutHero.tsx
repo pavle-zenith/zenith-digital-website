@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { aboutHero } from "@/content/about";
@@ -68,7 +69,7 @@ export function AboutHero() {
 
         <div className="mt-10 flex flex-col gap-8 md:mt-14 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-[60ch] text-body-lg leading-relaxed text-light-muted">
-            {aboutHero.support}
+            {keepLast(aboutHero.support)}
           </p>
           <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0 lg:pb-1">
             {aboutHero.ctas.map((cta) => (

@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
 import { FilterTab } from "@/components/ui/FilterTab";
+import { MorphPanels, TabMarker } from "@/components/ui/Morph";
 import { ResourceCard, type TypeMeta } from "@/components/sections/resources/ResourceCard";
 import type { ResourceEntry, ResourceTopic, ResourceType } from "@/content/resources/types";
 
@@ -94,8 +95,9 @@ function Inner({
         <div
           role="group"
           aria-label={copy.topicsLabel}
-          className="-mx-[clamp(20px,4vw,64px)] flex gap-2 overflow-x-auto px-[clamp(20px,4vw,64px)] pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+          className="relative isolate -mx-[clamp(20px,4vw,64px)] flex gap-2 overflow-x-auto px-[clamp(20px,4vw,64px)] pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
         >
+          <TabMarker active={topic} />
           <FilterTab active={topic === null} onClick={() => onChange?.({ topic: null, type })}>
             {copy.allTopics}
           </FilterTab>
@@ -130,29 +132,31 @@ function Inner({
         </span>
       </p>
 
-      {shown.length ? (
-        <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {shown.map((e) => (
-            <li key={e.href}>
-              <ResourceCard entry={e} type={meta(e.type)} updatedLabel={copy.updated} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="mt-8 rounded-card border border-dashed border-light-border px-6 py-12 text-center">
-          <p className="text-body-lg text-light-muted">{copy.empty}</p>
-          <button
-            type="button"
-            onClick={() => onChange?.({ topic: null, type: null })}
-            className="mt-3 inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
-          >
-            {copy.reset}
-            <span aria-hidden className="btn-arrow">
-              &rarr;
-            </span>
-          </button>
-        </div>
-      )}
+      <MorphPanels active={`${topic}/${type}`}>
+        {shown.length ? (
+          <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {shown.map((e) => (
+              <li key={e.href}>
+                <ResourceCard entry={e} type={meta(e.type)} updatedLabel={copy.updated} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-8 rounded-card border border-dashed border-light-border px-6 py-12 text-center">
+            <p className="text-body-lg text-light-muted">{copy.empty}</p>
+            <button
+              type="button"
+              onClick={() => onChange?.({ topic: null, type: null })}
+              className="mt-3 inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
+            >
+              {copy.reset}
+              <span aria-hidden className="btn-arrow">
+                &rarr;
+              </span>
+            </button>
+          </div>
+        )}
+      </MorphPanels>
     </div>
   );
 }

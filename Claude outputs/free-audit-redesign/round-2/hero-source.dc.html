@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"SF Pro Display";font-weight:500;src:url("@SF@") format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:400;src:url("@INR@") format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:500;src:url("@INM@") format("woff2")}
+@font-face{font-family:"Saans Mono";font-weight:400;src:url("@MONO@") format("woff2")}
+body{margin:0}a{color:inherit}
+h1,h2,h3,.d{font-family:"SF Pro Display",ui-sans-serif,system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+button,input{font:inherit}button{cursor:pointer}
+input::placeholder{color:#59637a}
+:focus-visible{outline:2px solid #02013a;outline-offset:2px}
+.m{font-family:"Saans Mono",ui-monospace,monospace;font-size:13px;line-height:1.4;letter-spacing:.04em;text-transform:uppercase;color:#59637a}
+.root{--in:clamp(0px,1.9vw,28px);--g:clamp(20px,4vw,64px);--rule:rgba(10,16,32,.11);font-family:"Inter Display",ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.6;color:#0a1020;background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.f{position:relative;box-sizing:border-box;width:min(1440px,100% - 2*var(--in));margin-inline:auto;border-inline:1px solid var(--rule)}
+.p{padding-inline:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;box-sizing:border-box;padding:12px 22px;border-radius:6px;border:1px solid transparent;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-position .5s ease,background-color .3s ease}
+.btn:active{transform:scale(.99)}
+.navy{background:linear-gradient(110deg,#02013a,#14134f) 0 50%/220% 100%;color:#fff}.navy:hover{background-position:100% 50%}
+.line{background:#fff;border-color:rgba(10,16,32,.14)}.line:hover{background:#f4f6fa}
+.ar{position:relative;display:inline-block;overflow:hidden;line-height:1.2}.ar i{display:block;font-style:normal;transition:transform .3s ease-out}.ar i+i{position:absolute;inset:0;transform:translateX(-170%)}
+.btn:hover .ar i{transform:translateX(170%)}.btn:hover .ar i+i{transform:none}
+.sq{width:44px;height:44px;border-radius:6px;border:1px solid rgba(10,16,32,.14);background:#fff;color:#0a1020;padding:0}.sq:hover{background:#f4f6fa}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* the mountain hangs off the bottom of the text, so the summit always lands just under it */
+.sky{--w:100vw;position:absolute;left:50%;top:100%;width:var(--w);aspect-ratio:4/3;margin-left:calc(var(--w)/-2);margin-top:calc(var(--w)*-.2535 + 74px)}
+.skym{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 30%,#000 66%,transparent 92%);mask-image:linear-gradient(180deg,transparent 2%,#000 30%,#000 66%,transparent 92%)}
+.av{width:32px;height:32px;border-radius:6px;border:2px solid #fff;margin-left:-10px}.av:first-child{margin-left:0}
+.field{box-sizing:border-box;flex:1 1 240px;min-width:0;min-height:48px;border:1px solid #d5dae6;border-radius:6px;background:#fff;color:#0a1020;padding:12px 16px;font-size:16px}
+/* the example audit */
+.win{border-radius:10px;border:1px solid #cfd6e4;background:#fff;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:6px 16px;box-sizing:border-box;border-bottom:1px solid #e6e9f1}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 336px}
+.site{position:relative;overflow:hidden;background:#dfe6f0;height:480px}
+.cam{position:absolute;inset:0}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,242,248,.94) 0%,rgba(238,242,248,.82) 38%,rgba(238,242,248,0) 72%)}
+.sw{display:grid}.sw>*{grid-area:1/1;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.spot{position:absolute;border-radius:10px;border:2px solid #fff;outline:9999px solid rgba(4,7,15,.46);pointer-events:none;transition:left .95s cubic-bezier(.5,0,.2,1),top .95s cubic-bezier(.5,0,.2,1),width .95s cubic-bezier(.5,0,.2,1),height .95s cubic-bezier(.5,0,.2,1),opacity .5s,outline-color .5s}
+.cur{position:absolute;z-index:4;pointer-events:none;display:flex;align-items:flex-start;transition:left 1s cubic-bezier(.45,.05,.2,1),top 1s cubic-bezier(.45,.05,.2,1)}
+.cur span{margin:14px 0 0 -3px;padding:2px 9px;border-radius:6px;background:#02013a;color:#fff;font-size:13px;font-weight:500;line-height:1.5}
+.pin{position:absolute;z-index:3;width:32px;height:32px;margin:-16px 0 0 -16px;padding:0;border-radius:6px;border:1px solid #02013a;font-size:15px;font-weight:500;line-height:1;transition:background-color .3s,color .3s,transform .4s}
+.pin::after{content:"";position:absolute;inset:-8px}
+.pan{display:flex;flex-direction:column;border-left:1px solid #e6e9f1;background:#fff;text-align:left}
+.pt{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.in{animation:in .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.st{position:relative;text-align:left;border:0;background:none;color:#0a1020;padding:14px 0 6px;border-top:2px solid #d5dae6;font-size:15px;font-weight:500;line-height:1.4;min-height:48px}
+.st b{position:absolute;left:0;top:-2px;height:2px;width:100%;background:#02013a;transform-origin:0 0}
+.st:hover{color:#14134f;border-color:#97a3bc}
+.fill{animation:fill linear forwards}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:860px){.wide{display:none!important}
+.sky{--w:215vw;margin-top:calc(var(--w)*-.2535 + 40px)}
+.grid{grid-template-columns:minmax(0,1fr)}.site{height:384px}.veil{background:linear-gradient(90deg,rgba(238,242,248,.94) 0%,rgba(238,242,248,.86) 62%,rgba(238,242,248,.3) 100%)}.pill{font-size:13px!important}.pan{border-left:0;border-top:1px solid #e6e9f1}.pt{min-height:236px;box-sizing:border-box}
+.steps{gap:8px}.st{font-size:14px}.st .lg{display:none}.st .sh{display:inline!important}}
+@media (min-width:861px){.slim{display:none!important}}
+@media (prefers-reduced-motion:reduce){.spot,.cur,.sw>*{transition:none!important}.in,.fill{animation:none!important}.loop{display:none!important}}
+</style>
+</helmet>
+<div class="root">
+<a href="https://www.thezenithdigital.com/book-a-call" style="display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 20px; box-sizing: border-box; background: #02013a; color: #f6f8fc; font-size: 14px; font-weight: 500; text-decoration: none; text-align: center"><span class="wide">Booking January builds: 3 spots left. Fixed price, built to win you enquiries &rarr;</span><span class="slim">January: 3 spots left. Book a call &rarr;</span></a>
+<header style="position: relative; z-index: 5; background: #fff; border-bottom: 1px solid var(--rule)"><div class="f p" style="height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<a href="https://www.thezenithdigital.com" class="d" style="font-size: 19px; text-decoration: none">zenith digital</a>
+<nav class="wide" aria-label="Main" style="display: flex; gap: clamp(14px, 2vw, 28px); font-size: 15px; font-weight: 500"><a href="https://www.thezenithdigital.com/services" style="text-decoration: none">Services</a><a href="https://www.thezenithdigital.com/#industries" style="text-decoration: none">Industries</a><a href="https://www.thezenithdigital.com/case-studies" style="text-decoration: none">Case studies</a><a href="https://www.thezenithdigital.com/testimonials" style="text-decoration: none">Testimonials</a><a href="https://www.thezenithdigital.com/partnerships" style="text-decoration: none">Partnerships</a><a href="https://www.thezenithdigital.com/resources" style="text-decoration: none">Resources</a></nav>
+<a href="https://www.thezenithdigital.com/book-a-call" class="btn line" style="min-height: 44px; padding: 8px 16px; font-size: 15px">Get a quote</a>
+</div></header>
+
+<section style="position: relative; overflow: hidden"><div class="f">
+<div style="position: relative">
+<div class="sky"><div class="skym" aria-hidden="true"><img src="assets/audit-peak-poster.webp" alt="" class="full"><video class="full loop" src="assets/audit-peak.mp4" poster="assets/audit-peak-poster.webp" loop="{{ yes }}" muted="{{ yes }}"></video></div></div>
+
+<div class="p" style="position: relative; padding-top: clamp(32px, 4.4vw, 64px); display: flex; flex-direction: column; align-items: center; text-align: center">
+<div style="display: inline-flex; align-items: center; gap: 10px; padding: 5px 16px 5px 5px; border-radius: 999px; background: #fff; border: 1px solid #e6e9f1"><img src="@LEGEND@" alt="" style="width: 32px; height: 32px; object-fit: contain"><span class="pill" style="font-size: 14px; font-weight: 500; line-height: 1.35; text-align: left">Wix Legend Partner. We review any platform.</span></div>
+<h1 style="margin-top: 22px; max-width: 860px; font-size: clamp(36px, 5.2vw, 68px); line-height: 1.05">Free website audit, reviewed by hand</h1>
+<p style="margin-top: 18px; max-width: 640px; font-size: clamp(16px, 1.4vw, 18px); font-weight: 500; color: #3f4860; text-wrap: balance">We'll go through your site like a customer would and send you a short video: what's putting people off, the three fixes to make first, and whether you need a new site at all.</p>
+<form onSubmit="{{ submit }}" novalidate="{{ yes }}" style="margin-top: 28px; width: 100%; max-width: 600px; display: flex; flex-wrap: wrap; gap: 10px">
+<input class="field" aria-label="Your website address" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourwebsite.com" value="{{ raw }}" onChange="{{ onRaw }}">
+<button class="btn navy" type="submit" style="flex: 1 0 auto">Get my free audit <span class="ar" aria-hidden="true"><i>&rarr;</i><i>&rarr;</i></span></button>
+</form>
+<sc-if value="{{ msg }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin-top: 10px; font-weight: 500; color: {{ msgInk }}">{{ msg }}</p></sc-if>
+<p style="margin-top: 14px; font-size: 15px; font-weight: 500; color: #3f4860; text-wrap: balance">Free. No sales calls unless you ask. If you don't need a rebuild, we'll tell you.</p>
+<div style="margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 8px; background: rgba(255,255,255,.8); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); text-align: left"><span style="display: flex; flex: none"><img src="@IVAN@" alt="" class="av"><img src="@FLYNN@" alt="" class="av"><img src="@GEMMA@" alt="" class="av"></span><span style="font-size: 15px; font-weight: 500; line-height: 1.375; text-wrap: balance">97+ websites analyzed. Yours takes 2 business days.</span></div>
+</div></div>
+
+<!-- the example audit -->
+<div class="p" role="group" aria-label="Example audit of a made-up website" onMouseEnter="{{ hold }}" onMouseLeave="{{ letGo }}" style="position: relative; margin-top: clamp(112px, 13.6vw, 206px); padding-bottom: clamp(40px, 5vw, 72px)">
+<div style="max-width: 1064px; margin: 0 auto">
+<div class="win">
+<div class="bar"><span style="font-weight: 500; font-size: 15px">example.com</span><span class="m" style="text-align: right">{{ badge }}</span></div>
+<div class="grid">
+
+<div class="site" id="ex"><div class="cam">
+<img src="assets/example-office.webp" alt="" class="full" style="object-position: 84% 30%"><div aria-hidden="true" class="veil"></div>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 52px; padding: 0 22px; background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 13px">
+<span class="d" style="font-size: 16px; white-space: nowrap">Example &amp; Co</span>
+<div class="sw" data-t="1" style="align-items: center; justify-items: end">
+<span style="opacity: {{ b1 }}; color: #6b7488; white-space: nowrap"><span class="wide">Home &nbsp; Services &nbsp; Blog &nbsp; News &nbsp; About &nbsp; Contact</span><span class="slim" style="font-size: 20px; padding: 0 8px">&#9776;</span></span>
+<span style="opacity: {{ a1 }}; transform: {{ m1 }}; padding: 6px 14px; border-radius: 6px; background: #1c6b52; color: #fff; font-weight: 500; white-space: nowrap">Book a call</span>
+</div></div>
+<div style="position: absolute; left: clamp(20px, 3.4vw, 38px); top: clamp(84px, 8.4vw, 112px); width: min(390px, 80%); text-align: left">
+<div class="sw" data-t="0">
+<div style="opacity: {{ b0 }}"><p class="d" style="font-size: clamp(27px, 2.7vw, 35px); line-height: 1.12">Welcome to our website</p><p style="margin-top: 10px; font-size: 15px; color: #3f4860">Passion. Quality. Excellence.</p></div>
+<div style="opacity: {{ a0 }}; transform: {{ m0 }}"><p class="d" style="font-size: clamp(27px, 2.7vw, 35px); line-height: 1.12">Bookkeeping and tax for small businesses</p><p style="margin-top: 10px; font-size: 15px; color: #3f4860">One fixed monthly price. A real person answers.</p></div>
+</div>
+<div class="sw" style="margin-top: 18px; justify-items: start">
+<span style="opacity: {{ b1 }}; padding: 9px 18px; border-radius: 4px; border: 1px solid #8b97b0; color: #3f4860; font-size: 14px">Learn more</span>
+<span style="opacity: {{ a1 }}; transform: {{ m1 }}; padding: 10px 18px; border-radius: 6px; background: #1c6b52; color: #fff; font-size: 14px; font-weight: 500">Book a free call</span>
+</div>
+<div style="margin-top: 18px; opacity: {{ a2 }}; transform: {{ m2 }}; transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1); display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500"><span style="color: #1c6b52; letter-spacing: 2px">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span style="white-space: nowrap">Rated by our clients</span></div>
+</div>
+<div data-t="2" style="position: absolute; left: clamp(20px, 3.4vw, 38px); right: clamp(20px, 3.4vw, 38px); bottom: 16px; padding: 11px 16px; border-radius: 6px; background: rgba(255,255,255,.88); display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 13px; color: #59637a; opacity: {{ b2 }}; transition: opacity .5s"><span>Footer: &copy; 2019, sitemap, reviews</span><span style="letter-spacing: 1px">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+<div class="spot" style="left: {{ sp.l }}; top: {{ sp.t }}; width: {{ sp.w }}; height: {{ sp.h }}; opacity: {{ spotOn }}; outline-color: {{ dim }}"></div>
+<sc-for list="{{ pins }}" as="q" hint-placeholder-count="3"><button type="button" class="pin" onClick="{{ q.pick }}" aria-label="{{ q.label }}" style="left: {{ q.x }}; top: {{ q.y }}; background: {{ q.bg }}; color: {{ q.ink }}; transform: {{ q.size }}">{{ q.n }}</button></sc-for>
+<div class="cur" aria-hidden="true" style="left: {{ cur.x }}; top: {{ cur.y }}"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1l16 8.6-7 2L7.300 19z" fill="#02013a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"></path></svg><span>Pavle</span></div>
+</div></div>
+
+<div class="pan">
+<div class="wide" style="position: relative; height: 188px; background: #0a1020; overflow: hidden"><img src="@PORTRAIT@" alt="Pavle Maodus, who checks every audit" class="full" style="object-position: 50% 16%"></div>
+<div class="pt">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="1"><div class="in" aria-live="{{ live }}"><p class="m">{{ c.tag }}</p><p class="d" style="margin-top: 8px; font-size: 21px; line-height: 1.22">{{ c.title }}</p><p style="margin-top: 8px; font-size: 15px; line-height: 1.5; color: #3f4860">{{ c.text }}</p></div></sc-for>
+<div style="margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 8px"><button type="button" class="btn line" onClick="{{ flip }}" style="flex: 1; min-height: 44px; padding: 8px 14px; font-size: 15px">{{ flipText }}</button><button type="button" class="sq" onClick="{{ toggle }}" aria-label="{{ playLabel }}" style="font-size: 13px; flex: none">{{ playIcon }}</button></div>
+</div></div>
+</div></div>
+
+<div class="steps" style="margin-top: 18px"><sc-for list="{{ steps }}" as="t" hint-placeholder-count="4"><button type="button" class="st" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}"><sc-if value="{{ t.full }}" hint-placeholder-val="{{ false }}"><b></b></sc-if><sc-if value="{{ t.run }}" hint-placeholder-val="{{ false }}"><b class="fill" style="animation-duration: {{ t.ms }}; animation-play-state: {{ play }}"></b></sc-if><span class="lg">{{ t.name }}</span><span class="sh" style="display: none">{{ t.short }}</span></button></sc-for></div>
+<p style="margin-top: 14px; font-size: 15px; color: #59637a">{{ foot }}</p>
+</div></div>
+</div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+// k: 0,1 = first problem and its fix, 2,3 = second, 4,5 = third, 6 = the verdict
+state = { raw: '', msg: '', bad: false, k: 0, stop: false, over: false, box: null };
+componentDidMount() {
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (calm) this.setState({ stop: true });
+else document.querySelectorAll('video.loop').forEach((v) => { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); });
+this.size = () => this.measure(); window.addEventListener('resize', this.size);
+this.measure(); setTimeout(this.size, 400); if (document.fonts && document.fonts.ready) document.fonts.ready.then(this.size);
+this.left = this.time(0);
+this.timer = setInterval(() => { if (this.state.stop || this.state.over) return; this.left -= 100; if (this.left <= 0) this.to((this.state.k + 1) % 7); }, 100);
+}
+componentWillUnmount() { clearInterval(this.timer); window.removeEventListener('resize', this.size); }
+time(k) { return k === 6 ? 6000 : k % 2 ? 2800 : 4400; }
+to(k, stop) { this.left = this.time(k); this.setState(stop === undefined ? { k } : { k, stop }); }
+measure() {
+const ex = document.querySelector('#ex'); if (!ex) return;
+const cam = ex.firstElementChild, W = cam.offsetWidth, H = cam.offsetHeight; if (!W) return;
+const box = [0, 1, 2].map((i) => { const e = ex.querySelector('[data-t="' + i + '"]'); let x = 0, y = 0, n = e; while (n && n !== cam) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } const g = i === 2 ? 5 : i === 1 ? 6 : 14; const l = Math.max(5, x - g), t = Math.max(5, y - g); return [l, t, Math.min(W - 5, x + e.offsetWidth + g) - l, Math.min(H - 5, y + e.offsetHeight + g) - t]; });
+this.setState({ box, W, H });
+}
+renderVals() {
+const s = this.state, k = s.k, i = Math.min(2, Math.floor(k / 2)), end = k === 6, fixed = k % 2 === 1 || end;
+const clean = String(s.raw).trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[\/?#\s]/)[0];
+const ok = /^[^\s.@]+(\.[^\s.@]+)+$/.test(clean);
+const done = [k >= 1, k >= 3, k >= 5];
+const F = [
+{ tag: 'Fix this before anything else', title: 'It never says what you do', text: "We read this twice and still didn't know what's on offer. Most people won't read it twice.", ft: 'Now a stranger gets it', fx: "One sentence changed. It says what you do, who it's for and how it's priced." },
+{ tag: 'Then this', title: 'The way to book is hidden', text: "Contact is the last link in the menu. Someone ready to book has to go looking for it.", ft: 'One clear button, in both places', fx: 'Same button in the menu and under the headline. Nobody has to hunt.' },
+{ tag: 'This can wait a month', title: 'Your reviews are in the footer', text: "They're good, and hardly anyone scrolls down that far to see them.", ft: 'Moved next to the button', fx: 'The reviews now sit right where people decide.' }
+];
+const c = end ? { tag: 'The verdict', title: "Keep the site. You don't need a new one.", text: 'Three changes, in that order. If it had needed a rebuild, we would say that and explain why.' } : fixed ? { tag: 'The fix', title: F[i].ft, text: F[i].fx } : F[i];
+const box = s.box || [[24, 96, 420, 130], [330, 8, 330, 36], [30, 414, 620, 50]], W = s.W || 726, H = s.H || 480, b = box[i];
+const px = (n) => Math.round(n) + 'px';
+const pinAt = (q, j) => j === 0 ? [q[0] + q[2], q[1] + q[3] / 2] : j === 1 ? [Math.max(q[0], 30), q[1] + q[3] + 4] : [q[0] + q[2] * 0.72, q[1]];
+const names = ['Fix this before anything else', 'Then this', 'This can wait a month', 'Do you need a new site?'], short = ['First', 'Then', 'Later', 'Verdict'];
+const at = end ? 3 : i;
+const v = (on) => ({ a: on ? 1 : 0, b: on ? 0 : 1, m: on ? 'none' : 'translateY(10px)' });
+const z = done.map(v);
+return {
+yes: true, raw: s.raw, msg: s.msg, msgInk: s.bad ? '#c2262b' : '#0a1020',
+onRaw: (e) => this.setState({ raw: e.target.value, msg: '' }),
+submit: (e) => { e.preventDefault(); this.setState(ok ? { msg: 'Next: where should we send the video about ' + clean + '? (opens step 2)', bad: false } : { msg: "That doesn't look like a web address. Try yourwebsite.com", bad: true }); },
+badge: 'Example audit', foot: ok ? 'This is an example. Yours will be about ' + clean + '.' : 'This is an example on a made-up website. Yours will be about your own.',
+a0: z[0].a, b0: z[0].b, m0: z[0].m, a1: z[1].a, b1: z[1].b, m1: z[1].m, a2: z[2].a, b2: z[2].b, m2: z[2].m,
+sp: { l: px(b[0]), t: px(b[1]), w: px(b[2]), h: px(b[3]) }, spotOn: end || k === 5 ? 0 : 1, dim: end || k === 5 ? 'rgba(4,7,15,0)' : fixed ? 'rgba(4,7,15,.16)' : 'rgba(4,7,15,.46)',
+cur: end ? { x: px(W * 0.6), y: px(H * 0.56) } : { x: px(Math.min(W - 84, b[0] + b[2] * (i === 1 ? 0.62 : i === 2 ? 0.4 : 0.66))), y: px(Math.min(H - 52, b[1] + b[3] * (i === 2 ? 0.3 : 0.72))) },
+pins: box.map((q, j) => { const [x, y] = pinAt(q, j), on = j === i && !end; return { n: done[j] ? '\u2713' : j + 1, x: px(x), y: px(y), bg: on ? '#02013a' : '#fff', ink: on ? '#fff' : '#02013a', size: end ? 'scale(0)' : on ? 'scale(1.12)' : 'none', label: 'Problem ' + (j + 1) + ': ' + F[j].title, pick: () => this.to(j * 2, true) }; }),
+cards: [{ key: 'c' + k, ...c }], live: s.stop ? 'polite' : 'off',
+flipText: end ? 'Play it again' : fixed ? 'Show the problem' : 'Show the fix', flip: () => end ? this.to(0, false) : this.to(fixed ? k - 1 : k + 1, true),
+toggle: () => this.setState({ stop: !s.stop }), playIcon: s.stop ? '\u25B6\uFE0E' : '\u275A\u275A', playLabel: s.stop ? 'Play the example' : 'Pause the example', play: s.stop || s.over ? 'paused' : 'running',
+hold: () => this.setState({ over: true }), letGo: () => this.setState({ over: false }),
+steps: names.map((name, j) => ({ name, short: short[j], on: j === at ? 'true' : 'false', full: j < at || (j === at && s.stop), run: j === at && !s.stop, ms: (j === 3 ? 6000 : 7200) + 'ms', pick: () => this.to(j * 2, true) }))
+};
+}
+}
+</script>
+</body>
+</html>

@@ -125,7 +125,6 @@ export const resourcesHub = {
     paragraph: audit.intro,
     cta: audit.cta,
     ctaSecondary: { label: "Book a call", href: "/book-a-call" },
-    image: "/textures/studio-texture.jpg",
   },
 };
 

@@ -1,0 +1,35 @@
+// 4. What you get
+export const auditVideo = {
+  heading: "A video, three fixes and a straight answer",
+  body: "Everything arrives in one email, and it's yours either way. Forward it to your developer or whoever runs your website.",
+  items: [
+    { term: "The video.", text: "5 to 10 minutes, with your own site on screen while we talk you through it." },
+    { term: "The three fixes, in writing.", text: "In order, with a rough idea of the work each one takes." },
+    { term: "Keep it, fix it or rebuild it.", text: "What we'd do if it were our site, and why." },
+  ],
+  cta: { label: "Get mine", href: "#audit-form" },
+  /**
+   * The example names findings, so it is always about example.com and never
+   * about the domain a visitor typed: that would read as a result for them.
+   */
+  email: {
+    from: "Pavle from Zenith Digital",
+    subject: "Your audit of example.com",
+    body: "Hi, we went through example.com this morning. There's a lot here we'd keep. Three things we'd change, in order:",
+    fixes: [
+      { fix: "Say what you do in the first line.", work: "About an hour." },
+      { fix: "One clear button to get in touch.", work: "Half a day." },
+      { fix: "Move your reviews up.", work: "This can wait a month." },
+    ],
+    /**
+     * A real audit clip. While `src` is empty the drawn still shows, with no
+     * play button. Put an .mp4 in /public and its path here ("/free-audit/clip.mp4")
+     * and the clip takes its place with normal player controls. `poster` is
+     * optional: the picture shown before it plays.
+     */
+    clip: { src: "", poster: "", label: "Part of a real website audit" },
+    portraitAlt: "Pavle recording the walkthrough",
+    caption: "Example of the email you'll get",
+  },
+};
+

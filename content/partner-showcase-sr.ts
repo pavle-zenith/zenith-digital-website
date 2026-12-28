@@ -164,6 +164,7 @@ export const partnerShowcaseSr: Omit<PartnerShowcase, "together" | "tech" | "pro
   process: {
     name: "The Zenith Sprint",
     heading: "Od prvog razgovora do objave, u pet koraka",
+    labels: { prev: "Prethodni korak", next: "Sledeći korak", of: "od 5" },
     steps: [
       { step: "Korak 1", label: "Upoznavanje", heading: "Prvo upoznajemo vaš posao i vaše kupce", points: ["Besplatan uvodni razgovor", "Ciljevi, kupci i ponude na jednom mestu"] },
       { step: "Korak 2", label: "Istraživanje", heading: "Konkurencija, ključne reči i šta zaista donosi upite", points: ["Analiza tržišta i konkurencije", "Pitanja koja vaši kupci postavljaju"] },

@@ -671,6 +671,8 @@ export const caseStudies = {
   heading: "Real examples of how our websites helped businesses drive growth",
   intro:
     "These aren't showcase sites built to impress other designers. They're working websites built for real businesses, with specific problems to solve, and real outcomes attached.",
+  /** Behind each study's panel. AI-generated: never caption it as a real place. */
+  panelImage: "/home/rock-night.webp",
   items: [
     {
       client: "Knode AI",
@@ -2882,7 +2884,6 @@ export const csDetailCta = {
     "A free 20-minute call. We'll tell you honestly what's holding your site back, and what it would take to fix it.",
   cta: { label: "Book a call", href: "/book-a-call" },
   ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-  image: "/textures/studio-texture.jpg",
 };
 
 // All client logos for the double marquee strip (blue marks on light).
@@ -3018,5 +3019,4 @@ export const csFinalCta = {
     "A free 20-minute call. We'll tell you honestly what's holding your site back, and what it would take to fix it.",
   cta: { label: "Book a call", href: "/book-a-call" },
   ctaSecondary: { label: "Get a free audit", href: "/free-website-audit" },
-  image: "/textures/studio-texture.jpg",
 };

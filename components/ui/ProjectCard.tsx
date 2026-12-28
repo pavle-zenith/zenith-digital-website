@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { cn, servesRaw } from "@/lib/utils";
 import { INDUSTRIES, type CaseStudyCard } from "@/content/case-studies";
 
@@ -94,7 +95,7 @@ export function ProjectCard({
           ) : null}
         </p>
         <p className="mt-2 text-body leading-snug text-light-muted">
-          {card.story}
+          {keepLast(card.story)}
         </p>
         {detail ? (
           <Link

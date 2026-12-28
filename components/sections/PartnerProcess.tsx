@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
-import { useEqualPanelHeight } from "@/lib/useEqualPanelHeight";
+import { MorphList } from "@/components/ui/MorphList";
+import { MorphStack } from "@/components/ui/Morph";
+import { useAutoCycle } from "@/lib/useAutoCycle";
 import { pProcess } from "@/content/partnerships";
 
 const CYCLE_MS = 5000;
@@ -17,16 +17,7 @@ const CYCLE_MS = 5000;
  * the AuditReport register (light cards, mono labels, hairlines, one accent).
  */
 export function PartnerProcess() {
-  const [open, setOpen] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const count = pProcess.steps.length;
-  const panels = useEqualPanelHeight<HTMLDivElement>();
-
-  useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => setOpen((o) => (o + 1) % count), CYCLE_MS);
-    return () => clearInterval(id);
-  }, [paused, count]);
+  const { active: open, select: setOpen, setPaused } = useAutoCycle(pProcess.steps.length, CYCLE_MS);
 
   return (
     <Section tone="light" frameClassName="!py-14 md:!py-24">
@@ -35,7 +26,7 @@ export function PartnerProcess() {
           {pProcess.heading}
         </h2>
         <p className="mt-4 text-body-lg md:mt-5 font-medium text-light-muted">
-          {pProcess.intro}
+          {keepLast(pProcess.intro)}
         </p>
       </div>
 
@@ -47,65 +38,7 @@ export function PartnerProcess() {
         {/* Accordion tabs — self-contained column (items-start keeps the right
             rule from running past the last row), CTA beneath. */}
         <div>
-          <div ref={panels.ref} className="border-t border-r border-light-border">
-            {pProcess.steps.map((step, i) => {
-              const isOpen = open === i;
-              return (
-                <div key={step.title} className="border-b border-light-border">
-                  <button
-                    type="button"
-                    onClick={() => setOpen(i)}
-                    aria-expanded={isOpen}
-                    className={cn(
-                      "flex w-full items-baseline gap-4 border-l-2 py-5 pl-5 pr-4 text-left transition",
-                      isOpen
-                        ? "border-accent"
-                        : "border-light-border hover:pl-6",
-                    )}
-                  >
-                    <span className="font-mono text-label uppercase track-label text-light-muted">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className={cn(
-                        "font-display text-body-lg font-medium transition",
-                        isOpen ? "text-light-text" : "text-light-muted",
-                      )}
-                    >
-                      {step.title}
-                    </span>
-                  </button>
-                  <div
-                    className={cn(
-                      "grid transition-[grid-template-rows] duration-300",
-                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-                    )}
-                  >
-                    <div
-                      className="overflow-hidden"
-                      // Only while OPEN. An unconditional min-height gives the
-                      // 0fr row a floor it cannot shrink past, which pinned
-                      // every panel open. Exactly one panel is open at a time,
-                      // so reserving the tallest on that one alone still keeps
-                      // the section a constant height as it advances.
-                      style={
-                        isOpen && panels.minHeight
-                          ? { minHeight: panels.minHeight }
-                          : undefined
-                      }
-                    >
-                      <p
-                        data-panel-body
-                        className="border-l-2 border-accent pb-6 pl-5 pr-4 text-body leading-relaxed text-light-muted"
-                      >
-                        {step.body}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <MorphList numbered items={pProcess.steps} open={open} onSelect={setOpen} />
 
           <div className="mt-8">
             <Button cta={pProcess.cta} tone="light" />
@@ -114,7 +47,15 @@ export function PartnerProcess() {
 
         {/* Step graphic */}
         <div className="flex min-h-[380px] items-center justify-center rounded-[8px] bg-light-surface p-6 sm:p-10">
-          <StepArt step={open} />
+          <MorphStack
+            active={open}
+            className="w-full items-center"
+            panelClassName="flex justify-center"
+          >
+            {pProcess.steps.map((step, i) => (
+              <StepArt key={step.title} step={i} />
+            ))}
+          </MorphStack>
         </div>
       </div>
     </Section>
@@ -145,7 +86,7 @@ function StepArt({ step }: { step: number }) {
                   key={f}
                   className="rounded-full border border-light-border bg-light-bg px-2.5 py-1 font-mono text-[11px] text-light-muted"
                 >
-                  {f}
+                  {keepLast(f)}
                 </span>
               ))}
             </div>

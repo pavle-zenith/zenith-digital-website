@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { isInternal } from "@/lib/utils";
@@ -56,7 +57,7 @@ export function AboutVerify() {
             </h3>
             {/* Clamped visually only: the whole record stays in the page. */}
             <p className="mt-3 line-clamp-3 text-body leading-relaxed text-light-muted">
-              {item.body}
+              {keepLast(item.body)}
             </p>
             <span className="flex-1" />
 

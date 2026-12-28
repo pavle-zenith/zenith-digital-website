@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
 import { PartnerForm } from "@/components/forms/PartnerForm";
@@ -32,7 +33,7 @@ export function PartnerApply() {
               {founder.headline}
             </p>
             <p className="mt-3 text-body leading-relaxed text-light-muted">
-              {founder.note}
+              {keepLast(founder.note)}
             </p>
             <div className="mt-5 flex items-center gap-3 border-t border-light-border pt-5">
               {founder.photo ? (

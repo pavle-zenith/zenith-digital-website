@@ -2,7 +2,7 @@ import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { RelatedCards } from "@/components/sections/RelatedCards";
 import { ShortAnswer } from "@/components/sections/ShortAnswer";
 import { SourcesGrid } from "@/components/sections/SourcesGrid";
@@ -112,13 +112,12 @@ export function ChecklistPage({ data, hubHref }: { data: ChecklistResource; hubH
       </div>
       <SourcesGrid heading={t.sources.heading} intro={t.sources.intro} verified={verified} items={data.sources} />
       <div className="print:hidden">
-        <CtaBanner
+        <ClosingCta
           data={{
             heading: [data.finalCta.heading],
             paragraph: data.finalCta.paragraph,
             cta: data.finalCta.ctas[0],
             ctaSecondary: data.finalCta.ctas[1],
-            image: "/textures/studio-texture.jpg",
           }}
         />
       </div>

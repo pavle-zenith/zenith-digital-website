@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { MORPH } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 
 /**
@@ -38,11 +40,12 @@ export function FaqAccordion({
               onClick={() => setOpen(isOpen ? null : i)}
             >
               <span className="font-display text-body-lg font-medium">
-                {item.q}
+                {keepLast(item.q)}
               </span>
               <span
                 className={cn(
-                  "shrink-0 text-h3 leading-none text-light-text transition-transform duration-200",
+                  "shrink-0 text-h3 leading-none text-light-text transition-transform",
+                  MORPH,
                   isOpen && "rotate-45",
                 )}
                 aria-hidden
@@ -52,13 +55,19 @@ export function FaqAccordion({
             </button>
             <div
               className={cn(
-                "grid transition-[grid-template-rows] duration-300",
+                "grid transition-[grid-template-rows]",
+                MORPH,
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
               )}
             >
               <div className="overflow-hidden">
-                <p className="px-6 pb-6 text-body leading-relaxed text-light-muted">
-                  {item.a}
+                <p
+                    className={cn(
+                      "px-6 pb-6 text-body leading-relaxed text-light-muted transition-opacity",
+                      isOpen ? "delay-100 duration-300" : "opacity-0 duration-200",
+                    )}
+                  >
+                  {keepLast(item.a)}
                 </p>
               </div>
             </div>

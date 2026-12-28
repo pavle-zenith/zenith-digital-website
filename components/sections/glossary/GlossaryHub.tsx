@@ -1,7 +1,9 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { FilterTab } from "@/components/ui/FilterTab";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { TabMarker } from "@/components/ui/Morph";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroTexture } from "@/components/sections/compare/ComparePage";
 import { GlossaryCard } from "@/components/sections/glossary/GlossaryCard";
 import { glossaryHub as c, type GlossaryCategory, type GlossaryTerm } from "@/content/glossary";
@@ -57,7 +59,7 @@ export function GlossaryHub({ terms, category }: { terms: GlossaryTerm[]; catego
             {c.h1}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted text-pretty">
-            {c.intro}
+            {keepLast(c.intro)}
           </p>
           <p className="mt-6 font-mono text-label uppercase track-label text-light-muted">
             {count}
@@ -77,7 +79,8 @@ export function GlossaryHub({ terms, category }: { terms: GlossaryTerm[]; catego
         {/* Two bands, parted by a rule rail to rail (owner, 30 Nov 2026):
             the category filter, then the A to Z. */}
         <div className="py-8 md:py-10">
-          <div role="group" aria-label={t.hub.filterLabel} className={cn(LANE, "gap-2")}>
+          <div role="group" aria-label={t.hub.filterLabel} className={cn(LANE, "relative isolate gap-2")}>
+            <TabMarker active={category} />
             <FilterTab href={t.path} active={category === null}>
               {t.hub.allCategories}
               <Count n={terms.length} />
@@ -136,7 +139,7 @@ export function GlossaryHub({ terms, category }: { terms: GlossaryTerm[]; catego
         ))}
       </Section>
 
-      <CtaBanner data={finalCta} />
+      <ClosingCta data={finalCta} />
     </>
   );
 }

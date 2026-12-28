@@ -4,6 +4,8 @@
  * the call site.
  */
 
+import { readConsent } from "@/lib/consent";
+
 declare global {
   interface Window {
     // gtag is defined by the Consent Mode bootstrap in app/layout.tsx.
@@ -63,6 +65,27 @@ export function trackStep(step: number) {
     void import("posthog-js")
       .then(({ default: posthog }) => {
         if (posthog.__loaded) posthog.capture("project_request_step", { step });
+      })
+      .catch(() => {
+        // Analytics must never break the form.
+      });
+  }
+}
+
+/**
+ * The free audit's step 2 opened (/free-website-audit/details). With
+ * `generate_lead` (form "free-website-audit") this shows the drop-off
+ * between typing a website and leaving an email. Carries the step number
+ * only, never the website or the email. Without consent, GA gets its
+ * cookieless signal and PostHog's file isn't even downloaded.
+ */
+export function trackAuditStep(step: 2) {
+  window.gtag?.("event", "free_audit_step", { step });
+
+  if (readConsent() === "granted") {
+    void import("posthog-js")
+      .then(({ default: posthog }) => {
+        if (posthog.__loaded) posthog.capture("free_audit_step", { step });
       })
       .catch(() => {
         // Analytics must never break the form.

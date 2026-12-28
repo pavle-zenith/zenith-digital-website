@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { pTracks } from "@/content/partnerships";
@@ -28,7 +29,7 @@ export function PartnerTracks() {
               {track.forWho}
             </h3>
             <p className="mt-4 text-body leading-relaxed text-light-muted">
-              {track.description}
+              {keepLast(track.description)}
             </p>
 
             <ul className="mt-8 flex flex-col gap-3 border-t border-light-border pt-8">

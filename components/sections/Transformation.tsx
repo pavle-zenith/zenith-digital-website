@@ -32,12 +32,17 @@ export function Transformation({
   heading,
   support,
   link = true,
+  frameClassName = "!pt-14 md:!pt-24 !pb-0",
+  headerClassName = "mb-10 md:mb-14",
 }: {
   slugs: readonly string[];
   heading?: string;
   support?: string;
   /** Off on a case study's own page, where the link would point at itself. */
   link?: boolean;
+  /** Padding with a heading, and the space under it, for a page with its own rhythm. */
+  frameClassName?: string;
+  headerClassName?: string;
 }) {
   // Without a heading (a case study's own page) the band starts at the
   // section's edge, and the section's top rule is the band's.
@@ -45,13 +50,13 @@ export function Transformation({
   return (
     // No bottom padding: the band runs to the section's edge, where the next
     // section's divide closes it (the testimonials band does the same).
-    <Section tone="light" frameClassName={headed ? "!pt-14 md:!pt-24 !pb-0" : "!py-0"}>
+    <Section tone="light" frameClassName={headed ? frameClassName : "!py-0"}>
       <SectionHeader
         heading={heading}
         intro={support}
         tone="light"
         align="center"
-        className="mb-10 md:mb-14"
+        className={headerClassName}
       />
       <TransformationShowcase slugs={slugs} link={link} ruled={headed} />
     </Section>

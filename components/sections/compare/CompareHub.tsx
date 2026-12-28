@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Faq } from "@/components/sections/Faq";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PostTile } from "@/components/sections/blog/PostCard";
 import { HeroTexture } from "@/components/sections/compare/ComparePage";
 import { CompareList } from "@/components/sections/compare/CompareList";
@@ -32,7 +33,7 @@ export function CompareHub({ guides }: { guides: PostCard[] }) {
       <Fit />
       <Guides posts={guides} />
       <Faq data={{ ...hub.faq, ctas: [] }} />
-      <CtaBanner data={hub.finalCta} />
+      <ClosingCta data={hub.finalCta} />
     </>
   );
 }
@@ -56,7 +57,7 @@ function Hero() {
           {hub.hero.h1}
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted text-pretty">
-          {hub.hero.lead}
+          {keepLast(hub.hero.lead)}
         </p>
       </div>
     </Section>
@@ -240,7 +241,7 @@ function Guides({ posts }: { posts: PostCard[] }) {
           {hub.guides.heading}
         </h2>
         <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-          {hub.guides.intro}
+          {keepLast(hub.guides.intro)}
         </p>
       </div>
       {/* Columns follow the count, so a guide that isn't live yet never

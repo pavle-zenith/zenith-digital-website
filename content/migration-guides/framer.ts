@@ -629,7 +629,6 @@ export const framer: MigrationGuideContent = {
       "Send us your site and your current plan. We'll crawl it, tell you what exports and what has to be rebuilt, what it would cost, and whether it's worth doing at all. Free, and sometimes the answer is that you should stay.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

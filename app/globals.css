@@ -14,6 +14,9 @@
  * one-line change here; re-verify contrast on both grounds after any swap.
  */
 @theme {
+  /* Tabs, lists and page changes: quick off the mark, long to settle. */
+  --ease-morph: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Dark (deep navy) — primary dark sections */
   --color-bg: #0a1020;
   --color-surface: #111a2e;
@@ -28,6 +31,12 @@
      over an image, where this near-black sinks behind it. It was living as a
      raw #010020 in five components before it was named. */
   --color-scrim: #010020;
+
+  /* The night sky at the top of the homepage hero's mountain
+     (/home/hero-two-peaks.webp): the ground that picture fades into, above and
+     below, and the nav's fill while it is over the hero. Also the ground under
+     the testimonials' mountain. Every other dark section is --color-bg. */
+  --color-night: #04070f;
 
   /* Light (white) — alternating sections */
   --color-light-bg: #ffffff;
@@ -307,6 +316,16 @@ body {
 .animate-marquee-slow-reverse {
   animation: marquee 70s linear infinite reverse;
 }
+/* Slowest, for rows with a line of text to read: it holds still under the pointer. */
+.animate-marquee-read {
+  animation: marquee 130s linear infinite;
+}
+.animate-marquee-read[data-reverse] {
+  animation-direction: reverse;
+}
+.animate-marquee-read:hover {
+  animation-play-state: paused;
+}
 
 /* Animated buttons. .btn-animated: a single-hue gradient (accent ->
    accent-hover) that pans across the fill on hover — the one permitted
@@ -393,15 +412,6 @@ body {
   }
 }
 
-/* Cross-industry graph curve: line draws in, fill fades up (live-site port). */
-@keyframes chart-draw {
-  from {
-    stroke-dashoffset: 8000;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
 /* Audit score gauge. Animates from an empty arc to the stroke-dashoffset set
    inline, so the arc's final length stays owned by the score, not the keyframe.
    The global reduced-motion rule above collapses it to its end state. */
@@ -420,24 +430,6 @@ body {
   scroll-margin-top: calc(
     var(--doc-nav-h, calc(4rem + var(--announce-h))) + var(--doc-jump-h, 3.25rem) + 1rem
   );
-}
-
-@keyframes chart-fill-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.chart-line {
-  stroke-dasharray: 8000;
-  stroke-dashoffset: 8000;
-  animation: chart-draw 1.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-.chart-fill {
-  opacity: 0;
-  animation: chart-fill-fade 1s ease-out 0.8s forwards;
 }
 
 /* Testimonial tab countdown fill (0 -> full over the cycle). */
@@ -521,6 +513,30 @@ body {
 @media (min-width: 768px) {
   .frame-bleed-md {
     margin-inline: calc(-1 * clamp(20px, 4vw, 64px));
+  }
+}
+
+/* A row of cards that swipes sideways, edge to edge of the screen, with the
+   next card showing at the side. For phones, where the same cards stacked ran
+   to a screen each: `max-sm:swipe-row` on the grid. */
+@utility swipe-row {
+  display: flex;
+  margin-inline: calc(-1 * clamp(20px, 4vw, 64px));
+  padding-inline: clamp(20px, 4vw, 64px);
+  scroll-padding-inline: clamp(20px, 4vw, 64px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    flex: 0 0 min(82%, 22rem);
+    scroll-snap-align: start;
+  }
+  /* The scroller clips whatever sits outside a card */
+  & > :focus-visible {
+    outline-offset: -4px;
   }
 }
 

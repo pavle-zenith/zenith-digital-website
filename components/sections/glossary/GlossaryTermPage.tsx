@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { DividedList } from "@/components/ui/DividedList";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { SnapSlider } from "@/components/ui/SnapSlider";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Faq } from "@/components/sections/Faq";
 import { ShortAnswer } from "@/components/sections/ShortAnswer";
 import { HeroTexture } from "@/components/sections/compare/ComparePage";
@@ -159,7 +159,7 @@ export function GlossaryTermPage({ term }: { term: GlossaryTerm }) {
       <Sources term={term} />
 
       {/* The term's own CTA when it has one, in the standard band. */}
-      <CtaBanner data={term.cta ? { ...finalCta, cta: term.cta } : finalCta} />
+      <ClosingCta data={term.cta ? { ...finalCta, cta: term.cta } : finalCta} />
 
       {prev || next ? (
         <Section tone="light" frameClassName="!py-0">

@@ -57,7 +57,6 @@ export const blogIndex = {
       "Book a call and we'll tell you what we'd do about it, whether or not you hire us.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 };
 
@@ -167,7 +166,8 @@ export const post = {
    * second form: one funnel, one Supabase write, one place to change the copy.
    */
   audit: {
-    heading: "A free audit that actually tells you something",
+    // The homepage audit section's heading (content/home.ts `audit`).
+    heading: "A free SEO, AI Search, performance and conversion audit of your website",
     paragraph:
       "Drop your site in and we'll review it by hand, then send a short video walkthrough of the highest-impact fixes. No auto-generated PDF, no obligation.",
     cta: { label: "Get my free audit", href: "/free-website-audit" },
@@ -205,6 +205,9 @@ export const post = {
       label: "Your website",
     },
 
+    /** Behind the report. AI-generated, no real place. */
+    image: "/free-audit/north-summit.webp",
+
     /**
      * THE SAMPLE REPORT rendered beside the ask.
      *
@@ -218,15 +221,13 @@ export const post = {
     report: {
       label: "Sample site audit",
       score: "62",
-      outOf: "/100",
       scoreLabel: "Performance score",
-      issues: "18 issues found",
-      findingsLabel: "Top findings",
+      delta: "18 issues found",
       findings: [
-        { label: "Largest Contentful Paint over 4s", severity: "high" },
-        { label: "Missing meta descriptions on 9 pages", severity: "medium" },
-        { label: "No structured data for search", severity: "medium" },
-      ] as { label: string; severity: "high" | "medium" }[],
+        { text: "Largest Contentful Paint over 4s", severity: "high" },
+        { text: "Missing meta descriptions on 9 pages", severity: "med" },
+        { text: "No structured data for search", severity: "med" },
+      ],
     },
   },
 
@@ -241,6 +242,5 @@ export const post = {
       "We build and move websites on Wix Studio, and build custom when you outgrow it. Tell us what you're working with.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "See our work", href: "/case-studies" },
-    image: "/textures/studio-texture.jpg",
   },
 };

@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Check } from "@/components/sections/service/who-for-scenes/shell";
 import { PointList } from "./PointList";
+import { TabMarker } from "@/components/ui/Morph";
+import { TAB_OFF, TAB_ON } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 import type { LongFormBlock } from "@/content/migration-guides";
 
@@ -126,10 +129,11 @@ export function GuideTabs({
         role="tablist"
         aria-label={heading}
         className={cn(
-          "mt-10 flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] max-sm:mx-[calc(-1*clamp(20px,4vw,64px))] max-sm:px-[clamp(20px,4vw,64px)] sm:grid sm:gap-4 sm:overflow-visible sm:pb-0 md:mt-12 [&::-webkit-scrollbar]:hidden",
+          "relative isolate mt-10 flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] max-sm:mx-[calc(-1*clamp(20px,4vw,64px))] max-sm:px-[clamp(20px,4vw,64px)] sm:grid sm:gap-4 sm:overflow-visible sm:pb-0 md:mt-12 [&::-webkit-scrollbar]:hidden",
           TAB_COLS[items.length] ?? "sm:grid-cols-2 lg:grid-cols-3",
         )}
       >
+        <TabMarker active={current} />
         {items.map((item, i) => (
           <button
             key={item.title}
@@ -137,16 +141,17 @@ export function GuideTabs({
             role="tab"
             id={`${id}-tab-${i}`}
             aria-selected={i === current}
+            data-tab-on={i === current || undefined}
             aria-controls={`${id}-panel-${i}`}
             onClick={(e) => {
               setActive(i);
               e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
             }}
             className={cn(
-              "shrink-0 rounded-[6px] border px-6 py-4 text-center font-display text-body-lg font-medium leading-snug whitespace-nowrap transition sm:whitespace-normal",
+              "shrink-0 rounded-[6px] border px-6 py-4 text-center font-display text-body-lg font-medium leading-snug whitespace-nowrap sm:whitespace-normal",
               i === current
-                ? "border-accent bg-accent text-accent-ink"
-                : "border-light-border text-light-text hover:bg-light-surface",
+                ? cn(TAB_ON, "border-transparent")
+                : cn(TAB_OFF, "border-light-border text-light-text hover:bg-light-surface"),
             )}
           >
             {numbered ? (
@@ -175,8 +180,8 @@ export function GuideTabs({
             id={`${id}-panel-${i}`}
             aria-labelledby={`${id}-tab-${i}`}
             className={cn(
-              "col-start-1 row-start-1 p-5 sm:p-8 md:p-10",
-              i === current ? "visible" : "invisible",
+              "col-start-1 row-start-1 p-5 transition-[opacity,visibility] sm:p-8 md:p-10",
+              i === current ? "visible delay-100 duration-400" : "invisible opacity-0 duration-200",
               split &&
                 "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16",
             )}
@@ -196,14 +201,14 @@ export function GuideTabs({
                 {item.title}
               </h3>
               <p className="mt-4 text-body leading-relaxed text-light-muted">
-                {item.body}
+                {keepLast(item.body)}
               </p>
 
               {!split && item.points?.length ? (
                 <>
                   {item.lead ? (
                     <p className="mt-6 text-body text-light-muted">
-                      {item.lead}
+                      {keepLast(item.lead)}
                     </p>
                   ) : null}
                   <PointList points={item.points} tone="light" />
@@ -220,7 +225,7 @@ export function GuideTabs({
                     {item.cta.heading}
                   </p>
                   <p className="mt-2 text-body leading-relaxed text-light-muted">
-                    {item.cta.paragraph}
+                    {keepLast(item.cta.paragraph)}
                   </p>
                   <div className="mt-5">
                     <Button cta={item.cta.cta} tone="light" />
@@ -271,7 +276,7 @@ function PanelList({
     <div className={first ? undefined : "mt-8"}>
       {item.lead ? (
         <p className="font-mono text-label uppercase track-label text-light-muted">
-          {item.lead}
+          {keepLast(item.lead)}
         </p>
       ) : null}
       {item.checklist?.length ? (

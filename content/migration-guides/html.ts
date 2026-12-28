@@ -594,7 +594,6 @@ export const html: MigrationGuideContent = {
       "Send us the URL. We'll tell you which pages share a pattern, what your redirect file is already worth, what has to be rebuilt, and what it would cost. Free, and there's no obligation at the end of it.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

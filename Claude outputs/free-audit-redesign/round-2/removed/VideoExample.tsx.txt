@@ -1,0 +1,121 @@
+import Image from "next/image";
+
+import { Button } from "@/components/ui/Button";
+import { Section } from "@/components/ui/Section";
+import { DemoSite } from "@/components/sections/free-audit/demo/DemoSite";
+import { AUDIT_SECTION_PY } from "@/components/sections/free-audit/rhythm";
+import { auditPeople, auditVideo as c } from "@/content/free-website-audit";
+import { cn } from "@/lib/utils";
+
+/**
+ * "What you get": the pitch and its three parts, and the example email. The
+ * email is on the left from lg, because the before/after band right below has
+ * its window on the right; on phones the pitch comes first. The three rows
+ * share out the email's height, so both columns end together.
+ *
+ * The email names findings, so it is about example.com whatever the visitor
+ * typed. Its video is a still of the hero's made-up website with Pavle in the
+ * corner, and has no play button: there is nothing to play until `clip.src`
+ * is set in the content file, and then the real clip takes its place.
+ */
+export function VideoExample() {
+  const { email } = c;
+
+  return (
+    <Section tone="light" frameClassName={AUDIT_SECTION_PY}>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,13fr)_minmax(0,11fr)] lg:gap-16">
+        <div className="flex flex-col lg:order-2">
+          <h2 className="font-display text-h2 font-medium tracking-tight text-balance">{c.heading}</h2>
+          <p className="mt-4 max-w-[46ch] text-body-lg text-light-muted text-pretty">{c.body}</p>
+          <ul className="mt-8 flex flex-1 flex-col lg:mt-10">
+            {c.items.map((item) => (
+              <li key={item.term} className="flex flex-1 flex-col justify-center border-t border-light-border py-4 text-light-muted text-balance md:py-5">
+                <strong className="font-medium text-light-text lg:text-body-lg">{item.term}</strong> <span className="lg:mt-1">{item.text}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="border-t border-light-border pt-6 lg:pt-8">
+            <Button cta={{ label: c.cta.label, href: c.cta.href, variant: "primary" }} tone="light" />
+          </div>
+        </div>
+
+        <figure className="min-w-0">
+          <div className="overflow-hidden rounded-card border border-light-border bg-light-bg">
+            <div className="flex items-center gap-3.5 border-b border-light-border px-5 py-4 sm:px-6">
+              <Image
+                src={auditPeople.face}
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 shrink-0 rounded-btn object-cover"
+              />
+              <div className="min-w-0 leading-snug">
+                <p className="font-medium">{email.from}</p>
+                <p className="mt-0.5 text-light-muted">{email.subject}</p>
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6">
+              <p className="text-balance">{email.body}</p>
+              <div
+                className={cn(
+                  "relative mt-5 overflow-hidden rounded-btn border border-light-border bg-light-surface",
+                  // The still is taller where the site stacks, so its button is never cut off.
+                  email.clip.src ? "aspect-video" : "aspect-square sm:aspect-video lg:aspect-[4/3] xl:aspect-video",
+                )}
+              >
+                {email.clip.src ? (
+                  <video
+                    src={email.clip.src}
+                    poster={email.clip.poster || undefined}
+                    aria-label={email.clip.label}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <Still />
+                )}
+              </div>
+              <ol className="mt-5">
+                {email.fixes.map((item, i) => (
+                  <li
+                    key={item.fix}
+                    className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-2 border-t border-light-border py-3 last:pb-0 sm:grid-cols-[1.25rem_minmax(0,1fr)_auto]"
+                  >
+                    <span aria-hidden className="text-light-muted">
+                      {i + 1}
+                    </span>
+                    <span className="font-medium text-pretty">{item.fix}</span>
+                    <span className="col-start-2 text-light-muted sm:col-start-auto">{item.work}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+          <figcaption className="mt-3 text-light-muted">{email.caption}</figcaption>
+        </figure>
+      </div>
+    </Section>
+  );
+}
+
+const nothingFixed = { headline: false, menu: false, reviews: false };
+
+/** One frame of the walkthrough: the hero's example site, Pavle in the corner. */
+function Still() {
+  return (
+    <div className="@container absolute inset-0">
+      <DemoSite done={nothingFixed} scroll={0} />
+      <Image
+        src={auditPeople.portrait}
+        alt={c.email.portraitAlt}
+        width={320}
+        height={320}
+        sizes="(min-width: 1024px) 10vw, 25vw"
+        className="absolute bottom-3 right-3 aspect-square w-[26%] rounded-btn border-2 border-white object-cover sm:bottom-4 sm:right-4"
+      />
+    </div>
+  );
+}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
 import type { CaseStudyDetail } from "@/content/case-studies";
@@ -19,7 +20,7 @@ export function CaseStudyTestimonial({
     <Section tone="light" frameClassName="!py-20 md:!py-32">
       <figure className="mx-auto max-w-3xl text-center">
         <blockquote className="font-display text-body-lg sm:text-h3 font-medium leading-snug tracking-tight text-balance md:text-[1.75rem]">
-          &ldquo;{testimonial.quote}&rdquo;
+          &ldquo;{keepLast(testimonial.quote)}&rdquo;
         </blockquote>
         <figcaption className="mt-10 flex items-center justify-center gap-3">
           {testimonial.avatar ? (

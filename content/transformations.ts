@@ -38,10 +38,10 @@ export const transformations: Transformation[] = [
     before: "/before-after/knode-before.jpg",
     after: "/before-after/knode-after.jpg",
     domain: "knode.ai",
-    summary: "Off Wix Classic onto a new Wix Studio site in 3 weeks",
+    summary: "Off Wix Classic onto a new Wix Studio site in\u00a03\u00a0weeks",
     points: [
       "Positioning settled before any design",
-      "Real product UI instead of stock illustration",
+      "Real product UI instead of stock\u00a0illustration",
       "Built to grow with the Series A raise",
     ],
   },
@@ -51,11 +51,11 @@ export const transformations: Transformation[] = [
     before: "/before-after/huntingbrook-before.jpg",
     after: "/before-after/huntingbrook-after.jpg",
     domain: "huntingbrookgardens.com",
-    summary: "Landing pages and course infrastructure for an Irish gardening school",
+    summary: "Landing pages and course infrastructure for an Irish gardening\u00a0school",
     points: [
-      "One landing page for every course launch",
-      "Courses that run themselves on Wix Courses",
-      "Typeform where the forms need to think",
+      "One landing page for every course\u00a0launch",
+      "Courses that run themselves on Wix\u00a0Courses",
+      "Typeform where the forms need to\u00a0think",
     ],
   },
   {
@@ -68,11 +68,11 @@ export const transformations: Transformation[] = [
     // Domain to add at launch (January 2027). The thumbnail shows the Vercel
     // preview with placeholder rating and student figures: recapture both
     // on the live domain at launch.
-    summary: "Two strength courses moved off MailerLite onto their own pages",
+    summary: "Two strength courses moved off MailerLite onto their own\u00a0pages",
     points: [
       "Built in 10 days",
-      "A landing page each for Strong Still and SUMO",
-      "Sign-ups and buyers go straight into Wix CRM",
+      "A landing page each for Strong Still and\u00a0SUMO",
+      "Sign-ups and buyers go straight into Wix\u00a0CRM",
     ],
   },  {
     slug: "minded",
@@ -80,7 +80,7 @@ export const transformations: Transformation[] = [
     before: "/before-after/minded-before.jpg",
     after: "/before-after/minded-after.jpg",
     domain: "minded.es",
-    summary: "An education platform redesign for a kids learning app",
+    summary: "An education platform redesign for a kids learning\u00a0app",
     points: [
       "70+ pages migrated to Wix Studio",
       "The whole site in two languages",
@@ -96,7 +96,7 @@ export const transformations: Transformation[] = [
     after: "/before-after/foxstays-after.jpg",
     // No domain: the client has since redesigned, so the after is our build,
     // not what's live today (see the card).
-    summary: "A booking and lead-capture site for a Florida dock charter",
+    summary: "A booking and lead-capture site for a Florida dock\u00a0charter",
     points: [
       "Booking and enquiries in one place",
       "30+ warm leads from the new site",
@@ -120,6 +120,6 @@ export const transformationPlacements = {
   caseStudies: ["knode-ai", "hunting-brook-gardens", "emma-jordan", "minded", "fort-lauderdale-dock-rentals"],
   migrationService: ["knode-ai", "emma-jordan", "minded"],
   migrationGuides: { "wix-classic-to-wix-studio": ["knode-ai"] } as Record<string, string[]>,
-  freeAudit: ["knode-ai", "fort-lauderdale-dock-rentals", "hunting-brook-gardens"],
+  freeAudit: ["knode-ai", "hunting-brook-gardens", "emma-jordan", "minded", "fort-lauderdale-dock-rentals"],
   bookACall: ["knode-ai", "hunting-brook-gardens", "emma-jordan", "minded"],
 } as const;

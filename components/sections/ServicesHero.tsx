@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { sHero } from "@/content/services";
@@ -50,7 +51,7 @@ export function ServicesHero() {
           {sHero.heading}
         </h1>
         <p className="mt-6 max-w-[54rem] text-body-lg font-medium leading-relaxed text-light-muted text-pretty">
-          {sHero.support}
+          {keepLast(sHero.support)}
         </p>
         {/* Gated on the hub, like every link to /industries. */}
         {hubRoutable ? (

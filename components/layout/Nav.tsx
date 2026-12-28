@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
@@ -67,6 +68,13 @@ export function Nav({
   // focusing another top-level item switches (or closes) it.
   const [menu, setMenu] = useState<MenuName | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  // Only the homepage opens on the night hero, and the bar is dark while it's
+  // over it (owner, 28 Dec 2026). The path decides on the server, so the first
+  // paint is already right; scrolling past the hero turns it back to white, and
+  // so does opening a menu, whose panels are white.
+  const isHome = usePathname() === "/";
+  const [overHero, setOverHero] = useState(true);
+  const night = isHome && overHero && !menu && !open;
   const close = () => setMenu(null);
   const headerRef = useRef<HTMLElement>(null);
   // Set while Escape hands focus back to a tab, so that focus doesn't
@@ -117,11 +125,16 @@ export function Nav({
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const hero = document.getElementById("night-hero");
+      const bar = headerRef.current?.getBoundingClientRect().bottom ?? 0;
+      setOverHero(!hero || hero.getBoundingClientRect().bottom > bar);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isHome]);
 
   // Lock body scroll while the full-screen drawer is open.
   useEffect(() => {
@@ -155,10 +168,15 @@ export function Nav({
   return (
     <header
       className={cn(
-        "vt-nav tone-light sticky top-[var(--announce-h)] z-50 border-b border-light-border text-light-text transition-colors duration-300",
-        // Solid while the drawer is open so the bar never shows page content
-        // through the blur above the opaque drawer.
-        scrolled && !open ? "bg-light-bg/70 backdrop-blur-xl" : "bg-light-bg",
+        "vt-nav sticky top-[var(--announce-h)] z-50 border-b transition-colors duration-300",
+        night
+          ? cn("tone-dark border-white/10 text-white", scrolled ? "bg-night/75 backdrop-blur-xl" : "bg-night")
+          : cn(
+              "tone-light border-light-border text-light-text",
+              // Solid while the drawer is open so the bar never shows page
+              // content through the blur above the opaque drawer.
+              scrolled && !open ? "bg-light-bg/70 backdrop-blur-xl" : "bg-light-bg",
+            ),
       )}
       ref={headerRef}
       onMouseLeave={close}
@@ -170,10 +188,11 @@ export function Nav({
     >
       {/* Bar sits in the max-width column, inset by the frame gutter so the
           logo lines up with section content on every breakpoint. */}
-      <div className="mx-auto flex h-16 max-w-[var(--container-site)] items-center justify-between px-[clamp(20px,4vw,64px)] md:px-0">
-        {/* Left cluster: logo + nav items sitting next to it. Tighter between
-            the logo and the links from md to lg, full spacing from lg. */}
-        <div className="flex items-center gap-5 lg:gap-8">
+      <div className="mx-auto flex h-16 max-w-[var(--container-site)] items-center justify-between px-[clamp(20px,4vw,64px)]">
+        {/* Left cluster: logo + nav items sitting next to it. The row
+            doesn't fit a tablet, so the drawer runs up to lg; from lg to xl
+            it is tighter, with full spacing from xl. */}
+        <div className="flex items-center gap-5 xl:gap-8">
           <Link
             href="/"
             className="font-display text-body-lg font-medium lowercase tracking-tight"
@@ -184,8 +203,8 @@ export function Nav({
 
           {/* Wrapped in <nav> so primary navigation is exposed as a landmark;
               the header alone is not one. */}
-          <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-4 lg:gap-6">
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-4 xl:gap-6">
               {items.map((item) => {
                 const itemMenu = menuOf(item);
                 const active = itemMenu !== null && menu === itemMenu;
@@ -211,9 +230,10 @@ export function Nav({
                       data-menu-trigger={itemMenu ?? undefined}
                       aria-expanded={itemMenu ? active : undefined}
                       // -mx-3/px-3: the open pill's padding takes no room in
-                      // the row, which is already tight at tablet widths.
+                      // the row, which is already tight from lg to xl.
                       className={cn(
-                        "-mx-3 flex items-center gap-1.5 rounded-[6px] px-3 py-2 text-body font-medium text-light-text transition hover:text-accent",
+                        "-mx-3 flex items-center gap-1.5 rounded-[6px] px-3 py-2 text-body font-medium transition",
+                        night ? "text-white hover:text-white/75" : "text-light-text hover:text-accent",
                         active && "bg-light-surface",
                       )}
                     >
@@ -235,17 +255,32 @@ export function Nav({
         </div>
 
         {/* Right cluster: CTAs. Free audit = soft fill, Get a quote = accent. */}
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <Link
             href={audit.href}
-            className="group inline-flex items-center gap-2 rounded-[6px] border border-light-border bg-light-surface px-4 py-2 text-body font-medium text-light-text transition hover:bg-light-border"
+            className={cn(
+              "group inline-flex items-center gap-2 rounded-[6px] border px-4 py-2 text-body font-medium transition",
+              night
+                ? "border-white/15 bg-white/10 text-white hover:bg-white/20"
+                : "border-light-border bg-light-surface text-light-text hover:bg-light-border",
+            )}
           >
-            {audit.label}{" "}
+            {/* Short label from lg to xl, where the full one doesn't fit. */}
+            <span className="xl:hidden">{audit.label.replace(" website", "")}</span>
+            <span className="hidden xl:inline">{audit.label}</span>{" "}
             <span aria-hidden className="btn-arrow">
               &rarr;
             </span>
           </Link>
-          <Button cta={quote} tone="light" className="!px-4 !py-2 text-body" />
+          <Button
+            cta={quote}
+            tone="light"
+            className={cn(
+              "!px-4 !py-2 text-body",
+              // White fill on the dark bar, where the accent disappears.
+              night && "!bg-white !bg-none !text-bg hover:!bg-white/90",
+            )}
+          />
         </div>
 
         {/* 44px hit area; an × on a soft square while the drawer is open.
@@ -253,7 +288,7 @@ export function Nav({
         <button
           type="button"
           className={cn(
-            "-mr-2.5 flex h-11 w-11 items-center justify-center rounded-[6px] transition-colors md:hidden",
+            "-mr-2.5 flex h-11 w-11 items-center justify-center rounded-[6px] transition-colors lg:hidden",
             open && "bg-light-surface",
           )}
           aria-label="Toggle menu"
@@ -271,9 +306,9 @@ export function Nav({
             <XIcon className="h-5 w-5" />
           ) : (
             <span className="flex flex-col gap-1.5">
-              <span className="block h-0.5 w-6 bg-light-text" />
-              <span className="block h-0.5 w-6 bg-light-text" />
-              <span className="block h-0.5 w-6 bg-light-text" />
+              <span className="block h-0.5 w-6 bg-current" />
+              <span className="block h-0.5 w-6 bg-current" />
+              <span className="block h-0.5 w-6 bg-current" />
             </span>
           )}
         </button>
@@ -285,7 +320,7 @@ export function Nav({
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-x-0 top-[calc(100%+1px)] hidden h-[100dvh] bg-bg/25 transition-opacity duration-200 md:block",
+          "pointer-events-none absolute inset-x-0 top-[calc(100%+1px)] hidden h-[100dvh] bg-bg/25 transition-opacity duration-200 lg:block",
           menu ? "opacity-100" : "opacity-0",
         )}
       />
@@ -392,7 +427,7 @@ export function Nav({
         inert={!open}
         style={drawerTop !== null ? { height: `calc(100dvh - ${drawerTop}px)` } : undefined}
         className={cn(
-          "absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-4rem)] flex-col bg-light-bg transition-opacity duration-200 md:hidden",
+          "absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-4rem)] flex-col bg-light-bg transition-opacity duration-200 lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       >
@@ -557,7 +592,7 @@ function MenuPanel({
     <div
       inert={!open}
       className={cn(
-        "absolute inset-x-0 top-[calc(100%+1px)] hidden overflow-hidden border-b border-[var(--rule)] bg-light-bg transition-[max-height,opacity] duration-200 md:block",
+        "absolute inset-x-0 top-[calc(100%+1px)] hidden overflow-hidden border-b border-[var(--rule)] bg-light-bg transition-[max-height,opacity] duration-200 lg:block",
         // The cap only exists to animate the open; it sits well clear of the
         // tallest panel (services at the narrowest desktop width, with its
         // spare row filled) so nothing is ever clipped.

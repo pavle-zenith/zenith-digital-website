@@ -4,6 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 
 import { CookieBanner } from "@/components/analytics/CookieBanner";
+import { useBannerCue } from "@/components/analytics/useBannerCue";
 import { readConsent, writeConsent, type ConsentStatus } from "@/lib/consent";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -90,10 +91,10 @@ async function capturePostHogPageview(url: string) {
 }
 
 /**
- * Analytics orchestrator. Renders nothing until the visitor has answered the
- * consent question; the GA tag itself is loaded in the root layout with
- * Consent Mode defaulted to denied, so nothing here gates the script, only
- * what it's allowed to store.
+ * Analytics orchestrator. Its only output is the cookie banner, shown until the
+ * visitor has answered, and not before useBannerCue says it's a good moment.
+ * The GA tag itself is loaded in the root layout with Consent Mode defaulted to
+ * denied, so nothing here gates the script, only what it's allowed to store.
  */
 export function Analytics() {
   return (
@@ -109,6 +110,7 @@ function AnalyticsInner() {
   const [consent, setConsent] = useState<ConsentStatus>("unknown");
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const cued = useBannerCue(pathname);
 
   // Restore the stored answer on mount. Runs client-side only, so the server
   // render never differs.
@@ -146,6 +148,6 @@ function AnalyticsInner() {
     // Defaults are already denied; nothing to revoke.
   }, []);
 
-  if (consent !== "unknown" || !ANALYTICS_CONFIGURED) return null;
+  if (consent !== "unknown" || !ANALYTICS_CONFIGURED || !cued) return null;
   return <CookieBanner onAccept={accept} onDecline={decline} />;
 }

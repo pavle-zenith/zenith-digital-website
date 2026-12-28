@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import type { ServicePageContent } from "@/content/service-pages";
 
@@ -26,7 +27,7 @@ export function ServicePageTradeoffs({ data }: { data: ServicePageContent }) {
             {t.heading}
           </h2>
           <p className="max-w-md text-body-lg font-medium text-light-muted md:justify-self-end md:text-right">
-            {t.intro}
+            {keepLast(t.intro)}
           </p>
         </div>
 
@@ -65,7 +66,7 @@ export function ServicePageTradeoffs({ data }: { data: ServicePageContent }) {
             <strong className="font-semibold text-light-text">
               {withStop(t.promise.title)}
             </strong>{" "}
-            {t.promise.body}
+            {keepLast(t.promise.body)}
           </p>
         </div>
       </div>

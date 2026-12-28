@@ -1,0 +1,239 @@
+/*
+ * The four panels in "What we'll be looking for", acting out their cards, and
+ * the checklist after them.
+ * usePanelPlay sets data-phase on the panel: "ready" is the first frame,
+ * "play" runs the animation. With neither, everything is in its finished
+ * place, so every keyframe below only says where things come from.
+ *
+ * To change the pace, change the durations and delays here and the matching
+ * length in PANEL_MS (LookingPanels.tsx).
+ */
+
+/* ---- The white highlight that moves from row to row (cards 1 and 2) ---- */
+
+/* Card 1: five seconds on the first question, then on to the second. */
+[data-phase="ready"] .walk2 {
+  transform: translateY(-100%);
+}
+[data-phase="play"] .walk2 {
+  animation: walk2 5.5s both;
+}
+@keyframes walk2 {
+  0%,
+  91% {
+    transform: translateY(-100%);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The five seconds, as a line filling up. Gone once they have passed. */
+.timer {
+  opacity: 0;
+  transform-origin: left;
+}
+[data-phase="play"] .timer {
+  animation: timer 5.3s linear both;
+}
+@keyframes timer {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  94% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* Whoever is reading blinks twice. */
+.eye {
+  transform-origin: center;
+}
+[data-phase="play"] .eye {
+  animation: blink 0.22s ease-in-out 1.7s 1, blink 0.22s ease-in-out 3.6s 1;
+}
+@keyframes blink {
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* Card 2: a stop at each of the four steps. */
+[data-phase="ready"] .walk4 {
+  transform: translateY(-300%);
+}
+[data-phase="play"] .walk4 {
+  animation: walk4 3.8s both;
+}
+@keyframes walk4 {
+  0%,
+  18% {
+    transform: translateY(-300%);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  32%,
+  50% {
+    transform: translateY(-200%);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  64%,
+  82% {
+    transform: translateY(-100%);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  96%,
+  100% {
+    transform: none;
+  }
+}
+
+/* What we'd ask there, as the highlight arrives. --i is the step. */
+[data-phase="ready"] .ask {
+  opacity: 0;
+}
+[data-phase="play"] .ask {
+  animation: appear 0.3s ease-out calc(0.2s + var(--i) * 1.216s) both;
+}
+
+/* ---- Card 3: a question typed, a pause to think, an answer ---- */
+
+.typed,
+.answer {
+  --letter: 50ms;
+  --word: 85ms;
+  /* When typing starts, when it's sent, when the answer starts. */
+  --t-type: 0.35s;
+  --t-send: 1.85s;
+  --t-answer: 2.9s;
+}
+.letter {
+  position: relative;
+}
+[data-phase="ready"] .letter,
+[data-phase="ready"] .word,
+[data-phase="ready"] .mark {
+  opacity: 0;
+}
+[data-phase="play"] .letter {
+  animation: appear 1ms linear calc(var(--t-type) + var(--i) * var(--letter)) both;
+}
+/* The caret stands after the newest letter, and waits a moment on the last. */
+.letter::after {
+  content: "";
+  position: absolute;
+  inset-block: 0.1em;
+  right: -2px;
+  width: 1.5px;
+  background: currentColor;
+  opacity: 0;
+}
+[data-phase="play"] .letter::after {
+  animation: hold var(--letter) linear calc(var(--t-type) + var(--i) * var(--letter));
+}
+[data-phase="play"] .letter:last-child::after {
+  animation-duration: 0.3s;
+}
+[data-phase="play"] .send {
+  animation: press 0.25s ease-out var(--t-send);
+}
+@keyframes press {
+  40% {
+    transform: scale(0.86);
+  }
+}
+[data-phase="play"] .mark {
+  animation: appear 0.25s ease-out calc(var(--t-send) + 0.15s) both;
+}
+.dot {
+  opacity: 0;
+}
+[data-phase="play"] .dot {
+  animation: think 0.45s ease-in-out calc(var(--t-send) + 0.2s + var(--i) * 0.12s) 2;
+}
+@keyframes think {
+  50% {
+    opacity: 0.8;
+  }
+}
+[data-phase="play"] .word {
+  animation: appear 0.25s ease-out calc(var(--t-answer) + var(--i) * var(--word)) both;
+}
+
+/* ---- Card 4: everything loads at once and the images come in last ---- */
+
+[data-phase="ready"] .bar {
+  clip-path: inset(0 100% 0 0 round 6px);
+}
+[data-phase="play"] .bar {
+  animation: load calc(var(--w) * 24ms) linear 0.3s both;
+}
+[data-phase="play"] .slow {
+  animation: load-slow 4.2s linear 0.3s both;
+}
+@keyframes load {
+  from {
+    clip-path: inset(0 100% 0 0 round 6px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+/* A quick start, two stalls, then the rest. */
+@keyframes load-slow {
+  0% {
+    clip-path: inset(0 100% 0 0 round 6px);
+  }
+  22% {
+    clip-path: inset(0 70% 0 0 round 6px);
+  }
+  45% {
+    clip-path: inset(0 62% 0 0 round 6px);
+  }
+  60% {
+    clip-path: inset(0 34% 0 0 round 6px);
+  }
+  80% {
+    clip-path: inset(0 28% 0 0 round 6px);
+  }
+  100% {
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+
+/* ---- The checklist: one circle fills and its check is drawn, then the next ---- */
+
+[data-phase="ready"] .tick {
+  opacity: 0;
+}
+[data-phase="play"] .tick {
+  --t: calc(0.35s + var(--i) * 0.27s);
+  animation: appear 0.2s ease-out var(--t) both;
+}
+[data-phase="play"] .stroke {
+  stroke-dasharray: 1;
+  animation: stroke 0.3s ease-out calc(var(--t) + 0.1s) both;
+}
+@keyframes stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hold {
+  from,
+  to {
+    opacity: 1;
+  }
+}

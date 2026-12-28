@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Section } from "@/components/ui/Section";
 import { FilterTab } from "@/components/ui/FilterTab";
+import { MorphPanels, TabMarker } from "@/components/ui/Morph";
 import { FeaturedPost, PostTile } from "@/components/sections/blog/PostCard";
 import { BLOG_CATEGORIES, blogIndex } from "@/content/blog";
 import { cn } from "@/lib/utils";
@@ -61,8 +62,9 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
           one control rather than two that resemble each other. */}
       <div
         aria-label={blogIndex.filterLabel}
-        className="flex flex-wrap items-center gap-2"
+        className="relative isolate flex flex-wrap items-center gap-2"
       >
+        <TabMarker active={category} />
         {filters.map((item) => (
           <FilterTab
             key={item}
@@ -78,25 +80,27 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
           when a featured post is already on the page and the list below it is
           simply empty. Saying "nothing here" under a visible post reads as a
           bug rather than as an empty category. */}
-      {matching.length === 0 && !lead ? (
-        <p className="mt-12 text-body-lg text-light-muted">{blogIndex.empty}</p>
-      ) : (
-        /* Two across with a real gap between separate bordered cards, the
-           same grid the case studies page uses. */
-        <div className="mt-10 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-2">
-          {listed.map((post) => (
-            <div
-              key={post._id}
-              className={cn(
-                "flex flex-col",
-                !shownIds.has(post._id) && "hidden",
-              )}
-            >
-              <PostTile post={post} />
-            </div>
-          ))}
-        </div>
-      )}
+      <MorphPanels active={category}>
+        {matching.length === 0 && !lead ? (
+          <p className="mt-12 text-body-lg text-light-muted">{blogIndex.empty}</p>
+        ) : (
+          /* Two across with a real gap between separate bordered cards, the
+             same grid the case studies page uses. */
+          <div className="mt-10 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-2">
+            {listed.map((post) => (
+              <div
+                key={post._id}
+                className={cn(
+                  "flex flex-col",
+                  !shownIds.has(post._id) && "hidden",
+                )}
+              >
+                <PostTile post={post} />
+              </div>
+            ))}
+          </div>
+        )}
+      </MorphPanels>
 
       {hasMore ? (
         <div className="mt-10 flex justify-center">

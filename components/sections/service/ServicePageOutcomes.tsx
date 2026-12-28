@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import type { ServicePageContent } from "@/content/service-pages";
 
@@ -29,7 +30,7 @@ export function ServicePageOutcomes({ data }: { data: ServicePageContent }) {
         </h2>
         {outcomes.intro ? (
           <p className="max-w-md text-body-lg font-medium text-light-muted md:justify-self-end md:text-right">
-            {outcomes.intro}
+            {keepLast(outcomes.intro)}
           </p>
         ) : null}
       </div>
@@ -74,7 +75,7 @@ export function ServicePageOutcomes({ data }: { data: ServicePageContent }) {
               {/* Brighter than the usual muted body: this one sits over an
                   image rather than a flat section. */}
               <p className="mt-4 max-w-xl text-body leading-relaxed text-white/85">
-                {item.body}
+                {keepLast(item.body)}
               </p>
             </div>
           </article>

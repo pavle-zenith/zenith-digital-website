@@ -381,7 +381,8 @@ export const seoAeoPpc: ServicePageContent = {
       "A free audit, reviewed by a person, with the highest-impact fixes named in order. Then a 20-minute call to decide whether campaigns are worth running yet.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
+    // Priced by the month, so not the usual "Fixed price".
+    checks: ["No obligation", "Reviewed by a person", "Monthly report"],
   },
 
   schema: {

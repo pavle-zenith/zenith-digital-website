@@ -433,7 +433,6 @@ export const customWebsiteDevelopment: ServicePageContent = {
       "A free 20-minute call. You'll leave with the right platform for it, a fixed price and a launch date.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

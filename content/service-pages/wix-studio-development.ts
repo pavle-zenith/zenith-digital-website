@@ -423,7 +423,6 @@ export const wixStudioDevelopment: ServicePageContent = {
       "A free 20-minute scoping call. Describe the requirement and you'll get a straight answer on whether Wix Studio should be building it, and what it would take.",
     cta: { label: "Book a call", href: "/book-a-call" },
     ctaSecondary: { label: "Free website audit", href: "/free-website-audit" },
-    image: "/textures/studio-texture.jpg",
   },
 
   schema: {

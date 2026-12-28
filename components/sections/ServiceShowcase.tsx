@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { cn, servesRaw } from "@/lib/utils";
 import type { ServiceSlide, ServiceUsp } from "@/content/services";
 
@@ -190,7 +191,7 @@ export function ServiceShowcase({
               {usp.title}
             </h3>
             <p className={cn("mt-2 text-body leading-relaxed", muted)}>
-              {usp.text}
+              {keepLast(usp.text)}
             </p>
           </article>
         ))}

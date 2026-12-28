@@ -1,0 +1,126 @@
+/*
+ * How the example audit moves. Two speeds, the site's own: --slow is the
+ * button's gradient pan, --quick its arrow. Where things go: movement.ts.
+ * What they say and for how long: `auditDemo` in
+ * content/free-website-audit.ts.
+ *
+ * Under prefers-reduced-motion the global guard in globals.css collapses
+ * every transition and animation here, so states switch instantly.
+ */
+.demo {
+  --slow: 500ms;
+  --quick: 300ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The made-up website's own look: an ordinary small business site, decent but
+   forgettable. Its serif and its blue belong to the example, aren't brand
+   values, and are never used outside .site (approved exception, DESIGN.md). */
+.site {
+  --example-ink: #24303c;
+  --example-accent: #2a6496;
+  --example-soft: #5a6875;
+  --example-tint: #eff3f6;
+  --example-line: #d9e0e6;
+  --example-serif: Georgia, "Times New Roman", serif;
+  color: var(--example-ink);
+}
+.serif {
+  font-family: var(--example-serif);
+}
+
+/* The page inside the window. */
+.page {
+  transition: transform calc(var(--slow) * 1.6) var(--ease);
+}
+
+/* A before and an after in one grid cell, so a fix moves nothing around it.
+   The new version wipes across the old, left to right, like the before and
+   after slider further down the page. */
+.swap {
+  display: grid;
+}
+.swap > * {
+  grid-area: 1 / 1;
+  /* Both fill the cell, so the two edges of the wipe are one line. */
+  min-width: 100%;
+  transition: clip-path calc(var(--slow) * 1.2) var(--ease);
+}
+.before {
+  clip-path: inset(-8px -8px -8px 0);
+}
+.after {
+  clip-path: inset(-8px 100% -8px 0);
+}
+.fixed > .before {
+  clip-path: inset(-8px -8px -8px 100%);
+}
+.fixed > .after {
+  clip-path: inset(-8px -8px -8px 0);
+}
+
+/* The photo while its loading time is the subject: first it crawls in from the
+   top and never gets there, then, once fixed, it arrives at once. */
+.slow > * {
+  animation: arrive 4.3s steps(9) both;
+  --until: 48%;
+}
+.fast > * {
+  animation: arrive var(--slow) var(--ease) both;
+  --until: 0%;
+}
+@keyframes arrive {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 var(--until) 0);
+  }
+}
+
+/* Four corners that travel to the element and close on it. */
+.corner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--color-accent);
+  transition:
+    transform var(--slow) var(--ease),
+    opacity var(--quick) ease-out;
+}
+.tl {
+  border-width: 2px 0 0 2px;
+}
+.tr {
+  border-width: 2px 2px 0 0;
+}
+.bl {
+  border-width: 0 0 2px 2px;
+}
+.br {
+  border-width: 0 2px 2px 0;
+}
+
+.cursor {
+  transition:
+    transform calc(var(--slow) * 1.4) var(--ease),
+    opacity var(--quick) ease-out;
+}
+/* The score's bar. The number beside it counts over the same time (Score.tsx). */
+.rise {
+  transition: transform calc(var(--slow) * 1.6) var(--ease);
+}
+
+/* The line under the current tab, filling as that step's states play. */
+.fill {
+  transform: scaleX(var(--to));
+  transform-origin: 0 0;
+  animation: fill linear both;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(var(--from));
+  }
+}

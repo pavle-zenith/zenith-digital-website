@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import type { LegalDocument } from "@/content/legal";
 
@@ -21,7 +22,7 @@ export function LegalDoc({ doc }: { doc: LegalDocument }) {
           Last updated {doc.updated}
         </p>
         <p className="mt-6 text-body-lg leading-relaxed text-light-muted">
-          {doc.intro}
+          {keepLast(doc.intro)}
         </p>
 
         {doc.sections.map((section) => (
@@ -40,7 +41,7 @@ export function LegalDoc({ doc }: { doc: LegalDocument }) {
                     key={i}
                     className="mt-4 text-body leading-relaxed text-light-muted"
                   >
-                    {block.text}
+                    {keepLast(block.text)}
                   </p>
                 );
               }

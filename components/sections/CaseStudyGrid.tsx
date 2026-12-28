@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FilterTab } from "@/components/ui/FilterTab";
+import { MorphPanels, TabMarker } from "@/components/ui/Morph";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import {
   INDUSTRIES,
@@ -124,7 +125,8 @@ function GridInner({
             pill dropped alone to a second row, which is the failure the old
             single-row rule existed to prevent. */}
       <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
-      <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] max-lg:mx-[calc(-1*clamp(20px,4vw,64px))] max-lg:px-[clamp(20px,4vw,64px)] lg:max-w-[48rem] lg:flex-wrap lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden">
+      <div className="relative isolate flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] max-lg:mx-[calc(-1*clamp(20px,4vw,64px))] max-lg:px-[clamp(20px,4vw,64px)] lg:max-w-[48rem] lg:flex-wrap lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden">
+        <TabMarker active={industry} />
         <FilterTab active={industry === null} onClick={() => onSelect?.(null)}>
           All
         </FilterTab>
@@ -167,16 +169,18 @@ function GridInner({
       ) : null}
 
       {/* Card grid — two per row */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {visible.map((c) => (
-          <ProjectCard
-            key={c.slug}
-            card={c}
-            detail={hasDetail(c.slug)}
-            liveUrl={liveUrl(c.liveUrl)}
-          />
-        ))}
-      </div>
+      <MorphPanels active={industry}>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {visible.map((c) => (
+            <ProjectCard
+              key={c.slug}
+              card={c}
+              detail={hasDetail(c.slug)}
+              liveUrl={liveUrl(c.liveUrl)}
+            />
+          ))}
+        </div>
+      </MorphPanels>
     </Section>
   );
 }

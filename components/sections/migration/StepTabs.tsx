@@ -2,6 +2,8 @@
 
 import { useId, useRef, useState } from "react";
 
+import { MorphPanels, TabMarker } from "@/components/ui/Morph";
+import { TAB_OFF, TAB_ON } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 
 /**
@@ -52,8 +54,9 @@ export function StepTabs({
         role="tablist"
         aria-orientation="vertical"
         aria-label={label}
-        className="grid gap-1 rounded-card border border-light-border bg-light-bg p-1 lg:sticky lg:top-[calc(9rem+var(--announce-h))]"
+        className="relative isolate grid gap-1 rounded-card border border-light-border bg-light-bg p-1 lg:sticky lg:top-[calc(9rem+var(--announce-h))]"
       >
+        <TabMarker active={active} />
         {steps.map((step, i) => {
           const on = i === active;
           return (
@@ -66,13 +69,14 @@ export function StepTabs({
               role="tab"
               id={`${uid}-tab-${i}`}
               aria-selected={on}
+              data-tab-on={on || undefined}
               aria-controls={panelIds[i]}
               tabIndex={on ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
-                "grid w-full grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-3 rounded-[6px] px-3 py-3 text-left transition-colors",
-                on ? "tone-dark bg-accent text-accent-ink" : "text-light-text hover:bg-light-surface",
+                "grid w-full grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-3 rounded-[6px] px-3 py-3 text-left",
+                on ? cn("tone-dark", TAB_ON) : cn(TAB_OFF, "text-light-text hover:bg-light-surface"),
               )}
             >
               <span className={cn("font-mono text-label", on ? "text-accent-ink/70" : "text-light-muted")}>
@@ -94,7 +98,7 @@ export function StepTabs({
         })}
       </div>
 
-      <div>
+      <MorphPanels active={active}>
         {panels.map((panel, i) => (
           <div
             key={panelIds[i]}
@@ -107,7 +111,7 @@ export function StepTabs({
             {panel}
           </div>
         ))}
-      </div>
+      </MorphPanels>
     </div>
   );
 }

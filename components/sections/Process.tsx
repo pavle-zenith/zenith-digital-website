@@ -38,13 +38,17 @@ const CLIMB = "duration-[1200ms] ease-morph";
 const RIDGE =
   "0,702 12,710 14,706 34,704 56,690 84,688 100,692 132,682 186,690 236,710 288,714 306,702 328,702 366,682 388,682 398,674 404,676 412,672 418,660 436,654 460,634 516,610 560,608 582,588 602,586 604,580 616,576 738,556 800,518 820,496 838,492 844,486 904,474 954,478 966,470 1000,468 1036,456 1042,440 1066,430 1068,420 1078,410 1150,376 1178,348 1234,334 1284,336 1292,342 1304,342 1316,334 1344,332 1352,322 1370,324 1388,308 1436,288 1446,278 1466,276 1490,264 1510,242 1546,232 1552,224 1564,220 1596,182 1614,176 1650,152";
 
-/** One camp per step, on that line, in % of the mountain. The last is the summit. */
+/**
+ * One camp per step, on that line, in % of the mountain. The last is the
+ * summit. `pan` is how far the camera has moved by then, 0 to 1: enough that
+ * on a phone the camps on either side keep their whole name on screen.
+ */
 const CAMPS = [
-  { x: 9, y: 76.7 },
-  { x: 27.5, y: 65.7 },
-  { x: 41.5, y: 53.6 },
-  { x: 59, y: 37.1 },
-  { x: 78.6, y: 16.9 },
+  { x: 9, y: 76.7, pan: 0 },
+  { x: 27.5, y: 65.7, pan: 0.05 },
+  { x: 41.5, y: 53.6, pan: 0.46 },
+  { x: 59, y: 37.1, pan: 0.76 },
+  { x: 78.6, y: 16.9, pan: 1 },
 ];
 
 /**
@@ -137,16 +141,16 @@ export function Process({
         {/* The mountain. On phones it is wider than the screen and follows the climb. */}
         <div
           className={cn(
-            "absolute bottom-0 left-0 -z-10 aspect-[2100/1900] w-[max(106cqw,690px)] transition-transform",
+            "absolute bottom-0 left-0 -z-10 aspect-[2100/1900] w-[max(104cqw,690px)] transition-transform",
             CLIMB,
           )}
-          style={{ transform: `translateX(calc(${active / last} * (100cqw - 100%)))` }}
+          style={{ transform: `translateX(calc(${camp.pan} * (100cqw - 100%)))` }}
         >
           <Image
             src="/home/sprint-ridge.webp"
             alt=""
             fill
-            sizes="(max-width: 650px) 690px, (min-width: 1440px) 1530px, 106vw"
+            sizes="(max-width: 650px) 690px, (min-width: 1440px) 1500px, 104vw"
             draggable={false}
             className="object-cover"
           />
@@ -183,6 +187,7 @@ export function Process({
                 at={CAMPS[i]}
                 state={i === active ? "here" : i < active ? "done" : "ahead"}
                 summit={i === last}
+                far={Math.abs(i - active) > 1}
                 onClick={() => go(i)}
               />
             ))}
@@ -190,8 +195,8 @@ export function Process({
         </div>
 
         {/* Below xl the card stands over the mountain, which needs the room under it; from xl it is in the sky beside it. */}
-        <div className="px-3 pb-[max(330px,calc(38vw+90px))] pt-3 sm:px-[clamp(20px,4vw,64px)] sm:pt-6 xl:h-[650px] xl:pb-0 xl:pt-10">
-          <div className={cn("type-card w-full p-4 text-light-text sm:p-6 xl:w-[25rem]", glassRim)}>
+        <div className="pointer-events-none px-3 pb-[max(330px,calc(38vw+90px))] pt-3 sm:px-[clamp(20px,4vw,64px)] sm:pt-6 xl:h-[650px] xl:pb-0 xl:pt-10">
+          <div className={cn("type-card pointer-events-auto w-full p-4 text-light-text sm:p-6 xl:w-[25rem]", glassRim)}>
             <div className="flex items-center justify-between gap-4">
               <MorphStack active={active} className="min-w-0">
                 {steps.map((s) => (
@@ -260,12 +265,15 @@ function Camp({
   at,
   state,
   summit,
+  far,
   onClick,
 }: {
   name: string;
   at: { x: number; y: number };
   state: keyof typeof CHIP;
   summit: boolean;
+  /** Not next to the open one. On a phone these are at the edge, or past it. */
+  far: boolean;
   onClick: () => void;
 }) {
   const here = state === "here";
@@ -283,7 +291,8 @@ function Camp({
       aria-current={here ? "step" : undefined}
       style={{ left: `${at.x}%`, top: `${at.y}%` }}
       className={cn(
-        "group absolute flex -translate-y-full flex-col",
+        "group absolute flex -translate-y-full flex-col transition-[opacity,visibility] duration-500",
+        far && "max-sm:invisible max-sm:opacity-0",
         summit ? "h-[4.25rem] justify-end pl-0.5" : "-translate-x-1/2 items-center pb-4",
         here && "z-10",
       )}

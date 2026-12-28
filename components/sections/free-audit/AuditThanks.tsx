@@ -9,6 +9,19 @@ import { readFlow } from "@/lib/auditFlow";
 import { auditThanks as c } from "@/content/free-website-audit";
 
 /**
+ * On the local dev server, `/free-website-audit/thank-you?preview` opens the
+ * page as if this had just been sent in. No email, so answering the question
+ * sends nothing. Production builds drop it.
+ */
+const PREVIEW: Submitted = {
+  domain: "example-studio.com",
+  due: "Wednesday 30 December",
+  verb: "find you on Google",
+  email: "",
+  site: "https://example-studio.com/",
+};
+
+/**
  * Step 3. Reads the submission kept in sessionStorage by step 2 (domain,
  * the delivery date fixed at submission, the goal's verb), so a refresh
  * shows the same page and fires nothing. Opened directly, with nothing
@@ -19,7 +32,9 @@ export function AuditThanks() {
   const [submitted, setSubmitted] = useState<Submitted | null>();
 
   useEffect(() => {
-    setSubmitted(readFlow().submitted ?? null);
+    const preview =
+      process.env.NODE_ENV === "development" && new URLSearchParams(window.location.search).has("preview");
+    setSubmitted(preview ? PREVIEW : (readFlow().submitted ?? null));
   }, []);
 
   if (submitted === undefined) return <div className="flex-1" />;

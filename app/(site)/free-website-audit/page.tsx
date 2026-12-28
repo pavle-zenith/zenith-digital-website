@@ -17,14 +17,14 @@ import { Faq } from "@/components/sections/Faq";
 import { Transformation } from "@/components/sections/Transformation";
 import { AUDIT_PATHS, auditCta, auditFaq, auditMeta, auditTransformation } from "@/content/free-website-audit";
 import { transformationPlacements } from "@/content/transformations";
-import { defaultShareImages } from "@/lib/shareImage";
+import { auditShareImages } from "@/lib/shareImage";
 
 export const metadata: Metadata = {
   ...auditMeta,
   alternates: { canonical: AUDIT_PATHS.landing },
   // Page-level objects replace the layout's whole, so the image is restated.
-  openGraph: { type: "website", url: AUDIT_PATHS.landing, ...auditMeta, images: defaultShareImages.openGraph },
-  twitter: { card: "summary_large_image", ...auditMeta, images: defaultShareImages.twitter },
+  openGraph: { type: "website", url: AUDIT_PATHS.landing, ...auditMeta, images: auditShareImages.openGraph },
+  twitter: { card: "summary_large_image", ...auditMeta, images: auditShareImages.twitter },
 };
 
 // Same items as the visible questions, answers as plain text (without the

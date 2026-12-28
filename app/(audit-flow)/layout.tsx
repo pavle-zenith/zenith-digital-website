@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
-import { auditShell as c } from "@/content/free-website-audit";
+import { AUDIT_PATHS, auditMeta, auditShell as c } from "@/content/free-website-audit";
+import { auditShareImages } from "@/lib/shareImage";
+
+/** Someone who shares step 2 or 3 is sharing the audit, so its preview leads back to step 1. */
+export const metadata: Metadata = {
+  openGraph: { type: "website", url: AUDIT_PATHS.landing, ...auditMeta, images: auditShareImages.openGraph },
+  twitter: { card: "summary_large_image", ...auditMeta, images: auditShareImages.twitter },
+};
 
 /**
  * Steps 2 and 3 of the free audit (/free-website-audit/details and

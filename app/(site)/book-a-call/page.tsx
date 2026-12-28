@@ -11,12 +11,19 @@ import { Faq } from "@/components/sections/Faq";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { bookFaq, bookFinalCta, transformation } from "@/content/book-a-call";
 import { founderBookACall } from "@/content/founder";
+import { callShareImages } from "@/lib/shareImage";
 
-export const metadata: Metadata = {
+const meta = {
   title: "Book a free website call | Zenith Digital",
   description:
     "A free 20-minute call. We'll review your site live, show you what's costing you leads, and send a fixed-price proposal the same day.",
+};
+
+export const metadata: Metadata = {
+  ...meta,
   alternates: { canonical: "/book-a-call" },
+  openGraph: { type: "website", url: "/book-a-call", ...meta, images: callShareImages.openGraph },
+  twitter: { card: "summary_large_image", ...meta, images: callShareImages.twitter },
 };
 
 const faqSchema = {

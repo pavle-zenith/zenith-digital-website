@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * The mountain behind steps 2 and 3, fading to white at its top and bottom:
- * behind the form on step 2, rising under the portrait on step 3. Full-bleed
+ * behind the form on step 2, behind the letter and the question on step 3. Full-bleed
  * behind the frame, like the landing hero's. It is each page's largest
  * paint, so the still loads first.
  *
@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
  */
 export function FlowBackdrop({ step }: { step: "details" | "thanks" }) {
   const moving = step === "details";
-  const position = moving ? "object-[50%_30%]" : "object-[44%_30%]";
+  const position = moving ? "object-[50%_30%]" : "object-[44%_62%]";
   return (
     <div
       aria-hidden
@@ -24,7 +24,7 @@ export function FlowBackdrop({ step }: { step: "details" | "thanks" }) {
         "pointer-events-none absolute inset-x-0 -z-10",
         moving
           ? "bottom-0 top-[120px] [mask-image:linear-gradient(transparent_0%,black_34%,black_80%,transparent_100%)]"
-          : "bottom-0 h-[clamp(300px,46vw,560px)] [mask-image:linear-gradient(transparent_0%,black_45%,black_70%,transparent_100%)]",
+          : "inset-y-0 [mask-image:linear-gradient(transparent_0%,black_16%,black_76%,transparent_100%)]",
       )}
     >
       <Image

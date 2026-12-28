@@ -26,7 +26,7 @@ export function ClosingCta({ data }: { data: CtaData & { cta: CtaLink } }) {
           <h2 className="max-w-4xl font-display text-h2 font-medium leading-tight tracking-tight text-balance">
             {[data.heading].flat().join(" ")}
           </h2>
-          <p className="mt-3 max-w-[34rem] text-body-lg font-medium text-balance text-light-text/80 md:mt-4">
+          <p className="mt-3 max-w-[34rem] text-body-lg font-medium text-balance text-light-text/80 [overflow-wrap:anywhere] md:mt-4">
             {keepLast(data.paragraph)}
           </p>
           <div className="mt-6 flex w-full flex-col items-center justify-center gap-3 sm:flex-row md:mt-8">

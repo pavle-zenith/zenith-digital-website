@@ -566,18 +566,19 @@ export const auditThanks = {
     title: "Thanks, we've got your website | Free Website Audit | Zenith Digital",
     description: "Your free website audit is on its way.",
   },
+  // The letter: Pavle signs it, so the second paragraph is in the first person.
   heading: "Thanks. We've got {site}.",
   // {due} is the delivery date, fixed when the request was sent.
   subhead: "Your audit will be in your inbox by {due}. We'll start with how easy it is to {verb}.",
+  note: "There's no tool behind this. We go through your site by hand, and I check every audit myself before it goes out.",
   /**
-   * Pavle's 30-second hello. Empty until he records it: the portrait shows on
-   * its own, with no play button. Set `src` to an .mp4 in /public to turn it on.
+   * Pavle's 30-second hello. Empty until he records it, and nothing shows. Set
+   * `src` to an .mp4 in /public and it opens the letter.
    */
   helloVideo: { src: "", label: "Your 30-second hello video" },
-  portraitAlt: "Pavle Maodus",
   question: {
-    heading: "One question while you're here",
-    body: "How do most of your customers find you today? It helps us judge your site for the right visitor.",
+    heading: "How do most of your customers find you today?",
+    body: "One question while you're here. It helps us judge your site for the right visitor.",
     replies: {
       Google: "Good to know. We'll check what they see in the search results before they ever reach you.",
       "Social media": "Good to know. We'll judge it on a phone, straight from a post, the way they'd see it.",
@@ -586,14 +587,36 @@ export const auditThanks = {
       "Honestly, not sure": "That's useful too. We'll check whether your site is set up to tell you.",
     } satisfies Record<AuditChannel, string>,
   },
+  /** Drifts past on its own. Pictures are the case studies' own cards. */
+  work: {
+    heading: "Some of the websites we've made",
+    link: { label: "See the case studies", href: "/case-studies" },
+    label: "Websites we've made",
+    controls: { play: "Play the slider", pause: "Pause the slider" },
+    items: [
+      { client: "Scottish Luxury Experience", image: "/case-studies/scottish-luxury-experience/card.webp" },
+      { client: "Jim Steele", image: "/case-studies/jim-steele/card.webp" },
+      { client: "Villa Maria", image: "/case-studies/villa-maria/card.webp" },
+      { client: "MOD Digital", image: "/case-studies/mod-digital/card.webp" },
+      { client: "Katie Hailey", image: "/case-studies/katie-hailey/card.webp" },
+      { client: "Highland Fling", image: "/case-studies/highland-fling/card.webp" },
+      { client: "Bianomics", image: "/case-studies/bianomics/card.webp" },
+      { client: "Bradsells", image: "/case-studies/bradsells/card.webp" },
+      { client: "Ameci Pizza Kitchen", image: "/case-studies/ameci-pizza-culver/card.webp" },
+      { client: "Sunny Side Scribbles", image: "/case-studies/sunny-side-scribbles/card.webp" },
+    ],
+  },
   next: {
     heading: "What happens next",
+    // The owner's texture set, 28 Dec 2026. No real place.
+    image: "/free-audit/cloud-sea.webp",
     steps: [
-      { lead: "We go through your site.", rest: "On a phone first, then a laptop." },
-      { lead: "We record your video.", rest: "5 to 10 minutes, with the three fixes we'd make first." },
+      { icon: "responsive", title: "We go through your site", text: "On a phone first, then a laptop." },
+      { icon: "video", title: "We record your video", text: "5 to 10 minutes, with the three fixes we'd make first." },
       {
-        lead: "It arrives from hello@thezenithdigital.com.",
-        rest: "If it isn't there by {due}, check spam or email us there.",
+        icon: "mail",
+        title: "It lands in your inbox",
+        text: "From hello@thezenithdigital.com, by {due}. Not there? Check spam or email us.",
       },
     ],
   },
@@ -607,9 +630,10 @@ export const auditThanks = {
     instagram: "",
     youtube: "",
   },
+  // The page's closing call to action
   call: {
     heading: "Already know you need a new site?",
-    body: "Skip the wait. Book a call and we'll have looked at {site} before we speak.",
+    paragraph: "Skip the wait. Book a call and we'll have looked at {site} before we speak.",
     cta: { label: "Book a call", href: "/book-a-call" },
   },
   /** Opened directly, with nothing submitted this session. */

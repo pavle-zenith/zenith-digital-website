@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Section } from "@/components/ui/Section";
-import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
+import { AuditPerson } from "@/components/sections/free-audit/AuditPerson";
 import { AUDIT_SECTION_PY } from "@/components/sections/free-audit/rhythm";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { auditBy as c } from "@/content/free-website-audit";
@@ -38,22 +38,7 @@ export function AuditBy() {
                 &rarr;
               </span>
             </Link>
-            <div className="flex items-center gap-3.5">
-              <Image
-                src={c.person.photo}
-                alt=""
-                width={52}
-                height={52}
-                className="h-13 w-13 shrink-0 rounded-btn border-2 border-white object-cover"
-              />
-              <p className="leading-snug">
-                <span className="flex items-center gap-1.5 font-medium text-white">
-                  {c.person.name}
-                  <VerifiedCheck className="text-white" />
-                </span>
-                <span className="mt-0.5 block text-white/80">{c.person.role}</span>
-              </p>
-            </div>
+            <AuditPerson tone="dark" />
           </div>
         </div>
 

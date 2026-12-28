@@ -149,7 +149,7 @@ export const sServices: ServiceEntry[] = [
       "Metadata and schema parity",
       "Speed & Core Web Vitals pass",
       "Post-launch indexing monitoring",
-      "Zero ranking loss, in writing",
+      "Ranking baseline & redirect map, in writing",
     ],
     proof: [
       {
@@ -191,7 +191,7 @@ export const sServices: ServiceEntry[] = [
     usps: [
       {
         icon: "shield",
-        title: "Zero ranking loss, in writing",
+        title: "Every URL redirected, in writing",
         text: "Full URL inventory, 1:1 redirects, and metadata parity before anything goes live.",
       },
       {

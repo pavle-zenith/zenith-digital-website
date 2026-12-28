@@ -18,9 +18,9 @@ export const auditHero = {
       "/avatars/gemma-sole.jpg",
     ],
   },
-  heading: "Find out what your website is actually costing you.",
+  heading: "Free website audit, reviewed by hand",
   subhead:
-    "We'll review your site by hand (not a bot, not a checklist) and send you a video walkthrough of exactly what's working, what isn't, and what to fix first. No pitch, no strings attached.",
+    "Find out what your website is actually costing you. We'll review it ourselves (not a bot, not a checklist) and send you a video walkthrough of exactly what's working, what isn't, and what to fix first. No pitch, no strings attached.",
   clientsLabel: "Clients we initially helped with an audit:",
   clients: [
     { src: "/logos-white/stilby.png", alt: "Stilby", className: "h-5" },

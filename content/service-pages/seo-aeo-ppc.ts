@@ -41,7 +41,7 @@ export const seoAeoPpc: ServicePageContent = {
 
   hero: {
     name: "SEO, AEO & PPC",
-    h1: "Get found on Google, in AI answers, and by paid traffic that converts",
+    h1: "Wix SEO agency: get found on Google and in AI answers",
     subhead:
       "SEO, answer-engine optimization, and campaign management for Wix Studio sites. 5.96x average ROAS across client campaigns.",
     chips: [

@@ -47,9 +47,10 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
 
   hero: {
     name: "Wix Studio website design",
-    // Outcome-led H1 pattern across the service pages (owner, 25 Nov 2026):
-    // what the reader gets in the heading, price and proof in the subhead.
-    h1: "Wix Studio websites that win enquiries, and your team can edit",
+    // Service H1 pattern across the service pages (SEO brief, 28 Dec 2026,
+    // revising the outcome-led pattern of 25 Nov): the H1 names the service
+    // first, then the outcome. Price and proof stay in the subhead.
+    h1: "Wix Studio website design that pays for itself",
     subhead:
       "Designed, written and built by a Wix Legend Partner. From €1,250 fixed, live in 2 to 5 weeks, with a handover so you never need a developer to change a headline.",
     chips: ["Wix Legend Partner", "100+ sites shipped", "Live in 2 to 5 weeks"],

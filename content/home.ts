@@ -34,6 +34,12 @@ export const hero = {
    * Same URL as founderCore.links, which also feeds Organization sameAs.
    */
   badgeHref: "https://www.wix.com/studio/community/partners/zenith-digital",
+  /**
+   * The page's only <h1>: a small label above the big headline, so the
+   * homepage's heading names the service a searcher types (SEO brief,
+   * 28 Dec 2026). The outcome-led headline below renders as a <p>.
+   */
+  h1: "Wix Studio web design agency",
   // Owner, 11 Dec 2026: outcome-led hero ahead of the January growth offer.
   headline: "Stop losing clients to a website that doesn't sell.",
   subhead:
@@ -340,7 +346,7 @@ export const services = {
       title: "Website migrations",
       href: "/services/website-migration",
       description:
-        "Move to Wix Studio from any platform with full URL mapping and zero ranking loss.",
+        "Move to Wix Studio from any platform, with every URL mapped and redirected.",
       // Interactive before/after slider instead of a static mockup. Client
       // name intentionally not shown on the card.
       beforeAfter: {
@@ -971,7 +977,7 @@ export const faqSection = {
     },
     {
       q: "What if we're on Webflow, WordPress, or a custom stack today?",
-      a: "We migrate from any platform with full URL mapping and zero ranking loss. You keep your rankings and get a faster, cleaner site.",
+      a: "We migrate from any platform, with every URL mapped and redirected, and we watch your rankings after launch. You get a faster, cleaner site.",
     },
     {
       q: "Can our marketing team really run the site after launch?",
@@ -1080,6 +1086,10 @@ export const footer = {
       ],
     },
   ],
+  // Heading of the column linking each published migration guide (SEO brief,
+  // 28 Dec 2026). The links come from content/migration-guides, so a guide
+  // appears here once it is published and never before.
+  guidesHeading: "Move to Wix Studio",
   contact: {
     heading: "Contact information",
     email: "hello@thezenithdigital.com",
@@ -1150,7 +1160,7 @@ export const footer = {
   // with other companies of that name, so the footer always pairs it with what
   // the company is and where it is.
   copyright:
-    "© 2026 Zenith Digital, a web design and development studio based in Belgrade, serving the UK, EU, and US.",
+    "© 2026 Zenith Digital, a web design and development studio in Belgrade, run by Pavle Maodus, serving the UK, EU, and US.",
   legal: [
     { label: "Privacy policy", href: "/privacy" },
     { label: "Terms of service", href: "/terms" },
@@ -1240,7 +1250,7 @@ export const servicesMenu = {
           {
             icon: "transfer",
             label: "Website migration",
-            desc: "Off WordPress, Squarespace, or Webflow with no ranking loss",
+            desc: "Off WordPress, Squarespace, or Webflow with every URL redirected",
             href: "/services/website-migration",
           },
           {

@@ -68,9 +68,14 @@ export function Hero() {
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           {/* Left: headline, subhead, CTAs */}
           <div className="max-w-4xl">
-            <h1 className="font-display text-h1 font-medium leading-[1.08] tracking-tight text-balance">
-              {hero.headline}
+            {/* The page's only <h1> names the service; the big outcome-led
+                headline under it is a <p> with the display styling. */}
+            <h1 className="mb-4 font-mono text-label uppercase track-label text-light-muted">
+              {hero.h1}
             </h1>
+            <p className="font-display text-h1 font-medium leading-[1.08] tracking-tight text-balance">
+              {hero.headline}
+            </p>
             <p className="mt-6 max-w-xl text-body-lg font-medium leading-relaxed text-light-muted">
               {hero.subhead}
             </p>

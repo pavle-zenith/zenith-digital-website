@@ -72,7 +72,7 @@ export const fCategories: FaqCategory[] = [
       },
       {
         q: "Can you migrate us without losing rankings?",
-        a: "Yes. Full URL mapping, 1:1 redirects, metadata parity, and post-launch index monitoring. Zero ranking loss, in writing. We've migrated 35+ page sites with impressions up 257% the following year.",
+        a: "We do everything that protects them: full URL mapping, 1:1 redirects, metadata parity, and post-launch index monitoring, all agreed in writing. Nobody can guarantee what Google does, but if something drops because of the move, fixing it is our job. We've migrated 35+ page sites with impressions up 257% the following year.",
       },
       {
         q: "What about AI search (AEO)?",

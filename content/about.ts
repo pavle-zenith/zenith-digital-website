@@ -24,9 +24,9 @@ import { testimonial } from "./testimonials-data";
  */
 
 export const aboutHero = {
-  heading: "Zenith Digital is a web design and development studio",
+  heading: "Zenith Digital is a Wix Studio and custom web design agency",
   headingMuted:
-    "based in Belgrade, building on Wix Studio, Shopify and custom code for businesses across the UK, EU and US.",
+    "in Belgrade, building on Wix Studio, Shopify and custom code for businesses across the UK, EU and US.",
   support:
     "One founder, one standard, and a public record you can check. Wix Legend Partner status, 100+ websites shipped, and every number on this site traceable to a named client.",
   ctas: [

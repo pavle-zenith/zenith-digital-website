@@ -54,11 +54,11 @@ export const websiteMigration: ServicePageContent = {
 
   hero: {
     name: "Website migration",
-    h1: "Move to Wix Studio and keep your rankings",
+    h1: "Website migration services, with every URL mapped and redirected",
     subhead:
-      "Full-service migration from Wix Classic, Squarespace, WordPress, and more. Every URL mapped, every ranking protected, in writing.",
+      "Full-service moves to Wix Studio from Wix Classic, Squarespace, WordPress, and more. Your rankings are recorded before we start and monitored for 30 days after launch.",
     chips: [
-      "Zero ranking loss, in writing",
+      "Redirect map agreed in writing",
       "35+ pages migrated for Bel'Istria",
       "257% YoY impressions after migration",
     ],
@@ -404,8 +404,8 @@ export const websiteMigration: ServicePageContent = {
         a: "Usually because the site has become a job. On WordPress it's plugin renewals, updates and security patches; on Webflow it's a designer for every change; on Squarespace it's the template ceiling. Wix Studio hands editing back to your team, with hosting, security and updates handled. Each platform's guide covers what carries over.",
       },
       {
-        q: "What does zero ranking loss in writing actually mean?",
-        a: "It means the ranking baseline goes in the scope document before we start, and the redirect map is validated against the URL inventory before cutover. If something drops because of the migration, fixing it is our job inside the monitoring window, not a change request.",
+        q: "What happens if my rankings drop after the move?",
+        a: "The ranking baseline goes in the scope document before we start, and the redirect map is validated against the URL inventory before cutover. If something drops because of the migration, fixing it is our job inside the monitoring window, not a change request.",
       },
     ],
   },

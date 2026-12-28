@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AskAi } from "@/components/layout/AskAi";
 import { FooterClock } from "@/components/layout/FooterClock";
 import { footer } from "@/content/home";
+import { migrationGuides } from "@/content/migration-guides";
 import { hubRoutable } from "@/content/industries";
 import { compareHubRoutable } from "@/content/comparisons";
 import { costCalculatorRoutable } from "@/content/tools/status";
@@ -13,8 +14,8 @@ import { servesRaw } from "@/lib/utils";
 
 /**
  * Footer (light, live-site layout). Top: mission paragraph left, three live city
- * clocks right. Then a hairline and the link columns (Company / Zenith resources
- * / Contact information). Below, the partner logo strip with a boxed free-audit
+ * clocks right. Then a hairline and the link columns (Company / Resources /
+ * Move to Wix Studio / Contact information). Below, the partner logo strip with a boxed free-audit
  * CTA on the right (in place of socials). A meta bar carries the copyright and
  * legal links, and the giant uppercase wordmark blends up from the very bottom.
  */
@@ -63,8 +64,12 @@ export function Footer() {
         </div>
 
         <div className="frame frame-divide relative py-12">
-          <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
-            <div className="grid max-w-3xl grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3">
+          {/* Four link columns. Phones: Company and Resources side by side,
+              then the guides and contact at full width. Tablets: two by two.
+              From lg: one row of four. Ask AI sits beside them only from xl,
+              where the row has room for both; below that it drops under. */}
+          <div className="flex flex-col gap-12 xl:flex-row xl:items-start xl:justify-between">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
               {footer.columns.map((col) => (
                 <div key={col.heading}>
                   <h2 className="mb-5 font-mono text-label uppercase track-label text-light-muted">
@@ -102,8 +107,31 @@ export function Footer() {
                 </div>
               ))}
 
-              {/* Contact information */}
-              <div>
+              {/* Migration guides: one link per published guide, so an
+                  unpublished one never reaches the footer. Phones give it
+                  the full width, so "Wix Harmony to Wix Studio" holds one
+                  line instead of breaking in a half-width column. */}
+              <div className="col-span-2 md:col-span-1">
+                <h2 className="mb-5 font-mono text-label uppercase track-label text-light-muted">
+                  {footer.guidesHeading}
+                </h2>
+                <ul className="md:space-y-3">
+                  {migrationGuides.map((guide) => (
+                    <li key={guide.slug}>
+                      <Link
+                        href={`/services/${guide.slug}`}
+                        className="inline-block py-1.5 font-display font-medium transition hover:text-accent md:py-0"
+                      >
+                        {guide.platform} to Wix Studio
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Contact information. Full width on phones too: in the
+                  right-hand half column the email ran past the frame. */}
+              <div className="col-span-2 md:col-span-1">
                 <h2 className="mb-5 font-mono text-label uppercase track-label text-light-muted">
                   {footer.contact.heading}
                 </h2>

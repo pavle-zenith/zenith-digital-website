@@ -47,7 +47,7 @@ export const wixStudioDevelopment: ServicePageContent = {
 
   hero: {
     name: "Wix Studio development",
-    h1: "Wix Studio sites that do what the editor can't",
+    h1: "Wix Studio developers for what the editor can't do",
     subhead:
       "Velo code, CMS architecture, integrations and automations, built natively by a Wix Legend Partner. Including the multi-seller marketplace most agencies would have quoted as a custom build.",
     chips: [

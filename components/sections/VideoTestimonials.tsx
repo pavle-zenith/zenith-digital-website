@@ -200,6 +200,10 @@ export function VideoTestimonials({
     if (!track) return;
     const card = track.querySelector<HTMLElement>("[data-card]");
     const step = card ? card.offsetWidth + 24 : track.clientWidth * 0.8;
+    // Round again from either end, as the site's sliders do
+    const end = track.scrollWidth - track.clientWidth;
+    if (dir === 1 && track.scrollLeft >= end - 2) return track.scrollTo({ left: 0, behavior: "smooth" });
+    if (dir === -1 && track.scrollLeft <= 2) return track.scrollTo({ left: end, behavior: "smooth" });
     track.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
@@ -244,6 +248,9 @@ export function VideoTestimonials({
             <div
               className={cn(
                 slider && "flex flex-wrap items-end justify-between gap-6",
+                // Nothing beside the arrows, and on the mountain phones swipe instead.
+                slider && !data.intro && "justify-end self-end",
+                slider && !data.intro && data.backdrop && "max-md:hidden",
               )}
             >
               {data.intro ? (
@@ -275,7 +282,9 @@ export function VideoTestimonials({
             feature
               ? "grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-20"
               : slider
-              ? "flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              ? data.backdrop
+                ? "gap-3 max-md:swipe-row md:flex md:snap-x md:snap-mandatory md:gap-6 md:overflow-x-auto md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden"
+                : "flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               : quotesColumn
                 ? "grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3"
                 : "gap-3 max-md:swipe-row md:grid md:grid-cols-3 md:gap-6",
@@ -289,7 +298,15 @@ export function VideoTestimonials({
               // in their own column, after the videos.
               quotesColumn ? null : <QuoteCard key={item.name} item={item} />
             ) : data.backdrop ? (
-              <GlassVideoCard key={item.name} item={item} onOpen={() => setActive(i)} />
+              <GlassVideoCard
+                key={item.name}
+                item={item}
+                quote={fullQuotes ? item.quote : firstSentence(item.quote)}
+                onOpen={() => setActive(i)}
+                className={
+                  slider ? "md:w-[calc((100%-1.5rem)/2)] md:shrink-0 md:snap-start lg:w-[calc((100%-3rem)/3)]" : undefined
+                }
+              />
             ) : (
             <Fragment key={item.name}>
             <button
@@ -524,19 +541,21 @@ export function VideoTestimonials({
  * frosted white panel like the free audit page's, holding the video's still, with
  * the quote and the name in ink under it instead of over the face.
  */
-function GlassVideoCard({ item, onOpen }: { item: VideoItem; onOpen: () => void }) {
-  return (
-    <button
-      data-card
-      type="button"
-      onClick={onOpen}
-      className={cn(
-        // tone-light: a white ground in a dark section, so it takes the ink focus ring back.
-        "tone-light group flex flex-col p-1.5 text-left text-light-text transition-colors hover:border-white/60",
-        glassRimNight,
-      )}
-    >
-      <span className="sr-only">Play video: </span>
+function GlassVideoCard({
+  item,
+  quote,
+  onOpen,
+  className,
+}: {
+  item: VideoItem;
+  quote: string;
+  onOpen: () => void;
+  className?: string;
+}) {
+  // tone-light: a white ground in a dark section, so it takes the ink focus ring back.
+  const card = cn("tone-light group flex flex-col p-1.5 text-left text-light-text", glassRimNight, className);
+  const inside = (
+    <>
       <span className="relative block aspect-square w-full overflow-hidden rounded-[4px] bg-surface">
         <span className={cn("absolute inset-0", item.crop)}>
           <Image
@@ -563,16 +582,18 @@ function GlassVideoCard({ item, onOpen }: { item: VideoItem; onOpen: () => void 
             <span className="font-display font-medium">{item.company}</span>
           )}
         </span>
-        <span
-          aria-hidden
-          className="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-btn bg-white/85 text-accent backdrop-blur-md transition-colors group-hover:bg-white"
-        >
-          <span className="ml-0.5 border-y-[6px] border-l-[10px] border-y-transparent border-l-current" />
-        </span>
+        {item.video ? (
+          <span
+            aria-hidden
+            className="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-btn bg-white/85 text-accent backdrop-blur-md transition-colors group-hover:bg-white"
+          >
+            <span className="ml-0.5 border-y-[6px] border-l-[10px] border-y-transparent border-l-current" />
+          </span>
+        ) : null}
       </span>
       <span className="flex flex-1 flex-col px-3 pb-3 pt-4 lg:px-4 lg:pb-4 lg:pt-5">
         <span className="mb-5 block font-display text-body-lg font-medium leading-snug tracking-tight md:max-lg:text-body">
-          {keepLast(firstSentence(item.quote))}
+          {keepLast(quote)}
         </span>
         <span className="mt-auto flex items-center gap-1.5 font-display text-body font-medium">
           {item.name}
@@ -582,6 +603,20 @@ function GlassVideoCard({ item, onOpen }: { item: VideoItem; onOpen: () => void 
           {item.company ? `${item.role} - ${item.company}` : item.role}
         </span>
       </span>
+    </>
+  );
+  // No video: a photo and their words, nothing to press.
+  if (!item.video) {
+    return (
+      <div data-card className={card}>
+        {inside}
+      </div>
+    );
+  }
+  return (
+    <button data-card type="button" onClick={onOpen} className={cn(card, "transition-colors hover:border-white/60")}>
+      <span className="sr-only">Play video: </span>
+      {inside}
     </button>
   );
 }

@@ -266,93 +266,48 @@ export const whyZenith = {
   screenLabel: "Your project",
 };
 
-// 5. Comparison matrix — last column is the highlighted Zenith column.
-/**
- * Each cell carries how good that answer is, so the table can mark itself:
- * `good` renders the verified tick, `mixed` a question mark, `bad` a cross.
- */
-export type ComparisonRating = "good" | "mixed" | "bad";
-export type ComparisonCell = { text: string; rating: ComparisonRating };
-
-const good = (text: string): ComparisonCell => ({ text, rating: "good" });
-const mixed = (text: string): ComparisonCell => ({ text, rating: "mixed" });
-const bad = (text: string): ComparisonCell => ({ text, rating: "bad" });
+// 5. Us against the other ways to get a website, on /case-studies: one row per
+// option, ours first (owner, 29 Dec 2026). Every option answers the same
+// columns, so the cells below follow the order of `columns`.
+/** Also "Who does the work" on the cost calculator (content/tools/website-cost.ts). */
+const sameTeam = "Same team, start to finish";
 
 export const comparison = {
+  sameTeam,
   heading: "How we compare to AI websites, freelancers, and agencies",
   intro:
     "Every option gets you a website. This is what each one actually costs you over a year.",
-  columns: ["", "AI websites", "Freelancers", "Agencies", "Zenith Digital"],
-  // Screen-reader name for the blank top-left header cell over the row labels.
-  criterionLabel: "Criterion",
-  /** Cards (owner, 20 Nov 2026): one icon per option, in column order. */
-  icons: ["sparkles", "user", "building", "mountain"],
-  /** On our card. */
-  badge: "Recommended",
-  sliderLabels: { prev: "Previous option", next: "Next option" },
-  rows: [
+  backdrop: "/home/layers-night.webp",
+  /** Screen-reader name for the column of names. */
+  optionLabel: "Option",
+  columns: ["Annual cost", "Time to launch", "What you get"],
+  /** Read out before the tick or cross in the last column. */
+  marks: { good: "Upside", bad: "Downside" },
+  options: [
     {
-      criterion: "Annual cost",
-      values: [
-        mixed("Cheap, until it isn't"),
-        mixed("Unpredictable"),
-        bad("€15k–50k+"),
-        good("From €1,250, fixed"),
-      ],
+      name: "Zenith Digital",
+      ours: true,
+      cost: "From €1,250, fixed",
+      time: "3–4 weeks",
+      get: `${sameTeam}. Copywriting, SEO and AEO included, 30 days of free support, and a site you own and edit.`,
     },
     {
-      criterion: "Time to launch",
-      values: [
-        mixed("Minutes, then weeks of fixing it"),
-        bad("Whenever"),
-        bad("2–4 months"),
-        good("3–4 weeks"),
-      ],
+      name: "AI websites",
+      cost: "Cheap, until it isn't",
+      time: "Minutes, then weeks of fixing it",
+      get: "No team at all. Generic copy, thin templated pages, a chatbot for support, and you're locked to their platform.",
     },
     {
-      criterion: "Consistent team",
-      values: [
-        bad("No team at all"),
-        mixed("One person, no backup"),
-        mixed("Rotating staff"),
-        good("Same team, start to finish"),
-      ],
+      name: "Freelancers",
+      cost: "Unpredictable",
+      time: "Whenever",
+      get: "One person, no backup. Copywriting is rarely included, SEO only sometimes, and support is unpredictable.",
     },
     {
-      criterion: "Copywriting included",
-      values: [
-        bad("Generic filler"),
-        bad("Rarely"),
-        mixed("Extra cost"),
-        good("Included"),
-      ],
-    },
-    {
-      criterion: "SEO & AEO",
-      values: [
-        bad("Thin, templated pages"),
-        mixed("Sometimes"),
-        mixed("Add-on"),
-        good("Built in"),
-      ],
-    },
-    {
-      criterion: "Post-launch support",
-      values: [
-        bad("A chatbot"),
-        mixed("Unpredictable"),
-        mixed("Retainer required"),
-        good("30 days free, then flexible"),
-      ],
-    },
-    {
-      criterion: "You own and can edit it",
-      values: [
-        bad("Locked to their platform"),
-        mixed("Depends"),
-        bad("Often locked in"),
-        good("Yes, with a handover"),
-      ],
+      name: "Agencies",
+      cost: "€15k–50k+",
+      time: "2–4 months",
+      get: "Rotating staff. Copywriting and SEO cost extra, support needs a retainer, and you're often locked in.",
     },
   ],
 };

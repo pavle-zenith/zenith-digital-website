@@ -7,14 +7,21 @@ import {
   type ContactFormState,
 } from "@/app/(site)/book-a-call/actions";
 import { bookContact } from "@/content/book-a-call";
+import { SubmitButton } from "@/components/sections/free-audit/SubmitButton";
+import { softRim } from "@/components/sections/free-audit/ShowcaseCard";
 import { trackLead } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { OpenedAt } from "@/components/forms/OpenedAt";
 
 const initialState: ContactFormState = { status: "idle" };
 
-const inputCls =
-  "w-full rounded-btn border border-light-border bg-light-bg px-4 py-3 text-body text-light-text outline-none transition placeholder:text-light-muted focus:border-light-muted";
+const inputCls = cn(
+  "min-h-12 w-full rounded-btn bg-light-bg px-4 py-2.5 text-body text-light-text outline-none transition placeholder:text-light-muted",
+  softRim,
+);
+
+/** White with a soft white edge, for the night section it sits on. */
+const box = "tone-light rounded-card border-3 border-white/35 bg-light-bg bg-clip-padding text-light-text";
 
 /**
  * Contact form on /book-a-call, for anyone who won't book a slot. Name, email,
@@ -37,7 +44,7 @@ export function ContactForm() {
   if (state.status === "success") {
     return (
       <div
-        className="rounded-card border border-light-border bg-light-bg p-8"
+        className={cn(box, "self-start p-6 sm:p-8")}
         role="status"
       >
         <p className="font-display text-body-lg font-medium">
@@ -50,9 +57,9 @@ export function ContactForm() {
   return (
     <form
       action={formAction}
-      className="rounded-card border border-light-border bg-light-bg p-6 sm:p-8"
+      className={cn(box, "relative p-4 sm:p-7 lg:p-8")}
     >
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field
           name="name"
           type="text"
@@ -69,7 +76,7 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <Field
           name="phone"
           type="tel"
@@ -86,21 +93,21 @@ export function ContactForm() {
         />
       </div>
 
-      <label className="mt-5 block">
+      <label className="mt-4 block">
         <span className="mb-1.5 block text-body font-medium">
           {bookContact.fields.message.label}
         </span>
         <textarea
           name="message"
-          rows={5}
+          rows={4}
           required
           defaultValue={values.message}
           placeholder={bookContact.fields.message.placeholder}
-          className={cn(inputCls, "resize-y")}
+          className={cn(inputCls, "block resize-y")}
         />
       </label>
 
-      <div className="mt-5 sm:max-w-[50%] sm:pr-2.5">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 sm:items-end">
         <Field
           name="check"
           type="text"
@@ -110,6 +117,9 @@ export function ContactForm() {
           label={bookContact.fields.check.label}
           placeholder={bookContact.fields.check.placeholder}
         />
+        <SubmitButton pending={pending} className="w-full max-sm:mt-1">
+          {pending ? "Sending" : bookContact.submit}
+        </SubmitButton>
       </div>
 
       {/* When the form appeared, for the spam check's minimum fill time */}
@@ -125,17 +135,6 @@ export function ContactForm() {
         className="absolute -left-[9999px] h-0 w-0 opacity-0"
       />
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="btn-animated group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-btn px-6 py-4 text-body font-medium text-accent-ink transition disabled:opacity-60"
-      >
-        {pending ? "Sending..." : bookContact.submit}{" "}
-        <span aria-hidden className="btn-arrow">
-          &rarr;
-        </span>
-      </button>
-
       {state.status === "error" ? (
         <p className="mt-4 text-body text-negative-ink" role="alert">
           {state.message} {bookContact.errorFallback}
@@ -149,6 +148,7 @@ function Field({
   name,
   type,
   label,
+  hint,
   placeholder,
   inputMode,
   required = false,
@@ -157,6 +157,7 @@ function Field({
   name: string;
   type: string;
   label: string;
+  hint?: string;
   placeholder: string;
   inputMode?: "url" | "tel" | "numeric";
   required?: boolean;
@@ -164,7 +165,10 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-body font-medium">{label}</span>
+      <span className="mb-1.5 block text-body font-medium">
+        {label}
+        {hint ? <span className="font-normal text-light-muted"> {hint}</span> : null}
+      </span>
       <input
         type={type}
         name={name}

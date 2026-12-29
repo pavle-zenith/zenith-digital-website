@@ -45,7 +45,7 @@ const EMAIL = "hello@thezenithdigital.com";
 
 export const privacyPolicy: LegalDocument = {
   title: "Privacy policy",
-  updated: "9 December 2026",
+  updated: "29 December 2026",
   intro:
     "This policy explains what this website collects, why, and what you can do about it. It covers thezenithdigital.com and the enquiry forms on it. It is written to be read, not to be survived.",
   sections: [
@@ -90,8 +90,8 @@ export const privacyPolicy: LegalDocument = {
             ],
             [
               "You book a call",
-              "Whatever you enter in the Cal.com booking form",
-              "To schedule the call. Cal.com handles this under its own policy",
+              "The time you pick, your time zone, name and email, and optionally your website or what you need",
+              "To book the call and prepare for it. We pass it straight to Cal.com, which keeps the booking and emails you the invite under its own policy",
             ],
             [
               "You submit any form",
@@ -144,6 +144,10 @@ export const privacyPolicy: LegalDocument = {
         {
           type: "p",
           text: "Your answer is remembered in your browser's local storage under the key zd-analytics-consent. Clearing your browser storage for this site makes the banner ask again.",
+        },
+        {
+          type: "p",
+          text: "When you book a call, the booking's time and reference are kept in that browser tab, under the key zd-booking, so refreshing the page still shows your booking. Your name and email are not. Closing the tab clears it.",
         },
       ],
     },
@@ -198,7 +202,7 @@ export const privacyPolicy: LegalDocument = {
             ],
             [
               "Cal.com",
-              "The booking calendar embedded on the book a call page",
+              "Our calendar: shows the open times, keeps your booking, and sends the invite and reminders",
               "EU and US",
             ],
           ],

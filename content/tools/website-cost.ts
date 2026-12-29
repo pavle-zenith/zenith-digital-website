@@ -187,8 +187,8 @@ export const calculatorCopy = {
       name: "Zenith Digital",
       icon: "mountain",
       badge: "Your estimate",
-      // "Same team, start to finish": the homepage comparison's row.
-      who: comparison.rows.find((r) => /team/i.test(r.criterion))?.values[3].text ?? "",
+      // The same words as the case studies page's comparison.
+      who: comparison.sameTeam,
       landingNote: "One-time, fixed in writing",
       quotedNote: "Scoped on the call",
       fixed: "In writing, before we start",

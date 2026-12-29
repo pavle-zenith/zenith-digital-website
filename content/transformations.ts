@@ -121,5 +121,4 @@ export const transformationPlacements = {
   migrationService: ["knode-ai", "emma-jordan", "minded"],
   migrationGuides: { "wix-classic-to-wix-studio": ["knode-ai"] } as Record<string, string[]>,
   freeAudit: ["knode-ai", "hunting-brook-gardens", "emma-jordan", "minded", "fort-lauderdale-dock-rentals"],
-  bookACall: ["knode-ai", "hunting-brook-gardens", "emma-jordan", "minded"],
 } as const;

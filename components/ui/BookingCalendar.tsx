@@ -6,13 +6,15 @@ import { useEffect } from "react";
 import { trackLead } from "@/lib/analytics";
 
 /**
- * Cal.com inline embed for /book-a-call. The namespace must match between
+ * Cal.com inline embed: what /book-a-call shows when its own calendar can't do
+ * the job (components/sections/booking). `prefill` is what the visitor had
+ * already typed, by the event's field names. The namespace must match between
  * getCalApi and the <Cal> element or the ui config silently applies to the
  * wrong embed. Theme is pinned to light so the calendar reads as a clean white
  * card regardless of the visitor's OS theme; the wrapper card styling
  * (border, radius) lives in the section that renders this.
  */
-export function BookingCalendar({ calLink }: { calLink: string }) {
+export function BookingCalendar({ calLink, prefill }: { calLink: string; prefill?: Record<string, string> }) {
   useEffect(() => {
     (async function () {
       const cal = await getCalApi({ namespace: "discovery-call" });
@@ -49,7 +51,7 @@ export function BookingCalendar({ calLink }: { calLink: string }) {
       namespace="discovery-call"
       calLink={calLink}
       style={{ width: "100%", height: "100%", overflow: "scroll" }}
-      config={{ layout: "month_view", useSlotsViewOnSmallScreen: "true" }}
+      config={{ ...prefill, layout: "month_view", useSlotsViewOnSmallScreen: "true" }}
     />
   );
 }

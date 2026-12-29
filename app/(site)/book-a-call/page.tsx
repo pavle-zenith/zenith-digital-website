@@ -4,13 +4,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { personSchema } from "@/lib/schema";
 import { BookHero } from "@/components/sections/BookHero";
 import { CallCovers } from "@/components/sections/CallCovers";
-import { Transformation } from "@/components/sections/Transformation";
-import { QuoteBand } from "@/components/sections/QuoteBand";
-import { FounderSection } from "@/components/sections/FounderSection";
+import { ContactSection } from "@/components/sections/ContactSection";
 import { Faq } from "@/components/sections/Faq";
-import { ClosingCta } from "@/components/sections/ClosingCta";
-import { bookFaq, bookFinalCta, transformation } from "@/content/book-a-call";
-import { founderBookACall } from "@/content/founder";
+import { VideoTestimonials } from "@/components/sections/VideoTestimonials";
+import { AfterBooking, BeforeBooking, BookingProvider } from "@/components/sections/booking/BookingProvider";
+import { WhileYouWait } from "@/components/sections/booking/WhileYouWait";
+import { bookFaq, callClients } from "@/content/book-a-call";
+import { clientCard, videoTestimonials } from "@/content/testimonials";
 import { callShareImages } from "@/lib/shareImage";
 
 const meta = {
@@ -36,23 +36,29 @@ const faqSchema = {
   })),
 };
 
+const clients = {
+  backdrop: videoTestimonials.backdrop,
+  heading: callClients.heading,
+  items: callClients.people.map((p) => clientCard(p.id, p.sentences)),
+};
+
 export default function BookACallPage() {
   return (
-    <>
+    <BookingProvider>
       <JsonLd data={faqSchema} />
       <JsonLd data={personSchema} />
+      {/* The announcement bar links here, so it's off here (globals.css). */}
+      <span hidden data-no-announcement />
       <BookHero />
-      <CallCovers />
-      <Transformation {...transformation} />
-      <QuoteBand />
-      {/* Who the call is actually with, right before the questions people
-          check before picking a slot. Plain white after the dark QuoteBand. */}
-      <FounderSection data={founderBookACall} size="expert" />
-      <Faq data={bookFaq} />
-      {/* The contact form sits beside the calendar in BookHero since 20 Nov
-          2026 (a conversion test). To go back: render <ContactSection /> here
-          and drop the form column from BookHero. */}
-      <ClosingCta data={bookFinalCta} />
-    </>
+      <BeforeBooking>
+        <CallCovers />
+        <VideoTestimonials data={clients} slider fullQuotes />
+        <Faq data={bookFaq} frameClassName="!py-10 md:!py-20" />
+        <ContactSection />
+      </BeforeBooking>
+      <AfterBooking>
+        <WhileYouWait />
+      </AfterBooking>
+    </BookingProvider>
   );
 }

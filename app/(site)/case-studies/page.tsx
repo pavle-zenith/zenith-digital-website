@@ -70,6 +70,7 @@ export default function CaseStudiesPage() {
       <CaseStudyGrid
         industryLinks={industryFilterLinks()}
         browseLink={hubRoutable ? csIndustriesLink : undefined}
+        backdrop="/home/contour-dark-lines.svg"
       />
       <ComparisonTable />
       {/* FAQPage JSON-LD stays on the homepage only — same items, no duplicate markup. */}

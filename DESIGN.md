@@ -261,7 +261,7 @@ The single escape hatch is overlay: content that genuinely floats above the page
 
 **The Zero Lift Rule.** No component casts a shadow at rest or on hover. If a design feels like it needs elevation, it needs a hairline or a surface tint instead. The only things allowed above the page plane are true overlays, and they announce themselves with a scrim, not a shadow.
 
-**The Glass Is For Media Rule.** `backdrop-blur` exists to keep text legible over a photograph or over scrolling content. It is never a surface treatment on a card, a section, or a panel over flat color.
+**The Glass Is For Media Rule.** `backdrop-blur` exists to keep text legible over a photograph or over scrolling content. (One approved exception: the case studies grid, whose glass sits on contour lines; see Case Studies Page.) It is never a surface treatment on a card, a section, or a panel over flat color.
 
 Approved exception (audit brief, 28 Dec 2026): on the free audit pages the showcase cards' panels, the audit checklist and step 2's privacy note are blurred white panels (`bg-light-bg/70` to `/85` with `backdrop-blur-xl`, the scrolled nav's values), because they sit over the mountain photo. Keep them; they are the rule applied to a photo, not a surface treatment.
 
@@ -324,13 +324,13 @@ Icons are inline Lucide SVG paths kept in a local `Record<string, ReactNode>` ma
 - **Padding:** `p-6` on phones, `p-8` from `sm`.
 
 ### Inputs
-- **Style:** Full width, 6px radius, 1px `light-border`, white fill, `px-4 py-3`, muted placeholder. The free audit's fields, there and on the homepage, take a soft 3px edge instead (`softRim` in `ShowcaseCard.tsx`; owner, 28 Dec 2026: 1px was too thin), and the demo window on that page a 4px glass one.
+- **Style:** Full width, 6px radius, 1px `light-border`, white fill, `px-4 py-3`, muted placeholder. The free audit's fields, there and on the homepage, and every field on `/book-a-call` take a soft 3px edge instead (`softRim` in `ShowcaseCard.tsx`; owner, 28 Dec 2026: 1px was too thin), and the demo window on that page a 4px glass one.
 - **Focus:** border shifts to `light-muted`, or darkens on a soft edge; the global `:focus-visible` rule additionally draws a 2px Midnight Ink outline at 2px offset. **Label:** body face at Medium, `mb-1.5` above the field.
 - **Error:** message in Signal Red Ink beneath the field with `role="alert"`, plus `aria-invalid` and `aria-describedby` on the input. The error names the problem and the recovery ("That doesn't look like a web address. Try yourwebsite.com"), never just "invalid".
-- **Spam:** the three server-action forms (`contact`, `audit`, `partner`) carry an offscreen honeypot field and a per-IP rate limit. The inline single-field prompts that only route to a full form, like the homepage audit bar, do not: they submit nothing, so there is nothing to protect.
+- **Spam:** the three server-action forms (`contact`, `audit`, `partner`) carry an offscreen honeypot field and a per-IP rate limit. The inline single-field prompts that only route to a full form, like the homepage audit bar, do not: they submit nothing, so there is nothing to protect. The booking card has the same honeypot, limit and spam check, but whoever trips them gets Cal.com's own calendar, never a made-up "You're booked".
 
 ### Navigation
-- **Style:** Sticky, `h-16`, 1px bottom rule, always light tone. Solid `light-bg` at rest; once scrolled it becomes `light-bg/70` with `backdrop-blur-xl` over a 300ms color transition. Solid again while the mobile drawer is open, so the bar never shows page content through the blur.
+- **Style:** Sticky, `h-16`, 1px bottom rule, light tone, except over a night hero (`#night-hero`: the homepage and `/book-a-call`), where it's dark until you scroll past. Solid `light-bg` at rest; once scrolled it becomes `light-bg/70` with `backdrop-blur-xl` over a 300ms color transition. Solid again while the mobile drawer is open, so the bar never shows page content through the blur.
 - **Logo:** display face, `body-lg`, Medium, lowercase, tight tracking.
 - **Links:** body face at Medium in `light-text`; hover goes to Midnight Ink. Mega-menu rows pair a 6px icon chip with a title and a `0.8125rem` muted description; the chip's border and the title both go to Midnight Ink on row hover.
 - **Mobile:** a three-bar button below `md` opens a full-height drawer. Items are display-face `text-h3` rows separated by rules; CTAs stack full-width at the bottom.
@@ -355,6 +355,19 @@ Icons are inline Lucide SVG paths kept in a local `Record<string, ReactNode>` ma
 - **Homepage photos** (`public/home/`, owner, 28 Dec 2026), AI-generated too: two peaks at night (hero), rock at night (testimonials, featured plan), ridge by day ("Everything you'd expect"), ice at night (pricing), peak at night (banners), layers at night (industries), a snowy ridge by day with a sheet of drawn mist (the Zenith Sprint). A changed picture needs a new file name: the site keeps resized copies for 31 days.
 - **The thank-you page** (`AuditThanksView.tsx`, owner, 28 Dec 2026), top to bottom: a glass letter on the mountain ("Thanks. We've got {site}.", the due date, a short note, then Pavle as a small photo with name, verified tick and role: `AuditPerson`, the same as in "Audit performed by"; no big portrait, no signature), the one question on its own glass panel under it, websites we've made in a slow slider with a pause button (`components/ui/ProjectReel.tsx`, shared with `/partner-showcase` and `/izrada-sajtova`), "What happens next" as three `glassRimNight` cards with icons over the cloud sea at night (`/free-audit/cloud-sea.webp`), then the closing call to action. To see it without sending the form, run the site locally and open `/free-website-audit/thank-you?preview`; it doesn't exist on the live site.
 - **Share images** (owner's artwork, 28 Dec 2026, 1200 by 630): one for every page (`app/opengraph-image.jpg` and an identical `app/twitter-image.jpg`), one for the three audit pages and one for `/book-a-call` (`public/share/`). `lib/shareImage.ts` holds the paths and alt text. When a picture changes, change `VERSION` there too, or social apps keep the old one.
+
+- **Booking photos** (`public/book-a-call/`, 29 Dec 2026), AI-generated too: two peaks at night (hero, video and a taller still for phones) and snow at night ("Rather write?").
+
+### Booking Card
+`/book-a-call` (owner, 29 Dec 2026), in `components/sections/booking/`. Our own calendar on Cal.com's times (`lib/calcom.ts`). One white card with the soft white rim, in the night hero.
+- **Three steps in one card:** pick a time, your details, "You're booked." Picking a time is the step, so nothing confirms it. The first two steps are the same height on a laptop, so the card holds still.
+- **The fold:** all four weeks are on the first screen from 1280x720. The space around the heading grows with the screen's height; never pack it tighter than that to fit more in (owner: "too squished").
+- **Days:** an open day is a filled square, a closed one is only a number, the chosen one is Midnight Ink (`TabMarker`). Today and the first of a month carry a small word over the number. Never colour alone.
+- **Times:** three across, 44px tall, under Early morning, Morning, Afternoon and Evening. A part with nothing in it isn't shown.
+- **Details:** three fields and one button: name, email, and one box for "Your website, or what you need", which works for people without a site. The owner cut it down to this; don't add questions.
+- **When something goes wrong** the card says so in a grey band and keeps what they typed. If Cal.com's API is down, its own calendar takes the card's place. Never show "You're booked" unless Cal.com said so, and never send a booking twice.
+- **Never written down:** days, hours, call length and "later on Tuesdays". They come from Cal.com.
+- **The rest of the page:** two half-width glass buttons under the card, five stars with "Reviews on Google" and no score, "What we cover" as six boxes that also speak to people without a website, nine clients on the mountain (`VideoTestimonials` with `slider`: three at a time, one swiped row on phones), the questions, then the contact form on night snow. The announcement bar and "Get a quote" are off here (`data-no-announcement`, `Nav.tsx`), since both lead to this page.
 
 ### Homepage Hero
 - **Style:** `components/sections/Hero.tsx` (owner, 28 Dec 2026). A night sky with a mountain either side and everything centred in the gap: glass label, headline, subhead, two buttons, proof line (faces and count, then the Wix badges), logo strip, then the 2x2 case-study cards. It replaces the studio texture on this page's hero.
@@ -382,6 +395,13 @@ All owner, 28 Dec 2026.
 - **"Everything you'd expect in a website":** the ridge sits only behind the tabs and cards, inside the section's borders. The heading stays on white.
 
 The second set of textures (cloud sea, flank, frost, glacier, ridges, snow, spindrift): three or four across the whole page at most, never on two sections in a row. The homepage only uses glacier so far; the audit's thank-you page uses the cloud sea.
+
+### Case Studies Page
+Owner, 29 Dec 2026.
+- **The full grid** (`CaseStudyGrid` with `backdrop`): topographic contour lines (`/home/contour-dark-lines.svg`) on Light Border, from rail to rail, never the full screen. The drawing is one screen tall and holds still while the cards travel over it, so there is no seam however long the list is. A mountain photo was tried here first; the owner chose the lines because they're simpler.
+- **Its cards** are white glass, `glassRimLines` in `ShowcaseCard.tsx`: white at 65%, a 3px blur and the soft 3px rim. The blur is that light on purpose, so the lines still show through. Text is ink or `glassMuted`. The filters sit in one bar of the same glass, two rows from 768px and a swiped row on phones, with one link beside them: "Browse by industry", or that industry's own page once a filter is on.
+- **Elsewhere the grid stays plain white** (`/partner-showcase`, industry pages, the booking confirmation).
+- **"How we compare to AI websites, freelancers, and agencies"** (`ComparisonTable`): one row per option with its yearly cost, time to launch and what you get. Ours is first, on clear glass over mountain layers at night (rail to rail, 60%); the others stand straight on the photo, a little faint, split by hairlines. A filled tick for ours, a circled cross for the rest. Below 1024px each option stacks. Keep faint text at 4.5:1 or better.
 
 ### Calls to Action
 Three pieces, chosen by where the ask sits (owner, 28 Dec 2026). Copy lives in each page's content file, shared parts in `content/cta.ts`.

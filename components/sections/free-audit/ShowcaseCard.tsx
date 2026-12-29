@@ -55,6 +55,12 @@ export function ShowcaseCard({
 const rimBase = "rounded-card border-3 border-white/35 bg-clip-padding backdrop-blur-xl";
 export const glassRim = `${rimBase} bg-white/85 backdrop-saturate-150`;
 export const glassRimNight = `${rimBase} bg-white/85 backdrop-brightness-[3]`;
+/**
+ * The same rim over the contour lines (/case-studies). Clearer and barely
+ * blurred, so the lines still show through: a full blur would leave plain white.
+ */
+export const glassRimLines =
+  "rounded-card border-3 border-white/60 bg-white/65 bg-clip-padding backdrop-blur-[3px]";
 
 /**
  * The same soft 3px edge on plain white, where a white rim wouldn't show: the

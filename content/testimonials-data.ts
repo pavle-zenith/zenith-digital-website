@@ -37,6 +37,8 @@ export type Testimonial = {
   /** Video testimonials play in the wall's lightbox. */
   video?: string;
   poster?: string;
+  /** The avatar at card size, for people without a video. */
+  photo?: string;
 };
 
 export const allTestimonials: Testimonial[] = [
@@ -124,6 +126,7 @@ export const allTestimonials: Testimonial[] = [
     quote:
       "Our collaboration on redesigning Bel'Istria was the beginning of a long-term partnership. Their composure and communication exceeded all standards.",
     avatar: "/avatars/ivan-belobrajdic.jpg",
+    photo: "/testimonials/ivan-belobrajdic.webp",
     logo: "/logos-white/belistria.png",
     logoDark: "/logos-dark/belistria-white.png",
   },
@@ -135,6 +138,7 @@ export const allTestimonials: Testimonial[] = [
     quote:
       "Our site now feels like a true extension of our brand, and we owe that to Zenith's expertise. Leads come in pre-sold from the first contact.",
     avatar: "/avatars/jim-steele.jpg",
+    photo: "/testimonials/jim-steele.webp",
     logo: "/logos-white/jimsteele.png",
     logoDark: "/logos-blue/jimsteele.avif",
   },
@@ -156,6 +160,7 @@ export const allTestimonials: Testimonial[] = [
     quote:
       "Their high standard of work, paired with a consistently positive and professional attitude, made a real difference on every project we worked on together.",
     avatar: "/avatars/stevan-radovanovic.jpg",
+    photo: "/testimonials/stevan-radovanovic.webp",
     logo: "/logos-white/techtonnik.png",
     logoDark: "/logos-dark/techtonnik.png",
   },
@@ -202,6 +207,7 @@ export const allTestimonials: Testimonial[] = [
     quote:
       "Pavle and Zenith have delivered over 12 home care websites for our consulting clients throughout 2024/2025. I can always rely on them to have web, email and IT covered.",
     avatar: "/avatars/les-marie.jpg",
+    photo: "/testimonials/les-marie.webp",
     logoDark: "/logos-blue/lmfhr.avif",
   },
   {

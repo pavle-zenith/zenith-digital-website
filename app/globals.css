@@ -200,6 +200,13 @@ body {
 :root:has(#announcement) {
   --announce-h: 2.25rem;
 }
+/* A page the bar would only link to itself (/book-a-call) carries this marker. */
+:root:has(#announcement):has([data-no-announcement]) {
+  --announce-h: 0px;
+}
+:root:has([data-no-announcement]) #announcement {
+  display: none;
+}
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);

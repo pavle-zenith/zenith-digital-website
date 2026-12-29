@@ -17,7 +17,8 @@ export function LogoMarquee({
   className,
 }: {
   logos: Logo[];
-  caption?: string;
+  /** One line beside the logos. A link has to be a phrasing element. */
+  caption?: React.ReactNode;
   /** `dark` for a dark ground: the same logo files, turned solid white. */
   tone?: Tone;
   /** For the row itself, e.g. tighter padding. */

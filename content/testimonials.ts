@@ -54,9 +54,24 @@ const homepageVideoIds = [
 
 // Closer in where a still has something at its edge. Flynn's has another
 // company's watermark across the bottom right corner.
-const homepageCrops: Record<string, string | undefined> = {
+const crops: Record<string, string | undefined> = {
   "flynn-blackie": "origin-top-left scale-[1.4]",
 };
+
+/** One client for the cards on the mountain. Without a video they're a photo. */
+export function clientCard(id: string, sentences?: number) {
+  const t = testimonial(id);
+  return {
+    quote: sentences ? t.quote.split(/(?<=[.!?]) /).slice(0, sentences).join(" ") : t.quote,
+    name: t.name,
+    role: t.role,
+    company: t.company,
+    logo: t.logo ?? "",
+    poster: t.poster ?? t.photo ?? t.avatar,
+    video: t.video ?? "",
+    crop: crops[id],
+  };
+}
 
 export const videoTestimonials = {
   // A mountain face at night (owner, 28 Dec 2026). AI-generated, no real place.
@@ -64,19 +79,7 @@ export const videoTestimonials = {
   heading: "Hear it from the business owners who hired us",
   intro:
     "We don't ask for testimonials until the work is done and the results are in. These are real clients who came to us with a site that wasn't even pulling its weight, and left with one that does.",
-  items: homepageVideoIds.map((id) => {
-    const t = testimonial(id);
-    return {
-      quote: t.quote,
-      name: t.name,
-      role: t.role,
-      company: t.company,
-      logo: t.logo ?? "",
-      poster: t.poster ?? "",
-      video: t.video ?? "",
-      crop: homepageCrops[id],
-    };
-  }),
+  items: homepageVideoIds.map((id) => clientCard(id)),
 };
 
 // 1. Hero (light, on the inverted texture — no CTAs, the wall is the point)

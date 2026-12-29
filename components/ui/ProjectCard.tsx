@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { glassMuted, glassRimLines } from "@/components/sections/free-audit/ShowcaseCard";
 import { cn, servesRaw } from "@/lib/utils";
 import { INDUSTRIES, type CaseStudyCard } from "@/content/case-studies";
 
@@ -19,6 +20,9 @@ import { INDUSTRIES, type CaseStudyCard } from "@/content/case-studies";
  * The metric is the card's own field, never retyped: a scope line ("Direct
  * booking site") renders exactly like a result, and a pending one renders
  * muted and italic so it reads as provisional.
+ *
+ * `glass` is for a card standing on the contour lines (/case-studies): white
+ * glass with the soft rim, the screenshot set inside it. Never over flat colour.
  */
 export function ProjectCard({
   card,
@@ -26,6 +30,7 @@ export function ProjectCard({
   liveUrl,
   sizes = "(max-width: 768px) 100vw, 50vw",
   showIndustry = true,
+  glass = false,
 }: {
   card: CaseStudyCard;
   /** Link to the case study detail page. Wins over `liveUrl`. */
@@ -35,11 +40,26 @@ export function ProjectCard({
   sizes?: string;
   /** Off on an industry page, where every card shares the page's industry. */
   showIndustry?: boolean;
+  /** White glass, for a card over the contour lines. */
+  glass?: boolean;
 }) {
+  const muted = glass ? glassMuted : "text-light-muted";
   return (
-    <article className="type-card group flex flex-col overflow-hidden rounded-card border border-light-border bg-light-bg">
+    <article
+      className={cn(
+        "type-card group flex flex-col",
+        glass
+          ? cn("p-1.5 md:p-2", glassRimLines)
+          : "overflow-hidden rounded-card border border-light-border bg-light-bg",
+      )}
+    >
       {/* Thumb, or the styled wordmark placeholder (never a broken image) */}
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-light-border bg-bg">
+      <div
+        className={cn(
+          "relative aspect-[16/10] overflow-hidden bg-bg",
+          glass ? "rounded-[4px]" : "border-b border-light-border",
+        )}
+      >
         {card.thumb ? (
           <Image
             src={card.thumb}
@@ -70,13 +90,13 @@ export function ProjectCard({
       </div>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col p-6">
+      <div className={cn("flex flex-1 flex-col", glass ? "px-3 pb-3 pt-4 md:px-4 md:pb-4 md:pt-5" : "p-6")}>
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="font-display text-body-lg font-medium">
             {card.client}
           </h3>
           {showIndustry ? (
-            <span className="shrink-0 font-mono text-label uppercase track-label text-light-muted">
+            <span className={cn("shrink-0 font-mono text-label uppercase track-label", muted)}>
               {INDUSTRIES[card.industry]}
             </span>
           ) : null}
@@ -84,17 +104,24 @@ export function ProjectCard({
         <p
           className={cn(
             "mt-3 font-display text-h3 font-medium leading-tight",
-            card.metricPending && "italic text-light-muted",
+            card.metricPending && cn("italic", muted),
           )}
         >
           {card.metricIsQuote ? <>&ldquo;{card.metric}&rdquo;</> : card.metric}
+          {/* A real space, not a margin: a margin would indent it on a new line. */}
+          {card.metricCredit ? " " : null}
           {card.metricCredit ? (
-            <span className="ml-2 inline-block whitespace-nowrap align-baseline font-body text-body font-normal text-light-muted">
+            <span
+              className={cn(
+                "inline-block whitespace-nowrap align-baseline font-body text-body font-normal",
+                muted,
+              )}
+            >
               {card.metricCredit}
             </span>
           ) : null}
         </p>
-        <p className="mt-2 text-body leading-snug text-light-muted">
+        <p className={cn("mt-2 text-body leading-snug", muted)}>
           {keepLast(card.story)}
         </p>
         {detail ? (

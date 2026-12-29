@@ -1,88 +1,184 @@
-import type { CtaLink, TransformationSection } from "@/lib/types";
-
-import { quoteOf } from "./testimonials-data";
-import { transformationPlacements } from "./transformations";
+import type { CtaLink } from "@/lib/types";
 
 /**
- * /book-a-call — bottom-funnel conversion page. Every CTA on the site resolves
- * here; the page's only job is getting the call booked with zero friction.
- * All copy lives here (nothing marketing-facing hardcoded in JSX).
+ * /book-a-call: everything the page says. Its one job is getting a call
+ * booked, so the calendar is on the first screen and everything under it
+ * answers "why" or offers another way in.
+ *
+ * The calendar is ours and runs on Cal.com (lib/calcom.ts). Days, hours and
+ * the length of a call are read from there, so none of them belong here.
  */
 
-// 1. Hero + calendar (light, single centered column). Below the calendar:
-// avatar proof row, the subhead, then the partner logo strip (live-site order).
+const EMAIL = "hello@thezenithdigital.com";
+const WHATSAPP = "https://wa.me/381649760617";
+
+// 1. The night hero
 export const bookHero = {
-  badge: "Free 20-minute call",
-  heading: "20 minutes. An honest look at your website.",
-  checks: [
-    "Free 20-minute call",
-    "Advice you can use the same day",
-    "No obligation, no pressure",
-  ],
-  subhead:
-    "Book a slot and we'll review your current site live on the call: what's working, what's quietly costing you leads, and what we'd change. Everything we cover is yours, whether we work together or not.",
-  calLink: "pavle-zenith/discovery-call",
-  // Sits under the calendar and points down to the contact form, so there's a
-  // path for people who won't book a slot (and if the embed ever fails).
-  fallback: {
-    text: "No time for a call?",
-    label: "Fill out the contact form",
-    href: "#contact",
-  },
   proof: {
-    label: "100+ Websites Created",
+    label: "100+ websites launched",
     avatars: [
       "/avatars/flynn-blackie.jpg",
       "/avatars/uros-stanimirovic.jpg",
       "/avatars/ivan-belobrajdic.jpg",
     ],
   },
-  partnersLabel: "Partnered with:",
-  // Per-logo heights balance the marks optically (lockups with small type
-  // render taller than heavy full-height wordmarks).
-  partners: [
-    {
-      src: "/logos-white/shopify-partners.png",
-      alt: "Shopify Partners",
-      className: "h-8",
-    },
-    { src: "/logos-white/wix-studio.png", alt: "Wix Studio", className: "h-7" },
-    { src: "/logos-white/capacity.png", alt: "Capacity", className: "h-6" },
-    { src: "/logos-white/techtonnik.png", alt: "Techtonnik", className: "h-6" },
-    { src: "/logos-white/mod.png", alt: "MOD Digital", className: "h-5" },
+  heading: "20 minutes. An honest look at your website.",
+  subhead: "We review your site live, then send a fixed-price proposal the same day.",
+  // AI-generated, like the site's other mountains. The video's first frame is
+  // the still. Phones get the taller still and no video.
+  backdrop: {
+    poster: "/book-a-call/booking-peaks.webp",
+    phone: "/book-a-call/booking-peaks-phone.webp",
+    video: "/book-a-call/booking-peaks.mp4",
+  },
+  // Under the calendar, for anyone who won't book a slot
+  others: [
+    { icon: "mail", label: "Contact us via form", href: "#contact" },
+    { icon: "whatsapp", label: "WhatsApp", href: WHATSAPP },
   ],
+  // Google, not Trustpilot (owner, 29 Dec 2026). Never a score beside it. The
+  // link is the "Google Business Profile" one in content/founder.ts.
+  reviews: { label: "Reviews on Google", profile: "Google Business Profile" },
 };
 
-// 2. What the call covers (light, centered heading, six-cell hairline grid
-// with an icon chip per cell)
+// 2. The booking card
+export const booking = {
+  /** The Cal.com event the calendar runs on. */
+  calLink: "pavle-zenith/discovery-call",
+  regionLabel: "Book your call",
+  person: {
+    name: "Pavle Maodus",
+    role: "Founder, takes every call",
+    photo: "/free-audit/pavle-headshot.webp",
+  },
+  title: "Free website call",
+  /** {minutes} comes from Cal.com. */
+  length: "{minutes} minutes",
+  place: "Google Meet",
+  promises: ["Your site reviewed live", "The fixes worth doing first", "No obligation, no pressure"],
+
+  pick: {
+    loading: "Loading open times",
+    range: "{from} to {to}",
+    previous: "Previous four weeks",
+    next: "Next four weeks",
+    today: "Today",
+    keys: "Use the arrow keys to move between open days.",
+    /** Read out for each open day, and when a day is picked. */
+    open: { one: "{count} open time", other: "{count} open times" },
+    parts: {
+      early: "Early morning",
+      morning: "Morning",
+      afternoon: "Afternoon",
+      evening: "Evening",
+    },
+    zone: "Your time zone",
+    zoneNow: "{city}, {time} now",
+    empty: {
+      heading: "No open times in these four weeks",
+      body: "Look further ahead, or send us a message and we'll find a time.",
+      bodyLast: "Send us a message and we'll find a time.",
+      next: "See the next four weeks",
+      write: "Send a message",
+    },
+    noScript: "Pick a time on Cal.com",
+  },
+
+  details: {
+    heading: "Your details",
+    time: "{start} to {end}",
+    zone: "{city} time",
+    change: "Change the time",
+    name: { label: "Your name", placeholder: "Jane Doe", error: "Add your name." },
+    email: {
+      label: "Email",
+      placeholder: "jane@company.com",
+      error: "That email doesn't look right. Check it, the call link goes there.",
+      suggest: "Did you mean",
+    },
+    about: {
+      label: "Your website, or what you need",
+      hint: "(optional)",
+      placeholder: "yourcompany.com, or a line about the site you're planning",
+    },
+    submit: "Book the call",
+    pending: "Booking",
+    note: "We'll email you the Google Meet link.",
+  },
+
+  problems: {
+    taken: "Someone just took {time}. Pick another time. We kept your details.",
+    offline: "You're offline. Check your connection, then try again.",
+    // Cal.com didn't answer after the booking went out, so it may exist.
+    unsure: `We haven't had a confirmation back. Check your inbox before you try again: if there's an invite, you're booked. If there isn't, email ${EMAIL}.`,
+  },
+
+  // Cal.com's own calendar, whenever ours can't do the job
+  fallback: {
+    body: "Here's Cal.com's own calendar instead. Same call, same times.",
+    link: "Open it in a new tab",
+  },
+
+  booked: {
+    heading: "You're booked.",
+    subhead: "The invite and Google Meet link are on their way to your inbox.",
+    add: "Add it to your calendar",
+    calendars: { google: "Google", outlook: "Outlook", apple: "Apple" },
+    move: "Move the call",
+    cancel: "Cancel it",
+    event: {
+      title: "Website call with Zenith Digital",
+      details: "We review your website live. The Google Meet link is in the invite we emailed you.",
+      detailsWithLink: "We review your website live. Join here:",
+      place: "Google Meet",
+    },
+    next: {
+      heading: "What happens next",
+      steps: [
+        { title: "The call", text: "We go through your site, or the one you're planning, and tell you what we'd do." },
+        {
+          title: "Your proposal, the same day",
+          text: "If we're a good fit: scope, timeline and one fixed price, in writing.",
+        },
+        { title: "A design you approve", text: "Nothing gets built until you're happy with it." },
+      ],
+      prepare: {
+        lead: "Nothing to prepare.",
+        text: "Got a website you like? Bring it.",
+      },
+    },
+  },
+};
+
+// 3. What the call covers: the live page's six boxes, with something in them
+// for people who don't have a website yet (owner, 29 Dec 2026).
 export const callCovers = {
-  heading:
-    "What we cover in 20 minutes will save you months, headaches, and thousands of euros",
+  heading: "What we cover in 20 minutes will save you months, headaches, and thousands of euros",
   items: [
     {
       icon: "audit",
       title: "An honest site audit",
-      body: "We'll look at your current site and tell you exactly where it's losing you leads. No softening, no fluff.",
+      body: "We'll open your site and show you the three biggest places it's losing you leads. No\u00a0softening, no fluff.",
     },
     {
-      icon: "leaks",
-      title: "Your three biggest conversion leaks",
-      body: "We'll identify the specific pages that are quietly costing you leads right now. Most clients leave with at least one thing they can fix the same day.",
-    },
-    {
-      icon: "proposal",
-      title: "A same-day proposal",
-      body: "If we're a good fit, a detailed written proposal lands in your inbox the same day: scope, deliverables, timeline, fixed price. No chasing required.",
-    },
-    {
-      icon: "seo",
-      title: "An SEO & AI discoverability check",
-      body: "We'll flag any structural issues limiting your visibility in search results and AI-generated answers.",
+      icon: "design",
+      title: "Or a plan for your first site",
+      body: "No website yet? We'll map the pages you need, the platform that fits, and what can wait until later.",
     },
     {
       icon: "competitor",
       title: "A competitor evaluation",
       body: "We'll share what we're seeing from competitors: what's working, what's dated, and where the bar actually sits right now.",
+    },
+    {
+      icon: "seo",
+      title: "An SEO & AI discoverability check",
+      body: "We'll flag what limits your visibility in search results and AI-generated answers, or what a new site needs to show up in them.",
+    },
+    {
+      icon: "proposal",
+      title: "A same-day proposal",
+      body: "If we're a good fit, a detailed written proposal lands in your inbox the same day: scope, deliverables, timeline, fixed price. No\u00a0chasing required.",
     },
     {
       icon: "keep",
@@ -92,49 +188,29 @@ export const callCovers = {
   ],
 };
 
-// 3. Featured before/after (Transformation). Entries and their copy:
-// content/transformations.ts.
-export const transformation: TransformationSection = {
-  slugs: transformationPlacements.bookACall,
-  heading: "Our previous website work in action",
-};
-
-// 4. Testimonial band (dark with texture, three quote cards). Features the
-// clients NOT already on the homepage testimonial sections.
-export const quoteBand = {
+// 4. Clients, on the homepage's mountain, as a slider. People with a video play
+// it; the others are a photo. Their words come from testimonials-data.ts.
+export const callClients = {
   heading: "What clients said after we launched their website",
-  items: [
-    {
-      ...quoteOf("gemma-sole"),
-      logo: "/logos-white/knode.png",
-      logoAlt: "Knode AI",
-      logoClass: "h-6",
-    },
-    {
-      ...quoteOf("ivan-belobrajdic"),
-      logo: "/logos-white/belistria.png",
-      logoAlt: "Bel'Istria",
-    },
-    {
-      ...quoteOf("uros-stanimirovic"),
-      logo: "/logos-white/genroks.png",
-      logoAlt: "Genroks AI",
-    },
-  ],
+  people: [
+    // His runs to twice the others' length, so only the first sentence.
+    { id: "finlay-wellington", sentences: 1 },
+    { id: "ivan-belobrajdic" },
+    { id: "uros-stanimirovic" },
+    { id: "jim-steele" },
+    { id: "flynn-blackie" },
+    { id: "les-marie" },
+    { id: "john-smyth" },
+    { id: "stevan-radovanovic" },
+    { id: "jack-shorrock" },
+  ] as { id: string; sentences?: number }[],
 };
 
-// 5. FAQ (call-specific; the general FAQ lives on the homepage)
+// 5. FAQ (call-specific; the general FAQ lives on the homepage). The page's
+// FAQ schema reads the same list.
 export const bookFaq = {
-  heading: ["Frequently asked", "questions"],
-  subhead: "The things people check before they pick a slot.",
-  ctas: [
-    { label: "Book a call", href: "#calendar", variant: "primary" } as CtaLink,
-    {
-      label: "Email us",
-      href: "mailto:hello@thezenithdigital.com",
-      variant: "secondary",
-    } as CtaLink,
-  ],
+  heading: ["Before you book"],
+  ctas: [{ label: "Pick a time", href: "#calendar", variant: "primary" } as CtaLink],
   items: [
     {
       q: "Who is this call for?",
@@ -155,31 +231,20 @@ export const bookFaq = {
   ],
 };
 
-// 6. Contact form, below the FAQ. The out for anyone who won't book a slot:
-// the calendar's fallback line points down here.
+// 6. The contact form, last on the page: the way in for anyone who won't book
 export const bookContact = {
-  heading: "Would rather not book a call?",
-  paragraph:
-    "Send the details instead. Tell us what you're working on and we'll come back with a written answer, usually the same day.",
-  // Direct routes for people who won't use a form either. Rendered as icon
-  // chips; `label` becomes the accessible name.
+  heading: "Rather write?",
+  paragraph: "Send the details and we'll come back with a written answer, usually the same day.",
+  image: "/book-a-call/snow-night.webp",
   direct: [
-    {
-      icon: "email" as const,
-      label: "hello@thezenithdigital.com",
-      href: "mailto:hello@thezenithdigital.com",
-    },
-    {
-      icon: "whatsapp" as const,
-      label: "WhatsApp",
-      href: "https://wa.me/381649760617",
-    },
+    { icon: "mail", label: EMAIL, href: `mailto:${EMAIL}` },
+    { icon: "whatsapp", label: "WhatsApp", href: WHATSAPP },
   ],
   fields: {
     name: { label: "Your name", placeholder: "Jane Doe" },
     email: { label: "Email", placeholder: "jane@company.com" },
-    phone: { label: "Phone (optional)", placeholder: "+381 64 123 4567" },
-    website: { label: "Website (optional)", placeholder: "yourcompany.com" },
+    phone: { label: "Phone", hint: "(optional)", placeholder: "+381 64 123 4567" },
+    website: { label: "Website", hint: "(optional)", placeholder: "yourcompany.com" },
     message: {
       label: "What do you need?",
       placeholder:
@@ -196,13 +261,13 @@ export const bookContact = {
   submit: "Send message",
   success:
     "Got it. We'll reply to the email address you gave us, usually the same day.",
-  errorFallback: "You can also email hello@thezenithdigital.com directly.",
+  errorFallback: `You can also email ${EMAIL} directly.`,
 };
 
-// 7. Final CTA band (anchors back up to the calendar, not a page reload)
-export const bookFinalCta = {
-  heading: ["Ready when", "you are"],
-  paragraph:
-    "Pick a slot that works for you. Twenty minutes, an honest read on your site, and a fixed-price proposal the same day.",
-  cta: { label: "Book a call", href: "#calendar" },
+// 7. Shown in place of everything under the card once a call is booked. The
+// cards themselves come from content/case-studies.ts.
+export const afterBooking = {
+  heading: "While you wait, see what we've built",
+  slugs: ["knode-ai", "belistria"],
+  link: { label: "All case studies", href: "/case-studies" },
 };

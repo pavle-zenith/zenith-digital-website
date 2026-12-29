@@ -1,14 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
+import { glassRimLines } from "@/components/sections/free-audit/ShowcaseCard";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FilterTab } from "@/components/ui/FilterTab";
 import { MorphPanels, TabMarker } from "@/components/ui/Morph";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { cn } from "@/lib/utils";
 import {
   INDUSTRIES,
   caseStudyCards,
@@ -35,8 +38,14 @@ import {
  *
  * `industryLinks` maps an industry to its page (built server-side from the
  * published /industries pages, see content/industries). A filtered view whose
- * industry has one shows a link to it above the cards. It's a prop rather than
+ * industry has one shows a link to it in place of `browseLink`. It's a prop rather than
  * an import so the industry pages' copy never ships in this client bundle.
+ *
+ * `backdrop` puts one drawing (contour lines) behind the whole section and turns
+ * the cards to white glass (owner, 29 Dec 2026). It runs from rail to rail, not
+ * across the whole screen. It is one screen tall and holds still while the
+ * cards travel over it, so it runs unbroken from the first card to the last
+ * however many the filter leaves.
  */
 type GridOptions = {
   id?: string;
@@ -45,9 +54,14 @@ type GridOptions = {
   intro?: string;
   links?: "default" | "live";
   industryLinks?: Partial<Record<IndustrySlug, { href: string; label: string }>>;
-  /** "Browse by industry" to the hub, beside the pills; omit to hide. */
+  /** "Browse by industry" to the hub, beside the pills. */
   browseLink?: { href: string; label: string };
+  /** A drawing behind the section, with glass cards over it. */
+  backdrop?: string;
 };
+
+/** Over the lines a link needs its own ground. */
+const glassLink = cn("min-h-11 px-4 hover:border-white", glassRimLines, "rounded-btn");
 
 /** A Wix Studio preview address (site.wixstudio.com/...), not a live site. */
 function isPreview(url: string) {
@@ -93,6 +107,7 @@ function GridInner({
   links = "default",
   industryLinks,
   browseLink,
+  backdrop,
 }: {
   industry: IndustrySlug | null;
   onSelect: ((slug: IndustrySlug | null) => void) | null;
@@ -108,10 +123,19 @@ function GridInner({
   )
     .slice()
     .sort((a, b) => Number(hasDetail(b.slug)) - Number(hasDetail(a.slug)));
-  const industryLink = industry ? industryLinks?.[industry] : undefined;
+  // One link beside the pills: a filtered view points on to that industry's own page.
+  const sideLink = (industry && industryLinks?.[industry]) || browseLink;
 
-  return (
-    <Section id={id} tone="light" className={className} frameClassName="!py-12 md:!py-20">
+  // Tighter from md to lg, so the glass bar's two rows fit a tablet.
+  const bare = backdrop ? "border-transparent! md:max-lg:px-3!" : undefined;
+
+  const section = (
+    <Section
+      id={id}
+      tone="light"
+      className={cn(backdrop && "!bg-transparent", className)}
+      frameClassName="!py-12 md:!py-20"
+    >
       {heading ? <SectionHeader heading={heading} intro={intro} tone="light" /> : null}
       {/* Filter pills. Twelve industries plus "All" measure about 1,340px,
           wider than the frame at any width, so the row has two behaviours:
@@ -123,11 +147,26 @@ function GridInner({
             two even rows (7 and 6). The pills use the full INDUSTRIES labels
             (one label set sitewide), measured into that cap. Left to wrap at the frame width, the last
             pill dropped alone to a second row, which is the failure the old
-            single-row rule existed to prevent. */}
-      <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
-      <div className="relative isolate flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] max-lg:mx-[calc(-1*clamp(20px,4vw,64px))] max-lg:px-[clamp(20px,4vw,64px)] lg:max-w-[48rem] lg:flex-wrap lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden">
+            single-row rule existed to prevent.
+          Over a backdrop the row is one glass bar instead, inside the gutter at
+          every width and in two rows from md, and the pills lose their
+          outlines. */}
+      <div
+        className={cn(
+          "flex flex-col lg:flex-row lg:items-start lg:justify-between lg:gap-8",
+          backdrop ? "mb-6 gap-3 md:mb-8 lg:mb-10" : "mb-10 gap-4",
+        )}
+      >
+      <div
+        className={cn(
+          "relative isolate flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          backdrop
+            ? cn("gap-1 p-1 md:max-w-[45.25rem] md:flex-wrap md:overflow-visible", glassRimLines)
+            : "gap-2 pb-1 max-lg:mx-[calc(-1*clamp(20px,4vw,64px))] max-lg:px-[clamp(20px,4vw,64px)] lg:max-w-[48rem] lg:flex-wrap lg:overflow-visible lg:pb-0",
+        )}
+      >
         <TabMarker active={industry} />
-        <FilterTab active={industry === null} onClick={() => onSelect?.(null)}>
+        <FilterTab active={industry === null} onClick={() => onSelect?.(null)} className={bare}>
           All
         </FilterTab>
         {(Object.keys(INDUSTRIES) as IndustrySlug[]).map((slug) => (
@@ -135,17 +174,21 @@ function GridInner({
             key={slug}
             active={industry === slug}
             onClick={() => onSelect?.(slug)}
+            className={bare}
           >
             {INDUSTRIES[slug]}
           </FilterTab>
         ))}
       </div>
-      {browseLink ? (
+      {sideLink ? (
         <Link
-          href={browseLink.href}
-          className="group inline-flex shrink-0 items-center gap-1.5 font-display text-body font-medium transition hover:text-accent lg:mt-2"
+          href={sideLink.href}
+          className={cn(
+            "group inline-flex shrink-0 items-center gap-1.5 font-display text-body font-medium transition hover:text-accent",
+            backdrop ? cn(glassLink, "self-start") : "lg:mt-2",
+          )}
         >
-          {browseLink.label}{" "}
+          {sideLink.label}{" "}
           <span aria-hidden className="btn-arrow">
             &rarr;
           </span>
@@ -153,34 +196,41 @@ function GridInner({
       ) : null}
       </div>
 
-      {/* A filtered view points on to that industry's own page. */}
-      {industryLink ? (
-        <p className="-mt-4 mb-8">
-          <Link
-            href={industryLink.href}
-            className="group inline-flex items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
-          >
-            {industryLink.label}{" "}
-            <span aria-hidden className="btn-arrow">
-              &rarr;
-            </span>
-          </Link>
-        </p>
-      ) : null}
-
       {/* Card grid — two per row */}
       <MorphPanels active={industry}>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className={cn("grid grid-cols-1 md:grid-cols-2", backdrop ? "gap-5 md:gap-8" : "gap-6")}>
           {visible.map((c) => (
             <ProjectCard
               key={c.slug}
               card={c}
               detail={hasDetail(c.slug)}
               liveUrl={liveUrl(c.liveUrl)}
+              glass={Boolean(backdrop)}
             />
           ))}
         </div>
       </MorphPanels>
     </Section>
+  );
+
+  if (!backdrop) return section;
+  return (
+    <div className="relative isolate bg-light-bg">
+      {/* Between the side rails (px-px leaves the lines themselves clear), never the
+          full screen. overflow-clip, not hidden: a hidden box would stop the drawing
+          sticking. */}
+      <div aria-hidden className="absolute inset-0 -z-10 mx-auto max-w-site overflow-clip px-px">
+        <div className="sticky top-0 h-lvh bg-light-border">
+          <Image
+            src={backdrop}
+            alt=""
+            fill
+            sizes="(min-width: 1440px) 1440px, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </div>
+      {section}
+    </div>
   );
 }

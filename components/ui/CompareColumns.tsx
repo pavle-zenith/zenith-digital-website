@@ -32,8 +32,9 @@ const MARK_LABEL: Record<CompareMark, string> = { good: "Yes", mixed: "Varies", 
  * white card with the badge.
  *
  * All side by side from `fitAt`; below that, a snap slider with ours first,
- * so a phone sees the answer before the alternatives. Used by the /case-
- * studies comparison and the Wix Studio design page's.
+ * so a phone sees the answer before the alternatives. Used by the cost
+ * calculator and the Wix Studio design page's. (/case-studies has rows
+ * instead: ComparisonTable.)
  */
 export function CompareColumns({
   header,

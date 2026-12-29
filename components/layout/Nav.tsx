@@ -68,13 +68,15 @@ export function Nav({
   // focusing another top-level item switches (or closes) it.
   const [menu, setMenu] = useState<MenuName | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  // Only the homepage opens on the night hero, and the bar is dark while it's
-  // over it (owner, 28 Dec 2026). The path decides on the server, so the first
+  // The homepage and the booking page open on a night hero, and the bar is dark
+  // while it's over it (owner, 28 Dec 2026). The path decides on the server, so the first
   // paint is already right; scrolling past the hero turns it back to white, and
   // so does opening a menu, whose panels are white.
-  const isHome = usePathname() === "/";
+  const pathname = usePathname();
+  const onBooking = pathname === "/book-a-call";
+  const opensAtNight = pathname === "/" || onBooking;
   const [overHero, setOverHero] = useState(true);
-  const night = isHome && overHero && !menu && !open;
+  const night = opensAtNight && overHero && !menu && !open;
   const close = () => setMenu(null);
   const headerRef = useRef<HTMLElement>(null);
   // Set while Escape hands focus back to a tab, so that focus doesn't
@@ -134,7 +136,7 @@ export function Nav({
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isHome]);
+  }, [pathname]);
 
   // Lock body scroll while the full-screen drawer is open.
   useEffect(() => {
@@ -272,15 +274,18 @@ export function Nav({
               &rarr;
             </span>
           </Link>
-          <Button
-            cta={quote}
-            tone="light"
-            className={cn(
-              "!px-4 !py-2 text-body",
-              // White fill on the dark bar, where the accent disappears.
-              night && "!bg-white !bg-none !text-bg hover:!bg-white/90",
-            )}
-          />
+          {/* It opens the booking page, so it isn't on it */}
+          {onBooking ? null : (
+            <Button
+              cta={quote}
+              tone="light"
+              className={cn(
+                "!px-4 !py-2 text-body",
+                // White fill on the dark bar, where the accent disappears.
+                night && "!bg-white !bg-none !text-bg hover:!bg-white/90",
+              )}
+            />
+          )}
         </div>
 
         {/* 44px hit area; an × on a soft square while the drawer is open.

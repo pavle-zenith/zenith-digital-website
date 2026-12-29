@@ -106,6 +106,13 @@ const PATHS: Record<string, React.ReactNode> = {
       <rect x="2" y="4" width="20" height="16" rx="2" />
     </>
   ),
+  // lucide:clock: how long the call is
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </>
+  ),
   // lucide:video — Loom handover
   video: (
     <>

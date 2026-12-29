@@ -5,7 +5,7 @@ import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
 import { cn, servesRaw } from "@/lib/utils";
-import { quoteBand } from "@/content/book-a-call";
+import { quoteBand } from "@/content/quote-band";
 
 type QuoteItem = {
   quote: string;

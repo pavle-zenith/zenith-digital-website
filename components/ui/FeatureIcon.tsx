@@ -379,7 +379,7 @@ const PATHS: Record<string, React.ReactNode> = {
       <circle cx="12" cy="7" r="4" />
     </>
   ),
-  // lucide:mountain: The Zenith tier
+  // lucide:mountain: The Zenith
   mountain: <path d="m8 3 4 8 5-5 5 15H2L8 3z" />,
   // lucide:check: scorecard "built in"
   check: <path d="M20 6 9 17l-5-5" />,

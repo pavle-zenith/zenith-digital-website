@@ -1,0 +1,156 @@
+import { COST_CALCULATOR_PATH } from "./tools/status";
+
+/**
+ * The three website packages (owner's brief, 29 Dec 2026), and the only place
+ * their names, prices and contents are written. The homepage, /pricing, the cost
+ * calculator, the service, industry and comparison pages, the schema and the
+ * text files for AI all read them from here.
+ *
+ * In order: the recommended one (The Search Ascent), its neighbour, the small
+ * one. A file of its own, with no other page's content in it, so anything can
+ * import it without going round in a circle. The guarantee isn't here on
+ * purpose: nothing about it may reach a visitor while it's off
+ * (content/guarantee.ts).
+ */
+export type PackageId = "week" | "zenith" | "ascent";
+
+export const packages = {
+  heading: "Three ways to get a website, each at a fixed price",
+  intro: "Pay once or pay monthly. Either way, you know the price before we start.",
+  badge: "Recommended",
+  /** The lead's scene, AI-generated: never caption it as a real climb or place. The
+      still is the video's first frame. A changed file needs a new name. */
+  scene: { still: "/home/search-ascent-loop.webp", video: "/home/search-ascent-loop.mp4" },
+  /** The Zenith's, still and dark. */
+  night: "/home/peak-night.webp",
+  /** The ice behind the whole section. AI-generated too. */
+  ground: "/home/ice-night.webp",
+  /** Phones fold the two other lists behind this. */
+  toggle: "What's included",
+  items: [
+    {
+      id: "ascent" as PackageId,
+      icon: "chart",
+      name: "The Search Ascent",
+      // The owner's line, word for word. It goes with the name wherever the name
+      // first appears on a page.
+      lead: "A new website, then monthly work on Google and AI search.",
+      price: "€590",
+      per: "a month",
+      terms: "6-month minimum, paid monthly",
+      /** The website that comes with it is The Zenith: same pages, same 5 weeks. */
+      pages: 12,
+      delivery: "5 weeks",
+      /** Said before the list: the website that comes with it. */
+      included: {
+        title: "Your €2,350 website is included.",
+        body: "No website fee upfront, and it's yours after month 6.",
+        then: "Then, every month:",
+      } as { title: string; body: string; then: string } | null,
+      list: [
+        "4 new SEO pages and blog articles, written and published for you",
+        "Your existing pages improved",
+        "AI search tracking",
+        "Technical SEO",
+        "A monthly report",
+        "Website support",
+      ],
+      cta: { label: "Book a call", href: "/book-a-call" },
+    },
+    {
+      id: "zenith" as PackageId,
+      icon: "mountain",
+      name: "The Zenith",
+      lead: "A website that gets you chosen over your competitors. Planned, written, designed and built for you in 5 weeks.",
+      price: "€2,350",
+      per: "one-time",
+      terms: "50% to start, 50% at launch",
+      pages: 12,
+      delivery: "5 weeks",
+      included: null as { title: string; body: string; then: string } | null,
+      list: [
+        "Up to 12 pages, planned around what your buyers search for",
+        "Every word written for you",
+        "Set up to be found on Google and in AI answers",
+        "Bookings, forms and automations connected",
+        "Easy to edit yourself, no developer needed",
+        "Google Business Profile audit",
+        "3 rounds of revisions",
+        "30 days of free support",
+        "You own everything",
+      ],
+      cta: { label: "Book a call", href: "/book-a-call" },
+    },
+    {
+      id: "week" as PackageId,
+      icon: "calendar",
+      name: "Website in a week",
+      lead: "A proper website for your business, live in a week.",
+      price: "€750",
+      per: "one-time",
+      terms: "Paid upfront",
+      pages: 5,
+      delivery: "7 days",
+      included: null as { title: string; body: string; then: string } | null,
+      list: [
+        "Up to 5 pages, on Wix Studio or custom built",
+        "Live 7 days after we have all your content",
+        "A contact form that emails you",
+        // On either build: custom ones come with a simple editor for text and images.
+        "Easy to edit yourself, no developer needed",
+        "Works on every phone",
+        "Page titles and descriptions set up for Google and AI search",
+        "Google Business Profile audit",
+        "2 rounds of revisions",
+        "30 days of free support",
+      ],
+      cta: { label: "Book a call", href: "/book-a-call" },
+    },
+  ],
+  links: [
+    { label: "Get a free website audit", href: "/free-website-audit" },
+    // Shown once the calculator has a route (Packages.tsx).
+    { label: "Estimate your year-one cost", href: COST_CALCULATOR_PATH },
+  ],
+  whiteLabel: {
+    heading: "Agencies: resell our builds under your brand",
+    paragraph:
+      "White-label production for agencies and freelancers. Unbranded deliverables, NDA, a dedicated point of contact, and partner pricing that protects your margin.",
+    ctas: [
+      { label: "Explore white-label", href: "/partnerships" },
+      { label: "Book a call", href: "/book-a-call" },
+    ],
+  },
+};
+
+export type WebsitePackage = (typeof packages.items)[number];
+
+/** One package by its id, so no page has to know the order or the name. */
+export function websitePackage(id: PackageId): WebsitePackage {
+  const found = packages.items.find((p) => p.id === id);
+  if (!found) throw new Error(`packages: no "${id}" package`);
+  return found;
+}
+
+/** "€590 a month", "€2,350 one-time": the price as it's said in one breath. */
+export const priceLine = (p: WebsitePackage) => `${p.price} ${p.per}`;
+
+/** "€2,350" -> 2350, for schema, the product feed and the calculator. */
+export function euros(price: string): number {
+  const n = Number(price.replace(/[^\d]/g, ""));
+  if (!n) throw new Error(`packages: no euro amount in "${price}"`);
+  return n;
+}
+
+/**
+ * The packages in full sentences, for the short answers and FAQs that AI answers
+ * quote. The Search Ascent never goes without its line.
+ */
+const [ascent, zenith, week] = (["ascent", "zenith", "week"] as const).map(websitePackage);
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+export const packageSentences = {
+  zenith: `${zenith.name} is ${zenith.price} for up to ${zenith.pages} pages in ${zenith.delivery}, with every word written for you.`,
+  week: `${week.name} is ${week.price} for up to ${week.pages} pages, live ${week.delivery} after we have all your content.`,
+  ascent: `${ascent.name} is ${priceLine(ascent)} with a 6-month minimum: ${lowerFirst(ascent.lead)}`,
+};

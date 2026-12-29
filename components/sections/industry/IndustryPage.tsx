@@ -12,7 +12,7 @@ import { ProjectSlider } from "@/components/sections/industry/ProjectSlider";
 import { HeroShotCarousel } from "@/components/sections/industry/HeroShotCarousel";
 import { Faq } from "@/components/sections/Faq";
 import { GuideTabs } from "@/components/sections/migration/GuideTabs";
-import { ServicePagePricing } from "@/components/sections/service/ServicePagePricing";
+import { Packages } from "@/components/sections/Packages";
 import { StepScene } from "@/components/sections/industry/step-scenes";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { VideoTestimonials } from "@/components/sections/VideoTestimonials";
@@ -38,7 +38,7 @@ import {
  *
  * Built only from the shared system: the guides' hero register, the
  * case-study hero shots, FitTable's boxes, the video testimonial cards,
- * GuideTabs, the grid's ProjectCard, the service pages' pricing element, and
+ * GuideTabs, the grid's ProjectCard, the homepage's packages section, and
  * the sitewide Faq and CtaBanner.
  */
 export function IndustryPage({ data }: { data: IndustryPageContent }) {
@@ -75,12 +75,7 @@ export function IndustryPage({ data }: { data: IndustryPageContent }) {
         }))}
       />
       <Work data={data} />
-      {/* Client packages only: never the referral or partner tiers. */}
-      <ServicePagePricing
-        data={data}
-        plans={data.pricing.plans ?? ["landing", "minimum", "studio"]}
-        notes={data.pricing.notes}
-      />
+      <Packages heading={data.pricing.heading} intro={data.pricing.note} />
       {/* No buttons beside the FAQ heading: the hero and the closing band
           already carry the same two. */}
       <Faq

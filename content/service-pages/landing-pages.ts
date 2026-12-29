@@ -1,3 +1,4 @@
+import { websitePackage } from "../packages";
 import type { CtaLink } from "@/lib/types";
 import type { ServicePageContent } from "./types";
 
@@ -6,13 +7,13 @@ import type { ServicePageContent } from "./types";
  * Targets: landing page design agency · wix landing page · campaign landing
  * pages.
  *
- * Owner, 20 Nov 2026: €750 now covers up to 2 landing pages, 3 pages are
- * €1,000, and 4 or more is a website (The Minimum). `landingPriceSteps` below
- * is the one place those numbers live; the cost calculator reads it.
- *
- * PUBLISHED Aug 2026. Retail price set by owner (26 Aug 2026): €750 fixed per page, with
- * the partner rate on /partnerships moved down to €600 on 26 Aug 2026,
- * so the retail floor sits above the partner rate as designed.
+ * Owner, 29 Dec 2026: €399 for one page, €299 more for a second, and two is the
+ * most. Three or more is a website: Website in a week (content/packages.ts).
+ * Included: the copy, the design, one form that emails the client, conversion
+ * tracking for Google and Meta and 1 round of revisions. CRM, booking tools and
+ * extra page versions are quoted separately. `landingPrices` below is the one
+ * place those numbers live; the calculator, the feed and the FAQs read it. The
+ * partner rate is in content/partnerships.ts.
  *
  * Testimonial note: the handoff asked for a second Flynn pull here, but there
  * is only one real Flynn quote on record and page 3 uses it. Rather than split
@@ -29,18 +30,25 @@ const ctas: CtaLink[] = [
   },
 ];
 
-/** Landing-page price points (owner, 20 Nov 2026). Amounts in EUR. */
-export const landingPriceSteps = {
-  upToTwo: 750,
-  three: 1000,
-  /** As published: "€1,000". */
-  threePages: "€1,000",
-  /** 4 or more pages is a website: The Minimum covers up to 5. */
-  maxPages: 3,
+const week = websitePackage("week");
+
+/** Landing page prices (owner, 29 Dec 2026). Amounts in EUR. */
+export const landingPrices = {
+  first: 399,
+  second: 299,
+  /** 3 or more pages is a website: Website in a week covers up to 5. */
+  maxPages: 2,
 } as const;
 
-/** The published floor and the turnaround: the pricing block, the hero chip and the In short read these. */
-const priceFrom = "From €750";
+const price = `€${landingPrices.first}`;
+const secondPrice = `€${landingPrices.second}`;
+
+/** The price in one sentence, for the FAQs across the site. */
+export const landingSentence = `A landing page is ${price}, plus ${secondPrice} for a second.`;
+/** Where three or more pages go. */
+const threeOrMore = `For three or more, ${week.name} covers up to ${week.pages} pages for ${week.price}`;
+
+/** The turnaround: the hero chip and the In short read it. */
 const liveIn = "Live in about a week";
 
 export const landingPages: ServicePageContent = {
@@ -50,7 +58,7 @@ export const landingPages: ServicePageContent = {
   seo: {
     title: "Wix Landing Page Design | Live in a Week | Zenith Digital",
     description:
-      "Conversion-first Wix landing pages designed, written, and live in about a week, from €750. 15+ built for MOD Digital's campaigns.",
+      "Conversion-first Wix landing pages designed, written, and live in about a week, for €399. 15+ built for MOD Digital's campaigns.",
   },
 
   hero: {
@@ -66,7 +74,7 @@ export const landingPages: ServicePageContent = {
     ctas,
   },
 
-  inShort: `Zenith Digital designs and builds campaign landing pages in Wix Studio, copy included, for businesses running paid ads, with each page's headline matched to the ad that sends the traffic. A page goes ${liveIn.toLowerCase()} from the brief, with forms and conversion tracking tested before launch. Prices are fixed: ${priceFrom.toLowerCase()} for up to two pages and ${landingPriceSteps.threePages} for three.`,
+  inShort: `Zenith Digital designs and builds campaign landing pages in Wix Studio, copy included, for businesses running paid ads, with each page's headline matched to the ad that sends the traffic. A page goes ${liveIn.toLowerCase()} from the brief, with its form and conversion tracking tested before launch. Prices are fixed: ${price} for one page, plus ${secondPrice} for a second. ${threeOrMore}.`,
 
   whoFor: {
     heading: "Who needs a dedicated page",
@@ -171,7 +179,7 @@ export const landingPages: ServicePageContent = {
       },
       {
         title: "Testing stops being a project",
-        body: "A new headline or offer is a duplicated page and a swapped block, not a rebuild. The second campaign is faster and cheaper than the first, and so is the fifth.",
+        body: "A new headline or offer is a duplicated page and a swapped block, not a rebuild. Extra versions are quoted separately, so you pay only for the tests you run.",
         image: "/portfolio/scottishluxury.jpg",
         imageAlt: "The Scottish Luxury Experience site",
       },
@@ -181,11 +189,11 @@ export const landingPages: ServicePageContent = {
   included: {
     heading: "What you get",
     intro:
-      "Six things, priced as one page. There's no separate copy invoice at the end.",
+      "Six things, one fixed price. There's no separate copy invoice at the end.",
     items: [
       {
         icon: "type",
-        title: "Conversion copy and structure",
+        title: "Copy written for you",
         group: "Copy & design",
         body: "Written around one action, in the order a sceptical visitor needs it: the promise, the proof, the objection handling, then the ask. Headline language matched to the ad that sent them.",
       },
@@ -198,26 +206,26 @@ export const landingPages: ServicePageContent = {
       {
         icon: "gauge",
         title: "Build and speed pass",
-        group: "Build & integrations",
+        group: "Build & form",
         body: "Assembled in Wix Studio and compressed hard. Paid traffic is the least patient traffic you buy, and a page that loads slowly wastes the click before anyone reads it.",
       },
       {
-        icon: "plug",
-        title: "Form, CRM, and booking integrations",
-        group: "Build & integrations",
-        body: "Submissions land where your team already works, whether that's a CRM, an inbox, a spreadsheet, or a booking calendar. Tested with real submissions before the page goes live.",
+        icon: "mail",
+        title: "One form that emails you",
+        group: "Build & form",
+        body: "Every enquiry lands in your inbox the moment it's sent, tested with real submissions before the page goes live. Need it in a CRM or a booking tool as well? That's quoted separately.",
       },
       {
         icon: "chart",
-        title: "Analytics events",
-        group: "Measure & test",
-        body: "Conversion tracking wired for Google and Meta so the campaign can optimise against actual leads instead of clicks, and so you can see which section people stop at.",
+        title: "Conversion tracking for Google and Meta",
+        group: "Track & refine",
+        body: "Set up and tested so the campaign can optimise against actual leads instead of clicks, and so you can see which section people stop at.",
       },
       {
-        icon: "split",
-        title: "Variant-ready structure",
-        group: "Measure & test",
-        body: "Sections built to be swapped, so testing a different headline or offer means duplicating a page and changing one block rather than starting again.",
+        icon: "pen",
+        title: "1 round of revisions",
+        group: "Track & refine",
+        body: "You see the page before it goes live and send your changes in one go. We make them, then it launches. You've already signed off the copy and layout by then, so the changes stay small.",
       },
     ],
   },
@@ -244,9 +252,9 @@ export const landingPages: ServicePageContent = {
       },
       {
         title: "Design and build",
-        focus: ["Wix Studio build", "Integrations", "Speed pass"],
+        focus: ["Wix Studio build", "Your form", "Speed pass"],
         duration: "Days 4 to 6",
-        body: "Designed and built straight into Wix Studio on a live staging URL, with integrations connected and the speed pass done as part of the build.",
+        body: "Designed and built straight into Wix Studio on a live staging URL, with your form connected and the speed pass done as part of the build.",
       },
       {
         title: "Live and tracked",
@@ -264,21 +272,22 @@ export const landingPages: ServicePageContent = {
 
   pricing: {
     heading: "What a landing page costs",
-    from: priceFrom,
-    fromNote: "fixed, up to 2 pages",
-    note: `Up to two pages, one fixed number, agreed before the brief call ends. Three pages are ${landingPriceSteps.threePages}. Agencies reselling under their own brand pay the partner rate published on the partnerships page instead.`,
+    from: price,
+    fromNote: `for one page, plus ${secondPrice} for a second`,
+    ownPrice: { timeline: "About a week" },
+    note: `Two pages is the most we build this way. ${threeOrMore}. Agencies reselling under their own brand pay the partner rate on the partnerships page instead.`,
     drivers: [
       {
-        title: "Length of the page",
-        body: "A single-offer page with four sections and a long-form sales page with twelve are different amounts of writing and design. Most campaigns need the short one.",
+        title: `A second page (${secondPrice})`,
+        body: "A second page shares the first one's design, so it costs less.",
       },
       {
-        title: "Copy from scratch or supplied",
-        body: "We can write the argument from the brief or build around copy your team already has. Supplied copy takes a day out of the timeline and comes off the price.",
+        title: "CRM or booking tools (quoted)",
+        body: "The form emails you. Sending enquiries to a CRM or a booking calendar as well is quoted separately.",
       },
       {
-        title: "Integrations and tracking",
-        body: "A form to an inbox is simple. Routing to a CRM with lifecycle stages, a booking calendar, and multi-platform conversion tracking takes longer to wire and test.",
+        title: "Extra page versions (quoted)",
+        body: "More than one version of a page, to test a headline or an offer, is quoted separately.",
       },
     ],
     cta: {
@@ -321,11 +330,11 @@ export const landingPages: ServicePageContent = {
       },
       {
         q: "What does a landing page cost?",
-        a: `From €750 for up to two pages and ${landingPriceSteps.threePages} for three, fixed before the brief call ends, with length, copy scope, and integrations the three things that move it. Agencies reselling under their own brand pay the partner rate listed on the partnerships page.`,
+        a: `${price} for one page, plus ${secondPrice} for a second. That covers the copy, the design, one form that emails you, conversion tracking for Google and Meta, and 1 round of revisions. CRM, booking tools and extra page versions are quoted separately. Agencies reselling under their own brand pay the partner rate listed on the partnerships page.`,
       },
       {
         q: "Do you write the copy?",
-        a: "Yes, and it's included rather than an add-on. If your team already has the messaging, we'll build around it instead, which takes a day out of the timeline and comes off the price.",
+        a: "Yes, and it's included rather than an add-on. If your team already has the messaging, we'll build around it instead, which takes a day out of the timeline.",
       },
       {
         q: "Can it live on my existing domain?",
@@ -333,11 +342,11 @@ export const landingPages: ServicePageContent = {
       },
       {
         q: "Do you A/B test?",
-        a: "Pages are built variant-ready, so testing a new headline or offer means duplicating the page and swapping one block. Running and reading the tests can sit inside a campaign engagement, or your team can run them.",
+        a: "The page is built so that testing a new headline or offer means duplicating it and swapping one block. Extra versions are quoted separately. Running and reading the tests can sit inside a campaign engagement, or your team can run them.",
       },
       {
-        q: "What if I need five of them?",
-        a: "That's the normal shape of this work rather than an exception. MOD Digital has run 15+ pages with us against a campaign calendar. Multiple pages share a design system, so pages two onward are faster and cheaper than the first.",
+        q: "What if I need three or more?",
+        a: `Then a small website is the better buy. ${week.name} covers up to ${week.pages} pages for ${week.price}, live ${week.delivery} after we have all your content. Agencies running page after page for clients, like MOD Digital with 15+ so far, work with us as partners instead.`,
       },
     ],
   },
@@ -375,14 +384,13 @@ export const landingPages: ServicePageContent = {
 
   schema: {
     description:
-      "Conversion-first campaign landing page design and build on Wix Studio. Copy, design, integrations, analytics events, and a speed pass, live in about a week.",
-    priceFrom: "750",
+      "Conversion-first campaign landing page design and build on Wix Studio. Copy, design, one form that emails you, conversion tracking for Google and Meta, and 1 round of revisions, live in about a week.",
+    priceFrom: String(landingPrices.first),
   },
 };
 
 /**
- * The landing page as a package card, for the shared pricing element
- * (components/sections/service/ServicePagePricing) on the industry pages.
+ * The landing page as a package, for /pricing, /llm-info and the calculator.
  * Built from this page's own fields so no price, timeline or inclusion is
  * restated: the price and its note from `pricing`, the timeline from the hero
  * chip, the features from `included`, the summary from the hero subhead's

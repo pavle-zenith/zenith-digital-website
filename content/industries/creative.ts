@@ -1,6 +1,6 @@
 import { INDUSTRIES } from "@/content/case-studies";
 import type { IndustryPageContent } from "./types";
-import { PACKAGES, card, lower } from "./proof";
+import { PACKAGES, PRICES, card, lower } from "./proof";
 
 /**
  * /industries/creative, written from the travel template (18 Nov 2026).
@@ -21,7 +21,7 @@ const lorak = card("lorak-films");
 const creatify = card("creatify-collective");
 const cnf = card("creative-native-films");
 
-const { minimum, studio, landing } = PACKAGES;
+const { zenith, landing } = PACKAGES;
 
 export const creative: IndustryPageContent = {
   slug: "creative",
@@ -67,7 +67,7 @@ export const creative: IndustryPageContent = {
     },
   },
 
-  inShort: `Zenith Digital designs and builds portfolio websites on Wix Studio for film crews, video production companies and creative studios: a reel that plays fast, work clients can filter by what they need, case studies for the big projects and a quote request that arrives with a brief. A full site takes ${minimum.timeline.replace(" weeks", "")} to ${studio.timeline}. Prices start ${lower(landing.price)} for a landing page and ${lower(minimum.price)} for a full site.`,
+  inShort: `Zenith Digital designs and builds portfolio websites on Wix Studio for film crews, video production companies and creative studios: a reel that plays fast, work clients can filter by what they need, case studies for the big projects and a quote request that arrives with a brief. ${PRICES.both}`,
 
   fit: {
     heading: "Who we work best with among creatives",
@@ -204,9 +204,6 @@ export const creative: IndustryPageContent = {
   pricing: {
     heading: "What a portfolio website costs",
     note: "Fixed prices, agreed before we start. Choose by how many projects, services and case studies need their own pages.",
-    notes: {
-      landing: "For one service, one campaign or a single showreel page, live in about a week.",
-    },
   },
 
   faq: {
@@ -215,7 +212,7 @@ export const creative: IndustryPageContent = {
     items: [
       {
         q: "How much does a video production website cost?",
-        a: `A full site starts ${lower(minimum.price)} for ${lower(minimum.scope)} in ${minimum.timeline}, and ${studio.name} is ${studio.price} for ${lower(studio.scope)} in ${studio.timeline}, with a CMS for the portfolio. A single showreel or service page is ${lower(landing.price)}, ${lower(landing.timeline)}.`,
+        a: `${PRICES.all} In ${zenith.name}, your team adds new work to the portfolio without a developer. A single showreel or service page is ${lower(landing.price)}, ${lower(landing.timeline)}.`,
       },
       {
         q: "What should a video production company's website include?",

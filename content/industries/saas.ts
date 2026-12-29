@@ -1,6 +1,6 @@
 import { INDUSTRIES } from "@/content/case-studies";
 import type { IndustryPageContent } from "./types";
-import { PACKAGES, card, figure, lower } from "./proof";
+import { PACKAGES, PRICES, card, figure, lower } from "./proof";
 
 /**
  * /industries/saas, written from the travel template (18 Nov 2026). Held for
@@ -36,7 +36,7 @@ const genroks = card("genroks-ai");
 const genroksDeals = figure("genroks-ai", "ISO certification projects closed");
 const genroksResellers = figure("genroks-ai", "Consulting houses");
 
-const { minimum, studio, landing } = PACKAGES;
+const { zenith, week, landing } = PACKAGES;
 
 export const saas: IndustryPageContent = {
   slug: "saas",
@@ -75,7 +75,7 @@ export const saas: IndustryPageContent = {
     },
   },
 
-  inShort: `Zenith Digital designs and builds marketing websites for SaaS and AI startups, on Wix Studio or in custom code with Sanity CMS, with demo booking and lead capture connected to the tools you already use. A full site takes ${minimum.timeline.replace(" weeks", "")} to ${studio.timeline}. Prices start ${lower(landing.price)} for a launch landing page and ${lower(minimum.price)} for a full site.`,
+  inShort: `Zenith Digital designs and builds marketing websites for SaaS and AI startups, on Wix Studio or in custom code with Sanity CMS, with demo booking and lead capture connected to the tools you already use. ${PRICES.both}`,
 
   fit: {
     heading: "Who we work best with among SaaS and AI teams",
@@ -214,9 +214,6 @@ export const saas: IndustryPageContent = {
   pricing: {
     heading: "What a SaaS website costs",
     note: "Fixed prices, agreed before we start, and the same whether we build on Wix Studio or in custom code.",
-    notes: {
-      landing: "For a launch, a waitlist or one campaign, live in about a week.",
-    },
   },
 
   faq: {
@@ -225,7 +222,7 @@ export const saas: IndustryPageContent = {
     items: [
       {
         q: "How much does a SaaS website cost?",
-        a: `A full site starts ${lower(minimum.price)} for ${lower(minimum.scope)} in ${minimum.timeline}, and ${studio.name} is ${studio.price} for ${lower(studio.scope)} in ${studio.timeline}. A launch landing page is ${lower(landing.price)}, ${lower(landing.timeline)}. The prices are the same on Wix Studio and in custom code, like ${genroks.client}'s Next.js site with Sanity.`,
+        a: `${PRICES.all} A launch landing page is ${lower(landing.price)}, ${lower(landing.timeline)}. The prices are the same on Wix Studio and in custom code, like ${genroks.client}'s Next.js site with Sanity.`,
       },
       {
         q: "Should a SaaS startup build on Wix Studio, Webflow or custom code?",
@@ -233,7 +230,7 @@ export const saas: IndustryPageContent = {
       },
       {
         q: "How fast can you launch a SaaS website before a fundraise or launch?",
-        a: `${minimum.name} ships in ${minimum.timeline} and ${studio.name} in ${studio.timeline}; a single landing page is ${lower(landing.timeline)}. ${knode.client}'s ${knodePages}-page site went from kickoff to live in ${knodeBuild}, in time for its ${knodeRaise} conversations.`,
+        a: `${zenith.name} takes ${zenith.timeline}, and ${week.name} is live ${week.timeline} after we have all your content; a single landing page is ${lower(landing.timeline)}. ${knode.client}'s ${knodePages}-page site went from kickoff to live in ${knodeBuild}, in time for its ${knodeRaise} conversations.`,
       },
       {
         q: "Can our team update the website without a developer?",
@@ -241,7 +238,7 @@ export const saas: IndustryPageContent = {
       },
       {
         q: "Do you write the copy, or do we?",
-        a: `Either. ${studio.name} includes copywriting. On ${genroks.client} we wrote every page as part of the rebrand; on ${knode.client} we set the positioning and structure and the team wrote its own copy.`,
+        a: `Either. In ${zenith.name}, every word is written for you. On ${genroks.client} we wrote every page as part of the rebrand; on ${knode.client} we set the positioning and structure and the team wrote its own copy.`,
       },
       {
         q: "What happens to our current site and its URLs when we rebuild?",

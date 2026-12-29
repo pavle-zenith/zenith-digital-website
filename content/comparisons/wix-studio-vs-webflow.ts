@@ -39,7 +39,7 @@ import { perMonthYearly, perYear, usd, webflow, wixStudio } from "./vendors";
  * source (no claim on the page used it).
  */
 
-const { studio } = PACKAGES;
+const { zenith } = PACKAGES;
 const { plans } = wixStudio;
 const wf = webflow.plans;
 const checked = "2026-11-19";
@@ -288,7 +288,7 @@ export const wixStudioVsWebflow: ComparisonContent = {
       },
       {
         label: "Build",
-        wix: `${studio.name}, ${studio.price} with Zenith Digital.`,
+        wix: `${zenith.name}, ${zenith.price} with Zenith Digital.`,
         rival: "We don't build on Webflow: quotes vary by agency.",
       },
     ],

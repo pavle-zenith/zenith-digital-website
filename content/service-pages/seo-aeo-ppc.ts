@@ -1,5 +1,6 @@
 import type { CtaLink } from "@/lib/types";
 import { stats } from "@/content/home";
+import { packageSentences } from "../packages";
 import type { ServicePageContent } from "./types";
 
 /**
@@ -8,8 +9,8 @@ import type { ServicePageContent } from "./types";
  *
  * The SEO vs AEO block is deliberately quotable: it's the section an LLM would
  * lift to answer "what is answer engine optimization", which is the demo.
- * The only page without a published from-price; the pricing copy has to earn
- * that rather than dodge it.
+ * The fixed monthly price here is The Search Ascent (owner, 29 Dec 2026). Ads and
+ * bigger campaigns stay quoted.
  */
 
 const ctas: CtaLink[] = [
@@ -32,7 +33,7 @@ if (!roas) throw new Error("seo-aeo-ppc: no Average ROAS in content/home stats")
 export const seoAeoPpc: ServicePageContent = {
   slug: "seo-aeo-ppc",
   publish: true,
-  updated: "2026-11-27",
+  updated: "2026-12-29",
   seo: {
     title: "Wix SEO Agency | Search, AEO & PPC | Zenith Digital",
     description:
@@ -52,8 +53,7 @@ export const seoAeoPpc: ServicePageContent = {
     ctas,
   },
 
-  // No published price on this page, so no number here either.
-  inShort: `Zenith Digital runs SEO, answer-engine optimization and Google and Meta ad campaigns as one engagement for Wix Studio websites that are live but aren't being found on Google or in AI answers. Paid campaigns start in week ${campaignWeek}, once the pages behind them are worth sending traffic to, and ranking movement on competitive terms typically takes ${rankingTime}. Across client campaigns, return on ad spend has averaged ${roas}.`,
+  inShort: `Zenith Digital runs SEO, answer-engine optimization and Google and Meta ad campaigns as one engagement for Wix Studio websites that are live but aren't being found on Google or in AI answers. Paid campaigns start in week ${campaignWeek}, once the pages behind them are worth sending traffic to, and ranking movement on competitive terms typically takes ${rankingTime}. Across client campaigns, return on ad spend has averaged ${roas}. ${packageSentences.ascent} Ad campaigns are quoted.`,
 
   whoFor: {
     heading: "Where you probably are right now",
@@ -270,8 +270,8 @@ export const seoAeoPpc: ServicePageContent = {
   workSlugs: ["mod-digital", "belistria", "genroks-ai", "knode-ai"],
 
   pricing: {
-    heading: "Why this one isn't a fixed price",
-    note: "Every other service on this site carries a published number, and we'd rather explain this exception than hide it. Search and campaign work is ongoing rather than delivered once, and the sensible scope depends on things we can only see after looking: how much technical debt the site carries, how competitive your terms are, and what you're already spending on ads. Quoting a headline figure before that would be a number designed to win the enquiry, not to survive the engagement.",
+    heading: "What SEO and AI search work costs",
+    note: `${packageSentences.ascent} Ads and bigger campaigns are quoted, because the work depends on what you spend and who you're up against.`,
     drivers: [
       {
         title: "Ad spend and channels",
@@ -327,6 +327,10 @@ export const seoAeoPpc: ServicePageContent = {
       {
         q: "What is AEO and do I need it?",
         a: "Answer engine optimization is making your business citable by AI assistants rather than only rankable in search. You need it if buyers in your market have started asking ChatGPT or Perplexity for recommendations, which in most B2B categories they already have. The work overlaps heavily with SEO, so it's rarely a separate budget.",
+      },
+      {
+        q: "How much does SEO cost with Zenith Digital?",
+        a: `${packageSentences.ascent} Every month we write and publish 4 new SEO pages and blog articles for you. You also get your existing pages improved, AI search tracking, technical SEO, a report and website support. Google and Meta ads, and bigger campaigns, are quoted after a call, because the work depends on your ad spend and your competition.`,
       },
       {
         q: "How long until SEO results?",

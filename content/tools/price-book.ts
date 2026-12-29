@@ -1,46 +1,48 @@
 import { sanity, shopify, vercel, wixStudio } from "@/content/comparisons/vendors";
-import { pricing } from "@/content/home";
-import { landingPackage, landingPriceSteps } from "@/content/service-pages/landing-pages";
-import { migrationTimeline } from "@/content/service-pages/website-migration";
+import { euros, websitePackage, type WebsitePackage } from "@/content/packages";
+import { landingPackage, landingPrices } from "@/content/service-pages/landing-pages";
+import { migrationTimeline, websiteMigration } from "@/content/service-pages/website-migration";
 import type { PriceBook } from "@/lib/website-cost";
 
 /**
  * Every price the cost calculator uses, read from where it is published
  * (cost calculator brief, 20 Nov 2026). Nothing here is typed: change a
- * tier in content/home.ts, a landing price in landing-pages.ts or a plan in
+ * package in content/packages.ts, a landing price in landing-pages.ts or a plan in
  * vendors.ts, and the calculator, its default estimate, the short answer
  * and the FAQ all follow. Built on the server and handed to the client
  * island as plain data.
  */
 
-const [minimum, studio, zenith] = pricing.tiers;
+const ascent = websitePackage("ascent");
+const zenith = websitePackage("zenith");
+const week = websitePackage("week");
 
-/** "Up to 5 pages" -> 5. */
-function pageLimit(tier: { name: string; features: string[] }): number {
-  const m = tier.features.join(" ").match(/up to (\d+) pages/i);
-  if (!m) throw new Error(`price-book: ${tier.name} lost its "Up to N pages" feature`);
-  return Number(m[1]);
-}
+const oneTime = ({ name, price, terms, delivery, pages }: WebsitePackage) => ({ name, price, terms, delivery, pages });
 
-const tier = (t: typeof minimum) => ({
-  name: t.name,
-  price: t.price,
-  priceNote: t.priceNote,
-  timeline: t.timeline,
-  pages: pageLimit(t),
-});
+const minimumMonths = Number(ascent.terms.match(/(\d+)-month/)?.[1]);
+if (!minimumMonths) throw new Error("price-book: The Search Ascent lost its minimum term");
 
 const plan = (p: { name: string; perMonth: number }) => ({ name: p.name, perMonth: p.perMonth });
 
 export const priceBook: PriceBook = {
-  minimum: tier(minimum),
-  studio: tier(studio),
-  zenith: { name: zenith.name, price: zenith.price },
+  week: oneTime(week),
+  zenith: oneTime(zenith),
+  ascent: { name: ascent.name, perMonth: euros(ascent.price), minimumMonths, delivery: ascent.delivery },
+  // The migration price is its own page's. Up to 5 pages it's the "from" price;
+  // past that, or with the bigger extras, it's what The Zenith costs. Unchanged
+  // on purpose: the owner sets migration prices separately (29 Dec 2026).
+  migration: {
+    name: websiteMigration.hero.name,
+    price: websiteMigration.pricing.from ?? "",
+    priceNote: websiteMigration.pricing.fromNote ?? "",
+    pages: week.pages,
+    upTo: zenith.price,
+  },
   landing: {
     name: landingPackage.name,
-    upToTwo: landingPriceSteps.upToTwo,
-    three: landingPriceSteps.three,
-    maxPages: landingPriceSteps.maxPages,
+    first: landingPrices.first,
+    second: landingPrices.second,
+    maxPages: landingPrices.maxPages,
     priceNote: landingPackage.priceNote,
     timeline: landingPackage.timeline,
   },

@@ -1,5 +1,6 @@
 import type { PartnerShowcase, partnerShowcaseUi } from "./partner-showcase";
-import { hero as homeHero, pricing as homePricing } from "./home";
+import type { PricingData } from "@/components/sections/Pricing";
+import { hero as homeHero } from "./home";
 import { showcaseSrClientLabels } from "./partner-showcase-sr-labels";
 
 /**
@@ -17,22 +18,17 @@ import { showcaseSrClientLabels } from "./partner-showcase-sr-labels";
  * Every figure keeps the wording and attribution already published on the
  * English site, translated, not restated.
  *
- * PRICES are the Serbian ones (owner, 25 Nov 2026): The Minimum from 499 EUR,
- * The Studio 1,249 EUR, a sales page (prodajna stranica, the landing page)
- * from 249 EUR. They differ from the English site's on purpose, so they are
- * set here rather than read from the homepage pricing.
+ * PRICES are the Serbian ones (owner, 25 Nov 2026): the small website from
+ * 499 EUR, The Zenith 1,249 EUR, a sales page (prodajna stranica, the landing
+ * page) from 249 EUR. They differ from the English site's on purpose, so they
+ * are set here, not read from content/packages.ts. The names, page counts and
+ * delivery times follow the English packages (29 Dec 2026).
  *
  * Voice: formal "vi", ekavian, as in the Woodstone 024 proposal. No dashes as
  * punctuation.
  */
 
 const EMAIL = { label: "Pišite nam", href: "mailto:hello@thezenithdigital.com" };
-
-const tier = (name: string) => {
-  const t = homePricing.tiers.find((x) => x.name === name);
-  if (!t) throw new Error(`partner-showcase-sr: no "${name}" tier in the homepage pricing`);
-  return t;
-};
 
 export const partnerShowcaseSr: Omit<PartnerShowcase, "together" | "tech" | "projects"> = {
   meta: {
@@ -184,24 +180,22 @@ export const partnerShowcaseSr: Omit<PartnerShowcase, "together" | "tech" | "pro
 export const partnerShowcaseSrCta = EMAIL;
 
 /**
- * Pricing under the services: the three build packages, websites first (The
- * Minimum, The Studio, then a sales page). The Zenith retainer is left out:
- * it centres on ad campaigns, the angle this page moves away from. The
- * featured tier and the structure come from the site's own packages; the
- * prices are the Serbian ones (see the top of this file) and the words are
- * translated.
+ * Pricing under the services: Website in a week, The Zenith, then a sales page.
+ * The Search Ascent isn't here: it has no Serbian price yet. The prices are the
+ * Serbian ones (see the top of this file).
  */
-export const partnerShowcaseSrPricing = {
+export const partnerShowcaseSrPricing: PricingData = {
   heading: "Transparentne, fiksne cene",
   intro: "Fiksan obim, fiksna cena, fiksan rok. Bez skrivenih troškova i bez iznenađenja na računu.",
   cta: EMAIL,
   tiers: [
     {
-      ...tier("The Minimum"),
+      name: "Sajt za nedelju dana",
+      icon: "calendar",
       price: "Od 499 €",
       priceNote: "jednokratno, u 2 rate",
       summary: "Čist i pouzdan sajt za firme koje žele brzo da krenu.",
-      timeline: "Isporuka za 2 nedelje",
+      timeline: "Objava 7 dana pošto dobijemo sav sadržaj",
       featuresLabel: "Osnovne funkcije",
       features: [
         "Do 5 stranica",
@@ -212,15 +206,17 @@ export const partnerShowcaseSrPricing = {
         "30 dana besplatne podrške posle objave",
       ],
       cta: EMAIL,
+      highlighted: false,
       badge: "",
     },
     {
-      ...tier("The Studio"),
+      name: "The Zenith",
+      icon: "mountain",
       price: "1.249 €",
       priceNote: "jednokratno, u 2 rate",
       summary: "Posebne funkcije, CMS kojim vaš tim sam upravlja i kompletan SEO i tekstovi.",
       timeline: "Isporuka za 5 nedelja",
-      featuresLabel: "Sve iz paketa The Minimum, plus:",
+      featuresLabel: "Sve iz paketa Sajt za nedelju dana, plus:",
       features: [
         "Do 12 stranica",
         "Posebne funkcije i CMS",
@@ -230,7 +226,8 @@ export const partnerShowcaseSrPricing = {
         "30 dana besplatne podrške posle objave",
       ],
       cta: EMAIL,
-      badge: "Najpopularniji",
+      highlighted: true,
+      badge: "Preporuka",
     },
     {
       name: "Prodajna stranica",

@@ -38,7 +38,7 @@ const buildWeeks = "two to five weeks";
 export const wixStudioDevelopment: ServicePageContent = {
   slug: "wix-studio-development",
   publish: true,
-  updated: "2026-11-27",
+  updated: "2026-12-29",
   seo: {
     title: "Hire a Wix Developer | Velo & Custom Code | Zenith Digital",
     description:
@@ -272,7 +272,7 @@ export const wixStudioDevelopment: ServicePageContent = {
 
   pricing: {
     heading: "What custom development costs",
-    note: "A booking integration and a two-sided marketplace are different orders of work, so this is the one service without a published starting price. You get a fixed number in the technical proposal, before any work starts. Custom functionality inside a website build is part of the €2,350 Studio tier; standalone platform work is quoted on its own.",
+    note: "A booking integration and a two-sided marketplace are different jobs, so custom work is quoted. You get a fixed price in the proposal, before any work starts. Need the website too? These are the packages.",
     pullQuote:
       "The scoping call is free, and it ends with a straight answer on whether Wix Studio should be doing this at all. We've talked people out of custom builds they didn't need, and we've told others the platform genuinely isn't the right home for their idea.",
     drivers: [
@@ -398,7 +398,7 @@ export const wixStudioDevelopment: ServicePageContent = {
         label: "Wix Studio website design",
         href: "/services/wix-studio-website-design",
         image: "/services/web-design.webp",
-        desc: "Need the site itself as well as the functionality? The full design and build, from €1,250.",
+        desc: "Need the site itself as well as the functionality? The full design and build, from €750.",
       },
       {
         label: "Website migration",

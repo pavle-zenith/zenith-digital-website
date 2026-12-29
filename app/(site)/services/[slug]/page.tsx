@@ -10,7 +10,7 @@ import { ServicePageStakes } from "@/components/sections/service/ServicePageStak
 import { ServicePageOutcomes } from "@/components/sections/service/ServicePageOutcomes";
 import { ServicePageIncluded } from "@/components/sections/service/ServicePageIncluded";
 import { ServicePageProcess } from "@/components/sections/service/ServicePageProcess";
-import { ServicePagePricing } from "@/components/sections/service/ServicePagePricing";
+import { ServicePagePrice } from "@/components/sections/service/ServicePagePrice";
 import {
   ServicePageUnique,
   ServicePagePlatforms,
@@ -176,11 +176,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <ServicePageStakes data={page} />
       {/* Full stats + testimonials, same as the homepage. */}
       <Testimonials />
-      {/* The service pages keep Referral beside the two client tiers. */}
-      <ServicePagePricing
-        data={page}
-        plans={["minimum", "studio", "referral"]}
-      />
+      <ServicePagePrice data={page} />
       {/* The trust gap: pricing is settled, the reader now asks who these
           people are. Light per the founder spec, tinted so it separates from
           the white Pricing section directly above. */}

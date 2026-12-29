@@ -3,11 +3,13 @@ import { PLATFORMS, caseStudyCards } from "@/content/case-studies";
 import { compareHub } from "@/content/comparisons/hub";
 import { compareHubLive } from "@/content/comparisons";
 import { founderCore } from "@/content/founder";
-import { footer, pricing, processSection } from "@/content/home";
+import { footer, processSection } from "@/content/home";
 import { hubLive, industryHref, industryPages } from "@/content/industries";
 import { migrationGuides } from "@/content/migration-guides";
-import { PRICING_UPDATED, pricePackages, pricingPage } from "@/content/pricing";
+import { packages, priceLine, websitePackage } from "@/content/packages";
+import { PRICING_UPDATED, pricingPage } from "@/content/pricing";
 import { servicePages } from "@/content/service-pages";
+import { landingPackage } from "@/content/service-pages/landing-pages";
 import { COST_CALCULATOR_PATH, costCalculatorLive } from "@/content/tools/status";
 import { publishedResources, resourcesHubLive } from "@/content/resources";
 import { organizationSchema } from "@/lib/schema";
@@ -26,7 +28,7 @@ import { organizationSchema } from "@/lib/schema";
  *   - services, guides, industries: their registries (published only)
  *   - platform projects: the /compare hub's "built with us" picks
  *   - results and credits: content/case-studies.ts cards, as written there
- *   - prices: content/pricing.ts (which reads content/home.ts and the rest)
+ *   - prices: content/pricing.ts and content/packages.ts
  * What's typed here is the page's own framing: headings, the intro and the
  * "who we work with" audiences.
  *
@@ -36,9 +38,10 @@ import { organizationSchema } from "@/lib/schema";
  */
 
 /** ISO date of the last change to this page. */
-export const LLM_INFO_UPDATED = "2026-11-20";
+export const LLM_INFO_UPDATED = "2026-12-29";
 
 const answer = (q: string) => aboutFaq.items.find((i) => i.q === q)?.a ?? "";
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 const firstSentence = (text: string) => `${text.split(". ")[0].replace(/\.$/, "")}.`;
 const profile = (label: string) => founderCore.links.find((l) => l.label === label);
 const card = (slug: string) => {
@@ -136,8 +139,9 @@ export const llmInfo = {
       href: `/services/${p.slug}`,
     })),
     // The service pages describe Wix Studio work; this line says the other
-    // platforms come at the same prices (owner, 19 Nov 2026).
-    platformsNote: "Custom-coded sites on Next.js with Sanity, and Shopify stores, at the same published prices.",
+    // platforms come at the same prices (owner, 19 Nov 2026). Shopify starts at
+    // The Zenith (owner, 29 Dec 2026).
+    platformsNote: `Custom-coded sites on Next.js with Sanity at the same published prices, and Shopify stores from ${websitePackage("zenith").price} (${websitePackage("zenith").name}).`,
     extra: [
       ...(hubLive ? [{ label: "Industry pages", href: "/industries" }] : []),
       ...(compareHubLive ? [{ label: "Platform comparisons", href: "/compare" }] : []),
@@ -166,9 +170,11 @@ export const llmInfo = {
 
   pricing: {
     heading: "Pricing",
-    packages: pricePackages.map((p) => ({ name: p.name, price: p.price, note: p.priceNote, timeline: p.timeline })),
-    // "Fixed prices, agreed in writing before we start. The same whether we
-    // build on Wix Studio or in custom code."
+    // The lead goes with each name, so "The Search Ascent" always says what it is.
+    packages: [
+      ...packages.items.map((p) => ({ name: p.name, price: priceLine(p), note: lowerFirst(p.terms), lead: p.lead })),
+      { name: landingPackage.name, price: landingPackage.price, note: landingPackage.priceNote, lead: landingPackage.summary },
+    ],
     line: pricingPage.hero.lead,
     links: [
       { label: "Pricing page", href: "/pricing" },
@@ -197,7 +203,7 @@ export const llmInfo = {
       // "Fixed price, fixed timeline." / "You talk to the builder."
       ...aboutHow.items.slice(0, 2).map((i) => `${i.title} ${i.body}`),
       processSection.steps.flatMap((s) => s.points).find((p) => /handover/i.test(p)) ?? "",
-      `${pricing.tiers[0].features.find((f) => /support/i.test(f)) ?? ""} on ${pricing.tiers[0].name} and ${pricing.tiers[1].name}.`,
+      `30 days of free support after launch on ${websitePackage("zenith").name} and ${websitePackage("week").name}, and support every month on ${websitePackage("ascent").name}.`,
     ]
       .filter(Boolean)
       .map((line) => (/[.!?]$/.test(line) ? line : `${line}.`)),

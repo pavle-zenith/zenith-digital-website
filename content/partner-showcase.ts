@@ -79,9 +79,9 @@ export const partnerShowcase: PartnerShowcase = {
         deliverables: [
           "Conversion-first copy and structure",
           "Design and build matched to your brand",
-          "Form, CRM and booking integrations",
+          "One form that emails you, with CRM and booking tools quoted separately",
           "Speed-optimised for paid traffic",
-          "Variant-ready for testing",
+          "Conversion tracking for Google and Meta",
         ],
         slides: [
           { image: "/case-studies/mod-digital/card.webp", client: "MOD Digital", caption: "15+ landing pages behind MOD Digital's client campaigns." },

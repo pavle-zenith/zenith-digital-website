@@ -1,5 +1,5 @@
 import type { CtaLink } from "@/lib/types";
-import { pricing } from "@/content/home";
+import { euros, packageSentences, websitePackage } from "../packages";
 import type { ServicePageContent } from "./types";
 
 /**
@@ -8,8 +8,9 @@ import type { ServicePageContent } from "./types";
  * designer · wix studio expert.
  *
  * Every figure here already exists elsewhere on the site (Wix Legend Partner,
- * 100+ sites, €1,250 floor, Knode's raise, Scottish Luxury's pipeline). No new
- * numbers were invented for this page.
+ * 100+ sites, Knode's raise, Scottish Luxury's pipeline), and the prices are read
+ * from content/packages.ts. What the page describes, from the inclusions to the
+ * five weeks, is The Zenith; the smaller package only appears by name.
  */
 
 const ctas: CtaLink[] = [
@@ -21,28 +22,17 @@ const ctas: CtaLink[] = [
   },
 ];
 
-// The In short's prices, page counts and timeline are read from the homepage
-// tiers, the source /pricing and the industry pages read, so they can't drift.
-const [minimum, studio] = pricing.tiers;
-if (minimum?.name !== "The Minimum" || studio?.name !== "The Studio") {
-  throw new Error("wix-studio-website-design: pricing.tiers order changed");
-}
-
-/** "2-week delivery" -> "2". */
-function weekCount(timeline: string): string {
-  const m = timeline.match(/(\d+)-week/);
-  if (!m) throw new Error(`wix-studio-website-design: "${timeline}" has no week count`);
-  return m[1];
-}
+const zenith = websitePackage("zenith");
+const week = websitePackage("week");
 
 export const wixStudioWebsiteDesign: ServicePageContent = {
   slug: "wix-studio-website-design",
   publish: true,
-  updated: "2026-11-27",
+  updated: "2026-12-29",
   seo: {
     title: "Wix Studio Website Design Services | Zenith Digital",
     description:
-      "Custom Wix Studio website design from a Wix Legend Partner. Conversion-first builds launched in 2 to 5 weeks, from €1,250 fixed. 100+ sites shipped.",
+      `Custom Wix Studio website design from a Wix Legend Partner. Conversion-first builds live in ${zenith.delivery} or less, at fixed prices from ${week.price}. 100+ sites shipped.`,
   },
 
   hero: {
@@ -52,12 +42,12 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
     // first, then the outcome. Price and proof stay in the subhead.
     h1: "Wix Studio website design that pays for itself",
     subhead:
-      "Designed, written and built by a Wix Legend Partner. From €1,250 fixed, live in 2 to 5 weeks, with a handover so you never need a developer to change a headline.",
-    chips: ["Wix Legend Partner", "100+ sites shipped", "Live in 2 to 5 weeks"],
+      `Designed, written and built by a Wix Legend Partner. Fixed prices from ${week.price}, live in ${zenith.delivery} or less, and you never need a developer to change a headline.`,
+    chips: ["Wix Legend Partner", "100+ sites shipped", `Live in ${zenith.delivery} or less`],
     ctas,
   },
 
-  inShort: `Zenith Digital is a Wix Legend Partner that designs and builds Wix Studio websites from a blank canvas, for businesses that have outgrown a template or need to look established before launch. Sites go live in ${weekCount(minimum.timeline)} to ${weekCount(studio.timeline)} weeks on your own Wix account, so your team edits them without a developer. Prices are fixed: ${minimum.price.toLowerCase()} for ${minimum.features[0].toLowerCase()}, or ${studio.price} for ${studio.features[0].toLowerCase()} with copywriting included.`,
+  inShort: `Zenith Digital is a Wix Legend Partner that designs and builds Wix Studio websites, for businesses that have outgrown a template or need to look established before launch. Your team can edit the site without a developer, and prices are fixed. ${packageSentences.zenith} ${packageSentences.week}`,
 
   whoFor: {
     heading: "Who this is for",
@@ -178,7 +168,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
   included: {
     heading: "What's included",
     intro:
-      "Every build ships with all eight. Nothing here is an upsell you discover halfway through.",
+      `All eight come with ${zenith.name}, our 5-week website. Nothing here is an upsell you discover halfway through.`,
     items: [
       {
         icon: "compass",
@@ -190,7 +180,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
         icon: "type",
         title: "Conversion copywriting",
         group: "Strategy & design",
-        body: "Words written to sell rather than to fill a layout, included from The Studio tier upward. Bring your own copy if you have it and we'll structure the design around it instead.",
+        body: "Words written to sell rather than to fill a layout. Bring your own copy if you have it and we'll structure the design around it instead.",
       },
       {
         icon: "palette",
@@ -234,7 +224,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
   process: {
     heading: "How a build runs",
     intro:
-      "Five stages, most of them measured in days. You'll know at every point what's happening and what we need from you.",
+      `This is ${zenith.name}, start to finish in ${zenith.delivery}. You'll know at every point what's happening and what we need from you.`,
     // The showcase layout: the editor mid-build on the left, stages right.
     image: "/services/wix-studio.webp",
     imageAlt: "The Wix Studio editor during a Zenith build",
@@ -285,13 +275,13 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
 
   pricing: {
     heading: "Wix Studio website pricing",
-    from: "From €1,250",
+    from: `From ${week.price}`,
     fromNote: "fixed, one-time",
-    note: "The price is agreed before we start and it doesn't move unless you add scope. Most businesses land between the €1,250 entry build and the €2,350 Studio tier.",
+    note: "The price is agreed before we start and it doesn't move unless you add scope. Pay once, or pay monthly and get found on Google and in AI answers too.",
     // The arithmetic behind "win enquiries", so the reader doesn't have to
     // take it on faith.
     pullQuote:
-      "The arithmetic is worth doing before the call: if a customer is worth €500 to you, the €1,250 build pays for itself with three new customers the old site wasn't winning. The case studies above are how that plays out in practice.",
+      `The arithmetic is worth doing before the call: if a customer is worth €500 to you, a ${zenith.price} website pays for itself with five new customers the old site wasn't winning. The case studies above are how that plays out in practice.`,
     drivers: [
       {
         title: "Page count",
@@ -352,7 +342,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
         badge: "Recommended",
         note: "Fixed price, fixed date, named team",
         points: [
-          { text: "Designed from scratch, no theme underneath", mark: "good" },
+          { text: "Designed for your business, no bought theme", mark: "good" },
           { text: "Copy, design, build, and SEO in one engagement", mark: "good" },
           { text: "Fixed price agreed before work starts", mark: "good" },
           { text: "30 days of support, then a site you can run", mark: "good" },
@@ -372,11 +362,11 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
     items: [
       {
         q: "How much does a Wix Studio website cost?",
-        a: "From €1,250 for a build of up to five pages, and €2,350 for the twelve-page Studio tier with custom functionality and full copywriting. The figure is fixed before we start, so the number in the proposal is the number you pay, and both tiers can be paid in instalments: two for The Minimum, two or three for The Studio, tied to project milestones.",
+        a: `${packageSentences.zenith} ${packageSentences.week} ${packageSentences.ascent} Every price is fixed before we start, so the number in the proposal is the number you pay.`,
       },
       {
         q: "How long does a Wix Studio website take?",
-        a: "Two to five weeks from kickoff, depending on page count and how quickly copy and feedback come back. Knode AI's ten-page SaaS site went from nothing to live in three weeks while the company was raising.",
+        a: "Five weeks for The Zenith, up to 12 pages. Website in a week, up to 5 pages, is live 7 days after we have all your content. Knode AI's ten-page SaaS site went from nothing to live in three weeks while the company was raising.",
       },
       {
         q: "Is Wix Studio good for SEO?",
@@ -384,7 +374,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
       },
       {
         q: "Can I edit the site myself after launch?",
-        a: "That's the point of building on Wix Studio. You get the site on your own account plus a recorded Loom walkthrough of how to edit pages, swap images, and publish. No developer, no monthly fee to change a headline.",
+        a: "Yes, and that's the point of building on Wix Studio: you change the text, swap images and publish without a developer. The Zenith also comes with a recorded walkthrough of your own site.",
       },
       {
         q: "What's the difference between Wix and Wix Studio?",
@@ -392,7 +382,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
       },
       {
         q: "Do you use templates?",
-        a: "No. Every build starts from a blank Wix Studio canvas and a sitemap written for your business. We use our own component patterns to move quickly, which is not the same as starting from a theme somebody else can also buy.",
+        a: "Not for The Zenith. It starts from a blank Wix Studio canvas and a sitemap written for your business. We use our own component patterns to move quickly, which is not the same as starting from a theme somebody else can also buy.",
       },
     ],
   },
@@ -435,7 +425,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
 
   schema: {
     description:
-      "Custom Wix Studio website design and build from a Wix Legend Partner. Strategy, conversion copywriting, responsive build, on-page SEO and schema, analytics, and handover. Launched in 2 to 5 weeks from €1,250 fixed.",
-    priceFrom: "1250",
+      `Custom Wix Studio website design and build from a Wix Legend Partner. Strategy, conversion copywriting, responsive build, on-page SEO and schema, analytics, and handover. Live in ${zenith.delivery} or less, at fixed prices from ${week.price}.`,
+    priceFrom: String(euros(week.price)),
   },
 };

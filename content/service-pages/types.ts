@@ -246,8 +246,13 @@ export type ServicePageContent = {
     from?: string;
     fromNote?: string;
     note: string;
-    /** Lifted out of the note into the centered pull quote below it. */
+    /** One line on the money, on its own under the packages. */
     pullQuote?: string;
+    /**
+     * Set on services sold at a price of their own (migrations, landing pages):
+     * the page shows that price and what it covers, not the website packages.
+     */
+    ownPrice?: { timeline: string };
     drivers: TitledBlock[];
     cta: CtaLink;
     ctaSecondary: CtaLink;

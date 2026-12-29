@@ -7,6 +7,8 @@ import { framer } from "./framer";
 import { html } from "./html";
 import { aiBuilders } from "./ai-builders";
 import type { MigrationGuideContent } from "./types";
+import { migrationTimeline, websiteMigration } from "../service-pages/website-migration";
+import type { PriceBlockData } from "../price-block";
 
 export type * from "./types";
 
@@ -42,6 +44,28 @@ export function getMigrationGuide(
   slug: string,
 ): MigrationGuideContent | undefined {
   return migrationGuides.find((g) => g.slug === slug);
+}
+
+/**
+ * A guide's price block: the migration service's price and contents, with the
+ * guide's own timeline from its "At a glance" facts, so the page never says two
+ * different things. `cost` on the guide overrides any of it.
+ */
+export function guidePrice(guide: MigrationGuideContent): PriceBlockData {
+  const { pricing, included, hero } = websiteMigration;
+  const time = guide.glance?.items.find((i) => i.label === "How long it takes")?.value;
+  return {
+    heading: `What moving from ${guide.platform} to Wix Studio costs`,
+    price: pricing.from ?? "",
+    terms: pricing.fromNote ?? "",
+    // "Two to five weeks, plus 30 days of index monitoring": the monitoring is in the list.
+    timeline: (time ?? migrationTimeline).split(",")[0],
+    note: pricing.note,
+    included: included.items.map((i) => i.title),
+    drivers: pricing.drivers.map((d) => d.title),
+    ctas: hero.ctas,
+    ...guide.cost,
+  };
 }
 
 /**

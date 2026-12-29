@@ -1,4 +1,5 @@
 import type { CtaLink, TransformationSection } from "@/lib/types";
+import type { PriceBlockData } from "../price-block";
 
 /**
  * /services/[platform]-to-wix-studio — the migration guide spokes hanging off
@@ -244,25 +245,11 @@ export type MigrationGuideContent = {
   auditCta: { heading: string; paragraph: string; ctas: CtaLink[] };
 
   /**
-   * The commercial block. A migration guide can't answer its cost question
-   * with the sitewide package tiers: the reader doesn't know whether they're
-   * buying a migration, a redesign or a new website, so this states what the
-   * fee buys and what moves it, then links out to the full tiers.
-   *
-   * Optional ONLY while the Squarespace and Harmony guides are brought up to
-   * this template; guides without one fall back to the sitewide tiers.
+   * The price block. Every guide has one: the migration service's price, what
+   * it covers and this guide's own timeline, put together by `guidePrice`
+   * (./index.ts). Set only what's different on this platform.
    */
-  cost?: {
-    heading: string;
-    priceFrom: string;
-    timeline: string;
-    /** What the fee actually buys. */
-    included: string[];
-    /** What moves the number, in the reader's terms. */
-    drivers: string[];
-    note: string;
-    ctas: CtaLink[];
-  };
+  cost?: Partial<PriceBlockData>;
 
   /**
    * Primary sources, rendered rather than buried in a comment. `verified` is

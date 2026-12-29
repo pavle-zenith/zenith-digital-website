@@ -1,6 +1,6 @@
 import { INDUSTRIES } from "@/content/case-studies";
 import type { IndustryPageContent } from "./types";
-import { PACKAGES, card, lower } from "./proof";
+import { PACKAGES, PRICES, card, lower } from "./proof";
 
 /**
  * /industries/trades, written from the travel template (18 Nov 2026). Held
@@ -19,7 +19,7 @@ const pts = card("pressure-test-scotland");
 const bw = card("bw-kitchens");
 const atw = card("atw-trucking");
 
-const { minimum, studio, landing } = PACKAGES;
+const { week, landing } = PACKAGES;
 
 export const trades: IndustryPageContent = {
   slug: "trades",
@@ -65,7 +65,7 @@ export const trades: IndustryPageContent = {
     },
   },
 
-  inShort: `Zenith Digital designs and builds websites on Wix Studio or in custom code for trades, contractors and logistics firms: a quote request on the first screen, a page for every service and area you cover, and your projects, reviews and accreditations where customers decide. A full site takes ${minimum.timeline.replace(" weeks", "")} to ${studio.timeline}. Prices start ${lower(landing.price)} for a landing page and ${lower(minimum.price)} for a full site.`,
+  inShort: `Zenith Digital designs and builds websites on Wix Studio or in custom code for trades, contractors and logistics firms: a quote request on the first screen, a page for every service and area you cover, and your projects, reviews and accreditations where customers decide. ${PRICES.both}`,
 
   fit: {
     heading: "Who we work best with among trades",
@@ -203,9 +203,6 @@ export const trades: IndustryPageContent = {
   pricing: {
     heading: "What a trades website costs",
     note: "Fixed prices, agreed before we start. Choose by how many services and areas need a page of their own.",
-    notes: {
-      landing: "For one service, one area or a seasonal campaign, live in about a week.",
-    },
   },
 
   faq: {
@@ -214,7 +211,7 @@ export const trades: IndustryPageContent = {
     items: [
       {
         q: "How much does a website for a trades business cost?",
-        a: `A full site starts ${lower(minimum.price)} for ${lower(minimum.scope)} in ${minimum.timeline}, and ${studio.name} is ${studio.price} for ${lower(studio.scope)} in ${studio.timeline}. A single service or area page is ${lower(landing.price)}, ${lower(landing.timeline)}.`,
+        a: `${PRICES.all} A single service or area page is ${lower(landing.price)}, ${lower(landing.timeline)}.`,
       },
       {
         q: "What should a trades website show on the first screen?",
@@ -234,7 +231,7 @@ export const trades: IndustryPageContent = {
       },
       {
         q: "How quickly can you replace a website the last designer abandoned?",
-        a: `${minimum.name} ships in ${minimum.timeline}. ${atw.client} came to us after its previous web designers bailed out, needing a clean site in place quickly; the old site stays up until the new one is ready.`,
+        a: `${week.name}: up to 5 pages, live ${week.timeline} after we have all your content. ${atw.client} came to us after its previous web designers bailed out, needing a clean site in place quickly; the old site stays up until the new one is ready.`,
       },
     ],
   },

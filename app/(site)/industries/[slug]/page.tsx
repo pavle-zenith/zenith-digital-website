@@ -90,11 +90,12 @@ export default async function IndustryDetailPage({ params }: Props) {
     url,
     provider: { "@id": ORG_ID },
     areaServed: ["United Kingdom", "European Union", "United States"],
-    // The lowest published full-site price; the page shows the rest.
+    // The lowest published price for this kind of site; the page shows the rest.
+    // A store is The Zenith, never Website in a week.
     offers: {
       "@type": "Offer",
       priceCurrency: "EUR",
-      price: priceNumber(PACKAGES.minimum.price),
+      price: priceNumber(PACKAGES[page.slug === "ecommerce" ? "zenith" : "week"].price),
       url,
     },
   };

@@ -2,15 +2,15 @@ import {
   PRICING_UPDATED,
   includedMatrix,
   otherServices,
-  pricePackages,
   pricingPage,
 } from "@/content/pricing";
+import { packages, priceLine } from "@/content/packages";
 import { SITE } from "@/lib/schema";
 
 /**
  * /pricing.md: the /pricing data as plain markdown for AI agents (pricing
  * page brief, 20 Nov 2026). Built from content/pricing.ts, the same reads as
- * the page, so a tier changed in content/home.ts changes both. Prerendered
+ * the page, so a package changed in content/packages.ts changes both. Prerendered
  * at build like the page, and refreshed with it.
  */
 export const dynamic = "force-static";
@@ -27,17 +27,17 @@ export function GET() {
     "",
   ];
 
-  for (const p of pricePackages) {
+  for (const p of packages.items) {
     lines.push(
-      `### ${p.name}${p.badge ? ` (${p.badge})` : ""}`,
+      `### ${p.name}${p.id === "ascent" ? ` (${packages.badge})` : ""}`,
       "",
-      `- Price: ${p.price}`,
-      `- Billing: ${p.priceNote}`,
-      `- Timeline: ${p.timeline}`,
-      `- Scope: ${p.summary}`,
-      `- ${p.featuresLabel.replace(/:$/, "")}:`,
-      ...p.features.map((f) => `  - ${f}`),
-      ...(p.href ? [`- More: ${SITE}${p.href}`] : []),
+      p.lead,
+      "",
+      `- Price: ${priceLine(p)}`,
+      `- Payment: ${p.terms}`,
+      `- Website live in: ${p.delivery}`,
+      ...(p.included ? [`- ${p.included.title} ${p.included.body}`, `- ${p.included.then}`] : ["- Included:"]),
+      ...p.list.map((f) => `  - ${f}`),
       "",
     );
   }
@@ -47,7 +47,7 @@ export function GET() {
     "",
     `| | ${includedMatrix.columns.join(" | ")} |`,
     `| --- | ${includedMatrix.columns.map(() => "---").join(" | ")} |`,
-    ...includedMatrix.rows.map(
+    ...includedMatrix.groups.flatMap((g) => g.rows).map(
       (r) =>
         `| ${r.label} | ${r.cells.map((v) => (typeof v === "string" ? v : v ? "Yes" : "No")).join(" | ")} |`,
     ),

@@ -4,7 +4,7 @@ import {
   type CaseStudyCard,
   type CaseStudyDetail,
 } from "@/content/case-studies";
-import { pricing } from "@/content/home";
+import { packageSentences, websitePackage, type WebsitePackage } from "@/content/packages";
 import { landingPages } from "@/content/service-pages/landing-pages";
 import type { PackageKey } from "./types";
 
@@ -78,21 +78,9 @@ export function rangeOf(value: string): [string, string] {
 
 /* ------------------------------------------------------------------ *
  * Published prices. No industry page may show a price that isn't one of
- * these, and none is typed here: each is read from the homepage tiers or the
- * landing page service.
+ * these, and none is typed here: each is read from the website packages
+ * (content/packages.ts) or the landing page service.
  * ------------------------------------------------------------------ */
-
-const [minimumTier, studioTier] = pricing.tiers;
-if (minimumTier?.name !== "The Minimum" || studioTier?.name !== "The Studio") {
-  throw new Error("industries: pricing.tiers order changed; update proof.ts");
-}
-
-/** "2-week delivery" -> "2 weeks". */
-function weeks(timeline: string): string {
-  const m = timeline.match(/(\d+)-week/);
-  if (!m) throw new Error(`industries: "${timeline}" has no week count`);
-  return `${m[1]} weeks`;
-}
 
 const landingTimeline = landingPages.hero.chips.find((c) => /week/i.test(c));
 if (!landingPages.pricing.from || !landingTimeline) {
@@ -101,30 +89,26 @@ if (!landingPages.pricing.from || !landingTimeline) {
 
 export type Package = {
   name: string;
-  /** "From €1,250", exactly as published. */
+  /** "€750", "€399": exactly as published. */
   price: string;
-  /** "2 weeks", "Live in about a week". */
+  /** "7 days", "5 weeks", "Live in about a week". */
   timeline: string;
-  /** "Up to 5 pages", "fixed, per page". */
+  /** "Up to 5 pages", "for one page, plus €299 for a second". */
   scope: string;
   href: string;
 };
 
+const oneTime = (p: WebsitePackage): Package => ({
+  name: p.name,
+  price: p.price,
+  timeline: p.delivery,
+  scope: `Up to ${p.pages} pages`,
+  href: "/pricing",
+});
+
 export const PACKAGES: Record<PackageKey, Package> = {
-  minimum: {
-    name: minimumTier.name,
-    price: minimumTier.price,
-    timeline: weeks(minimumTier.timeline),
-    scope: minimumTier.features[0],
-    href: "/pricing",
-  },
-  studio: {
-    name: studioTier.name,
-    price: studioTier.price,
-    timeline: weeks(studioTier.timeline),
-    scope: studioTier.features[0],
-    href: "/pricing",
-  },
+  week: oneTime(websitePackage("week")),
+  zenith: oneTime(websitePackage("zenith")),
   landing: {
     name: "Landing page",
     price: landingPages.pricing.from,
@@ -134,7 +118,20 @@ export const PACKAGES: Record<PackageKey, Package> = {
   },
 };
 
-/** "From €1,250" -> "1250", for schema offers. */
+/**
+ * The packages in sentences, for the short answers and the price questions.
+ * `both` is the pair of one-time prices. It names what only The Zenith has,
+ * because most of these pages promise bookings, a CRM or listings, and Website
+ * in a week comes with a contact form but not those. `all` adds the monthly one, in the owner's
+ * words.
+ */
+const { week, zenith } = PACKAGES;
+export const PRICES = {
+  both: `${zenith.name} is ${zenith.price} for ${lower(zenith.scope)} in ${zenith.timeline}, with bookings and automations connected. A smaller site, ${lower(week.scope)}, is ${week.price}, live ${week.timeline} after we have all your content.`,
+  all: `${packageSentences.zenith} ${packageSentences.week} ${packageSentences.ascent}`,
+};
+
+/** "From €750" -> "750", for schema offers. */
 export function priceNumber(price: string): string {
   const digits = price.replace(/[^\d]/g, "");
   if (!digits) throw new Error(`industries: "${price}" has no number`);

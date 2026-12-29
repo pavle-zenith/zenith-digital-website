@@ -4,7 +4,7 @@ import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { aboutHow, type AboutHowVisual } from "@/content/about";
-import { pricing } from "@/content/home";
+import { websitePackage } from "@/content/packages";
 
 /**
  * What working with us actually means: four cards in a 2x2 hairline grid
@@ -14,7 +14,7 @@ import { pricing } from "@/content/home";
  * one system; four divide evenly by two, so no row is ever short.
  *
  * The pictures are drawn in code from things the site already holds: Pavle's
- * photo, the entry price from the homepage pricing (read, never typed), the
+ * photo, the lowest website price from content/packages.ts (read, never typed), the
  * platform marks, the video posters.
  */
 export function AboutHow() {
@@ -66,7 +66,7 @@ function Visual({ visual }: { visual: AboutHowVisual }) {
           {/* A price tag: the entry price, with the tag's eyelet. */}
           <span className="inline-flex h-11 items-center gap-2.5 rounded-[6px] border border-light-border bg-light-bg pl-3 pr-4 font-display text-body-lg font-medium text-light-text">
             <span aria-hidden className="h-2 w-2 rounded-full border border-light-muted/60" />
-            {pricing.tiers[0].price}
+            {websitePackage("week").price}
           </span>
           <span
             aria-hidden

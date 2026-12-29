@@ -6,9 +6,9 @@ import {
   PRICING_UPDATED,
   otherServices,
   priceAmount,
-  pricePackages,
   pricingPage,
 } from "@/content/pricing";
+import { packages } from "@/content/packages";
 import { defaultShareImages } from "@/lib/shareImage";
 import { ORG_ID, SITE, WEBSITE_ID } from "@/lib/schema";
 
@@ -40,9 +40,10 @@ export const metadata: Metadata = {
 /**
  * One Offer per published price. A "from" price is a minimum, so it goes in
  * a priceSpecification (minPrice) rather than `price`; a fixed one is the
- * price itself. Prices with no number (The Zenith, development, SEO) are
- * described on the page and left out of the offers rather than given a
- * made-up figure.
+ * price itself. A monthly one (The Search Ascent) carries its number only
+ * beside "per month", never as a plain price, so nobody reads it as one-time.
+ * Prices with no number (development) are described on the page and left out of
+ * the offers rather than given a made-up figure.
  */
 function offer(name: string, description: string, price: string, url: string, perMonth = false) {
   const amount = priceAmount(price);
@@ -52,14 +53,16 @@ function offer(name: string, description: string, price: string, url: string, pe
     "@type": "UnitPriceSpecification",
     priceCurrency: "EUR",
     ...(from ? { minPrice: amount } : { price: amount }),
-    ...(perMonth ? { unitCode: "MON", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } } : {}),
+    ...(perMonth
+      ? { unitText: "month", unitCode: "MON", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } }
+      : {}),
   };
   return {
     "@type": "Offer",
     name,
     url,
     priceCurrency: "EUR",
-    ...(from ? {} : { price: amount }),
+    ...(from || perMonth ? {} : { price: amount }),
     priceSpecification: spec,
     seller: { "@id": ORG_ID },
     itemOffered: { "@type": "Service", name, description, provider: { "@id": ORG_ID } },
@@ -68,8 +71,8 @@ function offer(name: string, description: string, price: string, url: string, pe
 
 export default function Pricing() {
   const offers = [
-    ...pricePackages.map((p) =>
-      offer(p.name, p.summary, p.price, `${URL}#packages`, p.unit === "month"),
+    ...packages.items.map((p) =>
+      offer(p.name, `${p.lead} ${p.terms}.`, p.price, `${URL}#packages`, p.id === "ascent"),
     ),
     ...otherServices.rows
       .filter((r) => r.offer)

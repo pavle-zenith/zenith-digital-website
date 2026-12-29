@@ -1,5 +1,5 @@
-import { pricing } from "@/content/home";
-import { landingPages, landingPriceSteps } from "@/content/service-pages/landing-pages";
+import { euros, websitePackage, type WebsitePackage } from "@/content/packages";
+import { landingPages, landingPrices } from "@/content/service-pages/landing-pages";
 import { websiteMigration } from "@/content/service-pages/website-migration";
 import { SITE } from "@/lib/schema";
 
@@ -7,17 +7,18 @@ import { SITE } from "@/lib/schema";
  * /openai-product-feed.csv: our published packages as a product feed for
  * ChatGPT (Business Hub > Products, hosted URL; 21 Nov 2026). Format:
  * developers.openai.com/commerce/specs/file-upload/products. Built from the
- * same content as /pricing, so a price changed in content/home.ts or a
+ * same content as /pricing, so a price changed in content/packages.ts or a
  * service page changes the feed at the next deploy.
  *
- * The Zenith is left out: it has no published price, and the feed requires
- * one. item_id values are stable; never reuse one for a different package.
+ * The Search Ascent is left out: the feed has no monthly price, and €590 there
+ * would read as one-time. item_id values are stable; never reuse one for a
+ * different package. ZD-MINIMUM and ZD-STUDIO were the packages before 29 Dec
+ * 2026 (The Minimum, The Studio), and ZD-LANDING-2 and ZD-LANDING-3 the landing
+ * page prices before it, so they are retired.
  * Standard uploads are US-targeted whatever target_countries says (spec,
  * "Geo tagging"), so the row states the US and our real store country.
  */
 export const dynamic = "force-static";
-
-const [minimum, studio] = pricing.tiers;
 
 /** "From €1,250" -> "1250.00 EUR". */
 function eur(published: string | number): string {
@@ -26,8 +27,7 @@ function eur(published: string | number): string {
   return `${n.toFixed(2)} EUR`;
 }
 
-const PAYMENT = "Paid in 2 instalments: 50% to start, 50% at launch.";
-const FIXED = "Fixed price, agreed in writing before work starts. The same on Wix Studio, custom code or Shopify.";
+const FIXED = "Fixed price, agreed in writing before work starts.";
 
 type Row = Record<string, string>;
 
@@ -42,47 +42,47 @@ const base = {
   is_eligible_search: "true",
 };
 
-function tierRow(id: string, tier: typeof minimum, image: string): Row {
-  const features = tier.features.join("; ");
+function packageRow(id: string, p: WebsitePackage, image: string): Row {
   return {
     ...base,
     item_id: id,
-    title: `${tier.name}: website design and build`,
-    description: `${tier.summary} ${tier.featuresLabel.replace(/:$/, "")}: ${features}. ${tier.timeline}. ${/^from/i.test(tier.price) ? "Priced from this figure. " : ""}${FIXED} ${PAYMENT}`,
+    title: `${p.name}: website design and build`,
+    description: `${p.lead} ${p.list.join("; ")}. ${FIXED} ${p.terms}.`,
     url: `${SITE}/pricing`,
     image_url: `${SITE}${image}`,
-    price: eur(tier.price),
+    price: eur(euros(p.price)),
   };
 }
 
 const landingSummary = landingPages.hero.subhead.split(". ")[0];
+const landingIncludes = `${landingPages.included.items.map((i) => i.title).join("; ")}.`;
 
 const rows: Row[] = [
-  tierRow("ZD-MINIMUM", minimum, "/portfolio/fortlauderdale.jpg"),
-  tierRow("ZD-STUDIO", studio, "/before-after/huntingbrook-after.jpg"),
+  packageRow("ZD-ZENITH", websitePackage("zenith"), "/before-after/huntingbrook-after.jpg"),
+  packageRow("ZD-WEEK", websitePackage("week"), "/portfolio/fortlauderdale.jpg"),
   {
     ...base,
-    item_id: "ZD-LANDING-2",
+    item_id: "ZD-LANDING-ONE",
     group_id: "ZD-LANDING",
     listing_has_variations: "true",
-    variant_dict: JSON.stringify({ pages: "Up to 2" }),
-    title: "Landing page design and build, up to 2 pages",
-    description: `${landingSummary}. Up to two pages, copy included. ${FIXED}`,
+    variant_dict: JSON.stringify({ pages: "1" }),
+    title: "Landing page design and build, 1 page",
+    description: `${landingSummary}. One page. ${landingIncludes} ${FIXED}`,
     url: `${SITE}/services/landing-pages`,
     image_url: `${SITE}/portfolio/knode.jpg`,
-    price: eur(landingPriceSteps.upToTwo),
+    price: eur(landingPrices.first),
   },
   {
     ...base,
-    item_id: "ZD-LANDING-3",
+    item_id: "ZD-LANDING-TWO",
     group_id: "ZD-LANDING",
     listing_has_variations: "true",
-    variant_dict: JSON.stringify({ pages: "3" }),
-    title: "Landing page design and build, 3 pages",
-    description: `${landingSummary}. Three pages, copy included. ${FIXED}`,
+    variant_dict: JSON.stringify({ pages: "2" }),
+    title: "Landing page design and build, 2 pages",
+    description: `${landingSummary}. Two pages. ${landingIncludes} ${FIXED}`,
     url: `${SITE}/services/landing-pages`,
     image_url: `${SITE}/portfolio/knode.jpg`,
-    price: eur(landingPriceSteps.three),
+    price: eur(landingPrices.first + landingPrices.second),
   },
   {
     ...base,

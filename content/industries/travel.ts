@@ -2,6 +2,7 @@ import { INDUSTRIES } from "@/content/case-studies";
 import type { IndustryPageContent } from "./types";
 import {
   PACKAGES,
+  PRICES,
   amountAndPeriod,
   detail,
   figure,
@@ -39,7 +40,7 @@ const justStayBuild = figure("just-stay", "Kickoff to launch");
 const stilbyLanguages = metricPart("stilby", /\d+ languages/);
 const mindedLanguages = metricPart("minded", /\d+ languages/);
 
-const { minimum, studio, landing } = PACKAGES;
+const { landing } = PACKAGES;
 
 export const travel: IndustryPageContent = {
   slug: "travel",
@@ -75,7 +76,7 @@ export const travel: IndustryPageContent = {
     },
   },
 
-  inShort: `Zenith Digital designs and builds websites on Wix Studio or in custom code for travel agencies, tour operators, holiday rentals, transfer companies and adventure brands, with the booking or enquiry flow connected to the system you already run. A full site takes ${minimum.timeline.replace(" weeks", "")} to ${studio.timeline}. Prices start ${lower(landing.price)} for a campaign landing page and ${lower(minimum.price)} for a full site.`,
+  inShort: `Zenith Digital designs and builds websites on Wix Studio or in custom code for travel agencies, tour operators, holiday rentals, transfer companies and adventure brands, with the booking or enquiry flow connected to the system you already run. ${PRICES.both}`,
 
   fit: {
     heading: "Who we work best with among travel businesses",
@@ -228,10 +229,6 @@ export const travel: IndustryPageContent = {
   pricing: {
     heading: "What a travel website costs",
     note: "Fixed prices, agreed before we start. Choose by how many trips, routes or properties need a page of their own.",
-    notes: {
-      landing:
-        "For a seasonal campaign or a single trip, live before the season opens.",
-    },
   },
 
   faq: {
@@ -240,7 +237,7 @@ export const travel: IndustryPageContent = {
     items: [
       {
         q: "How much does a travel website cost?",
-        a: `A full site starts ${lower(minimum.price)} for ${lower(minimum.scope)} in ${minimum.timeline}, and ${studio.name} is ${studio.price} for ${lower(studio.scope)} in ${studio.timeline}. A single campaign landing page is ${lower(landing.price)}, ${lower(landing.timeline)}. ${sle.client} and Just Stay each took ${justStayBuild === sleBuild ? sleBuild : `${sleBuild} and ${justStayBuild}`} from kickoff to launch.`,
+        a: `${PRICES.all} A single campaign landing page is ${lower(landing.price)}, ${lower(landing.timeline)}. ${sle.client} and Just Stay each took ${justStayBuild === sleBuild ? sleBuild : `${sleBuild} and ${justStayBuild}`} from kickoff to launch.`,
       },
       {
         q: "Can my website take bookings directly instead of through Airbnb or Booking.com?",

@@ -1,6 +1,6 @@
 import { INDUSTRIES } from "@/content/case-studies";
 import type { IndustryPageContent } from "./types";
-import { PACKAGES, card, detail, figure, lower } from "./proof";
+import { PACKAGES, PRICES, card, detail, figure, lower } from "./proof";
 
 /**
  * /industries/coaches, written from the travel template (18 Nov 2026). Held
@@ -27,7 +27,7 @@ const jim = card("jim-steele");
 const kevan = card("kevan-christie");
 const mindful = card("mindful-productivity");
 
-const { minimum, studio, landing } = PACKAGES;
+const { landing } = PACKAGES;
 
 export const coaches: IndustryPageContent = {
   slug: "coaches",
@@ -67,7 +67,7 @@ export const coaches: IndustryPageContent = {
     },
   },
 
-  inShort: `Zenith Digital designs and builds websites on Wix Studio for coaches, speakers, wellness practitioners and authors, with class and retreat booking, speaker enquiries and email sign-ups connected to a CRM you run yourself. A full site takes ${minimum.timeline.replace(" weeks", "")} to ${studio.timeline}. Prices start ${lower(landing.price)} for a landing page and ${lower(minimum.price)} for a full site.`,
+  inShort: `Zenith Digital designs and builds websites on Wix Studio for coaches, speakers, wellness practitioners and authors, with class and retreat booking, speaker enquiries and email sign-ups connected to a CRM you run yourself. ${PRICES.both}`,
 
   fit: {
     heading: "Who we work best with among coaches and speakers",
@@ -207,9 +207,6 @@ export const coaches: IndustryPageContent = {
   pricing: {
     heading: "What a coaching website costs",
     note: "Fixed prices, agreed before we start. Choose by how many offers, events and pages need their own place.",
-    notes: {
-      landing: "For one offer, a retreat or a free guide, live in about a week.",
-    },
   },
 
   faq: {
@@ -218,7 +215,7 @@ export const coaches: IndustryPageContent = {
     items: [
       {
         q: "How much does a coaching or speaker website cost?",
-        a: `A full site starts ${lower(minimum.price)} for ${lower(minimum.scope)} in ${minimum.timeline}, and ${studio.name} is ${studio.price} for ${lower(studio.scope)} in ${studio.timeline}. A single offer or retreat page is ${lower(landing.price)}, ${lower(landing.timeline)}. ${katie.client}'s site went from a finished design to live in ${katieBuild}.`,
+        a: `${PRICES.all} A single offer or retreat page is ${lower(landing.price)}, ${lower(landing.timeline)}. ${katie.client}'s site went from a finished design to live in ${katieBuild}.`,
       },
       {
         q: "Can people book my classes, sessions or retreats on my website?",

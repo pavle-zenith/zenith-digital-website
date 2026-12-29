@@ -20,7 +20,7 @@ import { perMonthYearly, perYear, shopify, usd, wixStudio } from "./vendors";
  * Published 20 Nov 2026 (content/comparisons/status.ts).
  */
 
-const { studio } = PACKAGES;
+const { zenith } = PACKAGES;
 const { plans } = wixStudio;
 const sh = shopify.plans;
 const checked = "2026-11-20";
@@ -223,11 +223,11 @@ export const wixStudioVsShopify: ComparisonContent = {
       },
       {
         label: "Build",
-        wix: `${studio.name}, ${studio.price} with Zenith Digital.`,
-        rival: `${studio.name}, ${studio.price} with Zenith Digital: the same price on Shopify.`,
+        wix: `${zenith.name}, ${zenith.price} with Zenith Digital.`,
+        rival: `${zenith.name}, ${zenith.price} with Zenith Digital: the same price on Shopify.`,
       },
     ],
-    note: `Card processing fees apply on both and depend on the payment provider and country. On Shopify, a provider other than Shopify Payments adds a transaction fee on top. With one person running the store, Shopify ${sh.basic.name} is ${perMonthYearly(sh.basic.perMonth)}. ${studio.name} covers a store of up to 100 products; larger catalogues are quoted.`,
+    note: `Card processing fees apply on both and depend on the payment provider and country. On Shopify, a provider other than Shopify Payments adds a transaction fee on top. With one person running the store, Shopify ${sh.basic.name} is ${perMonthYearly(sh.basic.perMonth)}. ${zenith.name} covers a store of up to 100 products; larger catalogues are quoted.`,
   },
   proof: {
     heading: "Built by Zenith Digital, on both",
@@ -257,7 +257,7 @@ export const wixStudioVsShopify: ComparisonContent = {
       },
       {
         q: "Do you build on both Wix Studio and Shopify?",
-        a: `Yes, at the same published prices: The Minimum ${PACKAGES.minimum.price.toLowerCase()} and ${studio.name} at ${studio.price}, which covers a store of up to 100 products. Larger catalogues are quoted. We'll tell you which platform fits before you pay anything.`,
+        a: `Yes, and the store costs the same on both: ${zenith.name} at ${zenith.price}, which covers up to 100 products. Larger catalogues are quoted. We'll tell you which platform fits before you pay anything.`,
       },
       {
         q: "Can you move a store from Wix Studio to Shopify, or the other way?",

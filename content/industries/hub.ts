@@ -1,7 +1,7 @@
 import type { CtaLink } from "@/lib/types";
 import { INDUSTRIES, type IndustrySlug } from "@/content/case-studies";
 import { hero as homeHero } from "@/content/home";
-import { PACKAGES, figure, lower } from "./proof";
+import { PACKAGES, PRICES, figure, lower } from "./proof";
 
 /**
  * /industries — the hub. Structured like designme.agency/industries (owner
@@ -40,10 +40,9 @@ export type HubRow = {
   purpose: string;
 };
 
-const [minimumWeeks] = PACKAGES.minimum.timeline.split(" ");
 const knodeBuild = figure("knode-ai", "Kickoff to launch");
 const sleBuild = figure("scottish-luxury-experience", "Kickoff to launch");
-const { minimum, studio, landing } = PACKAGES;
+const { zenith, week, landing } = PACKAGES;
 
 export const industriesHub = {
   /** Owner review gate, same contract as the industry pages. */
@@ -51,7 +50,7 @@ export const industriesHub = {
 
   seo: {
     title: "Industries we build websites for | Zenith Digital",
-    description: `Websites for travel, e-commerce, SaaS, coaches, courses, property and more, with the real projects behind each. Built on Wix Studio, ${lower(minimum.price)}.`,
+    description: `Websites for travel, e-commerce, SaaS, coaches, courses, property and more, with the real projects behind each. Built on Wix Studio, from ${week.price}.`,
   },
 
   hero: {
@@ -212,7 +211,7 @@ export const industriesHub = {
       },
       {
         title: "Fixed price, fixed date",
-        body: `You get a price and a launch date in writing before we start, ${lower(minimum.price)} for a full site.`,
+        body: `You get a price and a launch date in writing before we start. Websites start from ${week.price}.`,
       },
     ],
     link: { label: "See how each service works", href: "/services" },
@@ -236,11 +235,11 @@ export const industriesHub = {
       },
       {
         q: "How long does a typical project take?",
-        a: `${minimumWeeks} to ${studio.timeline} for a full site: ${minimum.name} ships in ${minimum.timeline} and ${studio.name} in ${studio.timeline}. A landing page is ${lower(landing.timeline)}. Knode AI went live in ${knodeBuild}, and Scottish Luxury Experience in ${sleBuild}.`,
+        a: `${zenith.name}, with ${lower(zenith.scope)}, takes ${zenith.timeline}. ${week.name}, with ${lower(week.scope)}, is live ${week.timeline} after we have all your content. A landing page is ${lower(landing.timeline)}. Knode AI went live in ${knodeBuild}, and Scottish Luxury Experience in ${sleBuild}.`,
       },
       {
         q: "How much does an industry website cost?",
-        a: `The same published prices in every industry: a landing page ${lower(landing.price)}, ${minimum.name} ${lower(minimum.price)} for ${lower(minimum.scope)}, and ${studio.name} at ${studio.price} for ${lower(studio.scope)}. Each industry page shows which package fits that kind of business.`,
+        a: `The same published prices in every industry. ${PRICES.all} A landing page is ${lower(landing.price)}.`,
       },
     ],
   },

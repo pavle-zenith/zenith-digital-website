@@ -147,7 +147,7 @@ export const hero = {
 // 2. Stat strip
 export const stats: Metric[] = [
   { value: "100+", label: "Websites shipped since 2019" },
-  { value: "3-4 wks", label: "Average launch" },
+  { value: "5 weeks", label: "To launch The Zenith" },
   { value: "€1M+", label: "Campaign revenue, MOD Digital" },
   { value: "5.96x", label: "Average ROAS, managed campaigns" },
 ];
@@ -224,14 +224,14 @@ export const whyZenith = {
         rows: [
           { name: "Design", note: "You see it first", status: "Approved", done: true },
           { name: "Redirects", note: "Every old URL mapped", status: "Done", done: true },
-          { name: "Launch", note: "In 3 to 4 weeks", status: "Next", done: false },
+          { name: "Launch", note: "In 5 weeks", status: "Next", done: false },
         ],
       },
       reasons: [
         {
           icon: "calendar",
           title: "Live in weeks, not months",
-          body: "Most sites launch in 3 to 4 weeks, with a design to approve before anything is built.",
+          body: "A full site takes 5 weeks, and you approve the design before anything is built. A small one is live 7 days after we have your content.",
         },
         {
           icon: "search",
@@ -263,7 +263,7 @@ export const whyZenith = {
         {
           icon: "lock",
           title: "You own everything",
-          body: "Your site, domain and accounts sit in your name from the start, with a handover walkthrough so your team can run it.",
+          body: "Pay once and your site, domain and accounts are in your name from the start. Pay monthly and the site is yours after month 6.",
         },
       ],
     },
@@ -293,9 +293,9 @@ export const comparison = {
     {
       name: "Zenith Digital",
       ours: true,
-      cost: "From €1,250, fixed",
-      time: "3–4 weeks",
-      get: `${sameTeam}. Copywriting, SEO and AEO included, 30 days of free support, and a site you own and edit.`,
+      cost: "From €750, fixed",
+      time: "7 days to 5 weeks",
+      get: `${sameTeam}. Set up for Google and AI search, 30 days of free support, and a site you own. In The Zenith, every word is written for you.`,
     },
     {
       name: "AI websites",
@@ -413,7 +413,7 @@ export const caseStudiesCta = {
   heading: ["The websites behind", "100+ business wins"],
   paragraph:
     "Browse the full portfolio of Wix Studio and custom builds, with the numbers behind each one.",
-  checks: ["Fixed price", "Live in 3-4\u00a0weeks", "You own everything"],
+  checks: ["Fixed price", "Live in 5\u00a0weeks or less", "Free support after launch"],
   cta: { label: "View all case studies", href: "/case-studies" },
 };
 
@@ -670,7 +670,7 @@ export const included = {
   image: "/home/ridge-day.webp",
   heading: "Everything you'd expect in a website",
   intro:
-    "No gimmicks. No lock-ins. The things every site needs, built in rather than sold back to you as extras.",
+    "All of it comes with The Zenith, our 5-week website, built in rather than sold back to you as extras.",
   tabs: [
     {
       label: "Reliability & Security",
@@ -728,7 +728,7 @@ export const included = {
         {
           icon: "rocket",
           title: "Fast handover",
-          text: "Live in 3-4 weeks with a walkthrough so your team can edit everything.",
+          text: "Live in 5 weeks, with a walkthrough so your team can edit everything.",
         },
       ],
     },
@@ -774,7 +774,7 @@ export const processSection = {
     {
       step: "Step 5",
       label: "Launch",
-      heading: "Live in 3-4 weeks, with a full handover",
+      heading: "Live in 5 weeks, with a full handover",
       points: ["QA, SEO, and speed checks", "Handover so your team can edit"],
     },
   ],
@@ -791,92 +791,7 @@ export const proof = {
   ] as Metric[],
 };
 
-// 11. Pricing preview — dark, 3-tier section
-export const pricing = {
-  heading: "Transparent, fixed pricing",
-  intro:
-    "Fixed scope, fixed price, fixed timeline. No licensing traps, no surprise invoices.",
-  cta: { label: "Book a call", href: "/book-a-call" },
-  /** A quiet text link under the intro to the full /pricing page. */
-  seeAll: { label: "See every price", href: "/pricing" },
-  // Beside "See every price" once the calculator has a route (Pricing.tsx).
-  estimate: { label: "Estimate your year-one cost", href: COST_CALCULATOR_PATH },
-  // White-label band below the tiers
-  whiteLabel: {
-    heading: "Agencies: resell our builds under your brand",
-    paragraph:
-      "White-label production for agencies and freelancers. Unbranded deliverables, NDA, a dedicated point of contact, and partner pricing that protects your margin.",
-    ctas: [
-      { label: "Explore white-label", href: "/partnerships" },
-      { label: "Book a call", href: "/book-a-call" },
-    ],
-  },
-  tiers: [
-    {
-      name: "The Minimum",
-      icon: "pen",
-      price: "From €1,250",
-      priceNote: "one-time, 2 instalments",
-      summary:
-        "A clean, credible build for businesses that need to launch fast.",
-      timeline: "2-week delivery",
-      featuresLabel: "Core functionality",
-      features: [
-        "Up to 5 pages",
-        "Wix Studio or custom-code design & build",
-        "Mobile responsive",
-        "Basic on-page SEO",
-        "1 round of revisions",
-        "30 days of free support after launch",
-      ],
-      cta: { label: "Book a call", href: "/book-a-call" },
-      highlighted: false,
-      badge: "",
-    },
-    {
-      name: "The Studio",
-      icon: "layers",
-      price: "€2,350",
-      priceNote: "one-time, 2 instalments",
-      summary:
-        "Custom functionality, a CMS your team can run, and the full SEO and copy stack.",
-      timeline: "5-week delivery",
-      featuresLabel: "Everything in The Minimum, plus:",
-      features: [
-        "Up to 12 pages",
-        "Custom functionality & CMS",
-        "Integrations & automations",
-        "Full SEO, AEO & copywriting",
-        "3 rounds of revisions",
-        "30 days of free support after launch",
-      ],
-      cta: { label: "Book a call", href: "/book-a-call" },
-      highlighted: true,
-      badge: "Most popular",
-    },
-    {
-      name: "The Zenith",
-      icon: "mountain",
-      price: "Custom",
-      priceNote: "monthly",
-      summary:
-        "A long-term partnership: growth retainers, ads, SEO campaigns, and ongoing builds.",
-      timeline: "Ongoing",
-      featuresLabel: "Everything in The Studio, plus:",
-      features: [
-        "Ongoing pages & builds",
-        "Dedicated design & dev team",
-        "Growth retainer & ad campaigns",
-        "Ongoing SEO & content",
-        "Priority support & SLAs",
-        "Unlimited revisions",
-      ],
-      cta: { label: "Talk to us", href: "/book-a-call" },
-      highlighted: false,
-      badge: "",
-    },
-  ],
-};
+// 11. Pricing: the three packages are in content/packages.ts.
 
 // 12. Founder / team + story
 
@@ -1097,11 +1012,11 @@ export const faqSection = {
     },
     {
       q: "Can our marketing team really run the site after launch?",
-      a: "Yes. You get a site you own, a recorded Loom walkthrough of how to edit it, and 30 days of free support after launch.",
+      a: "Yes. The Zenith is built to be edited without a developer. You get a recorded Loom walkthrough of how to change things, and 30 days of free support after launch.",
     },
     {
       q: "What about AEO and SEO?",
-      a: "Both are built in, not bolted on. Clean structure, metadata, schema, and content targeting so you're found by people, search engines, and AI answer engines.",
+      a: "Built in, not bolted on. Every site has its page titles and descriptions set up for Google and AI search. The Zenith is also planned and written around what your buyers search for. The Search Ascent carries on from there: a new website, then monthly work on Google and AI search.",
     },
     {
       q: "We need more than a marketing site, branding, automations, etc. Do you do that?",
@@ -1109,7 +1024,7 @@ export const faqSection = {
     },
     {
       q: "How fast can we actually launch?",
-      a: "Most sites launch in 3 to 4 weeks from the first call. A focused 5-page build ships in around two weeks.",
+      a: "Website in a week is live 7 days after we have all your content, with up to 5 pages. The Zenith has up to 12 pages, every word written for you, and takes 5 weeks.",
     },
     {
       q: "How do you work with clients?",
@@ -1122,34 +1037,6 @@ export const faqSection = {
   ],
 };
 
-// 16. FAQ (legacy — kept for schema until removed)
-export const faqs = [
-  {
-    q: "Is it worth the investment?",
-    a: "A website is a sales tool, not a brochure. Our builds are structured to convert and rank, and clients have generated over €1M in revenue from them. If it doesn't pay for itself, it isn't done right.",
-  },
-  {
-    q: "How long does it take?",
-    a: "Most sites launch in 3-4 weeks from the first call. The Minimum ships in around two weeks, larger builds in about five.",
-  },
-  {
-    q: "Can I edit it after launch?",
-    a: "Yes. You get a site you own, plus a recorded Loom walkthrough of how to update it, and 30 days of free support after launch.",
-  },
-  {
-    q: "Do you work with international clients?",
-    a: "Yes. We're based in Belgrade and work with clients across the UK, EU, and US, including multilingual builds.",
-  },
-  {
-    q: "What support do I get?",
-    a: "Thirty days of free support after launch, then flexible ongoing support. Response times are within 24 hours, not 48-72.",
-  },
-  {
-    q: "Why isn't your own site on Wix?",
-    a: "Because we build custom too. Wix Studio is our front door and where most clients start. This site is what our custom work looks like when you outgrow the platform.",
-  },
-];
-
 // 17. Final CTA
 // General CTA banner (same style as the case-studies one), below the process.
 export const finalCta = {
@@ -1157,15 +1044,6 @@ export const finalCta = {
   paragraph:
     "A free 20-minute call. We'll tell you honestly what's holding your site back, and what it would take to fix it.",
   cta: { label: "Book a call", href: "/book-a-call" },
-};
-
-/**
- * The homepage's pricing over dark ice, with rock on the featured plan (owner's
- * pictures, 28 Dec 2026). AI-generated, so never caption them as a real place.
- */
-export const pricingScenery = {
-  ground: "/home/ice-night.webp",
-  featured: "/home/rock-night.webp",
 };
 
 // 18. Footer (light; live-site layout: mission + city clocks, link columns,
@@ -1317,7 +1195,7 @@ export const servicesMenu = {
           {
             icon: "palette",
             label: "Website design",
-            desc: "Wix Studio builds, from €1,250",
+            desc: "Wix Studio builds, from €750",
             href: "/services/wix-studio-website-design",
           },
           {
@@ -1368,7 +1246,7 @@ export const servicesMenu = {
           {
             icon: "palette",
             label: "Website design",
-            desc: "Conversion-first custom builds, from €1,250",
+            desc: "Conversion-first custom builds, from €750",
             href: "/services/wix-studio-website-design",
           },
           {

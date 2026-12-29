@@ -10,12 +10,12 @@ import { Problem } from "@/components/sections/Problem";
 import { Audit } from "@/components/sections/Audit";
 import { CrossIndustry } from "@/components/sections/CrossIndustry";
 import { Industries } from "@/components/sections/Industries";
-import { Pricing } from "@/components/sections/Pricing";
+import { Packages } from "@/components/sections/Packages";
 import { Included } from "@/components/sections/Included";
 import { Process } from "@/components/sections/Process";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Faq } from "@/components/sections/Faq";
-import { caseStudiesCta, faqSection, finalCta, industries, pricingScenery, transformation } from "@/content/home";
+import { caseStudiesCta, faqSection, finalCta, industries, transformation } from "@/content/home";
 import { hubRoutable, industryHref } from "@/content/industries";
 
 const faqSchema = {
@@ -49,7 +49,7 @@ export default function HomePage() {
       <Transformation {...transformation} />
       <Process />
       <Audit />
-      <Pricing scenery={pricingScenery} />
+      <Packages />
       <Included />
       <Testimonials />
       <ClosingCta data={finalCta} />

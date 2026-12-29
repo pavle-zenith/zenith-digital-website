@@ -2,7 +2,9 @@ import type { CtaLink } from "@/lib/types";
 
 import { caseStudyCards, detailSlugs, getCaseStudyDetail } from "./case-studies";
 import { whyWixItem } from "./faq";
+import { commercials } from "./partnerships";
 import { customWebsiteDevelopment as custom } from "./service-pages/custom-website-development";
+import { landingPrices } from "./service-pages/landing-pages";
 import { customWebsitesLive } from "./service-pages/status";
 
 /*
@@ -13,9 +15,8 @@ import { customWebsitesLive } from "./service-pages/status";
  *
  * Build start window settled (owner, confirmed 17 Nov 2026): most builds
  * start within a week (FAQ "How fast can we start?").
- * Retail landing-page price set 26 Aug 2026: €750 (partner rate moved to
- * €600). Partner prices (€600 / €1,099) appear ONLY in the white-label
- * teaser, framed as partner pricing.
+ * The landing page price comes from its service page. Partner prices (€299 /
+ * €1,099) appear ONLY in the white-label teaser, framed as partner pricing.
  */
 
 // 1. Hero (dark, compact) + numbered anchor index
@@ -77,7 +78,7 @@ export const sServices: ServiceEntry[] = [
     when: "You've outgrown a template or DIY builder, or your current site looks fine but doesn't convert. You need a site that sells, not a brochure.",
     deliverables: [
       "Structure & wireframes built around your buyers",
-      "Conversion copywriting (from The Studio)",
+      "Conversion copywriting",
       "Wix Studio design & build",
       "On-page SEO fundamentals",
       "Analytics & lead capture wired in",
@@ -91,8 +92,8 @@ export const sServices: ServiceEntry[] = [
       { text: "“Conversion skyrocketed” · Genroks AI", href: "/case-studies" },
     ],
     meta: [
-      { label: "Timeline: 2–5 weeks" },
-      { label: "From €1,250", href: "/pricing" },
+      { label: "Timeline: 7 days to 5 weeks" },
+      { label: "From €750", href: "/pricing" },
     ],
     cta: { label: "Start a build", href: "/book-a-call" },
     slides: [
@@ -219,9 +220,9 @@ export const sServices: ServiceEntry[] = [
     deliverables: [
       "Conversion-first copy & structure",
       "Design & build matched to your brand",
-      "Form, CRM & booking integrations",
-      "Speed-optimized for paid traffic",
-      "Variant-ready for testing",
+      "One form that emails you",
+      "Conversion tracking for Google and Meta",
+      "1 round of revisions",
     ],
     proof: [
       {
@@ -231,7 +232,7 @@ export const sServices: ServiceEntry[] = [
     ],
     meta: [
       { label: "Timeline: from 1 week" },
-      { label: "From €750", href: "/services/landing-pages" },
+      { label: `€${landingPrices.first}, plus €${landingPrices.second} for a second page`, href: "/services/landing-pages" },
     ],
     cta: { label: "Brief a landing page", href: "/book-a-call" },
     slides: [
@@ -260,8 +261,8 @@ export const sServices: ServiceEntry[] = [
       },
       {
         icon: "layers",
-        title: "Variant-ready",
-        text: "Structured for A/B testing, so you can try angles without rebuilding the page.",
+        title: "Ready to test",
+        text: "Structured for A/B testing, so trying a new angle never means rebuilding the page.",
       },
     ],
   },
@@ -282,7 +283,10 @@ export const sServices: ServiceEntry[] = [
       { text: "5.96x average ROAS", href: "/case-studies" },
       { text: "€1M+ client revenue generated", href: "/case-studies" },
     ],
-    meta: [{ label: "Ongoing · scoped per project", href: "/book-a-call" }],
+    meta: [
+      { label: "€590 a month, new website included", href: "/pricing" },
+      { label: "Ads quoted", href: "/book-a-call" },
+    ],
     cta: { label: "Scope a campaign", href: "/book-a-call" },
     slides: [
       {
@@ -378,9 +382,9 @@ export const sServices: ServiceEntry[] = [
     when: "You're an agency or freelancer with more demand than build capacity. We build under your brand; your client never hears our name.",
     deliverables: [
       "Unbranded deliverables & NDA",
-      "Landing pages from €600 (partner pricing)",
+      `Landing pages ${commercials.landingPages} (partner pricing)`,
       "Production retainers from €1,099/mo (30 hrs)",
-      "1–2 week turnarounds",
+      "Landing pages and 5-page builds in a week",
       "Dedicated partner channel",
     ],
     proof: [
@@ -506,7 +510,7 @@ export const sFaq = {
     },
     {
       q: "What does it cost?",
-      a: "Fixed prices, published: sites from €1,250, landing pages from €750, full tiers on the pricing page. No surprise invoices.",
+      a: "Fixed prices, published: websites from €750, a landing page for €399, or €590 a month for a new website plus monthly work on Google and AI search. Every price is on the pricing page. No surprise invoices.",
     },
   ],
 };

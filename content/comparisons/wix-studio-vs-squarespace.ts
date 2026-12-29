@@ -19,7 +19,7 @@ import { perMonthYearly, perYear, squarespace, usd, weglot, wixStudio } from "./
  * Published 20 Nov 2026 (content/comparisons/status.ts).
  */
 
-const { studio } = PACKAGES;
+const { zenith } = PACKAGES;
 const { plans } = wixStudio;
 const sq = squarespace.plans;
 const checked = "2026-11-20";
@@ -232,7 +232,7 @@ export const wixStudioVsSquarespace: ComparisonContent = {
       },
       {
         label: "Build",
-        wix: `${studio.name}, ${studio.price} with Zenith Digital.`,
+        wix: `${zenith.name}, ${zenith.price} with Zenith Digital.`,
         rival: "We don't build on Squarespace: quotes vary by agency.",
       },
     ],

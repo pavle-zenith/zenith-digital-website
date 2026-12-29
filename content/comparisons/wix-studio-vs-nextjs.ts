@@ -21,7 +21,7 @@ import { perMonthYearly, perYear, sanity, usd, vercel, wixStudio } from "./vendo
  * Published 20 Nov 2026 (content/comparisons/status.ts).
  */
 
-const { studio } = PACKAGES;
+const { zenith } = PACKAGES;
 const { plans } = wixStudio;
 const checked = "2026-11-20";
 
@@ -235,8 +235,8 @@ export const wixStudioVsNextjs: ComparisonContent = {
       },
       {
         label: "Build",
-        wix: `${studio.name}, ${studio.price} with Zenith Digital.`,
-        rival: `${studio.name}, ${studio.price} with Zenith Digital: the same price in custom code.`,
+        wix: `${zenith.name}, ${zenith.price} with Zenith Digital.`,
+        rival: `${zenith.name}, ${zenith.price} with Zenith Digital: the same price in custom code.`,
       },
     ],
     note: `Vercel ${vercel.plans.pro.name} bills monthly, prices exclude tax, and usage beyond the included ${usd(vercel.plans.pro.usageCredit)} credit is billed on top. Sanity's self-serve plans bill monthly; ${sanity.plans.growth.name}, at ${usd(sanity.plans.growth.perSeatPerMonth)} per seat, is only needed past the ${sanity.plans.free.name} plan's limits.`,
@@ -257,7 +257,7 @@ export const wixStudioVsNextjs: ComparisonContent = {
       },
       {
         q: "Is a custom-coded website more expensive than Wix Studio?",
-        a: `Not to build with us: both are ${studio.name} at ${studio.price}, or The Minimum ${PACKAGES.minimum.price.toLowerCase()}. Running costs differ: Wix Studio from ${perMonthYearly(plans.basic.perMonth)}, hosting included, against Vercel ${vercel.plans.pro.name} at ${usd(vercel.plans.pro.perMonth)} a month with Sanity's ${sanity.plans.free.name} plan for up to ${sanity.plans.free.seats} editors.`,
+        a: `Not to build with us: both are ${zenith.name} at ${zenith.price}, or ${PACKAGES.week.name} at ${PACKAGES.week.price}. Running costs differ: Wix Studio from ${perMonthYearly(plans.basic.perMonth)}, hosting included, against Vercel ${vercel.plans.pro.name} at ${usd(vercel.plans.pro.perMonth)} a month with Sanity's ${sanity.plans.free.name} plan for up to ${sanity.plans.free.seats} editors.`,
       },
       {
         q: "Can my team edit a Next.js website without a developer?",
@@ -269,7 +269,7 @@ export const wixStudioVsNextjs: ComparisonContent = {
       },
       {
         q: "Who maintains a custom Next.js website after launch?",
-        a: "Every build includes 30 days of support after launch. After that, framework and dependency updates are a developer's job: yours, or ours on request or through The Zenith. On Wix Studio, Wix maintains the platform.",
+        a: "Every build includes 30 days of support after launch. After that, framework and dependency updates are a developer's job: yours, or ours on request or as part of The Search Ascent, our monthly package. On Wix Studio, Wix maintains the platform.",
       },
     ],
   },

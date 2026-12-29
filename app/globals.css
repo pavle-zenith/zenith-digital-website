@@ -526,6 +526,12 @@ body {
 /* A row of cards that swipes sideways, edge to edge of the screen, with the
    next card showing at the side. For phones, where the same cards stacked ran
    to a screen each: `max-sm:swipe-row` on the grid. */
+/* The sky of public/home/search-ascent-loop.mp4, carried on above it: the colours
+   along the video's own top edge. Homepage pricing, The Search Ascent's card. */
+@utility ascent-sky {
+  background-image: linear-gradient(to right, #ced6e1, #bcc9d9 45%, #8da5c1);
+}
+
 @utility swipe-row {
   display: flex;
   margin-inline: calc(-1 * clamp(20px, 4vw, 64px));

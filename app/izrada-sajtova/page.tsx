@@ -86,7 +86,6 @@ export default function ShowcaseSrRoute() {
       <ShowcaseServices services={page.services} ui={ui} lang="sr" />
       <Pricing
         data={partnerShowcaseSrPricing}
-        showWhiteLabel={false}
         className="doc-anchor"
       />
       <Process id="process" className="doc-anchor" data={page.process} />

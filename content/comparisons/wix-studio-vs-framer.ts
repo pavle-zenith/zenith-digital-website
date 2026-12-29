@@ -19,7 +19,7 @@ import { framer, perMonthYearly, perYear, usd, wixStudio } from "./vendors";
  * Published 20 Nov 2026 (content/comparisons/status.ts).
  */
 
-const { studio } = PACKAGES;
+const { zenith } = PACKAGES;
 const { plans } = wixStudio;
 const fp = framer.plans;
 const checked = "2026-11-20";
@@ -243,7 +243,7 @@ export const wixStudioVsFramer: ComparisonContent = {
       },
       {
         label: "Build",
-        wix: `${studio.name}, ${studio.price} with Zenith Digital.`,
+        wix: `${zenith.name}, ${zenith.price} with Zenith Digital.`,
         rival: "We don't build on Framer: quotes vary by agency.",
       },
     ],

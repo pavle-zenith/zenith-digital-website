@@ -1,6 +1,6 @@
 import { INDUSTRIES } from "@/content/case-studies";
 import type { IndustryPageContent } from "./types";
-import { PACKAGES, card, detail, figure, lower } from "./proof";
+import { PACKAGES, PRICES, card, detail, figure, lower } from "./proof";
 
 /**
  * /industries/marine, written from the travel template (18 Nov 2026). Held
@@ -25,7 +25,7 @@ const yjBuild = yj.meta.timeline;
 const yjFeatures = figure("yacht-junky", "Marketplace features shipped");
 const fldr = card("fort-lauderdale-dock-rentals");
 
-const { minimum, studio, landing } = PACKAGES;
+const { zenith, landing } = PACKAGES;
 
 export const marine: IndustryPageContent = {
   slug: "marine",
@@ -66,7 +66,7 @@ export const marine: IndustryPageContent = {
     },
   },
 
-  inShort: `Zenith Digital designs and builds websites on Wix Studio for boat and yacht marketplaces, brokers, charter companies and dock rentals: searchable listings your team manages, enquiries routed to the right seller without publishing their details, and prices shown in the buyer's currency. A full site takes ${minimum.timeline.replace(" weeks", "")} to ${studio.timeline}. Prices start ${lower(landing.price)} for a landing page and ${lower(minimum.price)} for a full site.`,
+  inShort: `Zenith Digital designs and builds websites on Wix Studio for boat and yacht marketplaces, brokers, charter companies and dock rentals: searchable listings your team manages, enquiries routed to the right seller without publishing their details, and prices shown in the buyer's currency. ${PRICES.both}`,
 
   fit: {
     heading: "Who we work best with in marine",
@@ -202,9 +202,6 @@ export const marine: IndustryPageContent = {
   pricing: {
     heading: "What a marine website costs",
     note: "Fixed prices, agreed before we start. Choose by how many listing types, sides and enquiry routes the site needs.",
-    notes: {
-      landing: "For a boat show, a charter season or one listing campaign, live in about a week.",
-    },
   },
 
   faq: {
@@ -213,7 +210,7 @@ export const marine: IndustryPageContent = {
     items: [
       {
         q: "How much does a boat or yacht website cost?",
-        a: `A full site starts ${lower(minimum.price)} for ${lower(minimum.scope)} in ${minimum.timeline}, and ${studio.name} is ${studio.price} for ${lower(studio.scope)} in ${studio.timeline}, with a CMS for listings. A single campaign page is ${lower(landing.price)}, ${lower(landing.timeline)}. ${yj.client}'s marketplace was built in ${yjBuild}.`,
+        a: `${PRICES.all} In ${zenith.name}, your team updates the listings without a developer. A single campaign page is ${lower(landing.price)}, ${lower(landing.timeline)}. ${yj.client}'s marketplace was built in ${yjBuild}.`,
       },
       {
         q: "Can you build a boat or yacht marketplace on Wix Studio?",

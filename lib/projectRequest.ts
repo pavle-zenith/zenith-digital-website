@@ -1,4 +1,4 @@
-import { pricing } from "@/content/home";
+import { websitePackage } from "@/content/packages";
 import { has, labelOf, visibility, type Answers } from "@/lib/projectRequestForm";
 
 /**
@@ -17,14 +17,16 @@ import { has, labelOf, visibility, type Answers } from "@/lib/projectRequestForm
  * becomes a stated assumption, and the quote goes out as a range.
  */
 
+const WEEK = websitePackage("week").name;
+const ZENITH = websitePackage("zenith").name;
+
 const onlyNeed = (a: Answers, id: string) => a.need.length === 1 && a.need[0] === id;
 
 /**
- * One line naming the likely project. Tier names come from the homepage
- * pricing content; no price ever appears in the email.
+ * One line naming the likely project. Package names come from
+ * content/packages.ts; no price ever appears in the email.
  */
 export function suggestScope(a: Answers): string {
-  const [first, second] = pricing.tiers.map((t) => t.name);
   const landingOrSeo = !visibility(a).size;
   let scope: string;
 
@@ -34,16 +36,16 @@ export function suggestScope(a: Answers): string {
   else if (onlyNeed(a, "seo")) scope = "SEO only. Quote by hand.";
   else if (landingOrSeo) scope = "Landing page and SEO. Quote by hand.";
   else if (a.size === "13+") scope = "Custom. Quote by hand.";
-  else if (a.size === "up-to-5") scope = first;
-  else scope = second;
+  else if (a.size === "up-to-5") scope = WEEK;
+  else scope = ZENITH;
 
   if (buildAssumptions(a).length) scope += " (range: unclear answers below)";
   return scope;
 }
 
-/** Second tier or custom: the scopes a rushed deadline actually squeezes. */
+/** The Zenith or custom: the scopes a rushed deadline actually squeezes. */
 function isLargeScope(scope: string): boolean {
-  return scope.startsWith(pricing.tiers[1].name) || scope.startsWith("Custom");
+  return scope.startsWith(ZENITH) || scope.startsWith("Custom");
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -90,7 +92,7 @@ export function buildFlags(a: Answers, scope: string, today: Date = new Date()):
   }
 
   if (
-    (a.budget === "under-1000" && !scope.startsWith("Landing page")) ||
+    (a.budget === "under-1000" && !scope.startsWith("Landing page") && !scope.startsWith(WEEK)) ||
     (a.budget === "1000-2500" && scope.startsWith("Custom"))
   ) {
     flags.push("Budget below likely scope");

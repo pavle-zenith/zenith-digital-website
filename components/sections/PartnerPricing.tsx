@@ -87,9 +87,10 @@ export function PartnerPricing() {
                     {keepLast(tier.summary)}
                   </p>
 
-                  {/* Price alone up top, a unit beside it; any payment
+                  {/* Price alone up top, what it's for or its unit beside it; any payment
                       terms lead the checklist (pricingTerms). */}
                   <div className="mt-6 flex flex-wrap items-baseline gap-x-2">
+                    {tier.priceLead ? <span className="text-body text-light-muted">{tier.priceLead}</span> : null}
                     <span className="font-display text-h2 font-medium leading-[1.05] tracking-tight">
                       {tier.price}
                     </span>

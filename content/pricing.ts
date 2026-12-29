@@ -1,21 +1,22 @@
-import { pricing } from "@/content/home";
+import { packageSentences, packages, websitePackage } from "@/content/packages";
 import { pPricing } from "@/content/partnerships";
 import { wixStudio, perMonthYearly } from "@/content/comparisons/vendors";
-import { landingPackage, landingPages, landingPriceSteps } from "@/content/service-pages/landing-pages";
+import { landingPackage, landingPages } from "@/content/service-pages/landing-pages";
 import { seoAeoPpc } from "@/content/service-pages/seo-aeo-ppc";
-import { websiteMigration } from "@/content/service-pages/website-migration";
+import { migrationWhy, websiteMigration } from "@/content/service-pages/website-migration";
 import { wixStudioDevelopment } from "@/content/service-pages/wix-studio-development";
 import { wixStudioWebsiteDesign } from "@/content/service-pages/wix-studio-website-design";
 import { COST_CALCULATOR_PATH } from "@/content/tools/status";
 import type { CtaLink } from "@/lib/types";
 
 /**
- * /pricing and /pricing.md (pricing page brief, 20 Nov 2026).
+ * /pricing and /pricing.md (pricing page brief, 20 Nov 2026; the three packages
+ * since 29 Dec 2026).
  *
- * NO PRICE IS TYPED HERE. Every figure is read from where it already lives,
- * so changing a tier in content/home.ts changes the homepage, /pricing and
+ * NO PRICE IS TYPED HERE. Every figure is read from where it already lives, so
+ * changing a package in content/packages.ts changes the homepage, /pricing and
  * /pricing.md together:
- *   - tiers (The Minimum, The Studio, The Zenith): content/home.ts `pricing`
+ *   - The Search Ascent, The Zenith, Website in a week: content/packages.ts
  *   - landing page: content/service-pages/landing-pages.ts `landingPackage`
  *   - migration, development, SEO: each service page's `pricing`
  *   - agencies: content/partnerships.ts `pPricing`
@@ -23,155 +24,96 @@ import type { CtaLink } from "@/lib/types";
  * What's typed here is the page's own copy, and labels for the two services
  * with no published number (development and SEO), quoting their pages.
  *
- * Owner, 20 Nov 2026: the "not included" list, the payment dates and the
- * consistency list are confirmed. Both packages are 2 instalments (50% to
- * start, 50% at launch), support is 30 days on every build, there is no
- * care plan, and the same prices apply on Wix Studio, custom code and
- * Shopify. Re-confirm with the owner before changing any of these.
+ * Owner, 29 Dec 2026: The Search Ascent is billed monthly with a 6-month minimum,
+ * The Zenith is 50% to start and 50% at launch, Website in a week is paid upfront.
+ * The Zenith costs the same on Wix Studio, custom code or Shopify. Website in a
+ * week is Wix Studio or custom code, never Shopify. The "not included" list is
+ * his from 20 Nov 2026.
  */
 
 /** ISO date of the last change to this page's prices or copy. */
-export const PRICING_UPDATED = "2026-11-20";
+export const PRICING_UPDATED = "2026-12-29";
 
-const [minimum, studio, zenith] = pricing.tiers;
+const ascent = websitePackage("ascent");
+const zenith = websitePackage("zenith");
+const week = websitePackage("week");
 
-/** "2-week delivery" -> "2 weeks"; anything else as written. */
-function weeks(timeline: string) {
-  const m = timeline.match(/(\d+)-week/);
-  return m ? `${m[1]} weeks` : timeline;
-}
-
-/** "€1,250" -> "1250" for schema offers; null when there's no number. */
+/** "From €1,250" -> "1250" for schema offers; null when there's no number. */
 export function priceAmount(price: string): string | null {
   const digits = price.replace(/[^\d]/g, "");
   return digits || null;
 }
 
-// ---------------------------------------------------------------------------
-// The four website packages, in the order the explorer lists them.
+const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
-export type PackageKey = "landing" | "minimum" | "studio" | "zenith";
-
-export type PricePackage = {
-  key: PackageKey;
-  /** Explorer group: one-off fixed builds, or monthly. */
-  group: "once" | "monthly";
-  name: string;
-  icon: string;
-  badge: string;
-  /** The billing chip: "One-time", "Per page" or "Monthly", from the price note. */
-  billing: string;
-  summary: string;
-  /** Exactly as published: "From €1,250", "€2,350", "Custom". */
-  price: string;
-  priceNote: string;
-  timeline: string;
-  featuresLabel: string;
-  features: string[];
-  cta: CtaLink;
-  /** The service page with the detail, when there is one. */
-  href?: string;
-  /** Schema: billed per month, or one-time. */
-  unit: "once" | "month";
-};
-
-export const pricePackages: PricePackage[] = [
-  {
-    key: "landing",
-    group: "once",
-    name: landingPackage.name,
-    icon: landingPackage.icon,
-    badge: "",
-    billing: landingPackage.priceNote.includes("per page") ? "Per page" : "One-time",
-    summary: landingPackage.summary,
-    price: landingPackage.price,
-    priceNote: landingPackage.priceNote,
-    timeline: landingPackage.timeline,
-    featuresLabel: landingPages.included.heading,
-    features: landingPackage.features,
-    cta: { label: "Brief a landing page", href: "/book-a-call" },
-    href: "/services/landing-pages",
-    unit: "once",
-  },
-  ...[minimum, studio, zenith].map(
-    (tier, i): PricePackage => ({
-      key: (["minimum", "studio", "zenith"] as const)[i],
-      group: tier.priceNote.includes("monthly") ? "monthly" : "once",
-      name: tier.name,
-      icon: tier.icon,
-      badge: tier.badge,
-      billing: tier.priceNote.includes("monthly") ? "Monthly" : "One-time",
-      summary: tier.summary,
-      price: tier.price,
-      priceNote: tier.priceNote,
-      timeline: tier.timeline,
-      featuresLabel: tier.featuresLabel,
-      features: tier.features,
-      cta: tier.cta,
-      href: i < 2 ? "/services/wix-studio-website-design" : undefined,
-      unit: tier.priceNote.includes("monthly") ? "month" : "once",
-    }),
-  ),
-];
-
-export const packageGroups: { key: PricePackage["group"]; label: string }[] = [
-  { key: "once", label: "Fixed price" },
-  { key: "monthly", label: "Monthly" },
-];
+/** What the minimum term of The Search Ascent adds up to: "€3,540". */
+const minimumMonths = Number(ascent.terms.match(/(\d+)-month/)?.[1]);
+if (!minimumMonths) throw new Error("pricing: The Search Ascent lost its minimum term");
+const minimumTotal = `€${(Number(priceAmount(ascent.price)) * minimumMonths).toLocaleString("en-GB")}`;
 
 // ---------------------------------------------------------------------------
-// What's included: the three tiers side by side. The tiers are cumulative
-// ("Everything in The Studio, plus"), so a tier carries every feature above
-// it, except where it states its own version of the same thing (pages,
-// revisions, SEO, support): those are one row with each tier's own value.
-// The landing page isn't a column: its inclusions are a different list (copy,
-// design, integrations, analytics), and ticking tier rows for it would be
-// guessing. Its tab lists them.
-
-const KINDS: { label: string; match: RegExp }[] = [
-  { label: "Pages", match: /\bpages?\b/i },
-  { label: "Revisions", match: /revision/i },
-  { label: "SEO", match: /\bSEO\b/ },
-  { label: "Support", match: /support/i },
-];
+// What's included: the three packages side by side, in the cards' order.
+//
+// Written out, not worked out: the packages don't build on each other any more,
+// so nothing carries across by itself. A row may only say what a package's own
+// list says. The website that comes with The Search Ascent is The Zenith, so
+// those two share every row about the website except who owns it from when.
+// The landing page isn't a column: its inclusions are a different list.
 
 export type MatrixRow = {
   label: string;
-  /** One cell per tier: true (tick), false (not in this tier), or a value. */
+  /** One cell per package: true (tick), false (not in this one), or a value. */
   cells: (boolean | string)[];
 };
 
-function buildMatrix(): MatrixRow[] {
-  const tiers = [minimum, studio, zenith];
-  const rows: MatrixRow[] = [
-    { label: "Price", cells: tiers.map((t) => t.price) },
-    { label: "Delivery", cells: tiers.map((t) => weeks(t.timeline)) },
-  ];
-  // Value rows: each tier's own feature of that kind, else the one it inherits.
-  for (const kind of KINDS) {
-    let carried: string | false = false;
-    const cells = tiers.map((t) => {
-      const own = t.features.find((f) => kind.match.test(f));
-      if (own) carried = own;
-      return carried;
-    });
-    if (cells.some(Boolean)) rows.push({ label: kind.label, cells });
-  }
-  // Tick rows: every other feature, from the tier that introduces it onward.
-  tiers.forEach((tier, i) => {
-    for (const feature of tier.features) {
-      if (KINDS.some((k) => k.match.test(feature))) continue;
-      rows.push({ label: feature, cells: tiers.map((_, j) => j >= i) });
-    }
-  });
-  return rows;
-}
+const FREE_SUPPORT = "30 days free";
 
 export const includedMatrix = {
   heading: "What's included",
-  intro: "The three website packages side by side. Each one includes everything in the one before it.",
-  columns: [minimum.name, studio.name, zenith.name],
-  rows: buildMatrix(),
+  intro: `The three packages side by side. The website that comes with ${ascent.name} is ${zenith.name}.`,
+  columns: [ascent, zenith, week].map((p) => p.name),
+  groups: [
+    {
+      label: "Price",
+      rows: [
+        { label: "Price", cells: [ascent, zenith, week].map((p) => `${p.price} ${p.per}`) },
+        { label: "How you pay", cells: [ascent.terms, zenith.terms, week.terms] },
+        { label: `First ${minimumMonths} months in total`, cells: [minimumTotal, zenith.price, week.price] },
+      ],
+    },
+    {
+      label: "Your website",
+      rows: [
+        { label: "Live in", cells: [ascent.delivery, zenith.delivery, `${week.delivery}, once we have your content`] },
+        { label: "Pages", cells: [ascent, zenith, week].map((p) => `Up to ${p.pages}`) },
+        {
+          label: "Built on",
+          cells: ["Wix Studio, custom code or Shopify", "Wix Studio, custom code or Shopify", "Wix Studio or custom code"],
+        },
+        { label: "Planned around what your buyers search for", cells: [true, true, false] },
+        { label: "Every word written for you", cells: [true, true, false] },
+        { label: "Easy to edit yourself, no developer needed", cells: [true, true, true] },
+        { label: "A contact form that emails you", cells: [true, true, true] },
+        { label: "Bookings and automations connected", cells: [true, true, false] },
+        {
+          label: "Google and AI search",
+          cells: ["Set up to be found", "Set up to be found", "Page titles and descriptions"],
+        },
+        { label: "Google Business Profile audit", cells: [true, true, true] },
+        { label: "Works on every phone", cells: [true, true, true] },
+        { label: "Rounds of revisions", cells: ["3", "3", "2"] },
+        { label: "Support after launch", cells: ["Every month", FREE_SUPPORT, FREE_SUPPORT] },
+        { label: "The site is yours", cells: [`After month ${minimumMonths}`, "At launch", "At launch"] },
+      ],
+    },
+    {
+      label: "Every month",
+      rows: ascent.list
+        // Support has its own row above.
+        .filter((line) => !/support/i.test(line))
+        .map((label) => ({ label, cells: [true, false, false] })),
+    },
+  ] as { label: string; rows: MatrixRow[] }[],
 };
 
 // ---------------------------------------------------------------------------
@@ -201,7 +143,7 @@ export const otherServices = {
       badge: "One-time",
       drivers: websiteMigration.pricing.drivers.map((d) => d.title),
       price: websiteMigration.pricing.from ?? "",
-      priceNote: websiteMigration.pricing.fromNote ?? "",
+      priceNote: migrationWhy,
       decides: decides(websiteMigration.pricing.drivers),
       href: "/services/website-migration",
       offer: true,
@@ -215,7 +157,7 @@ export const otherServices = {
       priceNote: landingPages.pricing.fromNote ?? "",
       decides: decides(landingPages.pricing.drivers),
       href: "/services/landing-pages",
-      offer: false,
+      offer: true,
     },
     {
       service: "Wix Studio development",
@@ -235,10 +177,10 @@ export const otherServices = {
       icon: "search",
       badge: "Ongoing",
       drivers: seo.drivers.map((d) => d.title),
-      // No published number: the page explains why ("Why this one isn't a
-      // fixed price"); the scope follows the budget and the audit.
-      price: "Scoped to budget",
-      priceNote: "",
+      // The fixed monthly option is a package. Ads and bigger campaigns have no
+      // published number: the scope follows the budget and the audit.
+      price: `${ascent.price} ${ascent.per}`,
+      priceNote: `${ascent.name}: ${lower(ascent.lead)} Ads and bigger campaigns are quoted.`,
       decides: decides(seo.drivers),
       href: "/services/seo-aeo-ppc",
       offer: false,
@@ -249,13 +191,14 @@ export const otherServices = {
       badge: "Partners",
       // The three partner tracks, each with its own price.
       drivers: [agencyFixed, agencyMonthly, agencyReferral].map(
-        (t) => `${t.name}: ${t.price.toLowerCase()} ${t.priceNote}`,
+        (t) => `${t.name}: ${t.priceLead ? `${lower(t.priceLead)} ${t.price}` : `${lower(t.price)} ${t.priceNote}`}`,
       ),
-      price: `${agencyFixed.price} ${agencyFixed.priceNote}`,
+      // Owner, 29 Dec 2026: "Landing pages €299", never "from €299 per build".
+      price: `${agencyFixed.priceLead} ${agencyFixed.price}`,
       // The three tracks are the card's list, so no separate note.
       priceNote: "",
       driversLabel: "Three ways to work with us",
-      decides: "White-label per build, a monthly production slot, or referral",
+      decides: "White-label landing pages, a monthly production slot, or referral. Bigger builds are quoted",
       href: "/partnerships",
       offer: true,
     },
@@ -278,12 +221,12 @@ const scopeRule = `${wixStudioWebsiteDesign.pricing.note.split(". ")[0]}.`;
 export const pricingPage = {
   seo: {
     title: "Website design pricing: published, fixed | Zenith Digital",
-    description: `Published, fixed website prices: ${minimum.name} ${minimum.price.toLowerCase()}, ${studio.name} ${studio.price}, landing pages ${landingPackage.price.toLowerCase()}. Wix Studio, custom code or Shopify, paid in instalments.`,
+    description: `Published, fixed website prices: ${week.name} ${week.price}, ${zenith.name} ${zenith.price}, or ${ascent.name} at ${ascent.price} ${ascent.per}, website included.`,
   },
   hero: {
     eyebrow: "Pricing",
     h1: "Website prices, published",
-    lead: "Fixed prices, agreed in writing before we start. The same whether we build on Wix Studio, in custom code or on Shopify.",
+    lead: "Fixed prices, agreed in writing before we start. Pay for the website once, or pay monthly and we keep working on Google and AI search too.",
     ctas: [
       { label: "Book a call", href: "/book-a-call" },
       { label: "Free website audit", href: "/free-website-audit", variant: "secondary" },
@@ -291,22 +234,13 @@ export const pricingPage = {
   },
   inShort: {
     label: "In short",
-    // 40 to 60 words, quoted by AI answers. Built from the tiers.
-    text: `A website with Zenith Digital costs ${minimum.price.toLowerCase()} for ${minimum.name} (${minimum.features[0].toLowerCase()}, ${weeks(minimum.timeline)}) or ${studio.price} for ${studio.name} (${studio.features[0].toLowerCase()}, ${weeks(studio.timeline)}). Landing pages start at ${landingPackage.price.replace(/^From /, "")} for up to two pages, ${landingPriceSteps.threePages} for three. Prices are fixed in writing, paid in instalments, and the same on Wix Studio, custom code or Shopify. ${zenith.name} is a custom monthly retainer.`,
+    // 40 to 60 words or so, quoted by AI answers. Built from the packages.
+    text: `${packageSentences.week} ${packageSentences.zenith} ${packageSentences.ascent} The ${zenith.price} website is included.`,
     machineLink: { label: "Machine-readable version", href: "/pricing.md" },
   },
   packages: {
-    heading: "Website packages",
-    intro: "Pick a package to see what it includes. Every price is fixed before we start.",
-    seeService: "How these builds run",
-    /** Selected on load (owner, 20 Nov 2026). */
-    defaultKey: "minimum" as PackageKey,
-    /** Under the list: the closing band's promise, for the undecided. */
-    help: {
-      heading: "Not sure which fits?",
-      text: "A free 20-minute call. You'll leave with a fixed price and a launch date.",
-      cta: { label: "Book a call", href: "/book-a-call" },
-    },
+    heading: "Three packages",
+    intro: packages.intro,
   },
   notIncluded: {
     heading: "What's not in the price",
@@ -327,17 +261,15 @@ export const pricingPage = {
   },
   payment: {
     heading: "How payment works",
-    // Owner, 20 Nov 2026: confirmed. 50% to start, 50% at launch on both
-    // packages, matching content/faq.ts "How do payments work?" and the
-    // partner terms.
+    // One line per package, in the cards' order.
     schedule: [
-      { name: minimum.name, note: minimum.priceNote, due: "50% to start, 50% at launch" },
-      { name: studio.name, note: studio.priceNote, due: "50% to start, 50% at launch" },
-      { name: zenith.name, note: zenith.priceNote, due: "billed monthly" },
+      { name: ascent.name, note: `${ascent.price} ${ascent.per}`, due: `${lower(ascent.terms)}, ${minimumTotal} in total` },
+      { name: zenith.name, note: `${zenith.price} ${zenith.per}`, due: zenith.terms },
+      { name: week.name, note: `${week.price} ${week.per}`, due: lower(week.terms) },
     ],
     // content/faq.ts "How do payments work?": "No financing, no interest".
-    noFinancing: "No financing and no interest, just the project cost spread across the project",
-    icons: ["card", "calendar", "receipt", "lock"],
+    noFinancing: "No financing and no interest on any of them",
+    icons: ["calendar", "card", "receipt", "lock"],
     whenLabel: "When you pay",
     scopeRule,
   },
@@ -355,19 +287,23 @@ export const pricingPage = {
       },
       {
         q: "Do prices differ between Wix Studio, custom code and Shopify?",
-        a: "No. The same packages and prices apply whether we build on Wix Studio, in custom code (Next.js with Sanity) or on Shopify. The platform plan, hosting or Shopify subscription is separate, and you pay it directly.",
+        a: `${zenith.name} costs the same on all three: Wix Studio, custom code (Next.js with Sanity) or Shopify. ${week.name} is on Wix Studio or in custom code, so a Shopify store starts at ${zenith.name}, ${zenith.price}. The platform plan, hosting or Shopify subscription is separate, and you pay it directly.`,
       },
       {
         q: "What isn't included in the price?",
         a: "", // filled below from notIncluded
       },
       {
-        q: "Can I pay in instalments?",
-        a: `Yes. ${minimum.name} and ${studio.name} are both ${minimum.priceNote.replace(/^one-time, /, "")}: 50% to start and 50% at launch. No financing and no interest.`,
+        q: "How do I pay?",
+        a: `${week.name} is paid upfront. ${zenith.name} is ${zenith.terms}. ${ascent.name} is ${lower(ascent.terms)}: ${ascent.price} a month, so ${minimumTotal} over the first ${minimumMonths} months, with no website fee upfront. No financing and no interest.`,
+      },
+      {
+        q: "Who owns the website?",
+        a: `You do. With ${zenith.name} and ${week.name}, the site is yours at launch. With ${ascent.name}, where the website comes with the monthly price, it's yours after month ${minimumMonths}.`,
       },
       {
         q: "What happens after the free support period?",
-        a: `${minimum.name} and ${studio.name} include ${minimum.features.find((f) => /support/i.test(f))?.toLowerCase()}. After that, call us when you need something, or move to ${zenith.name} for ongoing work.`,
+        a: `${zenith.name} and ${week.name} include 30 days of free support after launch. After that, call us when you need something, or move to ${ascent.name}, where support is part of every month.`,
       },
       {
         q: "Do your prices ever change mid-project?",

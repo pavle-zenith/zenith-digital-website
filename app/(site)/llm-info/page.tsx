@@ -239,7 +239,7 @@ export default function LlmInfoPage() {
                 <div key={p.name} className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
                   <dt className="text-body font-medium text-light-text">{p.name}</dt>
                   <dd className="text-body text-light-muted">
-                    <span className="font-medium text-light-text">{p.price}</span>, {p.note}, {p.timeline.toLowerCase()}
+                    <span className="font-medium text-light-text">{p.price}</span>, {p.note}. {p.lead}
                   </dd>
                 </div>
               ))}

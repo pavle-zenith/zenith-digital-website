@@ -29,6 +29,8 @@ export const migrationTimeline = "2 to 4 weeks, then 30 days of monitoring";
 
 /** The published floor: the pricing block and the In short both read it. */
 const priceFrom = "From €1,250";
+/** Why it starts there (owner, 29 Dec 2026). Wherever the price is explained. */
+export const migrationWhy = "The price covers moving your content, redirects and protecting your Google rankings.";
 
 const ctas: CtaLink[] = [
   { label: "Book a call", href: "/book-a-call", variant: "primary" },
@@ -294,7 +296,8 @@ export const websiteMigration: ServicePageContent = {
     heading: "What a migration costs",
     from: priceFrom,
     fromNote: "fixed, one-time",
-    note: "Priced as one project covering the audit, the redirect work, the rebuild, and the monitoring window. You get the number before we touch anything.",
+    ownPrice: { timeline: migrationTimeline.split(",")[0] },
+    note: `${migrationWhy} You get the number before we touch anything.`,
     drivers: [
       {
         title: "Page count",
@@ -417,7 +420,7 @@ export const websiteMigration: ServicePageContent = {
         label: "Wix Studio website design",
         href: "/services/wix-studio-website-design",
         image: "/services/web-design.webp",
-        desc: "No existing site worth carrying over? Start from a blank canvas instead.",
+        desc: "No existing site worth carrying over? Start with a new one instead.",
       },
       {
         label: "SEO, AEO & PPC",

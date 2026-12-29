@@ -288,7 +288,7 @@ export const privacyPolicy: LegalDocument = {
 
 export const termsOfService: LegalDocument = {
   title: "Terms of service",
-  updated: "17 August 2026",
+  updated: "29 December 2026",
   intro:
     "These terms cover using this website. Client projects are governed by the written proposal you sign, which takes precedence over anything here.",
   sections: [
@@ -350,6 +350,16 @@ export const termsOfService: LegalDocument = {
         {
           type: "p",
           text: "Timelines assume you come back to us on feedback within the windows the proposal sets. Where a project runs late because feedback did not arrive, the delivery date moves by the same amount.",
+        },
+      ],
+    },
+    {
+      // Owner's wording, 29 Dec 2026.
+      heading: "The Search Ascent",
+      blocks: [
+        {
+          type: "p",
+          text: "The Search Ascent is billed monthly, with a minimum term of 6 months. The website included in it becomes yours after month 6, once those payments are made. If you end it before month 6, the remaining months of the minimum term are due. After month 6 it continues month to month until either of us ends it with 30 days' notice.",
         },
       ],
     },

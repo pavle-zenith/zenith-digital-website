@@ -1,4 +1,5 @@
 import type { CtaLink } from "@/lib/types";
+import { euros, packageSentences, websitePackage } from "../packages";
 import type { ServicePageContent } from "./types";
 
 /**
@@ -11,8 +12,8 @@ import type { ServicePageContent } from "./types";
  * designme.agency/services/astro-development,
  * broworks.net/services/vibe-coding-service.
  *
- * The wedge: we build on Wix Studio, Shopify and custom code at the same
- * prices, so this page can say plainly when custom code is the wrong
+ * The wedge: The Zenith costs the same on Wix Studio, Shopify and custom code
+ * (Website in a week on Wix Studio and custom code), so this page can say plainly when custom code is the wrong
  * choice. Sanity is covered here as how the team edits the site, not as a
  * page of its own (owner, 25 Nov 2026).
  *
@@ -43,35 +44,33 @@ const ctas: CtaLink[] = [
   { label: "Free website audit", href: "/free-website-audit", variant: "secondary" },
 ];
 
-/**
- * The price and turnaround the hero chips, the pricing block and the In short
- * all state. Kept here rather than read from content/home's tiers because
- * content/home imports this file (through ./status), so importing it back
- * would be circular.
- */
-const priceFrom = "From €1,250";
-const timeline = "2 to 5 weeks";
+const zenith = websitePackage("zenith");
+const week = websitePackage("week");
+
+/** The lowest price for a custom-coded site and the longest it takes (owner, 29 Dec 2026). */
+const priceFrom = `From ${week.price}`;
+const timeline = `${zenith.delivery} or less`;
 
 export const customWebsiteDevelopment: ServicePageContent = {
   slug: "custom-website-development",
   publish: true,
-  updated: "2026-11-27",
+  updated: "2026-12-29",
   seo: {
     title: "Custom Website Development | Next.js & Sanity | Zenith Digital",
     description:
-      "Custom-coded websites in Next.js and Sanity that load fast, rank and are yours to keep. From €1,250 fixed, the same price as our Wix Studio builds.",
+      `Custom-coded websites in Next.js and Sanity that load fast, rank and are yours to keep. Fixed prices from ${week.price}, the same as our Wix Studio builds.`,
   },
 
   hero: {
     name: "Custom website development",
     h1: "Custom-coded websites that load fast, rank, and are yours to keep",
     subhead:
-      "Next.js and Sanity from €1,250, the same fixed price as our Wix Studio builds. Your team edits the content, you own the code, and it's live in 2 to 5 weeks.",
+      `Next.js and Sanity at the same fixed prices as our Wix Studio builds, from ${week.price}. Your team edits the content, you own the code, and it's live in ${timeline}.`,
     chips: [`${priceFrom}, fixed`, `Live in ${timeline}`, "Code you own"],
     ctas,
   },
 
-  inShort: `Zenith Digital is a Wix Studio agency that also builds custom-coded websites in Next.js with Sanity CMS, for teams whose site has outgrown a website builder or who want to own their code. A custom build costs the same as one on Wix Studio, ${priceFrom.toLowerCase()} for up to 5 pages, fixed, and goes live in ${timeline}. Your team edits the content in Sanity Studio, and the code is yours to keep.`,
+  inShort: `Zenith Digital is a Wix Studio agency that also builds custom-coded websites in Next.js with Sanity CMS, for teams whose site has outgrown a website builder or who want to own their code. A custom build costs the same as one on Wix Studio. ${packageSentences.zenith} ${packageSentences.week} Your team edits the content in Sanity Studio, and the code is yours to keep.`,
 
   whoFor: {
     heading: "Who we build custom-coded sites for",
@@ -254,9 +253,9 @@ export const customWebsiteDevelopment: ServicePageContent = {
     heading: "What a custom website costs",
     from: priceFrom,
     fromNote: "fixed, one-time",
-    note: "The same packages as our Wix Studio and Shopify builds: from €1,250 for up to 5 pages, €2,350 for up to 12 pages with a CMS, integrations and copy. Hosting runs on our servers or on an account in your name, and any paid services are billed to you directly.",
+    note: "The same packages and prices as on Wix Studio. Hosting runs on our servers or on an account in your name, and any paid services are billed to you directly.",
     pullQuote:
-      "Custom code isn't priced as a premium here. The price follows the scope, so a 5-page Next.js site costs what a 5-page Wix Studio site does.",
+      "Custom code isn't priced as a premium here. A 12-page Next.js site costs what a 12-page Wix Studio site does.",
     drivers: [
       {
         title: "How many page types",
@@ -279,7 +278,7 @@ export const customWebsiteDevelopment: ServicePageContent = {
     kind: "comparison",
     heading: "Is custom code right for you?",
     intro:
-      "We build on Wix Studio, Shopify and custom code at the same prices, so this is the honest version of when each one wins.",
+      "We build on Wix Studio, Shopify and custom code, and The Zenith costs the same on all three. So this is the honest version of when each one wins.",
     columns: [
       {
         name: "Wix Studio",
@@ -345,7 +344,7 @@ export const customWebsiteDevelopment: ServicePageContent = {
     ],
     promise: {
       title: "We'll say when it's the wrong choice",
-      body: "If Wix Studio or Shopify would do the job with less upkeep, that's what we'll recommend, at the same price.",
+      body: "If Wix Studio or Shopify would do the job with less upkeep, that's what we'll recommend.",
     },
   },
 
@@ -360,7 +359,7 @@ export const customWebsiteDevelopment: ServicePageContent = {
       },
       {
         q: "How much does a custom website cost with Zenith Digital?",
-        a: "The same as our Wix Studio and Shopify builds: from €1,250 for up to 5 pages and €2,350 for up to 12 pages with a CMS, integrations and copy. Larger builds are quoted on a call. Hosting is either with us or on an account in your name, and paid services, such as a Sanity paid plan, are billed to you directly.",
+        a: `The same as on Wix Studio. ${packageSentences.zenith} ${packageSentences.week} ${packageSentences.ascent} Larger builds are quoted on a call. Hosting is either with us or on an account in your name, and paid services, such as a Sanity paid plan, are billed to you directly.`,
       },
       {
         q: "When is custom code the right choice, and when isn't it?",
@@ -368,7 +367,7 @@ export const customWebsiteDevelopment: ServicePageContent = {
       },
       {
         q: "Can my team edit a custom website without a developer?",
-        a: "Yes, through Sanity Studio: text, images, pages built from existing templates, blog posts, case studies and settings. What needs a developer is new layouts and new types of page. The handover says exactly which is which.",
+        a: "Yes, on every package. Website in a week comes with a simple editor for text and images. The Zenith uses Sanity Studio: text, images, pages built from existing templates, blog posts, case studies and settings. What needs a developer is new layouts and new types of page. The handover says exactly which is which.",
       },
       {
         q: "Should I build on Next.js or Wix Studio?",
@@ -396,7 +395,7 @@ export const customWebsiteDevelopment: ServicePageContent = {
       },
       {
         q: "Who owns the code?",
-        a: "You do. The code and the content in your Sanity project are yours, whether the site is hosted by us or on an account in your name. Nothing stops working if we stop working together.",
+        a: "You do: from launch when you pay once, and after month 6 on The Search Ascent, our monthly package. The code and the content in your Sanity project are yours, whether the site is hosted by us or on an account in your name. Nothing stops working if we stop working together.",
       },
     ],
   },
@@ -437,7 +436,7 @@ export const customWebsiteDevelopment: ServicePageContent = {
 
   schema: {
     description:
-      "Custom website development in Next.js with Sanity CMS: content modelling, integrations, migrations with full redirect mapping, SEO and AI search groundwork, and hosting on Zenith Digital's servers or the client's own account. Fixed prices from €1,250.",
-    priceFrom: "1250",
+      "Custom website development in Next.js with Sanity CMS: content modelling, integrations, migrations with full redirect mapping, SEO and AI search groundwork, and hosting on Zenith Digital's servers or the client's own account. Fixed prices from €750.",
+    priceFrom: String(euros(week.price)),
   },
 };

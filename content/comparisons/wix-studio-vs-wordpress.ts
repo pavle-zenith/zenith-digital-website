@@ -39,7 +39,7 @@ import { perMonthYearly, perYear, usd, wixStudio, wordpressCom, wordpressOrg } f
  * Cut: nothing.
  */
 
-const { studio } = PACKAGES;
+const { zenith } = PACKAGES;
 const { plans } = wixStudio;
 const checked = "2026-11-19";
 
@@ -279,7 +279,7 @@ export const wixStudioVsWordpress: ComparisonContent = {
       },
       {
         label: "Build",
-        wix: `${studio.name}, ${studio.price} with Zenith Digital.`,
+        wix: `${zenith.name}, ${zenith.price} with Zenith Digital.`,
         rival: "We don't build on WordPress: quotes vary by agency.",
       },
     ],

@@ -6,7 +6,6 @@ import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Pill } from "@/components/ui/Pill";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
-import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
 import { FitTable } from "@/components/ui/FitTable";
 import { DriverTabs } from "@/components/sections/tools/DriverTabs";
 import { StepTabs } from "./StepTabs";
@@ -17,7 +16,7 @@ import { CtaBanner } from "@/components/sections/CtaBanner";
 import { WorkStrip } from "@/components/sections/WorkStrip";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { ClientLogos } from "@/components/sections/ClientLogos";
-import { Pricing } from "@/components/sections/Pricing";
+import { PriceBlock } from "@/components/sections/pricing/PriceBlock";
 import { Transformation } from "@/components/sections/Transformation";
 import { cn, formatLongDate, servesRaw } from "@/lib/utils";
 import { CtaBand } from "./CtaBand";
@@ -26,7 +25,7 @@ import { GuideNav } from "./GuideNav";
 import { GuideTabs } from "./GuideTabs";
 import { PointList } from "./PointList";
 import { guideContentInset } from "./GuideAside";
-import { GUIDE_NAV_SECTIONS } from "@/content/migration-guides";
+import { GUIDE_NAV_SECTIONS, guidePrice } from "@/content/migration-guides";
 import { caseStudyCards, caseStudies } from "@/content/case-studies";
 import type {
   ContextualCta as ContextualCtaData,
@@ -81,7 +80,7 @@ export function MigrationGuide({ data }: { data: MigrationGuideContent }) {
     ID.steps,
     ...(data.seoMechanics ? [ID.seo] : []),
     ...(data.mistakes ? [ID.mistakes] : []),
-    ...(data.cost ? [ID.cost] : []),
+    ID.cost,
     ...(data.proof ? [ID.proof] : []),
     ID.faq,
   ]);
@@ -150,7 +149,9 @@ export function MigrationGuide({ data }: { data: MigrationGuideContent }) {
         />
       ) : null}
 
-      <GuideCost data={data} />
+      {/* The migration's own price: a reader moving platforms isn't choosing
+          between the website packages. */}
+      <PriceBlock id={ID.cost} data={guidePrice(data)} tone="light" />
 
       {/* The ask lands straight off the back of the FAQ, while the reader is
           still in decision mode. Sources and further reading follow it: both
@@ -692,98 +693,6 @@ function GuideAuditCta({ data }: { data: MigrationGuideContent }) {
 /* ------------------------------------------------------------------ *
  * Commercial + credibility
  * ------------------------------------------------------------------ */
-
-/**
- * The migration cost block. Guides without a `cost` block fall back to the
- * sitewide tiers rather than shipping with no commercial section at all, which
- * is currently every guide including this one.
- */
-function GuideCost({ data }: { data: MigrationGuideContent }) {
-  if (!data.cost) return <Pricing showWhiteLabel={false} tone="light" />;
-  const { cost } = data;
-
-  return (
-    <Section tone="dark" frameClassName="!py-14 md:!py-24" id={ID.cost}>
-      <div className="max-w-3xl">
-        <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">
-          {cost.heading}
-        </h2>
-      </div>
-
-      <div className="mt-10 grid gap-px overflow-hidden rounded-card border border-border bg-border md:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
-        <div className="type-card flex flex-col bg-bg p-8">
-          <div className="font-display text-h1 font-medium leading-none tracking-tight">
-            {cost.priceFrom}
-          </div>
-          <p className="mt-3 font-mono text-label uppercase track-label text-text-muted">
-            Fixed, one-time
-          </p>
-          <div className="mt-6 border-t border-border pt-6">
-            <div className="font-display text-h3 font-medium leading-tight tracking-tight">
-              {cost.timeline}
-            </div>
-            <p className="mt-2 font-mono text-label uppercase track-label text-text-muted">
-              Typical timeline
-            </p>
-          </div>
-          <p className="mt-6 text-body leading-relaxed text-text-muted">
-            {keepLast(cost.note)}
-          </p>
-          <div className="flex-1" aria-hidden />
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            {cost.ctas.map((cta) => (
-              <Button key={cta.href} cta={cta} tone="dark" />
-            ))}
-          </div>
-        </div>
-
-        <div className="bg-surface p-8">
-          <h3 className="font-mono text-label uppercase track-label text-text-muted">
-            What that covers
-          </h3>
-          <ul className="mt-6 flex flex-col gap-3.5">
-            {cost.included.map((item) => (
-              <li key={item} className="flex items-start gap-3">
-                <VerifiedCheck className="mt-1 shrink-0 text-positive" />
-                <span className="text-body leading-snug text-text">{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="mt-10 border-t border-border pt-8 font-mono text-label uppercase track-label text-text-muted">
-            What moves the number
-          </h3>
-          <ul className="mt-5 flex flex-col gap-2.5">
-            {cost.drivers.map((item) => (
-              <li key={item} className="flex items-start gap-3">
-                <span
-                  aria-hidden
-                  className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-text-muted"
-                />
-                <span className="text-body leading-snug text-text-muted">
-                  {item}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-8 text-body text-text-muted">
-            <Link
-              // Every published price, on one page (pricing brief, 20 Nov 2026).
-              href="/pricing"
-              className="group inline-flex items-center gap-1.5 font-medium text-text underline decoration-border underline-offset-4 transition hover:decoration-text"
-            >
-              See the full package pricing
-              <span aria-hidden className="btn-arrow">
-                &rarr;
-              </span>
-            </Link>
-          </p>
-        </div>
-      </div>
-    </Section>
-  );
-}
 
 /**
  * Primary sources as a two-across card grid. This is the page's citability

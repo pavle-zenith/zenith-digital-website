@@ -1,5 +1,7 @@
 import type { CtaLink, Metric } from "@/lib/types";
 
+import { packageSentences } from "./packages";
+import { landingSentence } from "./service-pages/landing-pages";
 import { testimonial } from "./testimonials-data";
 
 /**
@@ -154,7 +156,7 @@ export const aboutHow = {
     {
       visual: { kind: "price" },
       title: "Fixed price, fixed timeline.",
-      body: "You get a number and a date before we start. From €1,250, most builds live in 2 to 5 weeks.",
+      body: "You get a number and a date before we start. From €750, live in 5 weeks or less.",
     },
     {
       visual: {
@@ -245,11 +247,11 @@ export const aboutFaq = {
     },
     {
       q: "What does a website cost?",
-      a: "From €1,250 for a website, with landing pages from €750, at the same prices on Wix Studio, Shopify and custom code. Every project is quoted with a fixed price and a fixed timeline before work starts.",
+      a: `${packageSentences.week} ${packageSentences.zenith} ${packageSentences.ascent} ${landingSentence} Every project has a fixed price and a fixed timeline before work starts.`,
     },
     {
       q: "How long does a build take?",
-      a: "Two to five weeks for most websites, on any of the three platforms. Landing pages go live in about a week.",
+      a: "The Zenith, up to 12 pages, takes 5 weeks on any of the three platforms. Website in a week is live 7 days after we have all your content. Landing pages go live in about a week.",
     },
     {
       q: "Does Zenith Digital only build on Wix?",

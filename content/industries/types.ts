@@ -87,11 +87,8 @@ export type StepSceneName =
  */
 export type HeroShotRef = string | { src: string; alt: string };
 
-/** The client packages an industry page can show. */
-export type ClientPlan = "landing" | "minimum" | "studio";
-
 /** One of the published packages a page may show. No new prices, ever. */
-export type PackageKey = "minimum" | "studio" | "landing";
+export type PackageKey = "week" | "zenith" | "landing";
 
 export type IndustryPageContent = {
   /** Route slug: /industries/{slug}. */
@@ -203,23 +200,11 @@ export type IndustryPageContent = {
   work: { heading: string; intro?: string };
 
   /**
-   * The service pages' pricing element, as is (owner, 18 Nov 2026): The
-   * Minimum, The Studio and Referral cards, every figure read from the
-   * homepage tiers and the partnerships page. Only the heading and the
-   * support line are this page's own.
+   * The three packages (Packages.tsx), the same section as the homepage. Only
+   * the heading and the support line are this page's own. Partner and referral
+   * prices are never offered on an industry page.
    */
-  pricing: {
-    heading: string;
-    note: string;
-    /**
-     * Which client packages show, in order. Default: all three (landing
-     * page, The Minimum, The Studio). Partner and referral tiers are never
-     * offered on an industry page.
-     */
-    plans?: ClientPlan[];
-    /** A one-line, industry-specific note that replaces a card's summary. */
-    notes?: Partial<Record<ClientPlan, string>>;
-  };
+  pricing: { heading: string; note: string };
 
   faq: { heading: string[]; subhead: string; items: { q: string; a: string }[] };
 

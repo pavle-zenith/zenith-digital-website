@@ -5,10 +5,11 @@ import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { Faq } from "@/components/sections/Faq";
+import { Packages } from "@/components/sections/Packages";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { FitTable } from "@/components/ui/FitTable";
+import { Fragment } from "react";
 import { HeroTexture } from "@/components/sections/compare/ComparePage";
-import { PackageExplorer } from "@/components/sections/pricing/PackageExplorer";
 import { CARD_LIFT, CardWash } from "@/components/sections/pricing/cardStyles";
 import { ShortAnswer } from "@/components/sections/ShortAnswer";
 import { SnapSlider } from "@/components/ui/SnapSlider";
@@ -16,8 +17,6 @@ import {
   PRICING_UPDATED,
   includedMatrix,
   otherServices,
-  packageGroups,
-  pricePackages,
   pricingPage as c,
 } from "@/content/pricing";
 import { cn } from "@/lib/utils";
@@ -27,8 +26,9 @@ import { costCalculatorRoutable } from "@/content/tools/status";
  * /pricing (pricing page brief, 20 Nov 2026). Every figure comes from
  * content/pricing.ts, which reads each one from its own source file; this
  * component only lays them out. Built from existing parts: the comparison
- * hero and texture, the light hairline tables, Faq and CtaBanner. The one
- * new piece is the package explorer (tabbed, owner's request).
+ * hero and texture, the homepage's three packages (in place of the tabbed
+ * explorer, which hid two of the three prices), the light hairline tables,
+ * Faq and CtaBanner.
  */
 export function PricingPage() {
   return (
@@ -41,7 +41,8 @@ export function PricingPage() {
         updated={PRICING_UPDATED}
         link={c.inShort.machineLink}
       />
-      <Packages />
+      {/* The homepage's section; its anchor is what the schema points at. */}
+      <Packages id="packages" heading={c.packages.heading} intro={c.packages.intro} />
       <Included />
       <Services />
       <CostsAndPayment />
@@ -83,55 +84,16 @@ function Hero() {
 
 /* ------------------------------------------------------------------ */
 
-function Packages() {
-  const selected = pricePackages.find((p) => p.key === c.packages.defaultKey) ?? pricePackages[0];
-  return (
-    <Section tone="light" id="packages" frameClassName="!py-12 md:!py-20" className="scroll-mt-[calc(4rem+var(--announce-h))]">
-      <div className="max-w-3xl">
-        <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">
-          {c.packages.heading}
-        </h2>
-        <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{c.packages.intro}</p>
-      </div>
-      <div className="mt-8 md:mt-10">
-        <PackageExplorer
-          packages={pricePackages}
-          groups={packageGroups}
-          defaultKey={selected.key}
-          serviceLinkLabel={c.packages.seeService}
-          aside={
-            <div className="rounded-card border border-dashed border-light-border p-5">
-              <p className="font-display text-body-lg font-medium text-light-text">{c.packages.help.heading}</p>
-              <p className="mt-1 text-[0.9375rem] leading-relaxed text-light-muted">{c.packages.help.text}</p>
-              <Link
-                href={c.packages.help.cta.href}
-                className="group mt-3 inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
-              >
-                {c.packages.help.cta.label}
-                <span aria-hidden className="btn-arrow">
-                  &rarr;
-                </span>
-              </Link>
-            </div>
-          }
-        />
-      </div>
-    </Section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-
 /**
- * The three tiers side by side: a real table from md, ticks only (value rows
- * where a tier states its own number). On phones, one stacked list per
- * package of just what it includes.
+ * The three packages side by side: a real table from md, grouped into price,
+ * website and monthly work. On phones, one stacked list per package of just
+ * what it includes.
  */
 function Included() {
   const m = includedMatrix;
   const cell = (v: boolean | string) =>
     typeof v === "string" ? (
-      <span className="text-light-text">{v}</span>
+      <span className="text-light-text">{keepLast(v)}</span>
     ) : v ? (
       <>
         <FeatureIcon name="check" className="mx-auto h-[18px] w-[18px] text-light-text" />
@@ -169,23 +131,39 @@ function Included() {
             </tr>
           </thead>
           <tbody>
-            {m.rows.map((row, i) => (
-              <tr key={row.label} className="border-t border-light-border">
-                <th scope="row" className="px-5 py-3 text-body font-medium text-light-text">
-                  {row.label}
-                </th>
-                {row.cells.map((v, j) => (
-                  <td
-                    key={j}
-                    className={cn(
-                      "px-5 py-3 text-center text-body",
-                      i === 0 && "font-display text-body-lg font-medium tabular-nums",
-                    )}
-                  >
-                    {cell(v)}
-                  </td>
+            {m.groups.map((group, g) => (
+              <Fragment key={group.label}>
+                {/* The first group is the price itself: no heading needed. */}
+                {g > 0 ? (
+                  <tr className="border-t border-light-border bg-light-surface">
+                    <th
+                      scope="colgroup"
+                      colSpan={m.columns.length + 1}
+                      className="px-5 pb-2.5 pt-6 font-display text-body-lg font-medium text-light-text"
+                    >
+                      {group.label}
+                    </th>
+                  </tr>
+                ) : null}
+                {group.rows.map((row, i) => (
+                  <tr key={row.label} className="border-t border-light-border">
+                    <th scope="row" className="px-5 py-3 text-body font-medium text-light-text">
+                      {keepLast(row.label)}
+                    </th>
+                    {row.cells.map((v, j) => (
+                      <td
+                        key={j}
+                        className={cn(
+                          "px-5 py-3 text-center text-body",
+                          g === 0 && i === 0 && "font-display text-body-lg font-medium tabular-nums",
+                        )}
+                      >
+                        {cell(v)}
+                      </td>
+                    ))}
+                  </tr>
                 ))}
-              </tr>
+              </Fragment>
             ))}
           </tbody>
         </table>
@@ -197,10 +175,10 @@ function Included() {
           <div key={col} className="overflow-hidden rounded-card border border-light-border">
             <p className="flex items-baseline justify-between gap-3 bg-light-surface px-4 py-3">
               <span className="font-display text-body-lg font-medium">{col}</span>
-              <span className="font-display text-body font-medium tabular-nums">{m.rows[0].cells[j]}</span>
+              <span className="font-display text-body font-medium tabular-nums">{m.groups[0].rows[0].cells[j]}</span>
             </p>
             <ul className="divide-y divide-light-border">
-              {m.rows.slice(1).map((row) => {
+              {m.groups.flatMap((group) => group.rows).slice(1).map((row) => {
                 const v = row.cells[j];
                 if (v === false) return null;
                 return (

@@ -1,7 +1,8 @@
-import { comparison, pricing } from "@/content/home";
+import { comparison } from "@/content/home";
 import { fx } from "@/content/fx";
+import { packageSentences, websitePackage } from "@/content/packages";
 import { pricingPage } from "@/content/pricing";
-import { websiteMigration } from "@/content/service-pages/website-migration";
+import { migrationWhy, websiteMigration } from "@/content/service-pages/website-migration";
 import { sServices } from "@/content/services";
 import { marketRanges } from "@/content/tools/market";
 import { priceBook } from "@/content/tools/price-book";
@@ -28,7 +29,7 @@ import {
  */
 
 /** ISO date of the last change to this page's figures. */
-export const COST_CALCULATOR_UPDATED = "2026-11-20";
+export const COST_CALCULATOR_UPDATED = "2026-12-29";
 
 const b = priceBook;
 
@@ -38,11 +39,12 @@ function mockup(image: string) {
   if (!slide) throw new Error(`website-cost: no services slide "${image}"`);
   return { image: slide.image, client: slide.client };
 }
-const [minimum] = pricing.tiers;
+const ascent = websitePackage("ascent");
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
-/** "30 days", from the tiers' support feature. */
-const supportDays = minimum.features.join(" ").match(/(\d+ days)/)?.[1] ?? "";
+/** "30 days", from the one-time packages' support line. */
+const supportDays = websitePackage("week").list.find((l) => /support/i.test(l))?.match(/(\d+ days)/)?.[1] ?? "";
+if (!supportDays) throw new Error("website-cost: Website in a week lost its support line");
 /**
  * A plan's year exactly as the vendor prices it, for prose: "US$144". (The
  * calculator rounds every figure to 10; the short answer and FAQ quote the
@@ -84,10 +86,10 @@ export const calculatorCopy = {
     many: "pages",
     fewer: "Fewer pages",
     more: "More pages",
-    /** "4 or more pages is a website: The Minimum covers up to 5." */
-    switchedPages: `${b.landing.maxPages + 1} or more pages is a website: ${b.minimum.name} covers up to ${b.minimum.pages}.`,
+    /** "4 or more pages is a website: Website in a week covers up to 5." */
+    switchedPages: `${b.landing.maxPages + 1} or more pages is a website: ${b.week.name} covers up to ${b.week.pages}.`,
     switchedExtra: "A blog or an online store needs a website, so this is now a new website.",
-    over: `Over ${b.studio.pages} pages is scoped on the call.`,
+    over: `Over ${b.zenith.pages} pages is scoped on the call.`,
   },
   platform: {
     n: "03",
@@ -97,14 +99,14 @@ export const calculatorCopy = {
       { key: "custom", label: "Custom code" },
       { key: "shopify", label: "Shopify" },
     ] satisfies { key: PlatformKey; label: string }[],
-    hint: "Same build price on all three. Only the platform plan differs.",
+    hint: `Same prices on Wix Studio and custom code. Shopify starts at ${b.zenith.name}.`,
   },
   extras: {
     n: "04",
     title: "Extras",
     // Notes show only under a ticked extra.
     items: [
-      { key: "cms", label: "Blog or CMS", note: "A CMS your team can run" },
+      { key: "cms", label: "Blog, or pages you add yourself", note: "New posts and pages, added without a developer" },
       {
         key: "integrations",
         label: "Integrations and automations",
@@ -112,15 +114,14 @@ export const calculatorCopy = {
       },
       {
         key: "copy",
-        label: "Copywriting and full SEO / AEO setup",
-        // "The Minimum includes basic on-page SEO", from its feature list.
-        note: `${b.minimum.name} includes ${lower(minimum.features.find((f) => /seo/i.test(f)) ?? "")}`,
+        label: "Copywriting, planned around what buyers search for",
+        note: "Every word written for you",
       },
-      { key: "store", label: "Online store", note: `Up to ${RULES.studioProducts} products in ${b.studio.name}` },
+      { key: "store", label: "Online store", note: `Up to ${RULES.storeProducts} products in ${b.zenith.name}` },
       { key: "languages", label: "Multiple languages", note: "Scoped on the call" },
     ] as { key: ExtraKey; label: string; note: string }[],
     products: "Products",
-    productsOver: `Over ${RULES.studioProducts} products is scoped on the call.`,
+    productsOver: `Over ${RULES.storeProducts} products is scoped on the call.`,
     included: "Included",
     quoted: "Quoted",
   },
@@ -128,7 +129,9 @@ export const calculatorCopy = {
     n: "05",
     title: "After launch",
     support: `${supportDays} of free support, included.`,
-    ongoing: { label: `Ongoing work (${b.zenith.name})`, note: "Growth, SEO, ads, new pages. Custom, monthly." },
+    supportMonthly: "Website support every month, included.",
+    // The lead always goes with the name.
+    monthly: { label: `Pay monthly with ${ascent.name}`, note: ascent.lead, per: " a month" },
   },
   estimate: {
     heading: "Year-one estimate",
@@ -138,23 +141,33 @@ export const calculatorCopy = {
     months: "12 months",
     extras: "Extras",
     after: "After launch",
+    supportLabel: "Website support",
     timeline: "Typical timeline",
     total: "Year one",
     included: "Included",
     none: "None",
     quoted: "Quoted",
     support: `${supportDays} free`,
-    ongoing: `${supportDays} free, then ${b.zenith.name}`,
+    /** The Search Ascent's rows: "Website and monthly work", "12 months at €590". */
+    monthly: {
+      build: "Website and monthly work",
+      bar: "Monthly",
+      at: "12 months at",
+      /** Around the price: "Your €2,350 website is included." */
+      included: ["Your", "website is included."],
+      minimum: `The minimum is ${b.ascent.minimumMonths} months:`,
+      support: "Every month",
+    },
     timelineQuoted: "Set on the call",
     rangeNote: "The exact price is fixed on the call.",
-    overPages: `Over ${b.studio.pages} pages`,
-    overProducts: `Over ${RULES.studioProducts} products`,
+    overPages: `Over ${b.zenith.pages} pages`,
+    overProducts: `Over ${RULES.storeProducts} products`,
     customStore: "A store on custom code needs a commerce backend",
     quotedItems: {
       build: "The build",
       platform: "The commerce backend",
+      integrations: "Integrations and automations",
       languages: "Multiple languages",
-      ongoing: "Ongoing work",
     },
     scoped: { one: "is scoped on the call.", many: "are scoped on the call." },
     // "your domain, paid apps and plugins, and ad spend": a serial comma,
@@ -248,10 +261,9 @@ export const costCalculatorPage = {
   },
   inShort: {
     label: "Short answer",
-    // "A 5-page website with Zenith Digital costs from €1,250 to build, plus
-    // the platform plan (Wix Studio from US$144 a year). Up to 12 pages with
-    // a CMS, integrations and copy is €2,350."
-    text: `A ${def.build.pages}-page website with Zenith Digital costs ${lower(formatPrice(def.build.price, "EUR"))} to build, plus the platform plan (Wix Studio from ${wixYear} a year). Up to ${b.studio.pages} pages with a CMS, integrations and copy is ${b.studio.price}.`,
+    // "A 5-page website with Zenith Digital costs €750 to build, plus the
+    // platform plan (Wix Studio from US$144 a year). Up to 12 pages, ..."
+    text: `A ${def.build.pages}-page website with Zenith Digital costs ${lower(formatPrice(def.build.price, "EUR"))} to build, plus the platform plan (Wix Studio from ${wixYear} a year). Up to ${b.zenith.pages} pages, with every word written for you and your bookings and automations connected, is ${b.zenith.price}.`,
   },
   breadcrumb: { home: "Home", tools: "Tools", page: "Website cost calculator" },
   drivers: {
@@ -273,13 +285,13 @@ export const costCalculatorPage = {
       {
         icon: "layers",
         title: "Pages and templates",
-        body: `Up to ${b.minimum.pages} pages is ${b.minimum.name}, up to ${b.studio.pages} is ${b.studio.name}. Past ${b.studio.pages}, it's scoped on the call.`,
+        body: `Up to ${b.week.pages} pages is ${b.week.name}, up to ${b.zenith.pages} is ${b.zenith.name}. Past ${b.zenith.pages}, it's scoped on the call.`,
         links: [{ label: "See every price", href: "/pricing" }],
       },
       {
         icon: "compass",
         title: "The platform",
-        body: "The build price is the same on Wix Studio, custom code or Shopify. What changes is the plan you pay the platform.",
+        body: `${b.week.name} costs the same on Wix Studio or in custom code. ${b.zenith.name} costs the same on those two and on Shopify. What changes is the plan you pay the platform.`,
         links: [
           { label: "Compare platforms", href: "/compare" },
           { label: "What Wix Studio costs", href: "/blog/wix-studio-pricing" },
@@ -288,13 +300,13 @@ export const costCalculatorPage = {
       {
         icon: "transfer",
         title: "Migration",
-        body: `Moving platforms is priced like a new build, with the redirect map and ${supportDays} of monitoring in the price.`,
+        body: `Moving platforms starts ${lower(b.migration.price)}. ${migrationWhy}`,
         links: [{ label: "How a migration works", href: "/services/website-migration" }],
       },
       {
         icon: "split",
         title: "Landing pages",
-        body: `One or two pages ${lower(formatPrice(estimate({ ...defaultInput(b), need: "landing", pages: 1 }, b).build.price, "EUR"))}, three for ${formatPrice(estimate({ ...defaultInput(b), need: "landing", pages: 3 }, b).build.price, "EUR")}, ${lower(b.landing.timeline)}.`,
+        body: `One page is ${money(b.landing.first, "EUR")} and a second adds ${money(b.landing.second, "EUR")}, ${lower(b.landing.timeline)}. Three or more is ${b.week.name}.`,
         links: [{ label: "Landing pages", href: "/services/landing-pages" }],
       },
     ],
@@ -305,23 +317,23 @@ export const costCalculatorPage = {
     items: [
       {
         q: "How much does a small business website cost in 2026?",
-        a: `With Zenith Digital, a website of up to ${b.minimum.pages} pages costs ${lower(b.minimum.price)} (${b.minimum.name}) and up to ${b.studio.pages} pages with a CMS, integrations and copy costs ${b.studio.price} (${b.studio.name}), fixed in writing. Add the platform plan, from ${wixYear} a year on Wix Studio. Published UK ranges for a 5-page site run ${marketRanges.text.freelancer5} with a freelancer and ${marketRanges.text.agency5} with an agency.`,
+        a: `With Zenith Digital, a website of up to ${b.week.pages} pages costs ${b.week.price} (${b.week.name}) and one of up to ${b.zenith.pages} pages, written for you, costs ${b.zenith.price} (${b.zenith.name}), fixed in writing. Add the platform plan, from ${wixYear} a year on Wix Studio. ${packageSentences.ascent} Published UK ranges for a 5-page site run ${marketRanges.text.freelancer5} with a freelancer and ${marketRanges.text.agency5} with an agency.`,
       },
       {
         q: "What does a website cost to run each year?",
-        a: `Mostly the platform plan: Wix Studio ${b.plans.wixBasic.name} is ${wixYear} a year (${b.plans.wixStandard.name}, ${yearOf("wix", ["store"])}, for a store), Shopify ${b.plans.shopifyBasic.name} is ${yearOf("shopify")} billed yearly, and a custom-code site on Vercel ${b.plans.vercelPro.name} with Sanity's free plan is ${yearOf("custom")}. Add your domain, renewed yearly, and any paid apps you choose. Ongoing work after the ${supportDays} of free support is optional.`,
+        a: `Mostly the platform plan: Wix Studio ${b.plans.wixBasic.name} is ${wixYear} a year (${b.plans.wixStandard.name}, ${yearOf("wix", ["store"])}, for a store), Shopify ${b.plans.shopifyBasic.name} is ${yearOf("shopify")} billed yearly, and a custom-code site on Vercel ${b.plans.vercelPro.name} with Sanity's free plan is ${yearOf("custom")}. Add your domain, renewed yearly, and any paid apps you choose. Work after the ${supportDays} of free support is optional.`,
       },
       {
         q: "How long does it take to build a website?",
-        a: `With Zenith Digital, ${b.minimum.name} (up to ${b.minimum.pages} pages) takes ${def.timeline}, ${b.studio.name} (up to ${b.studio.pages} pages) takes ${estimate({ ...defaultInput(b), pages: b.studio.pages }, b).timeline}, and a landing page is ${lower(b.landing.timeline)}. A migration takes ${b.migrationTimeline}.`,
+        a: `With Zenith Digital, ${b.week.name} (up to ${b.week.pages} pages) is live ${b.week.delivery} after we have all your content, ${b.zenith.name} (up to ${b.zenith.pages} pages) takes ${b.zenith.delivery}, and a landing page is ${lower(b.landing.timeline)}. A migration takes ${b.migrationTimeline}.`,
       },
       {
         q: "How is a website migration priced?",
-        a: `On the same tiers as a new build: ${lower(b.minimum.price)} up to ${b.minimum.pages} pages, ${b.studio.price} up to ${b.studio.pages}, quoted above that. ${websiteMigration.pricing.note}`,
+        a: `${b.migration.price} up to ${b.migration.pages} pages, ${b.migration.upTo} up to ${b.zenith.pages}, quoted above that. ${websiteMigration.pricing.note}`,
       },
       {
         q: "Do prices differ between Wix Studio, custom code and Shopify?",
-        a: `No, the build price is the same on all three. Only the platform plan differs: Wix Studio ${b.plans.wixBasic.name} is ${wixYear} a year, Vercel ${b.plans.vercelPro.name} with Sanity ${b.plans.sanityFree.name} is ${yearOf("custom")}, and Shopify ${b.plans.shopifyBasic.name} is ${yearOf("shopify")}. Vendor plans are billed in US dollars.`,
+        a: `${b.zenith.name} costs the same on all three. ${b.week.name} is on Wix Studio or in custom code, so a Shopify site starts at ${b.zenith.price}. The platform plan differs: Wix Studio ${b.plans.wixBasic.name} is ${wixYear} a year, Vercel ${b.plans.vercelPro.name} with Sanity ${b.plans.sanityFree.name} is ${yearOf("custom")}, and Shopify ${b.plans.shopifyBasic.name} is ${yearOf("shopify")}. Vendor plans are billed in US dollars.`,
       },
       {
         q: "Is this calculator a quote?",
@@ -329,7 +341,7 @@ export const costCalculatorPage = {
       },
       {
         q: "What does the estimate leave out?",
-        a: `Your domain, any paid apps or plugins you add, and ad spend, which you pay directly so you own every account. Multiple languages, stores over ${RULES.studioProducts} products, sites over ${b.studio.pages} pages and ongoing work are scoped on the call.`,
+        a: `Your domain, any paid apps or plugins you add, and ad spend, which you pay directly so you own every account. Multiple languages, stores over ${RULES.storeProducts} products and sites over ${b.zenith.pages} pages are scoped on the call.`,
       },
     ],
   },
@@ -344,7 +356,7 @@ export const costCalculatorPage = {
   },
   sources: {
     summary: "How we estimate and where the numbers come from",
-    ours: { label: "Our prices", text: "The tiers and services on our pricing page.", link: { label: "Pricing", href: "/pricing" } },
+    ours: { label: "Our prices", text: "The packages and services on our pricing page.", link: { label: "Pricing", href: "/pricing" } },
     plans: { label: "Platform plans", text: "Vendor list prices in US dollars, each read on the vendor's own page." },
     fx: {
       label: "Exchange rates",

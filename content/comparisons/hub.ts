@@ -3,7 +3,7 @@ import { PACKAGES } from "@/content/industries/proof";
 
 import type { RivalKey } from "./types";
 
-const { landing, minimum, studio } = PACKAGES;
+const { landing, week, zenith } = PACKAGES;
 
 /**
  * /compare, the hub (resources brief, Part D). Published by
@@ -153,7 +153,7 @@ export const compareHub = {
       },
       {
         q: "Is Wix Studio or custom code better?",
-        a: `Wix Studio is better when your team wants to edit everything visually and never think about hosting. Custom code, Next.js with Sanity, is better when the site needs custom interactions or a content model a platform can't hold. We build both at the same published prices, ${landing.price.toLowerCase()} for a landing page to ${studio.price} for The Studio, so the choice is about fit, not budget.`,
+        a: `Wix Studio is better when your team wants to edit everything visually and never think about hosting. Custom code, Next.js with Sanity, is better when the site needs custom interactions or a content model a platform can't hold. We build both at the same published prices, ${week.price} for ${week.name} and ${zenith.price} for ${zenith.name}, so the choice is about fit, not budget.`,
       },
       {
         q: "Do you build on WordPress or Webflow?",
@@ -161,7 +161,7 @@ export const compareHub = {
       },
       {
         q: "How much does a website cost on each platform?",
-        a: `Two costs: the platform plan and the build. Each comparison quotes the plan from the vendor's own pricing page, with the date we checked it. Our builds use the same published packages on every platform we build on: ${landing.price.toLowerCase()} for a landing page, ${minimum.price.toLowerCase()} for ${minimum.name}, ${studio.price} for ${studio.name}.`,
+        a: `Two costs: the platform plan and the build. Each comparison quotes the plan from the vendor's own pricing page, with the date we checked it. ${zenith.name} is ${zenith.price} on every platform we build on. ${week.name} is ${week.price}, on Wix Studio or in custom code. A landing page is ${landing.price}.`,
       },
     ],
   },

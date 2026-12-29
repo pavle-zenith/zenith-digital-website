@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
+import { ZenithMark } from "@/components/ui/ZenithMark";
 import { cn } from "@/lib/utils";
 import { nav, resourcesMenu, servicesMenu } from "@/content/home";
 import type { IndustryMenu } from "@/content/industries";
@@ -194,19 +195,20 @@ export function Nav({
         {/* Left cluster: logo + nav items sitting next to it. The row
             doesn't fit a tablet, so the drawer runs up to lg; from lg to xl
             it is tighter, with full spacing from xl. */}
-        <div className="flex items-center gap-5 xl:gap-8">
+        <div className="flex items-center gap-4 min-[1100px]:gap-5 xl:gap-8">
           <Link
             href="/"
-            className="font-display text-body-lg font-medium lowercase tracking-tight"
+            className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-body-lg font-medium lowercase tracking-tight"
             aria-label="Zenith Digital home"
           >
+            <ZenithMark className="h-[1.375rem] w-auto shrink-0" />
             zenith digital
           </Link>
 
           {/* Wrapped in <nav> so primary navigation is exposed as a landmark;
               the header alone is not one. */}
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-4 xl:gap-6">
+            <ul className="flex items-center gap-3 min-[1100px]:gap-4 xl:gap-6">
               {items.map((item) => {
                 const itemMenu = menuOf(item);
                 const active = itemMenu !== null && menu === itemMenu;

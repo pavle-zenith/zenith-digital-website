@@ -11,15 +11,18 @@ import type { CalculatorCopy } from "@/content/tools/website-cost";
 import { cn } from "@/lib/utils";
 import {
   LANDING_INCLUDES,
+  LANDING_QUOTED,
   RULES,
   WEBSITE_ONLY,
   defaultInput,
   estimate,
+  euros,
   formatShown,
   inEuro,
   money,
   show,
   yearOne,
+  formatPrice,
   type CostInput,
   type Estimate,
   type ExtraKey,
@@ -170,7 +173,7 @@ function pagesText(n: number, copy: CalculatorCopy) {
   return `${n >= RULES.maxPages ? `${RULES.maxPages}+` : n} ${n === 1 ? copy.pages.one : copy.pages.many}`;
 }
 
-/** "The Minimum, 5 pages"; "Over 12 pages" when quoted. */
+/** "Website in a week, 5 pages"; "Over 12 pages" when quoted. */
 function buildDetail(est: Estimate, copy: CalculatorCopy) {
   if (est.build.tier === "quoted") {
     return est.build.quotedReason === "products" ? copy.estimate.overProducts : copy.estimate.overPages;
@@ -187,8 +190,12 @@ function quotedLine(est: Estimate, copy: CalculatorCopy) {
   const items = est.quoted.map((k, i) => (i === 0 ? copy.estimate.quotedItems[k] : low(copy.estimate.quotedItems[k])));
   if (!items.length) return null;
   const list = items.join(", ").replace(/, ([^,]*)$/, " and $1");
-  return `${list} ${items.length === 1 ? copy.estimate.scoped.one : copy.estimate.scoped.many}`;
+  // "The build is", but "Multiple languages are".
+  const one = items.length === 1 && (est.quoted[0] === "build" || est.quoted[0] === "platform");
+  return `${list} ${one ? copy.estimate.scoped.one : copy.estimate.scoped.many}`;
 }
+
+const euro = (amount: number): Price => ({ kind: "fixed", value: { amount, currency: "EUR" } });
 
 const range = (r: MarketRange): Price => ({
   kind: "range",
@@ -366,11 +373,11 @@ function NeedStep() {
 function PagesStep() {
   const { copy, input, est, book, notice, update } = useCost();
   const landing = input.need === "landing";
-  // Landing mode runs 1 to 3, with a "4+" stop that turns it into a website.
+  // Landing mode runs 1 to 2, with a "3+" stop that turns it into a website.
   const max = landing ? book.landing.maxPages + 1 : RULES.maxPages;
   const ticks = landing
     ? Array.from({ length: max }, (_, i) => i + 1)
-    : [1, book.minimum.pages, book.studio.pages, RULES.maxPages];
+    : [1, book.week.pages, book.zenith.pages, RULES.maxPages];
   const value = Math.min(input.pages, max);
   const label = (v: number) => (v === max ? `${v}+` : `${v}`);
   const pct = (v: number) => ((v - 1) / (max - 1)) * 100;
@@ -486,31 +493,35 @@ function Toggle({
   onChange,
   label,
   note,
+  noteAlways = false,
   tag,
 }: {
   on: boolean;
   onChange: () => void;
   label: string;
   note?: string;
+  /** Shows the note before the row is ticked too. On phones its tag goes under the text. */
+  noteAlways?: boolean;
   tag?: string;
 }) {
   return (
     <label
       className={cn(
-        "flex cursor-pointer items-start gap-3 px-4 py-3 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-accent",
+        "flex cursor-pointer items-start gap-x-3 gap-y-1.5 px-4 py-3 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-accent",
         on ? "bg-light-bg" : "hover:bg-light-surface",
+        noteAlways && "flex-wrap sm:flex-nowrap",
       )}
     >
       <input type="checkbox" checked={on} onChange={onChange} className="sr-only" />
       <span className="pt-0.5">
         <Box on={on} />
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-[0.9375rem] font-medium leading-snug sm:text-body">{label}</span>
-        {on && note ? <span className="mt-0.5 block text-[0.8125rem] leading-snug text-light-muted">{note}</span> : null}
+      <span className={cn("min-w-0 flex-1", noteAlways && "basis-[calc(100%-2rem)] sm:basis-0")}>
+        <span className={cn("block text-[0.9375rem] font-medium leading-snug sm:text-body", noteAlways && "text-balance")}>{label}</span>
+        {(on || noteAlways) && note ? <span className="mt-0.5 block text-[0.8125rem] leading-snug text-light-muted">{note}</span> : null}
       </span>
       {tag ? (
-        <span className="pt-0.5">
+        <span className={cn("pt-0.5", noteAlways && "pl-8 sm:pl-0")}>
           <Tag>{tag}</Tag>
         </span>
       ) : null}
@@ -527,7 +538,7 @@ function ExtrasStep() {
     <Step n={copy.extras.n} title={copy.extras.title}>
       <ul className={LIST}>
         {copy.extras.items.map((item) => {
-          // A landing page already has its copy and integrations.
+          // A landing page already has its copy.
           if (landing && LANDING_INCLUDES.includes(item.key)) {
             return (
               <li key={item.key} className="flex items-start gap-3 bg-light-surface px-4 py-3 text-light-muted">
@@ -549,7 +560,9 @@ function ExtrasStep() {
                 onChange={() => toggleExtra(item.key)}
                 label={item.label}
                 note={item.note}
-                tag={item.key === "languages" ? copy.extras.quoted : undefined}
+                tag={
+                  item.key === "languages" || (landing && LANDING_QUOTED.includes(item.key)) ? copy.extras.quoted : undefined
+                }
               />
               {item.key === "store" && on ? <Products over={est.build.quotedReason === "products"} /> : null}
             </li>
@@ -587,24 +600,29 @@ function Products({ over }: { over: boolean }) {
   );
 }
 
+/** The Search Ascent comes with a new website, so it's offered for those only. */
 function AfterStep() {
-  const { copy, input, update } = useCost();
+  const { copy, est, book, currency, update } = useCost();
+  const perMonth = formatPrice(euro(book.ascent.perMonth), currency);
   return (
     <Step n={copy.after.n} title={copy.after.title}>
-      <ul className={LIST}>
-        <li>
-          <Toggle
-            on={input.ongoing}
-            onChange={() => update({ ongoing: !input.ongoing })}
-            label={copy.after.ongoing.label}
-            note={copy.after.ongoing.note}
-            tag={copy.extras.quoted}
-          />
-        </li>
-      </ul>
-      <p className="mt-3 flex items-center gap-2 text-[0.8125rem] text-light-muted">
+      {est.canBeMonthly ? (
+        <ul className={cn(LIST, "mb-3")}>
+          <li>
+            <Toggle
+              on={est.monthly}
+              onChange={() => update({ monthly: !est.monthly })}
+              label={copy.after.monthly.label}
+              note={copy.after.monthly.note}
+              noteAlways
+              tag={`${perMonth}${copy.after.monthly.per}`}
+            />
+          </li>
+        </ul>
+      ) : null}
+      <p className="flex items-center gap-2 text-[0.8125rem] text-light-muted">
         <FeatureIcon name="check" className="h-3.5 w-3.5 shrink-0 text-light-text" />
-        {copy.after.support}
+        {est.monthly ? copy.after.supportMonthly : copy.after.support}
       </p>
     </Step>
   );
@@ -615,8 +633,9 @@ function AfterStep() {
  * ------------------------------------------------------------------ */
 
 function EstimatePanel() {
-  const { est, currency, copy } = useCost();
+  const { est, book, currency, copy } = useCost();
   const e = copy.estimate;
+  const monthly = est.monthly ? e.monthly : null;
   const build = show(est.build.price, currency);
   const plan = show(est.platform.price, currency);
   const total = yearOne(est, currency);
@@ -633,12 +652,15 @@ function EstimatePanel() {
 
   const rows: { label: string; value: string; detail?: string; note?: string }[] = [
     {
-      label: e.build,
+      label: monthly ? monthly.build : e.build,
       value: formatShown(build, e.quoted),
-      detail: buildDetail(est, copy),
-      note:
-        est.build.tier === "range" && est.build.rangeExtra
-          ? `${extraLabel(est.build.rangeExtra, copy)} on ${est.build.name}. ${e.rangeNote}`
+      detail: monthly
+        ? `${est.build.name}, ${monthly.at} ${formatPrice(euro(book.ascent.perMonth), currency)}`
+        : buildDetail(est, copy),
+      note: monthly
+        ? `${monthly.included[0]} ${formatPrice(euro(euros(book.zenith.price)), currency)} ${monthly.included[1]} ${monthly.minimum} ${formatPrice(euro(book.ascent.perMonth * book.ascent.minimumMonths), currency)}.`
+        : est.build.tier === "range" && est.build.rangeExtra
+          ? `${extraLabel(est.build.rangeExtra, copy)}. ${e.rangeNote}`
           : undefined,
     },
     {
@@ -647,7 +669,7 @@ function EstimatePanel() {
       detail: est.platform.price.kind === "quoted" ? e.customStore : `${est.platform.name}, ${e.months}`,
     },
     { label: e.extras, value: extras },
-    { label: e.after, value: est.ongoing ? e.quoted : e.support, detail: est.ongoing ? e.ongoing : undefined },
+    { label: monthly ? e.supportLabel : e.after, value: monthly ? monthly.support : e.support },
     { label: e.timeline, value: est.timeline ?? e.timelineQuoted },
   ];
   const quoted = quotedLine(est, copy);
@@ -665,7 +687,7 @@ function EstimatePanel() {
         <span className="font-mono text-label uppercase track-label text-text-muted">{currency}</span>
       </div>
 
-      {total.kind !== "quoted" ? <Bar build={build} plan={plan} copy={copy} /> : null}
+      {total.kind !== "quoted" ? <Bar build={build} plan={plan} label={monthly ? monthly.bar : e.bar.build} copy={copy} /> : null}
 
       <dl className="mt-5 divide-y divide-border border-t border-border">
         {rows.map((row) => (
@@ -707,7 +729,7 @@ function EstimatePanel() {
 }
 
 /** Build vs platform plan, to scale; the open end of a range in a lighter fill. */
-function Bar({ build, plan, copy }: { build: Shown; plan: Shown; copy: CalculatorCopy }) {
+function Bar({ build, plan, label, copy }: { build: Shown; plan: Shown; label: string; copy: CalculatorCopy }) {
   const whole = build.high + plan.high || 1;
   const pct = (n: number) => `${(n / whole) * 100}%`;
   return (
@@ -722,7 +744,7 @@ function Bar({ build, plan, copy }: { build: Shown; plan: Shown; copy: Calculato
       <div className="mt-2 flex gap-4 font-mono text-label uppercase track-label text-text-muted">
         <span className="flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-[1px] bg-white" />
-          {copy.estimate.bar.build}
+          {label}
         </span>
         <span className="flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-[1px] bg-text-muted" />
@@ -813,8 +835,10 @@ export function CostMobileBar() {
  * ------------------------------------------------------------------ */
 
 export function CostComparison({ header }: { header: React.ReactNode }) {
-  const { est, currency, copy, market } = useCost();
+  const { input, book, currency, copy, market } = useCost();
   const m = copy.market;
+  // The market prices are for a website alone, so ours is the one-time price too.
+  const est = useMemo(() => estimate({ ...input, monthly: false }, book), [input, book]);
   const zen = show(est.build.price, currency);
   const scaleTop = formatShown(show({ kind: "fixed", value: { amount: market.scaleMax, currency: "EUR" } }, currency));
   const scale = (lo: number, hi: number, ours?: boolean) => (

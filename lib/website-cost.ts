@@ -9,8 +9,8 @@ import { fx, type Currency } from "@/content/fx";
  *
  * NO PRICE IS TYPED HERE. Every figure arrives in the `PriceBook`, which
  * content/tools/price-book.ts builds on the server from where each price is
- * published: content/home.ts (`pricing.tiers`), landing-pages.ts
- * (`landingPriceSteps`, `landingPackage`), website-migration.ts, and the
+ * published: content/packages.ts, landing-pages.ts
+ * (`landingPrices`, `landingPackage`), website-migration.ts, and the
  * vendor plans in content/comparisons/vendors.ts. The book is plain data, so
  * it crosses to the client island as a prop and the island never bundles
  * those content files. Anything without a published number is "quoted" and
@@ -20,37 +20,44 @@ import { fx, type Currency } from "@/content/fx";
  * Estimate. Conversion happens only in `show()` and `yearOne()`, at render,
  * at the ECB rates in content/fx.ts. Every figure shown is rounded to the
  * nearest 10 in all three currencies, and flagged `approx` when converting
- * or rounding changed it, so the page can mark it "≈".
+ * or rounding changed it, so the page can mark it "≈". Our own prices in euros
+ * are the exception: they show exactly as published, so €399 stays €399.
  */
 
 /* ------------------------------------------------------------------ *
  * The price book
  * ------------------------------------------------------------------ */
 
-type Tier = {
+/** A one-time package: Website in a week or The Zenith. */
+type Package = {
   name: string;
-  /** As published: "From €1,250", "€2,350". */
+  /** As published: "€750", "€2,350". */
   price: string;
-  /** "one-time, 2 instalments". */
-  priceNote: string;
-  /** "2-week delivery". */
-  timeline: string;
-  /** Read from the tier's "Up to N pages" feature. */
+  /** "Paid upfront", "50% to start, 50% at launch". */
+  terms: string;
+  /** "5 weeks". */
+  delivery: string;
+  /** The most pages it covers. */
   pages: number;
 };
 
 type Plan = { name: string; perMonth: number };
 
 export type PriceBook = {
-  minimum: Tier;
-  studio: Tier;
-  /** The ongoing tier: name and its price word ("Custom"). */
-  zenith: { name: string; price: string };
+  week: Package;
+  zenith: Package;
+  /** The monthly package, with The Zenith's website in it. EUR. */
+  ascent: { name: string; perMonth: number; minimumMonths: number; delivery: string };
+  /**
+   * Moving a site keeps its own published price until the owner changes it
+   * (29 Dec 2026): from `price` up to `pages`, then `upTo`.
+   */
+  migration: { name: string; price: string; priceNote: string; pages: number; upTo: string };
   landing: {
     name: string;
-    /** EUR, from landingPriceSteps. */
-    upToTwo: number;
-    three: number;
+    /** EUR, from landingPrices: the first page, then what a second one adds. */
+    first: number;
+    second: number;
     maxPages: number;
     priceNote: string;
     /** "Live in about a week". */
@@ -67,12 +74,12 @@ export type PriceBook = {
   };
 };
 
-/** Owner decisions, 20 Nov 2026. Rules, not prices. */
+/** Owner decisions, 20 Nov and 29 Dec 2026. Rules, not prices. */
 export const RULES = {
-  /** An online store is The Studio up to this many products; over it, quoted. */
-  studioProducts: 100,
-  /** This many Studio extras move a 1 to 5 page build to The Studio. */
-  studioExtras: 2,
+  /** An online store is The Zenith up to this many products; over it, quoted. */
+  storeProducts: 100,
+  /** This many of The Zenith's extras put a small migration at its higher price. */
+  migrationExtras: 2,
   /** The pages slider's top stop, which reads "20+". */
   maxPages: 20,
 } as const;
@@ -93,20 +100,22 @@ export type CostInput = {
   extras: ExtraKey[];
   /** Product count, used only with the online store. */
   products: number;
-  /** Ongoing work after launch (The Zenith). */
-  ongoing: boolean;
+  /** Pay monthly with The Search Ascent. New websites only; ignored otherwise. */
+  monthly: boolean;
 };
 
-/** Extras that move a 1 to 5 page build towards The Studio. */
-export const STUDIO_EXTRAS: ExtraKey[] = ["cms", "integrations", "copy"];
-/** Extras a landing page already includes (its "What's included"). */
-export const LANDING_INCLUDES: ExtraKey[] = ["integrations", "copy"];
+/** Extras only The Zenith has: any one of them makes a small site The Zenith. */
+export const ZENITH_EXTRAS: ExtraKey[] = ["cms", "integrations", "copy"];
+/** Extras a landing page already includes (its "What you get"). */
+export const LANDING_INCLUDES: ExtraKey[] = ["copy"];
+/** Extras quoted on top of a landing page: its form emails you, a CRM or booking tool is extra. */
+export const LANDING_QUOTED: ExtraKey[] = ["integrations"];
 /** Extras that make a landing page a website. */
 export const WEBSITE_ONLY: ExtraKey[] = ["cms", "store"];
 
-/** New website, The Minimum's page count, Wix Studio, no extras. */
+/** New website, Website in a week's page count, Wix Studio, no extras. */
 export function defaultInput(book: PriceBook): CostInput {
-  return { need: "new", pages: book.minimum.pages, platform: "wix", extras: [], products: 25, ongoing: false };
+  return { need: "new", pages: book.week.pages, platform: "wix", extras: [], products: 25, monthly: false };
 }
 
 /* ------------------------------------------------------------------ *
@@ -121,8 +130,8 @@ export type Price =
   | { kind: "range"; low: Money; high: Money }
   | { kind: "quoted" };
 
-export type BuildTier = "landing" | "minimum" | "range" | "studio" | "quoted";
-export type QuotedItem = "build" | "platform" | "languages" | "ongoing";
+export type BuildTier = "landing" | "week" | "zenith" | "ascent" | "migration" | "range" | "quoted";
+export type QuotedItem = "build" | "platform" | "integrations" | "languages";
 
 export type PlatformPlan = {
   key: "wix-basic" | "wix-standard" | "shopify-basic" | "vercel-sanity" | "custom-store";
@@ -141,14 +150,14 @@ export type Estimate = {
   switched: null | "landing-pages" | "landing-extra";
   build: {
     tier: BuildTier;
-    /** The tier's name; for the range, The Minimum's (the build it starts from); empty when quoted. */
+    /** The package's name, or "Website migration"; empty when quoted. */
     name: string;
     price: Price;
     pages: number;
-    /** The one Studio extra that puts a 1 to 5 page build in the range. */
+    /** The one extra that puts a small migration in the range. */
     rangeExtra: ExtraKey | null;
     quotedReason: null | "pages" | "products";
-    /** "one-time, 2 instalments", from the tier. */
+    /** "Paid upfront": the package's payment terms. */
     priceNote: string;
   };
   platform: PlatformPlan;
@@ -158,7 +167,10 @@ export type Estimate = {
     /** Extras scoped on the call. */
     quoted: ExtraKey[];
   };
-  ongoing: boolean;
+  /** Paid monthly: The Search Ascent, twelve months of it. */
+  monthly: boolean;
+  /** The Search Ascent can carry this site, so the page may offer it. */
+  canBeMonthly: boolean;
   /** Typical timeline, or null when the build is quoted. */
   timeline: string | null;
   quoted: QuotedItem[];
@@ -171,17 +183,10 @@ export function euros(price: string): number {
   return Number(m[1].replace(/,/g, ""));
 }
 
-/** "2-week delivery" -> 2. */
-function weeksOf(timeline: string): number {
-  const m = timeline.match(/(\d+)-week/);
-  if (!m) throw new Error(`website-cost: no week count in "${timeline}"`);
-  return Number(m[1]);
-}
-
 const eur = (amount: number): Money => ({ amount, currency: "EUR" });
 const usd = (amount: number): Money => ({ amount, currency: "USD" });
 
-/** A published price string as a Price: "From €1,250" or "€2,350". */
+/** A published price string as a Price: "From €1,250" or "€750". */
 function priceOf(published: string): Price {
   const value = eur(euros(published));
   return /^from\b/i.test(published) ? { kind: "from", value } : { kind: "fixed", value };
@@ -232,7 +237,7 @@ export function estimate(raw: CostInput, book: PriceBook): Estimate {
   let need = raw.need;
   let switched: Estimate["switched"] = null;
 
-  // A landing page grows into a website at 4 or more pages (The Minimum
+  // A landing page grows into a website at 3 or more pages (Website in a week
   // covers up to 5), or with a blog or a store, which a landing page doesn't carry.
   if (need === "landing") {
     if (pages > book.landing.maxPages) {
@@ -246,66 +251,88 @@ export function estimate(raw: CostInput, book: PriceBook): Estimate {
 
   const input: CostInput = { ...raw, need, pages, extras, products: clamp(raw.products, 1, 100000) };
   const store = need !== "landing" && extras.includes("store");
-  const studioExtras = extras.filter((e) => STUDIO_EXTRAS.includes(e));
-  const languages = extras.includes("languages");
-  const { minimum, studio } = book;
-  const migrating = need === "migration";
-  const weeks = (n: number) => `${n} weeks`;
+  const zenithExtras = extras.filter((e) => ZENITH_EXTRAS.includes(e));
+  const { week, zenith, ascent, migration } = book;
 
   let build: Estimate["build"];
   let timeline: string | null;
-  const tierBuild = (tier: Tier, kind: "minimum" | "studio"): Estimate["build"] => ({
-    tier: kind,
-    name: tier.name,
-    price: priceOf(tier.price),
+  const packageBuild = (p: Package, tier: "week" | "zenith"): Estimate["build"] => ({
+    tier,
+    name: p.name,
+    price: priceOf(p.price),
     pages,
     rangeExtra: null,
     quotedReason: null,
-    priceNote: tier.priceNote,
+    priceNote: p.terms,
   });
 
   if (need === "landing") {
     build = {
       tier: "landing",
       name: book.landing.name,
-      price:
-        pages <= 2
-          ? { kind: "from", value: eur(book.landing.upToTwo) }
-          : { kind: "fixed", value: eur(book.landing.three) },
+      price: { kind: "fixed", value: eur(book.landing.first + (pages - 1) * book.landing.second) },
       pages,
       rangeExtra: null,
       quotedReason: null,
       priceNote: book.landing.priceNote,
     };
     timeline = sentence(book.landing.timeline);
-  } else if (pages > studio.pages || (store && input.products > RULES.studioProducts)) {
+  } else if (pages > zenith.pages || (store && input.products > RULES.storeProducts)) {
     build = {
       tier: "quoted",
       name: "",
       price: { kind: "quoted" },
       pages,
       rangeExtra: null,
-      quotedReason: pages > studio.pages ? "pages" : "products",
+      quotedReason: pages > zenith.pages ? "pages" : "products",
       priceNote: "",
     };
     timeline = null;
-  } else if (store || pages > minimum.pages || studioExtras.length >= RULES.studioExtras) {
-    build = tierBuild(studio, "studio");
-    timeline = migrating ? book.migrationTimeline : weeks(weeksOf(studio.timeline));
-  } else if (studioExtras.length === 1) {
+  } else if (need === "migration") {
+    const low = eur(euros(migration.price));
+    const high = eur(euros(migration.upTo));
+    const larger = store || pages > migration.pages || zenithExtras.length >= RULES.migrationExtras;
     // One extra sits between the two published prices (owner, 20 Nov 2026).
+    const between = !larger && zenithExtras.length === 1;
     build = {
-      ...tierBuild(minimum, "minimum"),
-      tier: "range",
-      price: { kind: "range", low: eur(euros(minimum.price)), high: eur(euros(studio.price)) },
-      rangeExtra: studioExtras[0],
+      tier: between ? "range" : "migration",
+      name: migration.name,
+      price: larger
+        ? { kind: "fixed", value: high }
+        : between
+          ? { kind: "range", low, high }
+          : { kind: "from", value: low },
+      pages,
+      rangeExtra: between ? zenithExtras[0] : null,
+      quotedReason: null,
+      priceNote: migration.priceNote,
     };
-    timeline = migrating
-      ? book.migrationTimeline
-      : `${weeksOf(minimum.timeline)} to ${weeks(weeksOf(studio.timeline))}`;
+    timeline = book.migrationTimeline;
+  } else if (store || input.platform === "shopify" || pages > week.pages || zenithExtras.length) {
+    // Website in a week is never on Shopify (owner, 29 Dec 2026).
+    build = packageBuild(zenith, "zenith");
+    timeline = zenith.delivery;
   } else {
-    build = tierBuild(minimum, "minimum");
-    timeline = migrating ? book.migrationTimeline : weeks(weeksOf(minimum.timeline));
+    build = packageBuild(week, "week");
+    // The 7 days start when the content is in.
+    timeline = `${week.delivery}, once we have your content`;
+  }
+
+  // The Search Ascent includes a new website, so it can take the place of any
+  // website price except a quoted one. Year one is twelve months of it.
+  const canBeMonthly = need === "new" && build.tier !== "quoted";
+  const monthly = raw.monthly && canBeMonthly;
+  if (monthly) {
+    build = {
+      tier: "ascent",
+      name: ascent.name,
+      price: { kind: "fixed", value: eur(ascent.perMonth * 12) },
+      pages,
+      rangeExtra: null,
+      quotedReason: null,
+      priceNote: "",
+    };
+    timeline = ascent.delivery;
   }
 
   const platform = platformPlan(book, input.platform, store);
@@ -320,16 +347,20 @@ export function estimate(raw: CostInput, book: PriceBook): Estimate {
   const quoted: QuotedItem[] = [];
   if (build.price.kind === "quoted") quoted.push("build");
   if (platform.price.kind === "quoted") quoted.push("platform");
-  if (languages) quoted.push("languages");
-  if (raw.ongoing) quoted.push("ongoing");
+  const quotedExtras = extras.filter(
+    (e): e is "integrations" | "languages" =>
+      e === "languages" || (need === "landing" && LANDING_QUOTED.includes(e)),
+  );
+  quoted.push(...quotedExtras);
 
   return {
     input,
     switched,
     build,
     platform,
-    extras: { included, quoted: languages ? ["languages"] : [] },
-    ongoing: raw.ongoing,
+    extras: { included, quoted: quotedExtras },
+    monthly,
+    canBeMonthly,
     timeline,
     quoted,
   };
@@ -350,10 +381,11 @@ const round10 = (n: number) => Math.round(n / 10) * 10;
  * One amount in the display currency, rounded to the nearest 10 in every
  * currency (owner, 20 Nov 2026), so a vendor's US$144 shows as ≈US$140 in
  * dollars just as it shows ≈€130 in euros. `approx` when converting or
- * rounding changed the figure; our euro prices are already round, so they
- * stay exact in euros.
+ * rounding changed the figure. Only our own prices are in euros, and in euros
+ * they stay exactly as published.
  */
 export function convert(m: Money, to: Currency): { amount: number; approx: boolean } {
+  if (m.currency === "EUR" && to === "EUR") return { amount: m.amount, approx: false };
   const exact = m.currency === to ? m.amount : (m.amount / fx.perEuro[m.currency]) * fx.perEuro[to];
   const amount = round10(exact);
   return { amount, approx: m.currency !== to || amount !== m.amount };
@@ -401,7 +433,7 @@ export function money(amount: number, currency: Currency): string {
   return `${SYMBOL[currency]}${Math.round(amount).toLocaleString("en-GB")}`;
 }
 
-/** "From €1,250", "≈£1,040", "€1,250 to €2,350", "From ≈US$1,514", or the quoted word. */
+/** "€750", "≈£630", "€1,250 to €2,350", "From ≈US$1,370", or the quoted word. */
 export function formatShown(s: Shown, quotedLabel = "Quoted"): string {
   if (s.kind === "quoted") return quotedLabel;
   const approx = s.approx ? "≈" : "";

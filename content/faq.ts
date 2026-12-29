@@ -1,12 +1,16 @@
 import { commercials, bothTracksAnswer } from "./partnerships";
-import { pricing } from "./home";
+import { packageSentences, websitePackage } from "./packages";
+import { landingSentence } from "./service-pages/landing-pages";
+
+const ascent = websitePackage("ascent");
+const week = websitePackage("week");
 
 /*
  * /faq — the master FAQ set and the site's densest AEO asset. Every answer is
  * a definitive, standalone statement an AI can quote (no "it depends"
  * openers). Page-level FAQs stay on their pages; where questions overlap they
  * import from here (services re-uses `whyWixItem`; partner numbers come from
- * content/partnerships.ts commercials, tier prices from content/home.ts).
+ * content/partnerships.ts commercials, package prices from content/packages.ts).
  *
  * Payment terms and the landing-page retail price were both set by the owner
  * on 26 Aug 2026; no bracketed placeholders remain.
@@ -49,7 +53,7 @@ export const fCategories: FaqCategory[] = [
       },
       {
         q: "We're tiny / just starting out. Too small?",
-        a: "If a €1,250 site is a stretch, wait until it isn't. A website pays for itself when there's a real business behind it. Start with the free audit; it costs nothing and tells you what to do either way.",
+        a: `Probably not: ${packageSentences.week} If that's a stretch, wait until it isn't. A website pays for itself when there's a real business behind it. Start with the free audit; it costs nothing and tells you what to do either way.`,
       },
       {
         q: "Do you work with agencies?",
@@ -68,7 +72,7 @@ export const fCategories: FaqCategory[] = [
       },
       {
         q: "Do you use templates?",
-        a: "No. Every build is designed from scratch around your buyers. Templates are what our clients are usually escaping.",
+        a: "We don't buy or resell them. The Zenith, our 5-week website, is designed from scratch around your buyers. Templates are what our clients are usually escaping.",
       },
       {
         q: "Can you migrate us without losing rankings?",
@@ -87,7 +91,7 @@ export const fCategories: FaqCategory[] = [
     items: [
       {
         q: "How much does a website cost?",
-        a: `Fixed and published: The Minimum ${pricing.tiers[0].price.toLowerCase()} (5 pages, 2 weeks), The Studio at ${pricing.tiers[1].price} (12 pages, full copy and SEO stack, 5 weeks), custom scopes above that. Landing pages from €750. No surprise invoices.`,
+        a: `Fixed and published. ${packageSentences.week} ${packageSentences.zenith} ${packageSentences.ascent} ${landingSentence} No surprise invoices.`,
       },
       {
         q: "Do prices change after we start?",
@@ -99,7 +103,7 @@ export const fCategories: FaqCategory[] = [
       },
       {
         q: "How do payments work?",
-        a: "In two instalments, not one lump sum: 50% to start and 50% at launch, on The Minimum and The Studio alike. No financing, no interest, no card tricks, just the project cost spread across the project.",
+        a: `Website in a week is paid upfront. The Zenith is 50% to start and 50% at launch. The Search Ascent is ${ascent.price} a month with a 6-month minimum, and no website fee upfront. No financing, no interest, no card tricks.`,
       },
     ],
   },
@@ -109,7 +113,7 @@ export const fCategories: FaqCategory[] = [
     items: [
       {
         q: "How fast can we launch?",
-        a: "Most sites go live 3 to 4 weeks from the first call. A focused 5-page build ships in about two. Landing pages in a week.",
+        a: `Website in a week is live ${week.delivery} after we have all your content. The Zenith, up to 12 pages, takes 5 weeks. Landing pages go live in about a week.`,
       },
       {
         q: "What does the process look like?",
@@ -131,15 +135,15 @@ export const fCategories: FaqCategory[] = [
     items: [
       {
         q: "Can we edit the site ourselves?",
-        a: "Yes, that's the point. You own the site, and you get a recorded Loom walkthrough showing your team how to change anything.",
+        a: "Yes, on every package. Your team changes text and pictures without a developer, on Wix Studio or on a custom build, where we set up a simple editor. The Zenith also comes with a recorded walkthrough of your own site.",
       },
       {
         q: "Who owns the website?",
-        a: "You do. The site, the content, the design, all of it, on your own accounts. We never hold a site hostage.",
+        a: "You do. The site, the content, the design, all of it. When you pay once, it's yours at launch. On The Search Ascent, where the website comes with the monthly price, it's yours after month 6. We never hold a site hostage.",
       },
       {
         q: "What support do we get?",
-        a: "30 days of free support after launch on every build, with responses within 24 hours. After that, just call us when you need something, or move to The Zenith for ongoing work.",
+        a: "30 days of free support after launch on every build, with responses within 24 hours. After that, just call us when you need something, or move to The Search Ascent, where support is part of every month.",
       },
       {
         q: "What if something breaks?",
@@ -153,7 +157,7 @@ export const fCategories: FaqCategory[] = [
     items: [
       {
         q: "How does white-label work?",
-        a: "You sell and own the client relationship; we build under your brand. Unbranded deliverables, NDA, landing pages from €600, production retainers from €1,099/mo. Your client never hears our name.",
+        a: `You sell and own the client relationship; we build under your brand. Unbranded deliverables, NDA, landing pages ${commercials.landingPages}, production retainers from €1,099/mo. Your client never hears our name.`,
       },
       {
         q: "How do referrals work?",

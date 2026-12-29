@@ -33,7 +33,10 @@ function partnerQuote(id: string) {
  */
 export const commercials = {
   partnerDiscount: "full rate card shared on application",
-  buildSla: "Landing page in 1 week, 5-page build in 2 weeks",
+  // Owner, 29 Dec 2026: a 5-page build takes the same 7 days as for direct clients.
+  buildSla: "Landing page in 1 week, 5-page build 7 days after we have all the content",
+  // Owner, 29 Dec 2026: said as "Landing pages €299", never "from €299 per build".
+  landingPages: "€299",
   referralCommission: "10%",
   referralPayout: "when the client pays",
   // Owner, 25 Nov 2026 (referral partner emails): the step-up applies to
@@ -47,7 +50,8 @@ export const commercials = {
     "We handle them as they come, on an hourly rate or a per-project maintenance agreement, whichever suits the work",
   minimumCommitment: "No minimum commitment",
   feedbackWindow: "3 business days",
-  revisionPolicy: "2 rounds included, extra rounds at €250",
+  revisionPolicy:
+    "landing pages include 1 round, extra rounds €75. Bigger builds include 2 rounds, extra rounds €250",
   capacityPolicy:
     "We run up to four partner builds in parallel, and we tell you where a new one lands before you commit to your client.",
 };
@@ -287,19 +291,20 @@ export const pPricing = {
       name: "Fixed",
       icon: "file-check",
       badge: "Per project",
-      // Owner decision (26 Aug 2026): partner rate €600, set alongside the
-      // €750 retail price on /services/landing-pages so wholesale stays below
-      // retail. (History: €1,250 -> €1,000 -> €600.)
-      price: "From €600",
-      priceNote: "per build",
+      // Owner, 29 Dec 2026: €299 per landing page, under the €399 direct price on
+      // /services/landing-pages. Bigger builds are quoted. (History: €1,250 ->
+      // €1,000 -> €600 -> €299.)
+      priceLead: "Landing pages",
+      price: commercials.landingPages,
+      priceNote: "",
       summary:
-        "Overflow work priced per project. Scope, price, and timeline agreed in writing before we start.",
+        "Overflow work priced per project, agreed in writing before we start. Bigger builds are quoted separately.",
       features: [
-        "Scales from a single landing page to full-site builds",
-        "Partner pricing: full rate card shared after a short application",
-        "Turnaround SLAs: landing page in 1 week, 5-page build in 2 weeks",
+        "Landing pages: 1 revision round, extra rounds €75",
+        "Bigger builds: 2 revision rounds, extra rounds €250",
+        "Landing page in 1 week, 5-page build 7 days after we have all the content",
+        "Full rate card shared after a short application",
         "Unbranded deliverables & NDA",
-        "2 revision rounds included, extra rounds €250",
         "50% upfront, 50% on delivery",
         "No minimum commitment",
       ],

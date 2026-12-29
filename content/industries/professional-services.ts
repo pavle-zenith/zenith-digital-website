@@ -1,6 +1,6 @@
 import { INDUSTRIES } from "@/content/case-studies";
 import type { IndustryPageContent } from "./types";
-import { PACKAGES, card, lower, metricPart } from "./proof";
+import { PACKAGES, PRICES, card, lower, metricPart } from "./proof";
 
 /**
  * /industries/professional-services, written from the travel template
@@ -25,7 +25,7 @@ const bianomics = card("bianomics");
 const tks = card("tks-sicherheit");
 const auto = card("auto-odsteta");
 
-const { minimum, studio, landing } = PACKAGES;
+const { landing } = PACKAGES;
 
 export const professionalServices: IndustryPageContent = {
   slug: "professional-services",
@@ -71,7 +71,7 @@ export const professionalServices: IndustryPageContent = {
     },
   },
 
-  inShort: `Zenith Digital designs and builds websites on Wix Studio or in custom code for consultancies and professional service firms: the offer in your clients' words, the people and credentials behind it, and one clear way to book a consultation or call, in English, German or Serbian. A full site takes ${minimum.timeline.replace(" weeks", "")} to ${studio.timeline}. Prices start ${lower(landing.price)} for a landing page and ${lower(minimum.price)} for a full site.`,
+  inShort: `Zenith Digital designs and builds websites on Wix Studio or in custom code for consultancies and professional service firms: the offer in your clients' words, the people and credentials behind it, and one clear way to book a consultation or call, in English, German or Serbian. ${PRICES.both}`,
 
   fit: {
     heading: "Who we work best with among service firms",
@@ -208,9 +208,6 @@ export const professionalServices: IndustryPageContent = {
   pricing: {
     heading: "What a professional services website costs",
     note: "Fixed prices, agreed before we start. Choose by how many services, languages and routes need their own pages.",
-    notes: {
-      landing: "For one service, one campaign or one market, live in about a week.",
-    },
   },
 
   faq: {
@@ -219,7 +216,7 @@ export const professionalServices: IndustryPageContent = {
     items: [
       {
         q: "How much does a website for a consultancy or service firm cost?",
-        a: `A full site starts ${lower(minimum.price)} for ${lower(minimum.scope)} in ${minimum.timeline}, and ${studio.name} is ${studio.price} for ${lower(studio.scope)} in ${studio.timeline}. A single service or campaign page is ${lower(landing.price)}, ${lower(landing.timeline)}.`,
+        a: `${PRICES.all} A single service or campaign page is ${lower(landing.price)}, ${lower(landing.timeline)}.`,
       },
       {
         q: "Should a consultancy show its prices on its website?",

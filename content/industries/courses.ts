@@ -1,6 +1,6 @@
 import { INDUSTRIES } from "@/content/case-studies";
 import type { IndustryPageContent } from "./types";
-import { PACKAGES, card, detail, figure, lower, metricPart } from "./proof";
+import { PACKAGES, PRICES, card, detail, figure, lower, metricPart } from "./proof";
 
 /**
  * /industries/courses, written from the travel template (18 Nov 2026). Held
@@ -28,7 +28,7 @@ const mindedPages = metricPart("minded", /\d+\+ pages/);
 const mindedLanguages = metricPart("minded", /\d+ languages/);
 const hpe = card("house-painters-encyclopedia");
 
-const { minimum, studio, landing } = PACKAGES;
+const { landing } = PACKAGES;
 
 export const courses: IndustryPageContent = {
   slug: "courses",
@@ -68,7 +68,7 @@ export const courses: IndustryPageContent = {
     },
   },
 
-  inShort: `Zenith Digital designs and builds websites for course creators and education businesses: a landing page for every launch, course sales and delivery on Wix Courses, searchable libraries and sites in more than one language. A full site takes ${minimum.timeline.replace(" weeks", "")} to ${studio.timeline}. Prices start ${lower(landing.price)} for a launch page and ${lower(minimum.price)} for a full site.`,
+  inShort: `Zenith Digital designs and builds websites for course creators and education businesses: a landing page for every launch, course sales and delivery on Wix Courses, searchable libraries and sites in more than one language. ${PRICES.both}`,
 
   fit: {
     heading: "Who we work best with among course creators",
@@ -209,9 +209,6 @@ export const courses: IndustryPageContent = {
   pricing: {
     heading: "What a course website costs",
     note: "Fixed prices, agreed before we start. Choose by how many courses, launches and library pages need their own place.",
-    notes: {
-      landing: "For one course launch, cohort or live event, live in about a week.",
-    },
   },
 
   faq: {
@@ -220,7 +217,7 @@ export const courses: IndustryPageContent = {
     items: [
       {
         q: "How much does a course website cost?",
-        a: `A launch page is ${lower(landing.price)}, ${lower(landing.timeline)}. A full site starts ${lower(minimum.price)} for ${lower(minimum.scope)} in ${minimum.timeline}, and ${studio.name} is ${studio.price} for ${lower(studio.scope)} in ${studio.timeline}. Many course businesses start with one launch page and add the rest after.`,
+        a: `A launch page is ${lower(landing.price)}, ${lower(landing.timeline)}. ${PRICES.all} Many course businesses start with one launch page and add the rest after.`,
       },
       {
         q: "Do I need a new landing page for every course launch?",

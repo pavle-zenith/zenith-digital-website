@@ -15,7 +15,7 @@ import { sFaq, sFinalCta, sServices } from "@/content/services";
 export const metadata: Metadata = {
   title: "Wix Studio Design, Migration & SEO | Zenith Digital",
   description:
-    "Wix Studio web design, migrations with every URL redirected, landing pages, SEO and AEO, and white-label production. Fixed prices from €1,250.",
+    "Wix Studio web design, migrations with every URL redirected, landing pages, SEO and AEO, and white-label production. Websites from €750, landing pages €399.",
   alternates: { canonical: "/services" },
 };
 

@@ -1,4 +1,5 @@
-import { audit, pricing } from "@/content/home";
+import { audit } from "@/content/home";
+import { websitePackage } from "@/content/packages";
 import { landingPackage } from "@/content/service-pages/landing-pages";
 
 import { resourceTopics } from "./topics";
@@ -8,12 +9,12 @@ import type { ResourceType } from "./types";
  * /resources: the hub's words (resources hub brief, 23 Nov 2026). The cards
  * themselves are never written here: lib/resources-index.ts builds them from
  * the comparisons, the migration guides, the calculator, the published free
- * resources and the blog. Prices in the FAQ are read from content/home.ts and
+ * resources and the blog. Prices in the FAQ are read from content/packages.ts and
  * the landing-page service, never typed.
  */
 
-const [minimum] = pricing.tiers;
-const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const week = websitePackage("week");
+const zenith = websitePackage("zenith");
 
 export const resourcesHub = {
   path: "/resources",
@@ -107,8 +108,7 @@ export const resourcesHub = {
       },
       {
         q: "How much does a business website cost?",
-        // "from €1,250" and "from €750": read from the published prices.
-        a: `Our cost calculator estimates year one, including the build, the platform plan, the domain and apps, and compares it with typical market prices. Our websites start ${lower(minimum.price)} and landing pages ${lower(landingPackage.price)}, at the same prices on Wix Studio, Shopify and custom code.`,
+        a: `Our cost calculator estimates year one, including the build, the platform plan, the domain and apps, and compares it with typical market prices. Our websites are ${week.price} for up to ${week.pages} pages and ${zenith.price} for up to ${zenith.pages}, and a landing page is ${landingPackage.price}.`,
       },
     ],
   },

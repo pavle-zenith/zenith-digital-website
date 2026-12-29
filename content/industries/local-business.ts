@@ -1,6 +1,6 @@
 import { INDUSTRIES } from "@/content/case-studies";
 import type { IndustryPageContent } from "./types";
-import { PACKAGES, card, lower } from "./proof";
+import { PACKAGES, PRICES, card, lower } from "./proof";
 
 /**
  * /industries/local-business, written from the travel template
@@ -21,7 +21,7 @@ import { PACKAGES, card, lower } from "./proof";
 const ameci = card("ameci-pizza-culver");
 const bonnie = card("bonnie-barbers");
 
-const { minimum, studio, landing } = PACKAGES;
+const { zenith, week, landing } = PACKAGES;
 
 export const localBusiness: IndustryPageContent = {
   slug: "local-business",
@@ -67,7 +67,7 @@ export const localBusiness: IndustryPageContent = {
     },
   },
 
-  inShort: `Zenith Digital designs and builds websites on Wix Studio for barbers, restaurants, shops and local services: prices or the menu, opening hours and directions on the first screen, booking or ordering one tap away, and your details set up for search and the map. A small site takes ${minimum.timeline} and starts ${lower(minimum.price)}; a single page starts ${lower(landing.price)}.`,
+  inShort: `Zenith Digital designs and builds websites on Wix Studio for barbers, restaurants, shops and local services: prices or the menu, opening hours and directions on the first screen, booking or ordering one tap away, and your details set up for search and the map. ${week.name} is ${week.price} for ${lower(week.scope)}, live ${week.timeline} after we have all your content. ${zenith.name}, with bookings connected and room for more pages, is ${zenith.price}.`,
 
   fit: {
     heading: "Who we work best with among local businesses",
@@ -203,10 +203,7 @@ export const localBusiness: IndustryPageContent = {
 
   pricing: {
     heading: "What a local business website costs",
-    note: "Fixed prices, agreed before we start. Most local businesses need The Minimum; add pages when there's a reason to.",
-    notes: {
-      landing: "For one page with your prices, hours, booking and directions, live in about a week.",
-    },
+    note: "Fixed prices, agreed before we start. Most local businesses fit Website in a week. Choose The Zenith when you want bookings connected or more pages.",
   },
 
   faq: {
@@ -215,7 +212,7 @@ export const localBusiness: IndustryPageContent = {
     items: [
       {
         q: "How much does a website for a small local business cost?",
-        a: `${minimum.name} starts ${lower(minimum.price)} for ${lower(minimum.scope)}, live in ${minimum.timeline}, which covers most local businesses. A single page with your prices, hours and booking is ${lower(landing.price)}, ${lower(landing.timeline)}. ${studio.name} is ${studio.price} if you need more pages and a CMS.`,
+        a: `${PRICES.all} ${week.name} covers most local businesses. A single page with your prices, hours and booking is ${lower(landing.price)}, ${lower(landing.timeline)}.`,
       },
       {
         q: "What should a restaurant website have?",

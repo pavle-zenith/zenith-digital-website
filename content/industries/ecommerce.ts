@@ -30,7 +30,7 @@ const lepa = card("lepa-couture");
 const notyou = card("notyou-brand");
 const woodstone = card("woodstone-024");
 
-const { minimum, studio, landing } = PACKAGES;
+const { zenith, landing } = PACKAGES;
 
 export const ecommerce: IndustryPageContent = {
   slug: "ecommerce",
@@ -76,7 +76,7 @@ export const ecommerce: IndustryPageContent = {
     },
   },
 
-  inShort: `Zenith Digital designs and builds online stores on Wix Studio, Shopify or in custom code for product brands, makers and producers selling direct, from streetwear drops to made-to-order couture and craft spirits. A full store takes ${minimum.timeline.replace(" weeks", "")} to ${studio.timeline}. Prices start ${lower(landing.price)} for a launch landing page and ${lower(minimum.price)} for a full site.`,
+  inShort: `Zenith Digital designs and builds online stores on Wix Studio, Shopify or in custom code for product brands, makers and producers selling direct, from streetwear drops to made-to-order couture and craft spirits. An online store is ${zenith.name}: ${zenith.price} for up to 100 products, live in ${zenith.timeline}.`,
 
   fit: {
     heading: "Who we work best with among product brands",
@@ -212,10 +212,7 @@ export const ecommerce: IndustryPageContent = {
 
   pricing: {
     heading: "What an online store costs",
-    note: "Fixed prices, agreed before we start. Choose by how many collections, story pages and markets the store needs.",
-    notes: {
-      landing: "For a single drop, a pre-order or one product launch, live in about a week.",
-    },
+    note: "An online store is The Zenith, with up to 100 products, on Wix Studio or Shopify. Larger catalogues are quoted.",
   },
 
   faq: {
@@ -224,7 +221,7 @@ export const ecommerce: IndustryPageContent = {
     items: [
       {
         q: "How much does an online store cost?",
-        a: `A full site starts ${lower(minimum.price)} for ${lower(minimum.scope)} in ${minimum.timeline}, and ${studio.name} is ${studio.price} for ${lower(studio.scope)} in ${studio.timeline}. A single drop or product launch page is ${lower(landing.price)}, ${lower(landing.timeline)}. The price and the launch date are agreed in writing before we start.`,
+        a: `An online store is ${zenith.name}: ${zenith.price} for up to 100 products and ${lower(zenith.scope)}, live in ${zenith.timeline}, with every word written for you. Larger catalogues are quoted. A single drop or product launch page is ${lower(landing.price)}, ${lower(landing.timeline)}. The price and the launch date are agreed in writing before we start.`,
       },
       {
         q: "Should I build my online store on Wix Studio or Shopify?",

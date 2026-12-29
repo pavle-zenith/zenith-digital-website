@@ -32,8 +32,8 @@ export function Transformation({
   heading,
   support,
   link = true,
-  frameClassName = "!pt-14 md:!pt-24 !pb-0",
-  headerClassName = "mb-10 md:mb-14",
+  frameClassName = "!pt-16 md:!pt-24 !pb-0",
+  headerClassName = "mb-8 md:mb-14",
 }: {
   slugs: readonly string[];
   heading?: string;

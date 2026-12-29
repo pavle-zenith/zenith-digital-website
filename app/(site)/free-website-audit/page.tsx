@@ -62,7 +62,7 @@ export default function FreeWebsiteAuditPage() {
         {...auditTransformation}
         slugs={transformationPlacements.freeAudit}
         frameClassName={AUDIT_SECTION_PT}
-        headerClassName="!mb-6 md:!mb-14"
+        headerClassName="!mb-8 md:!mb-14"
       />
       <AuditQuote />
       <AuditBy />

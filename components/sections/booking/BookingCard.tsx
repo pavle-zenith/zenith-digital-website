@@ -25,7 +25,6 @@ import {
   zoneCity,
   type Slot,
 } from "@/lib/booking";
-import { keepBooking } from "@/lib/bookingMemory";
 import { eventFields, type BookingDetails, type BookingField, type BookingResult } from "@/lib/bookingRequest";
 import { cn } from "@/lib/utils";
 
@@ -189,9 +188,7 @@ export function BookingCard() {
 
     if (result.status === "booked") {
       trackLead("book-a-call");
-      const call = { ...result.booking, zone, hour12 };
-      keepBooking(call);
-      setBooked({ ...call, fresh: true });
+      setBooked({ ...result.booking, zone, hour12 });
     } else if (result.status === "taken") {
       const { slots: left } = result;
       setProblem(booking.problems.taken.replace("{time}", timeOf(slot.start, zone, hour12)));
@@ -246,7 +243,7 @@ export function BookingCard() {
         <div className="flex flex-col lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]">
           <div
             className={cn(
-              "border-light-border p-4 sm:p-6 lg:border-r lg:p-7",
+              "border-light-border p-5 max-lg:py-6 sm:p-6 lg:border-r lg:p-7",
               step === "pick" ? "max-lg:order-last max-lg:border-t" : "max-lg:border-b",
             )}
           >

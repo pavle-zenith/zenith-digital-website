@@ -62,7 +62,7 @@ export function PickTime(p: Props) {
 
   return (
     <div className="grid h-full md:grid-cols-[minmax(0,1fr)_17.5rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-6 lg:gap-4 lg:p-7">
+      <div className="flex min-w-0 flex-col gap-4 p-5 sm:gap-3 sm:p-6 lg:gap-4 lg:p-7">
         <div className="flex min-h-10 items-center justify-between gap-4">
           <h3 id="booking-range" className="font-display text-body-lg font-medium tracking-tight sm:text-[1.25rem]">
             {days.length > 0
@@ -85,7 +85,7 @@ export function PickTime(p: Props) {
         </div>
       </div>
 
-      <div className="border-t border-light-border p-4 sm:p-6 md:border-l md:border-t-0 lg:p-7">
+      <div className="border-t border-light-border px-5 py-6 sm:p-6 md:border-l md:border-t-0 lg:p-7">
         <p role="status" className="sr-only">
           {loading ? c.loading : day ? `${dayName(day)}, ${openTimes(times.length)}` : ""}
         </p>
@@ -103,11 +103,11 @@ export function PickTime(p: Props) {
               if (inPart.length === 0) return null;
               const id = `booking-${part}`;
               return (
-                <div key={part} role="group" aria-labelledby={id} className="mt-3 first-of-type:mt-3 lg:mt-4">
+                <div key={part} role="group" aria-labelledby={id} className="mt-5 first-of-type:mt-2 sm:mt-3 sm:first-of-type:mt-3 lg:mt-4">
                   <p id={id} className="font-mono text-label uppercase track-label text-light-muted">
                     {c.parts[part]}
                   </p>
-                  <ul className="mt-1.5 grid grid-cols-3 gap-2 lg:mt-2">
+                  <ul className="mt-2.5 grid grid-cols-3 gap-2.5 sm:mt-1.5 sm:gap-2 lg:mt-2">
                     {inPart.map((t) => {
                       const chosen = t.start === p.slot?.start;
                       return (
@@ -181,25 +181,25 @@ function Weeks({ days, today, open, day, onDay, onPage, page }: Props) {
       <p id="booking-keys" className="sr-only">
         {c.keys}
       </p>
-      <div role="row" className="grid grid-cols-7 gap-1 pb-1.5 lg:gap-1.5 lg:pb-2">
+      <div role="row" className="grid grid-cols-7 gap-1.5 pb-2.5 sm:gap-1 sm:pb-1.5 lg:gap-1.5 lg:pb-2">
         {WEEKDAYS.map((name) => (
           <span
             key={name}
             role="columnheader"
             aria-label={name}
-            className="text-center font-mono text-label uppercase track-label text-light-muted"
+            className="text-center font-mono text-label uppercase track-label text-light-muted max-sm:text-[0.6875rem]"
           >
             {name.slice(0, 3)}
           </span>
         ))}
       </div>
-      <div ref={grid} role="rowgroup" onKeyDown={onKeyDown} className="relative isolate grid gap-1 lg:gap-1.5">
+      <div ref={grid} role="rowgroup" onKeyDown={onKeyDown} className="relative isolate grid gap-2 sm:gap-1 lg:gap-1.5">
         <TabMarker active={day} />
         {Array.from({ length: WEEKS }, (_, week) => (
-          <div key={week} role="row" className="grid grid-cols-7 gap-1 lg:gap-1.5">
+          <div key={week} role="row" className="grid grid-cols-7 gap-1.5 sm:gap-1 lg:gap-1.5">
             {Array.from({ length: 7 }, (_, i) => {
               const d = days[week * 7 + i];
-              const cell = "flex h-12 w-full flex-col items-center justify-center rounded-[6px] tabular-nums sm:h-13";
+              const cell = "flex h-11 w-full flex-col items-center justify-center rounded-[6px] tabular-nums sm:h-13";
               // Same squares before the times are in, so nothing moves when they are.
               if (!d || !open) {
                 return (
@@ -244,7 +244,7 @@ function Weeks({ days, today, open, day, onDay, onPage, page }: Props) {
                       "font-medium",
                       on
                         ? TAB_ON
-                        : "bg-light-border transition-colors hover:bg-[color-mix(in_srgb,var(--color-accent)_14%,var(--color-light-border))]",
+                        : "bg-light-border transition-colors max-sm:bg-light-surface hover:bg-[color-mix(in_srgb,var(--color-accent)_14%,var(--color-light-border))]",
                     )}
                   >
                     {inside}

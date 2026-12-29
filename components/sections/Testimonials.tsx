@@ -49,15 +49,16 @@ export function Testimonials({ showStats = true }: { showStats?: boolean }) {
           {/* Left cell: key stats. Outer (left) padding matches the frame gutter
               so content lines up with the rest of the site; inner padding sets
               the gap to the divider. Below md the band doesn't bleed, so the
-              frame's own gutter is enough, and the three stand side by side. */}
+              frame's own gutter is enough. Phones get three ruled lines, figure
+              left and what it counts right: three narrow columns broke every label. */}
           {showStats && (
-            <div className="grid grid-cols-3 gap-4 py-10 max-lg:border-b max-lg:border-light-border md:px-[clamp(20px,4vw,64px)] lg:flex lg:flex-col lg:justify-center lg:gap-10 lg:py-12 lg:pr-12">
+            <div className="py-6 max-sm:divide-y max-sm:divide-light-border sm:grid sm:grid-cols-3 sm:gap-4 sm:py-10 max-lg:border-b max-lg:border-light-border md:px-[clamp(20px,4vw,64px)] lg:flex lg:flex-col lg:justify-center lg:gap-10 lg:py-12 lg:pr-12">
               {testimonials.stats.map((s) => (
-                <div key={s.label}>
-                  <div className="font-display text-h2 font-medium leading-none tracking-tight">
+                <div key={s.label} className="max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-6 max-sm:py-5">
+                  <div className="font-display text-h2 font-medium leading-none tracking-tight max-sm:text-h1">
                     {s.value}
                   </div>
-                  <div className="mt-2 text-label leading-snug text-light-muted sm:text-body">
+                  <div className="text-body leading-snug text-light-muted sm:mt-2">
                     {s.label}
                   </div>
                 </div>
@@ -87,7 +88,7 @@ export function Testimonials({ showStats = true }: { showStats?: boolean }) {
                 programmatically unconnected to the quote it attributes. */}
             <div
               className={cn(
-                "grid min-h-[320px] flex-1 py-10 text-center",
+                "grid min-h-[320px] flex-1 py-12 text-center sm:py-10",
                 "md:px-[clamp(20px,4vw,64px)]",
                 showStats && "lg:pl-12",
               )}

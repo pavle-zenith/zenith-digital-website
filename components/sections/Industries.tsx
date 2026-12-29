@@ -76,7 +76,7 @@ export function Industries({
   };
 
   return (
-    <Section tone="light" frameClassName="!pb-0 !pt-14 md:!pt-24">
+    <Section tone="light" frameClassName="!pb-0 !pt-16 md:!pt-24">
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">
           {industries.heading}

@@ -21,7 +21,7 @@ export function Included() {
   const [active, setActive] = useState(0);
 
   return (
-    <Section tone="light" frameClassName="!pb-0 !pt-14 md:!pt-24">
+    <Section tone="light" frameClassName="!pb-0 !pt-16 md:!pt-24">
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">
           {included.heading}
@@ -61,7 +61,7 @@ export function Included() {
 
         {/* Three cards that stay put; only what they say changes with the tab,
             so the page never moves. */}
-        <div className="mt-3 grid gap-3 md:mt-4 md:grid-cols-3 md:gap-4">
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
           {included.tabs[0].boxes.map((_, card) => (
             <Glass rim key={card} className="type-card p-5 lg:p-7">
               <MorphIcon
@@ -72,7 +72,7 @@ export function Included() {
               <MorphStack active={active} className="mt-6 md:mt-10">
                 {included.tabs.map(({ label, boxes }) => (
                   <Fragment key={label}>
-                    <h3 className="font-display text-body-lg font-medium leading-snug text-balance">
+                    <h3 className="font-display text-h3 font-medium leading-snug text-balance md:text-body-lg">
                       {boxes[card].title}
                     </h3>
                     <p className={cn("mt-1.5 text-body leading-snug md:mt-2", glassMuted)}>{keepLast(boxes[card].text)}</p>

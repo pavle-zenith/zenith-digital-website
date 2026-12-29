@@ -19,12 +19,12 @@ const SPAN: Record<number, string> = {
  * Section 6 — Services (Stripe-style grid). Intro headline top-left with an
  * "All services" CTA, then a 6-column grid of equal cards (span 3, two per
  * row; other spans still supported via the map). Each card leads with its
- * generated product-UI mockup, divided by hairlines. On phones each is one
- * row, a small picture beside the text: at full width the six ran to three screens.
+ * generated product-UI mockup, divided by hairlines. One column on phones,
+ * the picture whole on top (owner, 29 Dec 2026).
  */
 export function Services() {
   return (
-    <Section tone="light" frameClassName="!py-12 md:!py-20">
+    <Section tone="light" frameClassName="!py-16 md:!py-20">
       {/* Intro row: headline left, CTA bottom-right */}
       <div className="mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div className="max-w-2xl">
@@ -49,42 +49,35 @@ export function Services() {
             key={item.title}
             href={item.href}
             className={cn(
-              "group flex gap-4 bg-light-bg p-4 transition hover:bg-light-surface md:flex-col md:gap-6 md:p-6",
+              "group flex flex-col gap-4 bg-light-bg p-4 pb-6 transition hover:bg-light-surface sm:gap-6 sm:p-6",
               SPAN[item.span],
             )}
           >
             {/* Media: a drag-to-compare slider when the item carries a
                 before/after pair, otherwise the product-UI mockup. */}
             {"beforeAfter" in item && item.beforeAfter ? (
-              <div className="hidden md:block">
-                <BeforeAfterSlider
-                  title="Dock rental"
-                  before={item.beforeAfter.before}
-                  after={item.beforeAfter.after}
-                  caption={false}
-                  labels={false}
-                  frameClassName="aspect-[16/10] rounded-[6px] border border-light-border bg-light-surface"
+              <BeforeAfterSlider
+                title="Dock rental"
+                before={item.beforeAfter.before}
+                after={item.beforeAfter.after}
+                caption={false}
+                labels={false}
+                frameClassName="aspect-[16/10] rounded-[6px] border border-light-border bg-light-surface"
+              />
+            ) : (
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] border border-light-border bg-light-surface">
+                <Image
+                  src={item.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1440px) 50vw, 700px"
+                  className="object-cover"
+                  aria-hidden
                 />
               </div>
-            ) : null}
-            <div
-              className={cn(
-                "relative size-24 shrink-0 overflow-hidden rounded-[6px] border border-light-border bg-light-surface md:aspect-[16/10] md:size-auto",
-                // Too small to drag here, so phones get the finished website.
-                "beforeAfter" in item && "md:hidden",
-              )}
-            >
-              <Image
-                src={"beforeAfter" in item && item.beforeAfter ? item.beforeAfter.after : item.image}
-                alt=""
-                fill
-                sizes="(max-width: 767px) 160px, (max-width: 1440px) 50vw, 700px"
-                className={cn("object-cover", "beforeAfter" in item && "object-top")}
-                aria-hidden
-              />
-            </div>
+            )}
             <div>
-              <h3 className="font-display text-h3 font-medium leading-snug text-balance transition group-hover:text-accent max-md:text-[1rem]">
+              <h3 className="font-display text-h3 font-medium leading-snug text-balance transition group-hover:text-accent">
                 {item.title}
               </h3>
               <p className="mt-1.5 max-w-md text-body leading-snug text-light-muted md:mt-2">

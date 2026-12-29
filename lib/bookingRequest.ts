@@ -25,7 +25,7 @@ export type BookingRequest = BookingDetails & {
   ts: string;
 };
 
-/** What Cal.com confirmed. No name or email: this is kept in the browser. */
+/** What Cal.com confirmed. */
 export type Booked = Slot & {
   uid: string;
   /** The id in the invite's calendar file. */
@@ -33,6 +33,9 @@ export type Booked = Slot & {
   /** The Google Meet link, when it came back with the booking. */
   meet: string;
 };
+
+/** The same, with the clock the visitor picked it on. Gone after a refresh: the invite is in their inbox. */
+export type BookedCall = Booked & { zone: string; hour12: boolean };
 
 export type BookingResult =
   | { status: "booked"; booking: Booked }

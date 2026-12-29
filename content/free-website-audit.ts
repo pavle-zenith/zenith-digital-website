@@ -110,15 +110,14 @@ export const auditHero = {
   heading: "Free SEO, performance & conversion audit for your website, reviewed by experts",
   subhead:
     "We'll go through your site like a customer would and send you a short video: what's putting people off, the three fixes to make first, and whether you need a new site at all.",
-  checks: ["Completely free", "No sales call obligation", "Certified experts"],
+  checks: ["Completely free", "No sales call obligation", "Certified experts", "Done in 48hrs"],
   /** Drifting cloud over the mountain. The poster is its first frame. */
   peak: {
     poster: "/free-audit/audit-peak-poster.webp",
     video: "/free-audit/audit-peak.mp4",
   },
   proof: {
-    // One line; two on phones, broken between the sentences.
-    label: ["97+ websites analyzed.", "Yours takes 2 business days."],
+    label: "97+ websites analyzed",
     avatars: [
       "/avatars/ivan-belobrajdic.jpg",
       "/avatars/flynn-blackie.jpg",
@@ -416,7 +415,7 @@ export const auditFor = {
 // The three Wix badges come from the homepage's hero.
 export const auditCta = {
   heading: ["Find out what to fix\u00a0first"],
-  paragraph: "A short video with your top three fixes, within 2\u00a0business\u00a0days.",
+  paragraph: "A short video with your top three fixes.",
   checks: auditHero.checks,
   scene: "range" as const,
 };

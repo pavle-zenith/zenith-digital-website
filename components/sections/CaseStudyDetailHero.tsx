@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { servesRaw } from "@/lib/utils";
+import { cn, servesRaw } from "@/lib/utils";
 import Link from "next/link";
 
 import { Section } from "@/components/ui/Section";
@@ -68,9 +68,7 @@ export function CaseStudyDetailHero({ study }: { study: CaseStudyDetail }) {
               alt={study.client}
               width={220}
               height={56}
-              // Taller than the usual h-7: the /logos-dark wordmarks carry
-              // heavy transparent padding, so the mark reads small at h-7.
-              className="h-10 w-auto object-contain"
+              className={cn("w-auto object-contain", study.logoDarkClass ?? "h-10")}
             />
           ) : (
             <span className="font-display text-body-lg font-medium">

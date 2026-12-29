@@ -20,12 +20,12 @@ export function AuditFor() {
     <Section tone="light" frameClassName={AUDIT_SECTION_PT}>
       <h2 className="font-display text-h2 font-medium tracking-tight text-balance">{c.heading}</h2>
 
-      <ul className="frame-bleed mt-6 border-t border-light-border md:mt-12 lg:grid lg:grid-cols-3">
+      <ul className="frame-bleed mt-8 border-t border-light-border md:mt-12 lg:grid lg:grid-cols-3">
         {c.cells.map((cell, i) => (
           <li
             key={cell.title}
             className={cn(
-              "flex gap-3.5 px-[clamp(20px,4vw,64px)] py-5 md:gap-5 md:py-9 lg:flex-col lg:gap-6 lg:py-10",
+              "flex gap-4 px-[clamp(20px,4vw,64px)] py-6 md:gap-5 md:py-9 lg:flex-col lg:gap-6 lg:py-10",
               i > 0 && "border-t border-light-border lg:border-l lg:border-t-0 lg:pl-10",
               i < c.cells.length - 1 && "lg:pr-10",
             )}

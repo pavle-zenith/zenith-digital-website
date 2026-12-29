@@ -21,7 +21,7 @@ type FaqData = {
  */
 export function Faq({
   data = faqSection,
-  frameClassName = "!py-12 md:!py-20",
+  frameClassName = "!py-16 md:!py-20",
 }: {
   data?: FaqData;
   /** The section's vertical padding, for a page with its own rhythm. */
@@ -33,7 +33,7 @@ export function Faq({
       <div
         className={cn(
           "grid lg:grid-cols-[0.85fr_1.15fr] lg:gap-16",
-          data.subhead || data.ctas.length > 0 ? "gap-12" : "gap-6 md:gap-12",
+          data.subhead || data.ctas.length > 0 ? "gap-8 md:gap-12" : "gap-6 md:gap-12",
         )}
       >
         {/* Left: sticky heading */}
@@ -46,12 +46,12 @@ export function Faq({
             ))}
           </h2>
           {data.subhead ? (
-            <p className="mt-6 max-w-md text-body-lg font-medium text-light-muted">
+            <p className="mt-4 max-w-md text-body-lg md:mt-6 font-medium text-light-muted">
               {keepLast(data.subhead)}
             </p>
           ) : null}
           {data.ctas.length > 0 ? (
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
               {data.ctas.map((cta) => (
                 <Button key={cta.href} cta={cta} tone="light" />
               ))}

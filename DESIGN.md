@@ -364,6 +364,8 @@ Icons are inline Lucide SVG paths kept in a local `Record<string, ReactNode>` ma
 - **The fold:** all four weeks are on the first screen from 1280x720. The space around the heading grows with the screen's height; never pack it tighter than that to fit more in (owner: "too squished").
 - **Days:** an open day is a filled square, a closed one is only a number, the chosen one is Midnight Ink (`TabMarker`). Today and the first of a month carry a small word over the number. Never colour alone.
 - **Times:** three across, 44px tall, under Early morning, Morning, Afternoon and Evening. A part with nothing in it isn't shown.
+- **On phones** the card has 20px sides, open days are the lighter grey with more space between weeks, and the time zone is a line of text with a globe rather than a box.
+- **A refresh starts again** (owner, 29 Dec 2026): the browser keeps nothing about a booking. The invite is in their inbox.
 - **Details:** three fields and one button: name, email, and one box for "Your website, or what you need", which works for people without a site. The owner cut it down to this; don't add questions.
 - **When something goes wrong** the card says so in a grey band and keeps what they typed. If Cal.com's API is down, its own calendar takes the card's place. Never show "You're booked" unless Cal.com said so, and never send a booking twice.
 - **Never written down:** days, hours, call length and "later on Tuesdays". They come from Cal.com.
@@ -373,14 +375,18 @@ Icons are inline Lucide SVG paths kept in a local `Record<string, ReactNode>` ma
 - **Style:** `components/sections/Hero.tsx` (owner, 28 Dec 2026). A night sky with a mountain either side and everything centred in the gap: glass label, headline, subhead, two buttons, proof line (faces and count, then the Wix badges), logo strip, then the 2x2 case-study cards. It replaces the studio texture on this page's hero.
 - **The fold:** the first two cards must start on the first screen from 1280x720 up. The space above and below the text follows the screen's height to keep that true, and each card leads with the client and the result, because that's the part that shows.
 - **Backdrop:** the owner's two-mountain video (`hero-two-peaks.mp4`) over its still. Phones get a taller still of their own and no video. AI-generated, so never caption it as a real place. It fades into Night at the top, and a scrim sinks the slopes from the proof line down so the logos and card text always read. No text over a summit. The buttons are a white fill and a white outline; Midnight Ink disappears here.
-- **Logos on dark:** `LogoMarquee tone="dark"` turns the same files white. Don't add a second set of logo files.
+- **Logos on dark:** `LogoMarquee tone="dark"` turns the same files white. Don't add a second set of logo files. Every file is cropped to its artwork, and each logo has its own height in `content/home.ts` so the six weigh the same by eye. A replaced logo needs a new file name.
 
 ### Homepage on Phones
-Owner, 28 Dec 2026: equal margins, no wasted height, still clean.
+Owner, 28 and 29 Dec 2026: room to breathe and one spacing for everything, but not long.
+- **One rhythm**, on the homepage, `/free-website-audit` and `/book-a-call`: 64px above and below a section, 16px from heading to intro, 32px from there to the content, 16px between cards, 20px inside a card. Section headings are 24px, card titles 18px, card text 14px.
+- **Hero:** the glass label holds only the service name, so the headline is the widest and largest thing on the screen (two lines from 360px up). The subhead drops its middle sentence and is three lines.
+- **Logo strips** (`LogoMarquee`): a tenth smaller than desktop, 36px apart. Heights are pixel numbers in `content/home.ts`, set inline; as classes they once failed to load and one logo towered over the rest.
 - **Rows that swipe** (`swipe-row` in `globals.css`): the hero's case studies and the video testimonials are one row each, edge to edge of the screen, a card at 82% of the width with the next one showing. Stacked, they took a screen a card. Use it where each card stands alone; not for things people compare or read in order.
-- **Services** are one row each in a single box: a 96px picture, then the title and line. The before/after becomes the finished site, since it's too small to drag.
-- **Testimonial figures** stand three across, and the band keeps the page's own gutter.
-- **Heading to intro** is 16px, not the desktop's column gap.
+- **Services** are cards with the whole picture on top and the text under it, one column. Small pictures beside the text cropped the work too tightly.
+- **Client figures** are three ruled lines, figure left and what it counts right. Three narrow columns broke every label.
+- **Banner** (`CtaBanner`): at least 540px tall, heading 28px.
+- **FAQ questions** (`FaqAccordion`, every page): 17px, 20px from 640px up.
 
 ### Homepage Sections on Rock, Ridge and Ice
 All owner, 28 Dec 2026.
@@ -415,7 +421,7 @@ Three pieces, chosen by where the ask sits (owner, 28 Dec 2026). Copy lives in e
 ### Showcase Card
 - **Style:** `components/sections/free-audit/ShowcaseCard.tsx`, after the owner's reference (28 Dec 2026). A mountain photo at 8px radius with frosted white panels centred on it, both ways; then a Subtitle heading and one muted line under the photo, straight on the page. No card around it, no border, no shadow.
 - **Glass:** white at 70%, `backdrop-blur-xl`, a white hairline. Text on it is ink, or ink at 75% for the quieter side; `light-muted` is too pale. One row in a panel may be solid white: the thing to look at.
-- **Audit checklist:** the same glass, larger (29rem), on the photo half of the split section after the cards. Two real checks for each of the five subjects in the list beside it, under that list's icons (`icons.tsx`), ticked off in turn once in view. It lists what we go through. Never show it as a result for the visitor's own site.
+- **Audit checklist:** the same glass, larger (29rem), on the photo half of the split section after the cards. The heading sits above both halves, and the photo is exactly as tall as the list beside it. Two real checks for each of the five subjects in the list beside it, under that list's icons (`icons.tsx`), ticked off in turn once in view. It lists what we go through. Never show it as a result for the visitor's own site.
 - **Photo:** cropped with the summit high, so it shows above the panel. 3:2, 6:5 on phones, square from 768 to 1023px. The card is a `type-card`, so its text is 14px and its title 18px on phones.
 - **Motion:** each panel acts out its card once when it scrolls into view, then rests on the finished picture; the mouse plays it again (`panels.module.css`, `usePanelPlay.ts`). One thing moves at a time in a panel. The typed question is the one approved letter-by-letter text, because it stands for someone typing. With reduced motion or no JavaScript the finished picture is simply there.
 - **Rule:** the panels never show a finding, score or answer about the visitor's own site. The AI question and answer are about "Example & Co", the made-up firm in the hero.

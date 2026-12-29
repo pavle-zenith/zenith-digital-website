@@ -2,11 +2,16 @@ import Image from "next/image";
 import type { Tone } from "@/lib/types";
 import { cn, servesRaw } from "@/lib/utils";
 
-type Logo = { src: string; alt: string };
+type Logo = {
+  src: string;
+  alt: string;
+  /** In pixels, to balance it against the others by eye. */
+  height: number;
+};
 
 /**
- * Infinite logo marquee band. Logos scroll continuously, are normalised to the same
- * height, and fade in/out to white on both edges. The band bleeds to the frame's
+ * Infinite logo marquee band. Logos scroll continuously, each at the height that
+ * balances it with the rest, and fade in/out to white on both edges. The band bleeds to the frame's
  * side rails (frame-bleed) and its top/bottom hairlines run the full frame width, so
  * it "connects" to the main frame rules. Pauses under prefers-reduced-motion.
  */
@@ -34,7 +39,7 @@ export function LogoMarquee({
       {/* Single cell: caption and logos share one row, divided by the marquee mask. */}
       <div
         className={cn(
-          "flex flex-col items-center gap-6 px-[clamp(20px,4vw,64px)] py-8 lg:flex-row lg:gap-10",
+          "flex flex-col items-center gap-5 px-[clamp(20px,4vw,64px)] py-8 sm:gap-6 lg:flex-row lg:gap-10",
           className,
         )}
       >
@@ -57,17 +62,22 @@ export function LogoMarquee({
               "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
           }}
         >
-          <div className="flex w-max animate-marquee items-center gap-16">
+          {/* The space is on each logo, not between them, so half the track is
+              exactly one set and the loop has no jump. Phones: a tenth smaller
+              and closer together. */}
+          <div className="flex w-max animate-marquee items-center max-sm:[--logo:.9]">
             {track.map((logo, i) => (
-              <div key={i} className="flex h-8 shrink-0 items-center">
+              <div key={i} className="mr-9 flex h-6 shrink-0 items-center sm:mr-16 sm:h-8">
                 <Image
                   src={logo.src}
                   unoptimized={servesRaw(logo.src)}
                   alt={i < logos.length ? logo.alt : ""}
                   width={140}
                   height={32}
+                  // Inline, not a class: without it a logo falls back to 32px and towers over the rest.
+                  style={{ width: "auto", height: `calc(var(--logo, 1) * ${logo.height}px)` }}
                   className={cn(
-                    "h-6 w-auto object-contain transition hover:opacity-100",
+                    "max-w-none object-contain transition hover:opacity-100",
                     tone === "dark" ? "opacity-85 brightness-0 invert" : "opacity-70",
                   )}
                   aria-hidden={i >= logos.length}

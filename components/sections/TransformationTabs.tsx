@@ -267,9 +267,8 @@ function Project({
             alt={v.client}
             width={220}
             height={56}
-            // The /logos-dark wordmarks carry heavy transparent padding, so
-            // they're set taller than a plain h-7 (as on the detail hero).
-            className="h-10 w-auto object-contain object-left"
+            // About as tall as the names set in type for the other clients.
+            className="h-6 w-auto object-contain object-left"
           />
         ) : (
           <span className="font-display text-[1.5rem] font-medium leading-none tracking-tight">

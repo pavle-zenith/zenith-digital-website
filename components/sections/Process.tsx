@@ -108,7 +108,7 @@ export function Process({
   const mist = active === last ? 72 : Math.max(camp.x - 3, 3) / 1.4;
 
   return (
-    <Section id={id} tone="light" className={className} frameClassName="!pb-0 !pt-14 md:!pt-24">
+    <Section id={id} tone="light" className={className} frameClassName="!pb-0 !pt-16 md:!pt-24">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-8">
         <div className="max-w-3xl">
           {showName ? (
@@ -195,8 +195,8 @@ export function Process({
         </div>
 
         {/* Below xl the card stands over the mountain, which needs the room under it; from xl it is in the sky beside it. */}
-        <div className="pointer-events-none px-3 pb-[max(330px,calc(38vw+90px))] pt-3 sm:px-[clamp(20px,4vw,64px)] sm:pt-6 xl:h-[650px] xl:pb-0 xl:pt-10">
-          <div className={cn("type-card pointer-events-auto w-full p-4 text-light-text sm:p-6 xl:w-[25rem]", glassRim)}>
+        <div className="pointer-events-none px-[clamp(20px,4vw,64px)] pb-[max(330px,calc(38vw+90px))] pt-5 sm:pt-6 xl:h-[650px] xl:pb-0 xl:pt-10">
+          <div className={cn("type-card pointer-events-auto w-full p-5 text-light-text sm:p-6 xl:w-[25rem]", glassRim)}>
             <div className="flex items-center justify-between gap-4">
               <MorphStack active={active} className="min-w-0">
                 {steps.map((s) => (

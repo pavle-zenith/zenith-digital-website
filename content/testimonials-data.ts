@@ -116,7 +116,7 @@ export const allTestimonials: Testimonial[] = [
       "They made an impression on me right from the beginning, it's incredibly easy to communicate with their team and even easier to work with them.",
     avatar: "/avatars/gemma-sole.jpg",
     logo: "/logos-white/knode.png",
-    logoDark: "/logos-dark/knode.png",
+    logoDark: "/logos-dark/knode-mark.png",
   },
   {
     id: "ivan-belobrajdic",
@@ -295,7 +295,7 @@ export const allTestimonials: Testimonial[] = [
       "Two modern websites for our real estate and architecture groups, the right baseline for us to grow and expand to new markets.",
     avatar: "/avatars/david-opavski.jpg",
     logo: "/logos-white/stilby.png",
-    logoDark: "/logos-dark/stilby.png",
+    logoDark: "/logos-dark/stilby-mark.png",
   },
   {
     id: "traci-alexander",

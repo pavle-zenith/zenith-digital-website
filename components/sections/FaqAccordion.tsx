@@ -35,11 +35,11 @@ export function FaqAccordion({
           >
             <button
               type="button"
-              className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left"
+              className="flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:gap-6 sm:px-6"
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? null : i)}
             >
-              <span className="font-display text-body-lg font-medium">
+              <span className="font-display text-[1.0625rem] font-medium leading-snug sm:text-[1.25rem]">
                 {keepLast(item.q)}
               </span>
               <span
@@ -63,7 +63,7 @@ export function FaqAccordion({
               <div className="overflow-hidden">
                 <p
                     className={cn(
-                      "px-6 pb-6 text-body leading-relaxed text-light-muted transition-opacity",
+                      "px-5 pb-6 text-body sm:px-6 leading-relaxed text-light-muted transition-opacity",
                       isOpen ? "delay-100 duration-300" : "opacity-0 duration-200",
                     )}
                   >

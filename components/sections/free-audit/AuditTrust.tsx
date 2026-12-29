@@ -15,21 +15,14 @@ export function AuditProof() {
           </span>
         ))}
       </span>
-      <span className="text-[0.875rem] font-medium leading-snug sm:text-body">
-        {c.proof.label.map((sentence, i) => (
-          <span key={sentence} className="block sm:inline">
-            {i > 0 ? " " : null}
-            {sentence}
-          </span>
-        ))}
-      </span>
+      <span className="text-[0.875rem] font-medium leading-snug sm:text-body">{c.proof.label}</span>
     </div>
   );
 }
 
 /**
- * The three promises under the website field: the CTA banner's checks, in ink
- * on white. One row from md; two and one, centred, on phones.
+ * The four promises under the website field: the CTA banner's checks, in ink
+ * on white. One row from md; two and two, centred, on phones.
  */
 export function AuditChecks({ className }: { className?: string }) {
   return <CtaChecks checks={c.checks} className={cn("justify-center text-left", className)} />;

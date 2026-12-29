@@ -233,7 +233,7 @@ export function VideoTestimonials({
         // The bare slider runs tight (32px), matching the project slider on
         // /partnerships. With a header it keeps the usual section rhythm.
         frameClassName={
-          hasHeader ? "!py-12 md:!py-20" : feature ? "!py-14 md:!py-24" : "!py-8"
+          hasHeader ? "!py-16 md:!py-20" : feature ? "!py-14 md:!py-24" : "!py-8"
         }
       >
         {/* Header: heading left, intro right (plus arrows in slider mode).

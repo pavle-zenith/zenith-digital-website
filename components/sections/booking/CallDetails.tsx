@@ -123,7 +123,7 @@ export function CallDetails({
   };
 
   return (
-    <form ref={form} noValidate onSubmit={submit} className="p-4 sm:p-6 lg:p-7">
+    <form ref={form} noValidate onSubmit={submit} className="px-5 py-6 sm:p-6 lg:p-7">
       <h3
         id="booking-details"
         tabIndex={-1}
@@ -132,7 +132,7 @@ export function CallDetails({
         {c.heading}
       </h3>
 
-      <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:mt-4 lg:gap-5">
+      <div className="mt-3 grid gap-5 sm:grid-cols-2 sm:gap-4 lg:mt-4 lg:gap-5">
         {text("name", { type: "text", autoComplete: "name", required: true, maxLength: 100 })}
         {text("email", {
           type: "email",

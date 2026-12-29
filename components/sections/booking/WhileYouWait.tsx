@@ -9,9 +9,9 @@ export function WhileYouWait() {
   const cards = c.slugs.flatMap((slug) => caseStudyCards.find((card) => card.slug === slug) ?? []);
 
   return (
-    <Section tone="light" frameClassName="!py-10 md:!py-20">
+    <Section tone="light" frameClassName="!py-16 md:!py-20">
       <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">{c.heading}</h2>
-      <div className="mt-6 grid gap-4 md:mt-10 md:grid-cols-2 lg:gap-6">
+      <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 lg:gap-6">
         {cards.map((card) => (
           <ProjectCard key={card.slug} card={card} detail />
         ))}

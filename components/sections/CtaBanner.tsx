@@ -66,7 +66,7 @@ export function CtaBanner({
 
         {/* Content pinned to the bottom: text left, button right */}
         <div
-          className="relative flex min-h-[440px] flex-col justify-end gap-16 px-5 py-10 md:gap-24 md:p-14 lg:min-h-[560px]"
+          className="relative flex min-h-[540px] flex-col justify-end gap-16 px-5 py-12 md:gap-24 md:p-14 lg:min-h-[560px]"
         >
           <ul className="mb-auto flex items-center gap-4">
             {ctaMarks.map((mark) => (
@@ -92,7 +92,7 @@ export function CtaBanner({
             )}
           >
             <div className="max-w-3xl">
-              <h2 className="font-display text-h2 font-medium leading-[1.1] tracking-tight text-balance text-white">
+              <h2 className="font-display text-h2 font-medium leading-[1.1] max-sm:text-statement tracking-tight text-balance text-white">
                 {[data.heading].flat().join(" ")}
               </h2>
               <p className="mt-4 max-w-xl text-body-lg font-medium text-white/80">

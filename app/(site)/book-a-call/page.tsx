@@ -53,7 +53,7 @@ export default function BookACallPage() {
       <BeforeBooking>
         <CallCovers />
         <VideoTestimonials data={clients} slider fullQuotes />
-        <Faq data={bookFaq} frameClassName="!py-10 md:!py-20" />
+        <Faq data={bookFaq} frameClassName="!py-16 md:!py-20" />
         <ContactSection />
       </BeforeBooking>
       <AfterBooking>

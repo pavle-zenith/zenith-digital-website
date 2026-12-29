@@ -10,7 +10,7 @@ import { logos } from "@/content/home";
 
 /**
  * Landing hero (round 2, 28 Dec 2026). A centred column (the proof line, H1,
- * subhead, the website field, three promises), the mountain with
+ * subhead, the website field, four promises), the mountain with
  * its summits just below it, the example audit overlapping the slope, and the
  * homepage's client logos at its foot.
  *
@@ -36,11 +36,11 @@ export function AuditHero() {
           <AuditProof />
 
           <h1 className="mt-5 font-display text-[clamp(1.375rem,6.9vw,1.75rem)]/[1.12] font-medium tracking-tight text-balance sm:text-statement md:mt-6">{c.heading}</h1>
-          <p className="mt-3 max-w-[52rem] text-body font-medium text-balance text-light-muted max-sm:leading-normal md:mt-5 lg:text-body-lg">
+          <p className="mt-4 max-w-[52rem] text-body font-medium text-balance text-light-muted max-sm:leading-normal md:mt-5 lg:text-body-lg">
             {c.subhead}
           </p>
 
-          <SiteField idPrefix="hero" formId="audit-form" className="mt-6 md:mt-8" />
+          <SiteField idPrefix="hero" formId="audit-form" className="mt-7 md:mt-8" />
           <AuditChecks className="mt-5 md:mt-6" />
         </div>
 
@@ -51,7 +51,7 @@ export function AuditHero() {
         {/* The homepage's trust bar, as the foot of the hero */}
         <div className="relative mt-10 md:mt-20">
           <HeroSlope />
-          <LogoMarquee logos={logos.items} caption={keepLast(logos.caption)} />
+          <LogoMarquee logos={logos.items} caption={keepLast(logos.caption)} className="max-sm:!py-10" />
         </div>
       </Section>
       {/* The slope fades out just above the logos, so they stand at its foot

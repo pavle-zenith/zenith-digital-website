@@ -34,7 +34,8 @@ function allZones(own: string): Group[] {
 /**
  * The visitor's time zone with its clock, as a plain system menu: typing finds
  * a city on a computer, and a phone shows its own picker. The menu itself is
- * see-through over the text, which can then carry the running clock.
+ * see-through over the text, which can then carry the running clock. On phones
+ * it is a line of text with a globe, not another box in the card.
  */
 export function ZoneSelect({
   zone,
@@ -59,17 +60,18 @@ export function ZoneSelect({
 
   return (
     <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
-      <label htmlFor="booking-zone" className="shrink-0 text-light-muted">
+      <label htmlFor="booking-zone" className="shrink-0 text-light-muted max-sm:sr-only">
         {booking.pick.zone}
       </label>
       <div
         className={cn(
-          "relative flex min-h-12 min-w-0 flex-1 items-center gap-2 rounded-btn bg-light-bg pl-3.5 pr-3 font-medium transition hover:border-light-text/25",
+          "relative flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-btn bg-light-bg font-medium max-sm:border-0! sm:min-h-12 sm:pl-3.5 sm:pr-3 transition hover:border-light-text/25",
           "has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-2 has-[select:focus-visible]:outline-(--focus-ring)",
           softRim,
         )}
       >
-        <span aria-hidden className="min-w-0 flex-1 truncate tabular-nums">
+        <FeatureIcon name="globe" className="h-[18px] w-[18px] shrink-0 text-light-muted sm:hidden" />
+        <span aria-hidden className="min-w-0 truncate tabular-nums sm:flex-1">
           {booking.pick.zoneNow.replace("{city}", zoneCity(zone)).replace("{time}", timeOf(now, zone, hour12))}
         </span>
         <FeatureIcon name="chevron-down" className="h-4 w-4 shrink-0 text-light-muted" />

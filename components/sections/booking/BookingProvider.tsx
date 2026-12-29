@@ -5,15 +5,14 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { bookHero, booking } from "@/content/book-a-call";
-import { forgetBooking, readBooking } from "@/lib/bookingMemory";
-import type { StoredBooking } from "@/lib/bookingMemory";
+import type { BookedCall } from "@/lib/bookingRequest";
 
 /**
  * Whether a call has been booked, for the parts of the page that change when
  * one is: the hero's words, the card, and everything under it. The sections
  * are rendered on the server and passed through.
  */
-const Context = createContext<{ booked: StoredBooking | null; setBooked: (b: StoredBooking) => void }>({
+const Context = createContext<{ booked: BookedCall | null; setBooked: (b: BookedCall) => void }>({
   booked: null,
   setBooked: () => {},
 });
@@ -21,16 +20,8 @@ const Context = createContext<{ booked: StoredBooking | null; setBooked: (b: Sto
 export const useBooking = () => useContext(Context);
 
 export function BookingProvider({ children }: { children: React.ReactNode }) {
-  const [booked, setBooked] = useState<StoredBooking | null>(null);
-
-  // A refresh keeps the confirmation, until the call has been.
-  useEffect(() => {
-    const stored = readBooking();
-    if (!stored) return;
-    if (Date.parse(stored.end) > Date.now()) setBooked(stored);
-    else forgetBooking();
-  }, []);
-
+  // Never stored: a refresh shows the calendar again (owner, 29 Dec 2026).
+  const [booked, setBooked] = useState<BookedCall | null>(null);
   const value = useMemo(() => ({ booked, setBooked }), [booked]);
   return <Context value={value}>{children}</Context>;
 }
@@ -49,19 +40,16 @@ export function AfterBooking({ children }: { children: React.ReactNode }) {
 export function HeroWords() {
   const { booked } = useBooking();
   const heading = useRef<HTMLHeadingElement>(null);
-  const was = useRef<string | null>(null);
 
-  // To the top and read out, when it happens here rather than on a refresh.
+  // To the top, and read out.
   useEffect(() => {
-    if (booked?.fresh && was.current !== booked.uid) {
-      window.scrollTo({ top: 0 });
-      heading.current?.focus({ preventScroll: true });
-    }
-    was.current = booked?.uid ?? null;
+    if (!booked) return;
+    window.scrollTo({ top: 0 });
+    heading.current?.focus({ preventScroll: true });
   }, [booked]);
 
   const h1 = "font-display text-statement font-medium tracking-tight text-balance text-white outline-none";
-  const line = "mt-2 text-body-lg font-medium text-balance text-white/80 md:mt-3";
+  const line = "mt-4 text-body-lg font-medium text-balance text-white/80 md:mt-3";
 
   if (booked) {
     return (
@@ -79,7 +67,7 @@ export function HeroWords() {
 
   return (
     <>
-      <div className="mb-3.5 flex items-center justify-center gap-2.5 md:mb-[clamp(1.25rem,calc(5svh-1rem),1.75rem)] md:gap-3">
+      <div className="mb-5 flex items-center justify-center gap-2.5 md:mb-[clamp(1.25rem,calc(5svh-1rem),1.75rem)] md:gap-3">
         <div className="flex -space-x-2.5">
           {bookHero.proof.avatars.map((src) => (
             <span key={src} className="relative h-8 w-8 overflow-hidden rounded-[6px] ring-2 ring-white">

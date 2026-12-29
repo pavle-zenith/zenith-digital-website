@@ -45,7 +45,7 @@ export function Audit() {
   };
 
   return (
-    <Section tone="light" frameClassName="!py-14 md:!py-24">
+    <Section tone="light" frameClassName="!py-16 md:!py-24">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Left column: heading, intro, tabs, then the input pinned to the bottom */}
         <div className="flex flex-col">
@@ -56,11 +56,11 @@ export function Audit() {
             {keepLast(audit.intro)}
           </p>
 
-          <MorphList items={audit.tabs} open={open} onSelect={setOpen} className="mt-10" />
+          <MorphList items={audit.tabs} open={open} onSelect={setOpen} className="mt-8 md:mt-10" />
 
           {/* Spacer: guarantees a minimum gap above the input, then mt-auto on
               the form fills any remaining height to pin it to the bottom. */}
-          <div className="min-h-12 flex-1" aria-hidden />
+          <div className="min-h-8 flex-1 md:min-h-12" aria-hidden />
 
           {/* Website field: one box with the button in it, two stacked on phones */}
           <form onSubmit={submit} noValidate>

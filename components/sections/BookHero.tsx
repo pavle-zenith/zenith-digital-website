@@ -30,14 +30,14 @@ export function BookHero() {
       <div className="relative">
         <Backdrop />
 
-        <div className="pb-5 pt-6 text-center md:pb-[clamp(2rem,calc(14svh-4.3rem),3.5rem)] md:pt-[clamp(2.25rem,calc(20svh-6.75rem),5.5rem)]">
+        <div className="pb-8 pt-9 text-center md:pb-[clamp(2rem,calc(14svh-4.3rem),3.5rem)] md:pt-[clamp(2.25rem,calc(20svh-6.75rem),5.5rem)]">
           <HeroWords />
         </div>
 
-        <div className="mx-auto max-w-[1200px] pb-8 md:pb-16">
+        <div className="mx-auto max-w-[1200px] pb-10 md:pb-16">
           <BookingCard />
           <BeforeBooking>
-            <div className="mt-2.5 grid grid-cols-2 gap-2.5 md:mt-4 md:gap-4">
+            <div className="mt-4 grid grid-cols-2 gap-3 md:gap-4">
               {bookHero.others.map((way) => {
                 const className =
                   "flex min-h-12 items-center justify-center gap-2.5 rounded-btn border border-white/15 bg-night/45 bg-linear-to-b from-text-muted/30 to-text-muted/10 px-1 font-medium whitespace-nowrap text-white backdrop-blur-xl transition hover:border-white/35 max-sm:text-[0.9375rem]";
@@ -66,7 +66,7 @@ export function BookHero() {
             tone="dark"
             logos={logos.items}
             caption={<Reviews />}
-            className="!gap-3 !pb-5 !pt-4 lg:!gap-10 lg:!py-8"
+            className="max-sm:!pb-9 max-sm:!pt-6 sm:max-lg:!gap-4 sm:max-lg:!py-6"
           />
         </BeforeBooking>
       </div>

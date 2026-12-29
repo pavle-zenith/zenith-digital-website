@@ -57,7 +57,7 @@ export function LookingFor() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-x-5 gap-y-8 md:mt-12 md:grid-cols-2 md:gap-y-14">
+      <div className="mt-8 grid gap-x-5 gap-y-10 md:mt-12 md:grid-cols-2 md:gap-y-14">
         <ShowcaseCard
           image={c.strangers.image}
           position="object-[30%_50%]"

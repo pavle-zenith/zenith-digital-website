@@ -44,10 +44,10 @@ export function Problem() {
   };
 
   return (
-    <Section tone="light" frameClassName="!py-14 md:!py-24">
+    <Section tone="light" frameClassName="!py-16 md:!py-24">
       <div className="text-center">
         <Eyebrow>{whyZenith.eyebrow}</Eyebrow>
-        <h2 className="mx-auto max-w-4xl font-display text-statement font-medium leading-[1.1] tracking-tight text-balance">
+        <h2 className="mx-auto max-w-4xl font-display text-statement font-medium leading-[1.1] tracking-tight text-balance max-sm:text-h2 max-sm:leading-tight">
           {whyZenith.heading} <span className="text-light-muted">{whyZenith.headingMuted}</span>
         </h2>
       </div>

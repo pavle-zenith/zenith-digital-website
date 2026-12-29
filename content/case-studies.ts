@@ -670,7 +670,7 @@ export const caseStudyCards: CaseStudyCard[] = [
 export const caseStudies = {
   heading: "Real examples of how our websites helped businesses drive growth",
   intro:
-    "These aren't showcase sites built to impress other designers. They're working websites built for real businesses, with specific problems to solve, and real outcomes attached.",
+    "Working websites built for real businesses, with specific problems to solve, and real outcomes attached.",
   /** Behind each study's panel. AI-generated: never caption it as a real place. */
   panelImage: "/home/rock-night.webp",
   items: [
@@ -762,6 +762,8 @@ export type CaseStudyDetail = CaseStudyCard & {
   /** Dark-ink wordmark (/logos-dark) — the hero is a light section, so the
    *  card's white `logo` would be invisible there. */
   logoDark?: string;
+  /** Its height in the page's header, balanced by eye. Default h-10. */
+  logoDarkClass?: string;
   /** The project's headline numbers, 2–3 of them, shown under the
    *  introduction paragraph. */
   stats: Metric[];
@@ -826,7 +828,8 @@ const shippedDetails: CaseStudyDetail[] = [
     ...cardOf("knode-ai"),
     // Narrative confirmed by owner (Aug 2026): story beats match the project.
     headline: "The site Knode took into its Series A raise",
-    logoDark: "/logos-dark/knode.png",
+    logoDark: "/logos-dark/knode-mark.png",
+    logoDarkClass: "h-7",
     stats: [
       { value: "Series A", label: "Raise in progress" },
       { value: "3 weeks", label: "Kickoff to launch" },
@@ -2954,7 +2957,7 @@ export const csHero = {
   heading: "See how Zenith Digital",
   headingMuted: "turns websites into revenue.",
   support:
-    "We partner with founders, marketing teams, and small businesses, turning websites and SEO into assets that compound. These aren't showcase sites built to impress other designers. They're working websites built for real businesses, with specific problems to solve and real outcomes attached.",
+    "We partner with founders, marketing teams, and small businesses, turning websites and SEO into assets that compound. Working websites built for real businesses, with specific problems to solve, and real outcomes attached.",
   stats: [
     { value: "100+", label: "Websites since 2019" },
     { value: "€1M+", label: "Campaign revenue, MOD Digital" },

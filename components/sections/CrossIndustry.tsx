@@ -23,7 +23,7 @@ export function CrossIndustry() {
     <Section tone="light" frameClassName="!py-0">
       <ClientRow clients={crossIndustry.items.slice(0, HALF)} label={crossIndustry.labels.clients} />
 
-      <div className="frame-bleed relative isolate overflow-hidden bg-night px-[clamp(20px,4vw,64px)] py-14 text-white md:py-24">
+      <div className="frame-bleed relative isolate overflow-hidden bg-night px-[clamp(20px,4vw,64px)] py-16 text-white md:py-24">
         <Image
           src={crossIndustry.image}
           alt=""
@@ -34,7 +34,7 @@ export function CrossIndustry() {
         <h2 className="mx-auto max-w-3xl text-center font-display text-h2 font-medium leading-tight tracking-tight text-balance">
           {crossIndustry.heading}
         </h2>
-        <div className="mt-8 grid gap-3 md:mt-12 md:grid-cols-3 md:gap-4">
+        <div className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3">
           {crossIndustry.results.map((result) => (
             // This ice is close to black: the glass is whiter and lifts it further than
             // the recipe does, without the blue that would bring up in the rim.
@@ -48,7 +48,7 @@ export function CrossIndustry() {
               <span className="grid h-11 w-11 place-items-center rounded-[6px] bg-accent text-accent-ink">
                 <FeatureIcon name={result.icon} />
               </span>
-              <h3 className="mt-6 font-display text-[1rem] font-medium md:text-body-lg lg:text-[1.25rem] leading-snug tracking-tight text-balance md:mt-10">
+              <h3 className="mt-6 font-display text-h3 font-medium md:text-body-lg lg:text-[1.25rem] leading-snug tracking-tight text-balance md:mt-10">
                 {result.title}
               </h3>
               <p className={cn("mt-2 text-body leading-relaxed", glassMuted)}>{keepLast(result.text)}</p>

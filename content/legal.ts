@@ -145,10 +145,6 @@ export const privacyPolicy: LegalDocument = {
           type: "p",
           text: "Your answer is remembered in your browser's local storage under the key zd-analytics-consent. Clearing your browser storage for this site makes the banner ask again.",
         },
-        {
-          type: "p",
-          text: "When you book a call, the booking's time and reference are kept in that browser tab, under the key zd-booking, so refreshing the page still shows your booking. Your name and email are not. Closing the tab clears it.",
-        },
       ],
     },
     {

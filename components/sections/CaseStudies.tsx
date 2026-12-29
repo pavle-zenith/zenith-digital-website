@@ -24,7 +24,7 @@ const CUTS = [
  */
 export function CaseStudies() {
   return (
-    <Section tone="light" frameClassName="!py-12 md:!py-20">
+    <Section tone="light" frameClassName="!py-16 md:!py-20">
       {/* Header */}
       <div className="mb-8 grid gap-4 md:mb-12 md:grid-cols-2 md:items-start md:gap-8">
         <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">
@@ -80,7 +80,7 @@ export function CaseStudies() {
                     alt={cs.client}
                     width={220}
                     height={56}
-                    className="h-7 w-auto object-contain object-left"
+                    className="h-6 w-auto object-contain object-left sm:h-7"
                   />
                 ) : (
                   <span className="font-display text-body-lg font-medium">

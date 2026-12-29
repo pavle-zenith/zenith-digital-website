@@ -43,8 +43,12 @@ export const hero = {
   h1: "Wix Studio Web Design Agency",
   // Owner, 11 Dec 2026: outcome-led hero ahead of the January growth offer.
   headline: "Stop losing clients to a website that doesn't sell.",
-  subhead:
-    "Website strategy and design for businesses that want more enquiries, sales and reach. Built on Wix Studio, or custom-coded when you need more. Live in weeks, at a fixed price.",
+  /** Phones leave out `how`, so the paragraph stays at three lines there. */
+  subhead: {
+    start: "Website strategy and design for businesses that want more enquiries, sales and reach.",
+    how: "Built on Wix Studio, or custom-coded when you need more.",
+    end: "Live in weeks, at a fixed price.",
+  },
   /**
    * The night behind the hero: a mountain on the left and one on the right, with
    * the text in the gap between them (owner, 28 Dec 2026). AI-generated, so never
@@ -152,14 +156,16 @@ export const stats: Metric[] = [
 export const logos = {
   caption: "Trusted by businesses across the UK, EU, and US.",
   // Dark/blue marks that read on a white strip. LogoMarquee turns them white on
-  // a dark one (the homepage hero).
+  // a dark one (the homepage hero). `height` is in pixels, set by eye so the
+  // six weigh the same: solid or all-capital marks sit lower than thin ones.
+  // A new file must be cropped to the artwork, or it will look too small.
   items: [
-    { src: "/logos-dark/knode.png", alt: "Knode" },
-    { src: "/logos-dark/techtonnik.png", alt: "Techtonnik" },
-    { src: "/logos-dark/mod.png", alt: "MOD Digital" },
-    { src: "/logos-dark/capacity.png", alt: "Capacity" },
-    { src: "/logos-dark/genroks.png", alt: "Genroks" },
-    { src: "/logos-dark/stilby.png", alt: "Stilby" },
+    { src: "/logos-dark/knode-mark.png", alt: "Knode", height: 19 },
+    { src: "/logos-dark/techtonnik.png", alt: "Techtonnik", height: 24 },
+    { src: "/logos-dark/mod.png", alt: "MOD Digital", height: 19 },
+    { src: "/logos-dark/capacity.png", alt: "Capacity", height: 20 },
+    { src: "/logos-dark/genroks.png", alt: "Genroks", height: 21 },
+    { src: "/logos-dark/stilby-mark.png", alt: "Stilby", height: 15 },
   ],
 };
 
@@ -955,9 +961,7 @@ export const testimonials = {
     featuredTestimonial("gemma-sole", {
       result: "A full SaaS site and landing page, live in 3 weeks",
       emphasis: "incredibly easy to communicate with their team",
-      logo: "/logos-dark/knode.png",
-      // the knode mark has lots of padding baked in; render it larger
-      logoClass: "h-6 sm:h-8",
+      logo: "/logos-dark/knode-mark.png",
     }),
     featuredTestimonial("ben-hall", {
       result: "Our fractional web team, leading design and dev",

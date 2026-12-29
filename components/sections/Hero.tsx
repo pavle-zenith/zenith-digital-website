@@ -42,45 +42,44 @@ export function Hero() {
         {/* The space above and below the text follows the screen's height, so
             the cards start above the fold on a laptop and a tall monitor isn't
             left with everything pushed to the top. */}
-        <div className="flex flex-col items-center pt-7 text-center md:pt-[clamp(2.5rem,calc(50svh-24rem),7rem)]">
+        <div className="flex flex-col items-center pt-9 text-center md:pt-[clamp(2.5rem,calc(50svh-24rem),7rem)]">
           {/* The page's only <h1>, which names the service, then the partner tier
               linking out to the Wix Partner directory so it can be verified rather
               than just asserted. The h1 sits outside the link so the heading isn't
               somebody else's anchor text. */}
           <div
             className={cn(
-              // Two lines below 360px, where one would cut the partner tier.
-              "inline-flex w-fit max-w-full items-stretch overflow-hidden max-[359px]:flex-col rounded-[6px] text-label font-medium tracking-normal",
+              "inline-flex w-fit max-w-full items-stretch overflow-hidden rounded-[6px] text-label font-medium tracking-normal max-sm:text-[0.75rem]",
               glass,
             )}
           >
-            <h1 className="flex items-center justify-center whitespace-nowrap py-2 pl-3 pr-2.5 font-medium text-white sm:pl-3.5 sm:pr-3">
+            <h1 className="flex items-center justify-center whitespace-nowrap px-3 py-1.5 font-medium text-white sm:py-2 sm:pl-3.5">
               {hero.h1}
             </h1>
             <a
               href={hero.badgeHref}
               target="_blank"
               rel="noopener"
-              className="group flex items-center justify-center gap-1.5 whitespace-nowrap border-white/15 py-2 max-[359px]:border-t min-[360px]:border-l pl-2.5 pr-3 text-white/80 transition hover:bg-white/10 hover:text-white sm:pl-3 sm:pr-3.5"
+              // Not on phones, where the label would be as wide as the headline; the Legend badge is just below.
+              className="group flex items-center justify-center gap-1.5 whitespace-nowrap border-l border-white/15 py-2 pl-3 pr-3.5 text-white/80 transition hover:bg-white/10 hover:text-white max-sm:hidden"
             >
               {hero.badgeLabel}
-              {/* Dropped on the narrowest phones, where the label would be cut. */}
-              <span aria-hidden className="btn-arrow max-[374px]:!hidden">
+              <span aria-hidden className="btn-arrow">
                 &rarr;
               </span>
             </a>
           </div>
 
           {/* Styled as the page title, but a <p>: the <h1> is in the label. */}
-          <p className="mt-4 max-w-[12em] font-display text-h1 font-medium leading-[1.08] tracking-tight text-balance text-white md:mt-6">
+          <p className="mt-5 max-w-[12em] font-display text-h1 font-medium leading-[1.08] tracking-tight text-balance text-white max-sm:text-[clamp(1.75rem,8.6vw,2.375rem)] md:mt-6">
             {hero.headline}
           </p>
-          <p className="mt-3 text-body-lg font-medium text-balance text-white/80 max-sm:leading-normal max-md:max-w-[24em] md:mt-4 md:max-w-[48rem] md:max-lg:text-body">
-            {hero.subhead}
+          <p className="mt-4 text-body-lg font-medium text-balance text-white/80 max-sm:leading-normal max-md:max-w-[24em] md:max-w-[48rem] md:max-lg:text-body">
+            {hero.subhead.start} <span className="max-sm:hidden">{hero.subhead.how}</span> {hero.subhead.end}
           </p>
 
           {/* White fill first: the accent disappears on this ground */}
-          <div className="mt-5 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:gap-3 md:mt-7">
+          <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             {hero.ctas.map((cta) => (
               <Button
                 key={cta.href}
@@ -96,7 +95,7 @@ export function Hero() {
           </div>
 
           {/* Who vouches for us, right above the clients' logos */}
-          <div className="flex items-center justify-center gap-4 pb-3.5 pt-4 sm:gap-7 md:pb-[clamp(1.75rem,calc(50svh-24.5rem),8rem)] md:pt-8">
+          <div className="flex items-center justify-center gap-5 py-7 sm:gap-7 md:pb-[clamp(1.75rem,calc(50svh-24.5rem),8rem)] md:pt-8">
             <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="flex -space-x-3">
                 {hero.proof.avatars.map((src) => (
@@ -135,14 +134,14 @@ export function Hero() {
           tone="dark"
           logos={logos.items}
           caption={logos.caption}
-          className="!gap-3 !pb-4 !pt-3.5 lg:!gap-10 lg:!py-6"
+          className="max-sm:!gap-4 max-sm:!pb-8 max-sm:!pt-6 sm:max-lg:!gap-4 sm:max-lg:!py-6 lg:!py-6"
         />
       </div>
 
       {/* 2x2 highlighted case studies, a swipe row on phones. The name and
           result lead each card, so they are what shows at the fold, not the
           top of a screenshot. */}
-      <div className="type-card gap-3 pb-8 max-sm:swipe-row sm:grid sm:grid-cols-2 sm:gap-4 md:pb-14 lg:gap-6">
+      <div className="type-card gap-3 pb-10 max-sm:swipe-row sm:grid sm:grid-cols-2 sm:gap-4 md:pb-14 lg:gap-6">
         {hero.featured.map((c) => (
           <Link
             key={c.client}

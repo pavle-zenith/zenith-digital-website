@@ -63,7 +63,7 @@ export function Pricing({
   const section = (
     <Section
       tone={tone}
-      frameClassName="relative !pt-0 !pb-14 md:!pb-24"
+      frameClassName="relative !pt-0 !pb-16 md:!pb-24"
       id="pricing"
       className={cn(scenery && "!bg-transparent", className)}
     >
@@ -99,7 +99,7 @@ export function Pricing({
 
       <div className="relative">
         {/* Header band: heading + intro left, CTA right */}
-        <div className="flex flex-col gap-8 py-16 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-6 pb-8 pt-16 md:flex-row md:gap-8 md:py-16 md:items-end md:justify-between">
           <div className="max-w-xl">
             <h2 className="font-display text-h2 font-medium leading-tight tracking-tight">
               {pricing.heading}

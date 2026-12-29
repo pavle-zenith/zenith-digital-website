@@ -10,7 +10,7 @@ export function ClientQuote({ id, label }: { id: string; label?: string }) {
   const q = quoteOf(id);
 
   return (
-    <Section tone="light" frameClassName="!py-10 md:!py-14">
+    <Section tone="light" frameClassName="!py-12 md:!py-14">
       <figure className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16">
         <blockquote className="max-w-[46ch] font-display text-h3 font-medium leading-snug tracking-tight">
           &ldquo;{keepLast(q.quote)}&rdquo;

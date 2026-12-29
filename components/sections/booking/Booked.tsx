@@ -2,25 +2,28 @@
 
 import Image from "next/image";
 
-import type { StoredBooking } from "@/lib/bookingMemory";
-import { forgetBooking } from "@/lib/bookingMemory";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { softRim } from "@/components/sections/free-audit/ShowcaseCard";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
+import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
 import { booking } from "@/content/book-a-call";
 import { dayKey, dayName, googleLink, outlookLink, timeRange, zoneCity } from "@/lib/booking";
+import type { BookedCall } from "@/lib/bookingRequest";
 import { cn } from "@/lib/utils";
 
 const c = booking.booked;
 
-/** Pavle's photo, name and what he does here. */
+/** Pavle's photo, name with the verified tick, and role. */
 export function Person() {
   const { person } = booking;
   return (
     <div className="flex items-center gap-3">
       <Image src={person.photo} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-btn object-cover" />
       <p className="leading-snug">
-        <span className="block font-medium">{person.name}</span>
+        <span className="flex items-center gap-1.5 font-medium">
+          {person.name}
+          <VerifiedCheck className="text-light-text" />
+        </span>
         <span className="block text-[0.875rem] text-light-muted">{person.role}</span>
       </p>
     </div>
@@ -28,7 +31,7 @@ export function Person() {
 }
 
 /** Step 3. Shown only for a booking Cal.com has confirmed. */
-export function Booked({ call }: { call: StoredBooking }) {
+export function Booked({ call }: { call: BookedCall }) {
   const { start, end, zone, hour12, uid, icsUid, meet } = call;
   const event = {
     start,
@@ -44,8 +47,7 @@ export function Booked({ call }: { call: StoredBooking }) {
     { ...out, label: c.calendars.outlook, href: outlookLink(event) },
     { label: c.calendars.apple, href: file },
   ];
-  // Cal.com's own pages for this one booking. Once they've been opened the time
-  // here may be out of date, so a refresh starts again.
+  // Cal.com's own pages for this one booking.
   const manage = [
     { label: c.move, href: `https://cal.com/reschedule/${uid}` },
     { label: c.cancel, href: `https://cal.com/booking/${uid}?cancel=true&allRemainingBookings=false` },
@@ -89,7 +91,6 @@ export function Booked({ call }: { call: StoredBooking }) {
               key={link.label}
               href={link.href}
               {...out}
-              onClick={forgetBooking}
               className="inline-flex min-h-11 items-center font-medium text-light-text underline underline-offset-4 transition hover:text-accent"
             >
               {link.label}

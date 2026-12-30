@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { LLM_INFO_UPDATED, llmInfo as c } from "@/content/llm-info";
@@ -94,7 +95,7 @@ export default function LlmInfoPage() {
                         {row.value}
                       </a>
                     ) : (
-                      row.value
+                      keepLast(row.value)
                     )}
                     {"linkLabel" in row && row.linkLabel && row.href ? (
                       <>
@@ -167,7 +168,7 @@ export default function LlmInfoPage() {
             <h2 className={h2}>{c.audiences.heading}</h2>
             <ul className={list}>
               {c.audiences.items.map((i) => (
-                <li key={i}>{i}</li>
+                <li key={i}>{keepLast(i)}</li>
               ))}
             </ul>
             {c.audiences.industries.length ? (
@@ -192,11 +193,11 @@ export default function LlmInfoPage() {
                   <Link href={s.href} className={link}>
                     {s.label}
                   </Link>
-                  <p className="mt-0.5 text-body leading-relaxed text-light-muted">{s.desc}</p>
+                  <p className="mt-0.5 text-body leading-relaxed text-light-muted">{keepLast(s.desc)}</p>
                 </li>
               ))}
             </ul>
-            <p className={body}>{c.services.platformsNote}</p>
+            <p className={body}>{keepLast(c.services.platformsNote)}</p>
             <p className={body}>
               Also:{" "}
               {c.services.extra.map((e, i) => (
@@ -215,7 +216,7 @@ export default function LlmInfoPage() {
               {c.platforms.items.map((p) => (
                 <div key={p.label} className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
                   <dt className="text-body font-medium text-light-text">{p.label}</dt>
-                  <dd className="text-body text-light-muted">{p.projects.join(", ")}</dd>
+                  <dd className="text-body text-light-muted">{keepLast(p.projects.join(", "))}</dd>
                 </div>
               ))}
             </dl>
@@ -233,7 +234,7 @@ export default function LlmInfoPage() {
             </p>
 
             <h2 className={h2}>{c.pricing.heading}</h2>
-            <p className={body}>{c.pricing.line}</p>
+            <p className={body}>{keepLast(c.pricing.line)}</p>
             <dl className="mt-4 divide-y divide-light-border border-y border-light-border">
               {c.pricing.packages.map((p) => (
                 <div key={p.name} className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
@@ -274,12 +275,12 @@ export default function LlmInfoPage() {
             <h2 className={h2}>{c.howWeWork.heading}</h2>
             <ul className={list}>
               {c.howWeWork.items.map((i) => (
-                <li key={i}>{i}</li>
+                <li key={i}>{keepLast(i)}</li>
               ))}
             </ul>
 
             <h2 className={h2}>{c.editorial.heading}</h2>
-            <p className={body}>{c.editorial.text}</p>
+            <p className={body}>{keepLast(c.editorial.text)}</p>
           </div>
         </article>
       </Section>

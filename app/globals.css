@@ -618,6 +618,17 @@ body {
   animation-play-state: paused !important;
 }
 
+/* A small text link that is easy to hit with a thumb: the target reaches past
+   the text, the layout doesn't move. */
+@utility tap {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.625rem -0.25rem;
+  }
+}
+
 @utility swipe-row {
   display: flex;
   margin-inline: calc(-1 * clamp(20px, 4vw, 64px));

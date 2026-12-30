@@ -145,7 +145,7 @@ export function ServiceShowcase({
                   </span>
                 )}
                 <figcaption className={cn("text-body-lg font-medium", muted)}>
-                  {slide.title}
+                  {keepLast(slide.title)}
                 </figcaption>
               </div>
 
@@ -187,7 +187,7 @@ export function ServiceShowcase({
             >
               <UspIcon name={usp.icon} />
             </span>
-            <h3 className="mt-6 font-display text-body-lg font-medium">
+            <h3 className="mt-6 font-display text-body-lg font-medium text-balance">
               {usp.title}
             </h3>
             <p className={cn("mt-2 text-body leading-relaxed", muted)}>

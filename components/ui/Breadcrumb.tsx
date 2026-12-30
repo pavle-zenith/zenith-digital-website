@@ -22,7 +22,7 @@ export function Breadcrumb({
             <Fragment key={item.label}>
               <li>
                 {item.href && !last ? (
-                  <Link href={item.href} className="transition hover:text-light-text">
+                  <Link href={item.href} className="tap transition hover:text-light-text">
                     {item.label}
                   </Link>
                 ) : (

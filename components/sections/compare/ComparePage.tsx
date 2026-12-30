@@ -304,7 +304,7 @@ function Choose({ data }: { data: ComparisonContent }) {
             <h3 className="mt-3 font-display text-h3 font-medium leading-snug tracking-tight">
               {b.title}
             </h3>
-            <p className="mt-3 text-body leading-relaxed text-light-muted">{b.body}</p>
+            <p className="mt-3 text-body leading-relaxed text-light-muted">{keepLast(b.body)}</p>
           </div>
         ))}
       </div>
@@ -321,7 +321,7 @@ function CostTable({ data }: { data: ComparisonContent }) {
         <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">
           {data.cost.heading}
         </h2>
-        <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{data.cost.setup}</p>
+        <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{keepLast(data.cost.setup)}</p>
       </div>
 
       <div className="mt-8 md:mt-10">
@@ -415,7 +415,7 @@ function Proof({ data }: { data: ComparisonContent }) {
             rel="noopener"
             className="text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
           >
-            {t.proof.legendLink}
+            {keepLast(t.proof.legendLink)}
           </a>
         </p>
         {!data.rival.weBuildOnIt ? (
@@ -424,7 +424,7 @@ function Proof({ data }: { data: ComparisonContent }) {
             {data.rival.guide ? (
               <Link
                 href={data.rival.guide.href}
-                className="group inline-flex items-center gap-1.5 whitespace-nowrap font-medium underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
+                className="group tap inline-flex items-center gap-1.5 whitespace-nowrap font-medium underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
               >
                 {data.rival.guide.label}
                 <span aria-hidden className="btn-arrow">
@@ -455,7 +455,7 @@ function Sources({ data }: { data: ComparisonContent }) {
       <details className="group/sources">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
           <h2 className="font-display text-h3 font-medium leading-snug tracking-tight">
-            {t.sources.summary(data.sources.length, dayMonthYear(data.checked))}
+            {keepLast(t.sources.summary(data.sources.length, dayMonthYear(data.checked)))}
           </h2>
           <FeatureIcon
             name="chevron-down"
@@ -472,7 +472,7 @@ function Sources({ data }: { data: ComparisonContent }) {
                 href={source.href}
                 target="_blank"
                 rel="noopener nofollow"
-                className="group inline-flex items-baseline gap-1.5 font-display text-body font-medium text-light-text transition hover:text-accent"
+                className="group tap inline-flex items-baseline gap-1.5 font-display text-body font-medium text-light-text transition hover:text-accent"
               >
                 {source.label}
                 <span aria-hidden className="btn-arrow">

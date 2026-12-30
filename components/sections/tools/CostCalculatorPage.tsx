@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { Faq } from "@/components/sections/Faq";
@@ -65,12 +66,12 @@ export function CostCalculatorPage() {
                   {calculatorCopy.market.heading}
                 </h2>
                 <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-                  {calculatorCopy.market.intro}
+                  {keepLast(calculatorCopy.market.intro)}
                 </p>
               </>
             }
           />
-          <p className="mt-6 text-[0.8125rem] leading-relaxed text-light-muted">{calculatorCopy.market.footnote}</p>
+          <p className="mt-6 text-[0.8125rem] leading-relaxed text-light-muted">{keepLast(calculatorCopy.market.footnote)}</p>
         </Section>
         <CostMobileBar />
       </CostProvider>
@@ -98,7 +99,7 @@ function Hero() {
         <h1 className="mx-auto mt-8 max-w-4xl font-display text-h1 font-medium leading-[1.08] tracking-tight text-balance md:mt-10">
           {c.hero.h1}
         </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted">{c.hero.lead}</p>
+        <p className="mx-auto mt-5 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted">{keepLast(c.hero.lead)}</p>
       </div>
     </Section>
   );
@@ -121,7 +122,7 @@ function Drivers() {
       <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="flex flex-col justify-center py-12 md:py-20 lg:pr-12">
           <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">{d.heading}</h2>
-          <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{d.intro}</p>
+          <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{keepLast(d.intro)}</p>
           <div className="mt-8 md:mt-10">
             <DriverTabs items={d.items} label={d.heading} />
           </div>
@@ -209,7 +210,7 @@ function HowWeEstimate() {
             </div>
             <div>
               <h3 className="font-mono text-label uppercase track-label text-light-text">{s.plans.label}</h3>
-              <p className="mt-2">{s.plans.text}</p>
+              <p className="mt-2">{keepLast(s.plans.text)}</p>
               <ul className="mt-2 space-y-1">
                 {planSources.map((p) => (
                   <li key={p.href}>
@@ -230,7 +231,7 @@ function HowWeEstimate() {
                   {arrow}
                 </a>
               </p>
-              <p className="mt-1">{s.fx.text}</p>
+              <p className="mt-1">{keepLast(s.fx.text)}</p>
             </div>
           </div>
 
@@ -249,7 +250,7 @@ function HowWeEstimate() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6">{s.closing}</p>
+            <p className="mt-6">{keepLast(s.closing)}</p>
           </div>
         </div>
       </details>

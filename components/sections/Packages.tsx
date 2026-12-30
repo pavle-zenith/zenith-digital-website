@@ -156,7 +156,7 @@ function MainPackage({ item, lead = false }: { item: WebsitePackage; lead?: bool
           <>
             <p className="text-body font-medium">{words(included.title)}</p>
             <p className={cn("mt-0.5 text-body", soft)}>{words(included.body)}</p>
-            <p className="mb-3 mt-4 text-body font-medium">{included.then}</p>
+            <p className="mb-3 mt-4 text-body font-medium">{keepLast(included.then)}</p>
           </>
         ) : null}
         {/* On phones only the lead's list is open. */}

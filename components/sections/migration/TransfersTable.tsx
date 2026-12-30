@@ -131,7 +131,7 @@ export function TransfersTable({ data }: { data: MigrationGuideContent }) {
         <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">
           {transfers.heading}
         </h2>
-        <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{transfers.intro}</p>
+        <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{keepLast(transfers.intro)}</p>
       </div>
 
       <div className="mt-8 md:mt-10">
@@ -159,7 +159,7 @@ export function TransfersTable({ data }: { data: MigrationGuideContent }) {
                     </span>
                   </h3>
                   <p className="mt-3 text-[0.875rem] leading-snug text-light-muted">
-                    {transferStatusLabels[g.status].legend}
+                    {keepLast(transferStatusLabels[g.status].legend)}
                   </p>
                 </header>
                 <dl className="divide-y divide-light-border">
@@ -187,7 +187,7 @@ export function TransfersTable({ data }: { data: MigrationGuideContent }) {
       </div>
 
       {transfers.footnote ? (
-        <p className="mt-10 max-w-3xl text-body-lg leading-relaxed text-light-muted">{transfers.footnote}</p>
+        <p className="mt-10 max-w-3xl text-body-lg leading-relaxed text-light-muted">{keepLast(transfers.footnote)}</p>
       ) : null}
 
       {/* The ask lands here because the reader has just been handed a list
@@ -195,8 +195,8 @@ export function TransfersTable({ data }: { data: MigrationGuideContent }) {
       {transfers.cta ? (
         <div className="type-card mt-10 flex flex-col gap-5 rounded-card border border-light-border bg-light-surface p-6 md:flex-row md:items-center md:justify-between md:p-7">
           <div className="max-w-2xl">
-            <p className="font-display text-body-lg font-medium">{transfers.cta.heading}</p>
-            <p className="mt-2 text-body leading-relaxed text-light-muted">{transfers.cta.paragraph}</p>
+            <p className="font-display text-body-lg font-medium">{keepLast(transfers.cta.heading)}</p>
+            <p className="mt-2 text-body leading-relaxed text-light-muted">{keepLast(transfers.cta.paragraph)}</p>
           </div>
           <div className="shrink-0">
             <Button cta={transfers.cta.cta} tone="light" />

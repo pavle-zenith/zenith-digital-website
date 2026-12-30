@@ -33,7 +33,7 @@ export function PriceBlock({ id = "pricing", data, tone = "dark" }: { id?: strin
       <div className={cn("mt-8 grid overflow-hidden rounded-card border md:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]", rule)}>
         <div className="p-5 md:p-8">
           <p className="font-display text-[3rem] font-medium leading-none tracking-tight md:text-[4rem]">{data.price}</p>
-          <p className={cn("mt-3 text-body first-letter:uppercase", soft)}>{data.terms}</p>
+          <p className={cn("mt-3 text-body first-letter:uppercase", soft)}>{keepLast(data.terms)}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {data.ctas.map((cta, i) => (
               <Link
@@ -65,7 +65,7 @@ export function PriceBlock({ id = "pricing", data, tone = "dark" }: { id?: strin
           <p className={cn("mt-1.5 text-body", soft)}>{keepLast(inOneLine(data.drivers))}</p>
           <Link
             href={l.allPrices.href}
-            className="group mt-6 inline-flex items-center gap-1.5 text-body font-medium underline decoration-current/40 underline-offset-4 transition hover:decoration-current"
+            className="group tap mt-6 inline-flex items-center gap-1.5 text-body font-medium underline decoration-current/40 underline-offset-4 transition hover:decoration-current"
           >
             {l.allPrices.label}
             <Arrow />

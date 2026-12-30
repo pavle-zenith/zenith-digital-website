@@ -70,7 +70,7 @@ export function AscentPricing({
               <Button cta={main.cta} tone="light" size="lg" className="!w-full" />
               <a href={guarantee.href} className="group mt-3 flex min-h-11 items-center justify-center gap-2 font-medium lg:min-h-0">
                 <FeatureIcon name="shield" className="h-5 w-5 shrink-0" />
-                <span className="underline decoration-light-text/25 underline-offset-4 transition group-hover:decoration-light-text">{guarantee.label}</span>
+                <span className="text-balance underline decoration-light-text/25 underline-offset-4 transition group-hover:decoration-light-text">{guarantee.label}</span>
               </a>
             </div>
             <Lists lists={main.lists} main />

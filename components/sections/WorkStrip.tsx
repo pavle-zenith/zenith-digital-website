@@ -87,7 +87,7 @@ export function WorkStrip({
             heading. 2xl fills the column it already sits in, so it settles to
             three or four. */}
         <p className="max-w-2xl text-body-lg font-medium text-light-muted md:justify-self-end md:text-right">
-          {intro}
+          {keepLast(intro)}
         </p>
       </div>
 
@@ -113,7 +113,7 @@ export function WorkStrip({
                 <span className="font-display text-body-lg font-medium">
                   {row.name}
                 </span>
-                <span className="rounded-full border border-light-border px-3 py-1 font-mono text-[11px] uppercase track-label text-light-muted">
+                <span className="rounded-full border border-light-border px-3 py-1 font-mono text-[0.75rem] uppercase track-label text-light-muted">
                   {row.pill}
                 </span>
               </div>

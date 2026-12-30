@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import type { CaseStudyDetail } from "@/content/case-studies";
 
@@ -28,7 +29,7 @@ export function CaseStudyIntro({ study }: { study: CaseStudyDetail }) {
               // The h2 treatment (display face, tight tracking) held below
               // full h2 size so it leads the section without shouting.
               <p className="mt-5 max-w-3xl font-display text-body-lg sm:text-h3 font-medium leading-snug tracking-tight md:text-[1.75rem]">
-                {study.introduction}
+                {keepLast(study.introduction)}
               </p>
             ) : null}
             {/* Phones get the same hairline-divided column as the meta strip;
@@ -70,7 +71,7 @@ export function CaseStudyIntro({ study }: { study: CaseStudyDetail }) {
                     {href ? (
                       <Link
                         href={href}
-                        className="group inline-flex items-center gap-1.5 transition hover:text-accent"
+                        className="group tap inline-flex items-center gap-1.5 transition hover:text-accent"
                       >
                         {label}
                         <span aria-hidden className="btn-arrow">

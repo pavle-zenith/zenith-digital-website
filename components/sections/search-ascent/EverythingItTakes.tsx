@@ -78,7 +78,7 @@ export function EverythingItTakes() {
               className="max-w-[88%] self-end rounded-card rounded-br-[2px] border border-white/20 bg-white/15 px-4 py-3 text-body leading-snug backdrop-blur-xl"
               style={rise(0.2)}
             >
-              {ai.question}
+              {keepLast(ai.question)}
             </p>
             <div
               className="rounded-card rounded-tl-[2px] border-3 border-white/35 bg-white/95 bg-clip-padding p-4 text-body leading-normal text-light-text"
@@ -114,7 +114,7 @@ export function EverythingItTakes() {
                   style={rise(0.15 + i * 0.15)}
                 >
                   <FeatureIcon name="search" className="h-4 w-4 shrink-0 text-light-muted" />
-                  {keepLast(text)}
+                  <span className="text-balance">{text}</span>
                 </li>
               ))}
             </ul>

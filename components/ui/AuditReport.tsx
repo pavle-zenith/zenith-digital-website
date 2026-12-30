@@ -37,7 +37,7 @@ export function GlassAuditReport({ report }: { report: Report }) {
             {report.score}
             <span className="text-h3 text-light-muted">/100</span>
           </p>
-          <p className="mt-2 text-body text-light-muted">{report.scoreLabel}</p>
+          <p className="mt-2 text-body text-light-muted">{keepLast(report.scoreLabel)}</p>
         </div>
         <span className={cn(label, "whitespace-nowrap rounded-btn bg-negative-ink/10 px-2.5 py-1 text-negative-ink")}>
           {report.delta}
@@ -80,7 +80,7 @@ export function AuditReport({ report }: { report: Report }) {
             {report.score}
             <span className="text-h3 text-light-muted">/100</span>
           </p>
-          <p className="mt-2 text-body text-light-muted">{report.scoreLabel}</p>
+          <p className="mt-2 text-body text-light-muted">{keepLast(report.scoreLabel)}</p>
         </div>
         <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-negative-ink/10 px-3 py-1 font-mono text-label uppercase track-label text-negative-ink">
           {report.delta}

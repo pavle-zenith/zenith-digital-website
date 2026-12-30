@@ -107,7 +107,7 @@ export function ProjectCard({
             card.metricPending && cn("italic", muted),
           )}
         >
-          {card.metricIsQuote ? <>&ldquo;{card.metric}&rdquo;</> : card.metric}
+          {card.metricIsQuote ? <>&ldquo;{card.metric}&rdquo;</> : keepLast(card.metric)}
           {/* A real space, not a margin: a margin would indent it on a new line. */}
           {card.metricCredit ? " " : null}
           {card.metricCredit ? (

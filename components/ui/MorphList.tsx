@@ -86,7 +86,7 @@ export function MorphList({
                   {item.label}
                 </span>
               ) : null}
-              {item.title}
+              {keepLast(item.title)}
             </button>
             <div
               className={cn(

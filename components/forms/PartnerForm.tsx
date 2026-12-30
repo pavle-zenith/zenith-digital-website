@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useActionState, useEffect } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import {
   submitPartnerApplication,
   type PartnerFormState,
@@ -63,7 +64,7 @@ function FormInner({ preselect }: { preselect: string | null }) {
         role="status"
       >
         <p className="font-display text-body-lg font-medium">
-          {pApply.success}
+          {keepLast(pApply.success)}
         </p>
       </div>
     );

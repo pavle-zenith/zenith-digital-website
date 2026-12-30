@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { FilterTab } from "@/components/ui/FilterTab";
 import { MorphPanels, TabMarker } from "@/components/ui/Morph";
 import { ResourceCard, type TypeMeta } from "@/components/sections/resources/ResourceCard";
@@ -143,11 +144,11 @@ function Inner({
           </ul>
         ) : (
           <div className="mt-8 rounded-card border border-dashed border-light-border px-6 py-12 text-center">
-            <p className="text-body-lg text-light-muted">{copy.empty}</p>
+            <p className="text-body-lg text-light-muted">{keepLast(copy.empty)}</p>
             <button
               type="button"
               onClick={() => onChange?.({ topic: null, type: null })}
-              className="mt-3 inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
+              className="tap mt-3 inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
             >
               {copy.reset}
               <span aria-hidden className="btn-arrow">

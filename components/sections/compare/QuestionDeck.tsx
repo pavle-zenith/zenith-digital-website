@@ -164,7 +164,7 @@ export function QuestionDeck({
                     tabIndex={-1}
                     onClick={() => go(i)}
                     className={cn(
-                      "block h-1.5 w-7 rounded-[2px] transition-colors",
+                      "tap block h-1.5 w-7 rounded-[2px] transition-colors",
                       i === active
                         ? "bg-white"
                         : picks[i]
@@ -327,7 +327,7 @@ export function QuestionDeck({
 
                       {v === "split" ? (
                         <p className="mt-6 max-w-[62ch] text-body-lg leading-relaxed text-light-muted">
-                          {copy.splitBody}
+                          {keepLast(copy.splitBody)}
                         </p>
                       ) : (
                         <div className="mt-6 max-w-[62ch]">
@@ -335,7 +335,7 @@ export function QuestionDeck({
                             {choose[v].label}
                           </span>
                           <p className="mt-3 text-body-lg leading-relaxed text-light-muted">
-                            {choose[v].body}
+                            {keepLast(choose[v].body)}
                           </p>
                         </div>
                       )}
@@ -361,7 +361,7 @@ export function QuestionDeck({
                 </button>
                 <a
                   href={copy.verdict.href}
-                  className="group inline-flex items-center justify-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text sm:ml-2"
+                  className="group tap inline-flex items-center justify-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text sm:ml-2"
                 >
                   {copy.verdict.label}
                   <span aria-hidden className="btn-arrow">

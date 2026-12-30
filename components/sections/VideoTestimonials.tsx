@@ -130,8 +130,8 @@ export function VideoTestimonials({
    * "quotes-column" (industry pages): from xl, three columns. Each video
    * testimonial takes a column and the written ones stack in the last column,
    * sharing a video card's height (narrower columns can't fit both quotes
-   * beside a video, so this waits for xl). From sm the written ones sit side by side
-   * under the videos; phones stack everything.
+   * beside a video, so this waits for xl). From sm the written ones sit two to a
+   * row under the videos, or beside a single one; phones stack everything.
    *
    * "feature" (/about): one video, large. The card sits left at up to 26rem
    * wide and the full quote is set big beside it with the attribution, so
@@ -149,6 +149,7 @@ export function VideoTestimonials({
   const quotesColumn = layout === "quotes-column" && !slider;
   const feature = layout === "feature" && !slider;
   const writtenItems = data.items.filter((it) => !it.video && !it.poster);
+  const oneVideo = data.items.length - writtenItems.length === 1;
   const dark = tone === "dark";
   const hasHeader = Boolean(data.heading || data.intro);
   // Arrows hosted elsewhere (the hero) means this section renders none.
@@ -348,7 +349,10 @@ export function VideoTestimonials({
                 slider &&
                   "w-[280px] shrink-0 snap-start sm:w-[320px] lg:w-[360px]",
                 feature && "w-full max-w-[26rem]",
-
+                // Beside two written ones: their height, never wider than its column.
+                quotesColumn &&
+                  oneVideo &&
+                  "sm:max-xl:row-span-2 sm:max-xl:!aspect-auto sm:max-xl:min-h-[26rem]",
               )}
             >
               {/* Poster / video first-frame area */}
@@ -435,7 +439,7 @@ export function VideoTestimonials({
                 )}
                 <div>
                   {item.context ? (
-                    <p className="mb-2 font-mono text-[10px] uppercase track-label text-white/70">
+                    <p className="mb-2 font-mono text-[0.75rem] uppercase track-label text-white/70">
                       {item.context}
                     </p>
                   ) : null}
@@ -456,20 +460,22 @@ export function VideoTestimonials({
           {quotesColumn && writtenItems.length ? (
             <div
               className={cn(
-                "flex flex-col gap-6 sm:col-span-2 sm:flex-row",
+                "grid grid-cols-1 gap-6 sm:col-span-2 sm:max-xl:grid-cols-2 sm:max-xl:[&>*:last-child:nth-child(odd)]:col-span-2",
+                // A single video: two written ones beside it, the rest under both.
+                oneVideo && "sm:max-xl:contents",
                 // One video leaves two columns: the written ones fill both as
                 // a 2-up grid instead of stacking in one and leaving a gap.
-                data.items.length - writtenItems.length === 1
-                  ? "xl:grid xl:grid-cols-2"
+                oneVideo
+                  ? "xl:grid-cols-2 xl:[&>*:last-child:nth-child(odd)]:col-span-2"
                   : // No videos at all: the written ones take the full row.
                     data.items.length === writtenItems.length
                     ? cn(
-                        "xl:col-span-3 xl:grid",
+                        "xl:col-span-3",
                         writtenItems.length % 3 === 0
                           ? "xl:grid-cols-3"
                           : "xl:grid-cols-2",
                       )
-                    : "xl:col-span-1 xl:flex-col",
+                    : "xl:col-span-1 xl:flex xl:flex-col",
               )}
             >
               {writtenItems.map((item) => (
@@ -717,7 +723,7 @@ function QuoteCard({
       </blockquote>
       <figcaption>
         {item.context ? (
-          <p className="mb-2 font-mono text-[10px] uppercase track-label text-white/70">
+          <p className="mb-2 font-mono text-[0.75rem] uppercase track-label text-white/70">
             {item.context}
           </p>
         ) : null}

@@ -92,7 +92,7 @@ function SituationCard({ card }: { card: WhoForCard }) {
         <p className="mt-3 font-display text-h1 font-medium leading-none tracking-tight text-light-text">
           {card.value}
         </p>
-        <p className="mt-2 text-body text-light-muted">{card.valueNote}</p>
+        <p className="mt-2 text-body text-light-muted">{keepLast(card.valueNote)}</p>
       </div>
 
       <div className="type-card mt-3 rounded-[8px] border border-light-border bg-light-bg p-6">

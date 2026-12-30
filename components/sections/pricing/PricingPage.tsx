@@ -112,19 +112,19 @@ function Included() {
     <Section tone="light" frameClassName="!py-12 md:!py-20">
       <div className="max-w-3xl">
         <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">{m.heading}</h2>
-        <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{m.intro}</p>
+        <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{keepLast(m.intro)}</p>
       </div>
 
       <div className="type-card mt-8 hidden overflow-hidden rounded-card border border-light-border md:mt-10 md:block">
-        <table className="w-full border-collapse text-left">
+        <table className="w-full table-fixed border-collapse text-left">
           <caption className="sr-only">{m.heading}</caption>
           <thead>
             <tr className="bg-light-surface">
-              <th scope="col" className="w-[34%] px-5 py-3 font-mono text-label font-normal uppercase track-label text-light-muted">
+              <th scope="col" className="w-[28%] px-3 py-3 lg:w-[34%] lg:px-5 font-mono text-label font-normal uppercase track-label text-light-muted">
                 <span className="sr-only">Feature</span>
               </th>
               {m.columns.map((col) => (
-                <th key={col} scope="col" className="px-5 py-3 text-center font-display text-body font-medium">
+                <th key={col} scope="col" className="px-3 py-3 text-center font-display text-body font-medium lg:px-5">
                   {col}
                 </th>
               ))}
@@ -139,7 +139,7 @@ function Included() {
                     <th
                       scope="colgroup"
                       colSpan={m.columns.length + 1}
-                      className="px-5 pb-2.5 pt-6 font-display text-body-lg font-medium text-light-text"
+                      className="px-3 pb-2.5 pt-6 lg:px-5 font-display text-body-lg font-medium text-light-text"
                     >
                       {group.label}
                     </th>
@@ -147,14 +147,14 @@ function Included() {
                 ) : null}
                 {group.rows.map((row, i) => (
                   <tr key={row.label} className="border-t border-light-border">
-                    <th scope="row" className="px-5 py-3 text-body font-medium text-light-text">
+                    <th scope="row" className="px-3 py-3 text-body font-medium text-light-text lg:px-5">
                       {keepLast(row.label)}
                     </th>
                     {row.cells.map((v, j) => (
                       <td
                         key={j}
                         className={cn(
-                          "px-5 py-3 text-center text-body",
+                          "px-3 py-3 text-center text-body lg:px-5",
                           g === 0 && i === 0 && "font-display text-body-lg font-medium tabular-nums",
                         )}
                       >
@@ -185,13 +185,13 @@ function Included() {
                   <li key={row.label} className="flex items-start justify-between gap-4 px-4 py-2.5 text-body">
                     {typeof v === "string" ? (
                       <>
-                        <span className="text-light-muted">{row.label}</span>
-                        <span className="text-right text-light-text">{v}</span>
+                        <span className="max-w-[60%] shrink-0 text-light-muted">{row.label}</span>
+                        <span className="text-right text-light-text">{keepLast(v)}</span>
                       </>
                     ) : (
                       <span className="flex items-start gap-2.5 text-light-text">
                         <FeatureIcon name="check" className="mt-0.5 h-4 w-4 shrink-0" />
-                        {row.label}
+                        {keepLast(row.label)}
                       </span>
                     )}
                   </li>
@@ -216,7 +216,7 @@ function Services() {
         header={
           <>
             <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">{s.heading}</h2>
-            <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{s.intro}</p>
+            <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{keepLast(s.intro)}</p>
           </>
         }
         labels={{ prev: s.prev, next: s.next, region: s.heading }}
@@ -259,7 +259,7 @@ function Services() {
                   {row.price}
                 </p>
               )}
-              {row.priceNote ? <p className="mt-2 text-[0.8125rem] text-light-muted">{row.priceNote}</p> : null}
+              {row.priceNote ? <p className="mt-2 text-[0.8125rem] text-light-muted">{keepLast(row.priceNote)}</p> : null}
 
               <div className="mt-6 border-t border-light-border pt-5">
                 <p className="font-mono text-label uppercase track-label text-light-muted">{label}</p>
@@ -275,7 +275,7 @@ function Services() {
 
               <Link
                 href={row.href}
-                className="group mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
+                className="group tap mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
               >
                 {s.link}
                 <span className="sr-only">: {row.service}</span>
@@ -315,7 +315,7 @@ function CostsAndPayment() {
         notAFit={out.items.map((item) => `${item.title}: ${item.body.replace(/\.$/, "")}`)}
         notFooter={
           <div className="mt-4">
-            <p className="text-body leading-relaxed text-light-muted">{out.intro}</p>
+            <p className="text-body leading-relaxed text-light-muted">{keepLast(out.intro)}</p>
             <div className="mt-3 flex flex-col items-start gap-2">
               {/* The cost calculator adds the platform plan to the build:
                   linked here once it has a route (content/tools/status.ts). */}
@@ -323,7 +323,7 @@ function CostsAndPayment() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="group inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
+                  className="group tap inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
                 >
                   {link.label}
                   <span aria-hidden className="btn-arrow">

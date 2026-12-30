@@ -16,6 +16,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import {
   submitProjectRequest,
   type ProjectRequestState,
@@ -350,7 +351,7 @@ function Flow({ via, contact, founderImage }: { via: string; contact: Contact; f
                     </h1>
                     {question?.hint ? (
                       <p id={hintId} className="mt-3 text-body-lg text-light-muted">
-                        {question.hint}
+                        {keepLast(question.hint)}
                       </p>
                     ) : null}
                     <div className="mt-8 sm:mt-10">{body()}</div>
@@ -612,7 +613,7 @@ function Intro({ founderImage }: { founderImage: string }) {
       >
         {c.intro.heading}
       </h1>
-      <p className="mt-5 text-body-lg text-light-muted">{c.intro.lead}</p>
+      <p className="mt-5 text-body-lg text-light-muted">{keepLast(c.intro.lead)}</p>
 
       {/* What happens next */}
       <h2 className="mt-8 font-mono text-label uppercase track-label text-light-muted">{c.intro.nextLabel}</h2>
@@ -640,8 +641,8 @@ function Intro({ founderImage }: { founderImage: string }) {
           className="h-12 w-12 shrink-0 rounded-[6px] object-cover object-top"
         />
         <div>
-          <p className="text-body font-medium text-light-text">{c.intro.founder.name}</p>
-          <p className="text-body text-light-muted">{c.intro.founder.credentials}</p>
+          <p className="text-body font-medium text-light-text">{keepLast(c.intro.founder.name)}</p>
+          <p className="text-body text-light-muted">{keepLast(c.intro.founder.credentials)}</p>
         </div>
       </div>
       <p className="mt-4 flex items-center gap-2 text-body text-light-muted">
@@ -659,7 +660,7 @@ function Intro({ founderImage }: { founderImage: string }) {
               </span>
             ))}
           </div>
-          <p className="font-display text-body font-medium text-light-text">{c.intro.proof.label}</p>
+          <p className="font-display text-body font-medium text-light-text">{keepLast(c.intro.proof.label)}</p>
         </div>
 
         <figure className="mt-8">
@@ -719,7 +720,7 @@ function Success({ name, contact }: { name: string; contact: Contact }) {
       <h1 data-heading tabIndex={-1} className={headingCls}>
         {c.success.heading(firstName)}
       </h1>
-      <p className="mt-4 text-body-lg text-light-muted">{c.success.body}</p>
+      <p className="mt-4 text-body-lg text-light-muted">{keepLast(c.success.body)}</p>
       <p className="mt-8 border-t border-light-border pt-6 text-body">
         {c.success.more}{" "}
         <a href={contact.email} className={linkCls}>

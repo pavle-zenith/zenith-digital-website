@@ -45,7 +45,7 @@ export function Pricing({ data: pricing, className }: { data: PricingData; class
         <div className="flex flex-col gap-6 pb-8 pt-16 md:flex-row md:items-end md:justify-between md:gap-8 md:py-16">
           <div className="max-w-xl">
             <h2 className="font-display text-h2 font-medium leading-tight tracking-tight">{pricing.heading}</h2>
-            <p className="mt-4 text-body-lg font-medium text-text-muted">{pricing.intro}</p>
+            <p className="mt-4 text-body-lg font-medium text-text-muted">{keepLast(pricing.intro)}</p>
           </div>
           <Link
             href={pricing.cta.href}
@@ -103,7 +103,7 @@ export function Pricing({ data: pricing, className }: { data: PricingData; class
 
                     <h3 className="mt-6 font-display text-h3 font-medium leading-tight">{tier.name}</h3>
                     <p className={cn("mt-2 min-h-[52px] text-body", featured ? "text-white/60" : "text-light-muted")}>
-                      {tier.summary}
+                      {keepLast(tier.summary)}
                     </p>
 
                     {/* Price alone up top: the payment terms and delivery time

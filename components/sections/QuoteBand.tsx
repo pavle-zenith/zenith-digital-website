@@ -109,7 +109,7 @@ export function QuoteBand({ data = quoteBand }: { data?: QuoteBandData }) {
           <p className="mt-10 text-center">
             <Link
               href={data.link.href}
-              className="group inline-flex items-center gap-2 font-display font-medium transition hover:text-text-muted"
+              className="group tap inline-flex items-center gap-2 font-display font-medium transition hover:text-text-muted"
             >
               {data.link.label}{" "}
               <span aria-hidden className="btn-arrow">

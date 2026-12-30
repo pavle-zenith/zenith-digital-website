@@ -101,7 +101,7 @@ export function ServicePageUnique({ data }: { data: ServicePageContent }) {
               ))}
             </div>
             <p className="mt-10 max-w-3xl border-t border-border pt-8 text-body-lg leading-relaxed text-text-muted">
-              {unique.closing}
+              {keepLast(unique.closing)}
             </p>
           </>
         ) : null}

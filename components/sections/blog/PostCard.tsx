@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { blogIndex } from "@/content/blog";
 import { blogCover } from "@/content/blog-covers";
 import { readingMinutes } from "@/lib/blog";
@@ -159,7 +160,7 @@ export function FeaturedPost({
           {post.title}
         </h2>
         <p className="mt-3 text-body-lg leading-relaxed text-light-muted">
-          {post.excerpt}
+          {keepLast(post.excerpt)}
         </p>
         <span className="mt-6 inline-flex items-center gap-1.5 font-display text-body font-medium transition group-hover:text-accent">
           Read the post{" "}

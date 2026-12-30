@@ -71,7 +71,7 @@ export function CaseStudySlider({
           {moreLink ? (
             <Link
               href={moreLink.href}
-              className="group mt-3 inline-flex items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
+              className="group tap mt-3 inline-flex items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
             >
               {moreLink.label}{" "}
               <span aria-hidden className="btn-arrow">

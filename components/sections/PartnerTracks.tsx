@@ -36,7 +36,7 @@ export function PartnerTracks() {
               {track.bullets.map((bullet) => (
                 <li key={bullet} className="flex items-start gap-3 text-body">
                   <Check />
-                  {bullet}
+                  {keepLast(bullet)}
                 </li>
               ))}
             </ul>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { CompareColumns, type CompareOption } from "@/components/ui/CompareColumns";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { CURRENCIES, type Currency } from "@/content/fx";
@@ -462,7 +463,7 @@ function PlatformStep() {
         value={input.platform}
         onChange={(platform) => update({ platform })}
       />
-      <p className="mt-3 text-[0.8125rem] text-light-muted">{copy.platform.hint}</p>
+      <p className="mt-3 text-[0.8125rem] text-light-muted">{keepLast(copy.platform.hint)}</p>
     </Step>
   );
 }
@@ -595,7 +596,7 @@ function Products({ over }: { over: boolean }) {
         }}
         className="w-24 rounded-[6px] border border-light-border bg-light-bg px-3 py-1.5 text-body tabular-nums text-light-text"
       />
-      {over ? <p className="basis-full text-[0.8125rem] text-light-muted">{copy.extras.productsOver}</p> : null}
+      {over ? <p className="basis-full text-[0.8125rem] text-light-muted">{keepLast(copy.extras.productsOver)}</p> : null}
     </div>
   );
 }
@@ -707,7 +708,7 @@ function EstimatePanel() {
         <p className="mt-2 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-medium leading-none tracking-tight tabular-nums">
           {totalText}
         </p>
-        {quoted ? <p className="mt-3 text-[0.8125rem] leading-snug text-text-muted">{quoted}</p> : null}
+        {quoted ? <p className="mt-3 text-[0.8125rem] leading-snug text-text-muted">{keepLast(quoted)}</p> : null}
         <p className="sr-only" aria-live="polite">
           {`${e.total}: ${totalText}`}
         </p>

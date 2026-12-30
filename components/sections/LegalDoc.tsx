@@ -30,7 +30,7 @@ export function LegalDoc({ doc }: { doc: LegalDocument }) {
             key={section.heading}
             className="mt-12 border-t border-light-border pt-8"
           >
-            <h2 className="font-display text-h3 font-medium leading-tight">
+            <h2 className="font-display text-h3 font-medium leading-tight text-balance">
               {section.heading}
             </h2>
 

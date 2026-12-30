@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Booked } from "@/components/sections/booking/Booked";
 import { Fallback } from "@/components/sections/booking/BookingCard";
 import { CallDetails } from "@/components/sections/booking/CallDetails";
@@ -71,7 +72,7 @@ export function BookingPanel({ copy: c }: { copy: typeof searchAscent.booking.ca
             {flow.picking ? (
               <div className={cn("flex h-full flex-col", pad)}>
                 <h3 className={title}>{c.title}</h3>
-                <p className="mt-1 text-light-muted">{c.line}</p>
+                <p className="mt-1 text-light-muted">{keepLast(c.line)}</p>
                 {problem ? (
                   <p role="alert" className="mt-4 rounded-btn bg-light-surface px-4 py-3 font-medium">
                     {problem}

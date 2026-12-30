@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { cn } from "@/lib/utils";
 import type { Tone } from "@/lib/types";
 import { Eyebrow } from "./Eyebrow";
@@ -40,7 +41,7 @@ export function SectionHeader({
             tone === "dark" ? "text-text-muted" : "text-light-muted",
           )}
         >
-          {intro}
+          {keepLast(intro)}
         </p>
       ) : null}
     </div>

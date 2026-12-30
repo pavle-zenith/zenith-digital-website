@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { cn } from "@/lib/utils";
 import type { CaseStudyDetail } from "@/content/case-studies";
@@ -16,7 +17,7 @@ export function CaseStudyStory({ study }: { study: CaseStudyDetail }) {
           <div className="flex flex-col gap-4">
             {study.challenge.map((paragraph) => (
               <p key={paragraph} className="text-body-lg leading-relaxed">
-                {paragraph}
+                {keepLast(paragraph)}
               </p>
             ))}
           </div>
@@ -28,11 +29,11 @@ export function CaseStudyStory({ study }: { study: CaseStudyDetail }) {
           <div className="flex flex-col gap-8">
             {study.approach.map((move) => (
               <div key={move.heading}>
-                <h3 className="font-display text-body-lg font-medium">
+                <h3 className="font-display text-body-lg font-medium text-balance">
                   {move.heading}
                 </h3>
                 <p className="mt-2 text-body-lg leading-relaxed text-light-muted">
-                  {move.body}
+                  {keepLast(move.body)}
                 </p>
               </div>
             ))}
@@ -67,7 +68,7 @@ export function CaseStudyStory({ study }: { study: CaseStudyDetail }) {
           ) : null}
           {study.resultsNote ? (
             <p className="mt-6 text-body-lg leading-relaxed text-light-muted">
-              {study.resultsNote}
+              {keepLast(study.resultsNote)}
             </p>
           ) : null}
         </StoryBlock>

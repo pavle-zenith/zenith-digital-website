@@ -59,7 +59,7 @@ export function PostHero({ data }: { data: Post }) {
           aria-label="Breadcrumb"
           className="font-mono text-label uppercase track-label text-light-muted"
         >
-          <Link href="/blog" className="transition hover:text-light-text">
+          <Link href="/blog" className="tap transition hover:text-light-text">
             {furniture.breadcrumbLabel}
           </Link>
           <span aria-hidden className="mx-2">

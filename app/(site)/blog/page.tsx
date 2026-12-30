@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { BlogIndex } from "@/components/sections/blog/BlogIndex";
 import { ClosingCta } from "@/components/sections/ClosingCta";
@@ -67,7 +68,7 @@ export default async function BlogPage() {
             {blogIndex.heading}
           </h1>
           <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-            {blogIndex.intro}
+            {keepLast(blogIndex.intro)}
           </p>
         </div>
       </Section>

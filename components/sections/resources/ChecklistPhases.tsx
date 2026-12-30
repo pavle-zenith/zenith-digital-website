@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import type { ChecklistResource } from "@/content/resources/types";
 import { cn } from "@/lib/utils";
@@ -132,7 +133,7 @@ export function ChecklistPhases({
                         >
                           {item.title}
                         </label>
-                        <p className="mt-1.5 text-body leading-relaxed text-light-muted">{item.body}</p>
+                        <p className="mt-1.5 text-body leading-relaxed text-light-muted">{keepLast(item.body)}</p>
                         {item.source ? (
                           <p className="mt-2 text-[0.8125rem] text-light-muted">
                             {copy.sourcePrefix}{" "}

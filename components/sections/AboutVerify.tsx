@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { words } from "@/components/ui/words";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { isInternal } from "@/lib/utils";
@@ -56,8 +56,8 @@ export function AboutVerify() {
               {item.record}
             </h3>
             {/* Clamped visually only: the whole record stays in the page. */}
-            <p className="mt-3 line-clamp-3 text-body leading-relaxed text-light-muted">
-              {keepLast(item.body)}
+            <p className="mt-3 md:line-clamp-3 text-body leading-relaxed text-light-muted">
+              {words(item.body)}
             </p>
             <span className="flex-1" />
 
@@ -182,7 +182,7 @@ function StarPath({ className }: { className?: string }) {
 /** Partnerships is on-site; the profiles are not. */
 function RecordLink({ href, label }: { href: string; label: string }) {
   const cls =
-    "group mt-6 inline-flex w-fit items-center gap-2 font-display text-body font-medium text-light-text underline underline-offset-4 transition hover:text-accent";
+    "group tap mt-6 inline-flex w-fit items-center gap-2 font-display text-body font-medium text-light-text underline underline-offset-4 transition hover:text-accent";
   const inner = (
     <>
       {label}

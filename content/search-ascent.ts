@@ -390,7 +390,7 @@ export const searchAscent = {
       { value: "10+", label: "ISO projects closed since launch", by: "Genroks AI" },
       { value: "3 weeks", label: "from kickoff to a live 10-page website", by: "Knode AI" },
     ],
-    source: "Bel'Istria figures: Google Search Console, 1 October to 27 December, 2026 against 2025.",
+    source: "Bel'Istria figures: Google Search Console, 1\u00a0October to 27\u00a0December, 2026 against 2025.",
   },
 
   /** The videos, then the written ones. The words are content/testimonials-data.ts's; `n` keeps the first n sentences. */

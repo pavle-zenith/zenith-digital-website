@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { consentBanner } from "@/content/consent";
 
 /**
@@ -23,10 +24,10 @@ export function CookieBanner({
       className="tone-light fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-md rounded-card border border-light-border bg-light-bg p-5 text-light-text sm:left-6 sm:right-auto sm:bottom-6"
     >
       <p className="font-display text-body-lg font-medium">
-        {consentBanner.heading}
+        {keepLast(consentBanner.heading)}
       </p>
       <p className="mt-2 text-body leading-relaxed text-light-muted">
-        {consentBanner.body}
+        {keepLast(consentBanner.body)}
       </p>
 
       <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">

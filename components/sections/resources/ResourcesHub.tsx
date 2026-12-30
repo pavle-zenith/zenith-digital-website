@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Faq } from "@/components/sections/Faq";
@@ -32,7 +33,7 @@ export function ResourcesHub({ entries }: { entries: ResourceEntry[] }) {
           <h1 className="mx-auto mt-8 max-w-4xl font-display text-h1 font-medium leading-[1.08] tracking-tight text-balance md:mt-10">
             {c.h1}
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted">{c.intro}</p>
+          <p className="mx-auto mt-5 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted">{keepLast(c.intro)}</p>
         </div>
       </Section>
 

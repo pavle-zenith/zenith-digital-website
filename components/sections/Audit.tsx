@@ -103,7 +103,7 @@ export function Audit() {
                 role="alert"
                 className="mt-2 text-body text-negative-ink"
               >
-                {error}
+                {keepLast(error)}
               </p>
             ) : null}
           </form>

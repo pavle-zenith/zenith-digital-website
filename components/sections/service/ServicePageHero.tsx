@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { hero as homeHero } from "@/content/home";
@@ -54,7 +55,7 @@ export function ServicePageHero({ data }: { data: ServicePageContent }) {
           aria-label="Breadcrumb"
           className="font-mono text-label uppercase track-label text-light-muted"
         >
-          <Link href="/services" className="transition hover:text-light-text">
+          <Link href="/services" className="tap transition hover:text-light-text">
             Services
           </Link>
           <span aria-hidden className="mx-2">
@@ -68,7 +69,7 @@ export function ServicePageHero({ data }: { data: ServicePageContent }) {
             {data.hero.h1}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted">
-            {data.hero.subhead}
+            {keepLast(data.hero.subhead)}
           </p>
 
           {/* On white the accent fill reads, so both CTAs are the shared

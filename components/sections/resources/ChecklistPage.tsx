@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -50,7 +51,7 @@ export function ChecklistPage({ data, hubHref }: { data: ChecklistResource; hubH
             {data.hero.h1}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted">
-            {data.hero.intro}
+            {keepLast(data.hero.intro)}
           </p>
 
           {data.downloads.length ? (
@@ -70,7 +71,7 @@ export function ChecklistPage({ data, hubHref }: { data: ChecklistResource; hubH
                         {d.format}
                       </span>
                     </a>
-                    {d.note ? <p className="mt-2 max-w-xs text-[0.8125rem] leading-snug text-light-muted">{d.note}</p> : null}
+                    {d.note ? <p className="mt-2 max-w-xs text-[0.8125rem] leading-snug text-light-muted">{keepLast(d.note)}</p> : null}
                   </li>
                 ))}
               </ul>
@@ -91,8 +92,8 @@ export function ChecklistPage({ data, hubHref }: { data: ChecklistResource; hubH
               {/* The handoff offer, once, after the last phase. */}
               <div className="type-card mt-14 flex flex-col gap-5 rounded-card border border-light-border bg-light-surface p-6 md:flex-row md:items-center md:justify-between md:p-7 print:hidden">
                 <div className="max-w-xl">
-                  <p className="font-display text-body-lg font-medium">{data.handoff.heading}</p>
-                  <p className="mt-2 text-body leading-relaxed text-light-muted">{data.handoff.paragraph}</p>
+                  <p className="font-display text-body-lg font-medium">{keepLast(data.handoff.heading)}</p>
+                  <p className="mt-2 text-body leading-relaxed text-light-muted">{keepLast(data.handoff.paragraph)}</p>
                 </div>
                 <div className="shrink-0">
                   <Button cta={data.handoff.cta} tone="light" />

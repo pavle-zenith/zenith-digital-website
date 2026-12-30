@@ -65,7 +65,7 @@ export function PartnerPricing() {
                     </span>
                     <span
                       className={cn(
-                        "inline-flex items-center rounded-full px-2.5 py-1 font-mono text-[10px] uppercase track-label",
+                        "inline-flex items-center rounded-full px-2.5 py-1 font-mono text-[0.75rem] uppercase track-label",
                         featured
                           ? "bg-white text-bg"
                           : "border border-light-border text-light-muted",

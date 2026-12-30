@@ -83,7 +83,7 @@ export function ServicePageIncluded({ data }: { data: ServicePageContent }) {
                 <span className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-accent text-accent-ink">
                   <FeatureIcon name={item.icon ?? ""} />
                 </span>
-                <h3 className="mt-10 font-display text-body-lg font-medium">
+                <h3 className="mt-10 font-display text-body-lg font-medium text-balance">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-body leading-snug text-light-muted">

@@ -160,7 +160,7 @@ function Scene({ active }: { active: number }) {
             <MorphStack active={active} className="flex-1">
               {whyZenith.tabs.map((tab) => (
                 <p key={tab.label} className="font-display text-h3 font-medium tracking-tight">
-                  {tab.screen.title}
+                  {keepLast(tab.screen.title)}
                 </p>
               ))}
             </MorphStack>

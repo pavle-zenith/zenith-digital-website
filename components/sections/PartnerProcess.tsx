@@ -84,9 +84,9 @@ function StepArt({ step }: { step: number }) {
               {["brief.pdf", "brand-assets.zip", "sitemap.png"].map((f) => (
                 <span
                   key={f}
-                  className="rounded-full border border-light-border bg-light-bg px-2.5 py-1 font-mono text-[11px] text-light-muted"
+                  className="rounded-full border border-light-border bg-light-bg px-2.5 py-1 font-mono text-[0.75rem] text-light-muted"
                 >
-                  {keepLast(f)}
+                  {f}
                 </span>
               ))}
             </div>
@@ -97,7 +97,7 @@ function StepArt({ step }: { step: number }) {
             </p>
           </div>
           <p className="mt-4 flex items-center gap-2 text-body text-light-muted">
-            <CheckDot /> Confirmed within one business day
+            <CheckDot /> Confirmed within one{"\u00a0"}business{"\u00a0"}day
           </p>
         </div>
       );
@@ -113,7 +113,7 @@ function StepArt({ step }: { step: number }) {
                 <i className="h-2 w-2 rounded-full bg-light-border" />
                 <i className="h-2 w-2 rounded-full bg-light-border" />
               </span>
-              <span className="ml-2 rounded-full bg-light-surface px-3 py-1 font-mono text-[11px] text-light-muted">
+              <span className="ml-2 rounded-full bg-light-surface px-3 py-1 font-mono text-[0.75rem] text-light-muted">
                 design-direction · v1
               </span>
             </div>
@@ -176,7 +176,7 @@ function StepArt({ step }: { step: number }) {
                 <span className="text-body text-white/60">
                   &copy; Your Agency
                 </span>
-                <span className="rounded-full bg-white px-3 py-1 font-mono text-[11px] text-bg">
+                <span className="rounded-full bg-white px-3 py-1 font-mono text-[0.75rem] text-bg">
                   Designed by Your Agency
                 </span>
               </div>

@@ -297,7 +297,7 @@ function Project({
         <div className="mt-auto pt-6">
           <Link
             href={v.href}
-            className="group inline-flex items-center gap-1.5 font-display text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
+            className="group tap inline-flex items-center gap-1.5 font-display text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
           >
             Read the case study<span className="sr-only">: {v.client}</span>
             <span aria-hidden className="btn-arrow">

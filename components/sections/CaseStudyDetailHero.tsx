@@ -50,7 +50,7 @@ export function CaseStudyDetailHero({ study }: { study: CaseStudyDetail }) {
         >
           <Link
             href="/case-studies"
-            className="transition hover:text-light-text"
+            className="tap transition hover:text-light-text"
           >
             Case studies
           </Link>

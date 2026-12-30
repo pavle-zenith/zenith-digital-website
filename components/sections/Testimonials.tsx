@@ -232,7 +232,7 @@ export function Testimonials({ showStats = true }: { showStats?: boolean }) {
               href={testimonials.rating.href}
               target="_blank"
               rel="noopener"
-              className="group inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-body text-light-text transition hover:text-light-muted"
+              className="group tap inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-body text-light-text transition hover:text-light-muted"
             >
               Read our reviews on{" "}
               <span className="font-display font-medium underline underline-offset-4">

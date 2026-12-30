@@ -120,7 +120,7 @@ export function GuideTabs({
         </h2>
         {intro ? (
           <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-            {intro}
+            {keepLast(intro)}
           </p>
         ) : null}
       </div>
@@ -222,7 +222,7 @@ export function GuideTabs({
               {item.cta ? (
                 <div className="mt-8 rounded-card border border-light-border bg-light-bg p-6">
                   <p className="font-display text-body-lg font-medium">
-                    {item.cta.heading}
+                    {keepLast(item.cta.heading)}
                   </p>
                   <p className="mt-2 text-body leading-relaxed text-light-muted">
                     {keepLast(item.cta.paragraph)}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { MorphPanels, TabMarker } from "@/components/ui/Morph";
 import { TAB_OFF, TAB_ON } from "@/lib/morph";
@@ -103,14 +104,14 @@ export function DriverTabs({ items, label }: { items: Driver[]; label: string })
             hidden={i !== active}
             className="px-1 pt-6"
           >
-            <p className="text-body leading-relaxed text-light-muted">{item.body}</p>
+            <p className="text-body leading-relaxed text-light-muted">{keepLast(item.body)}</p>
             {item.links.length ? (
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
               {item.links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="group inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
+                  className="group tap inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
                 >
                   {link.label}
                   <span aria-hidden className="btn-arrow">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
@@ -115,7 +116,7 @@ export function GlossaryTermPage({ term }: { term: GlossaryTerm }) {
             <Block heading={c.whyItMatters} first>
               {term.whyItMatters.map((p, i) => (
                 <p key={i} className={cn(i === 0 ? "mt-4" : "mt-5", "text-body-lg leading-relaxed text-light-text")}>
-                  {p}
+                  {keepLast(p)}
                 </p>
               ))}
             </Block>
@@ -130,7 +131,7 @@ export function GlossaryTermPage({ term }: { term: GlossaryTerm }) {
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[6px] border border-light-border bg-light-bg text-light-text">
                     <FeatureIcon name="briefcase" />
                   </span>
-                  <p className="self-center text-body-lg leading-relaxed text-light-text">{term.example}</p>
+                  <p className="self-center text-body-lg leading-relaxed text-light-text">{keepLast(term.example)}</p>
                 </div>
               </Block>
             ) : null}
@@ -225,7 +226,7 @@ function AuditAsk({ term }: { term: GlossaryTerm }) {
         <p className="mt-5 font-display text-body-lg font-medium leading-snug text-light-text text-balance">
           {term.audit.heading}
         </p>
-        <p className="mt-2 text-body leading-relaxed text-light-muted text-pretty">{term.audit.paragraph}</p>
+        <p className="mt-2 text-body leading-relaxed text-light-muted">{keepLast(term.audit.paragraph)}</p>
         {/* The shared button, forced full width: it is `sm:w-auto` by
             default, which shrinks it to a stub inside a 380px column. */}
         <Button cta={a.cta} tone="light" className="mt-5 !w-full" />
@@ -288,14 +289,14 @@ function Sources({ term }: { term: GlossaryTerm }) {
       <details className="group/sources">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
           <h2 className="font-display text-h3 font-medium leading-snug tracking-tight">
-            {s.summary(term.sources.length, checked ? dayMonthYear(checked) : "")}
+            {keepLast(s.summary(term.sources.length, checked ? dayMonthYear(checked) : ""))}
           </h2>
           <FeatureIcon
             name="chevron-down"
             className="h-5 w-5 shrink-0 text-light-muted transition-transform duration-200 group-open/sources:rotate-180"
           />
         </summary>
-        <p className="mt-4 max-w-3xl text-body leading-relaxed text-light-muted">{s.intro}</p>
+        <p className="mt-4 max-w-3xl text-body leading-relaxed text-light-muted">{keepLast(s.intro)}</p>
         <ul className="type-card mt-6 grid border-t border-light-border md:grid-cols-2 md:gap-x-12">
           {term.sources.map((source) => (
             <li key={source.href} className="border-b border-light-border py-3">
@@ -303,14 +304,14 @@ function Sources({ term }: { term: GlossaryTerm }) {
                 href={source.href}
                 target="_blank"
                 rel="noopener nofollow"
-                className="group inline-flex items-baseline gap-1.5 font-display text-body font-medium text-light-text transition hover:text-accent"
+                className="group tap inline-flex items-baseline gap-1.5 font-display text-body font-medium text-light-text transition hover:text-accent"
               >
                 {source.label}
                 <span aria-hidden className="btn-arrow">
                   &rarr;
                 </span>
               </a>
-              <p className="mt-0.5 text-[0.8125rem] leading-snug text-light-muted">{source.note}</p>
+              <p className="mt-0.5 text-[0.8125rem] leading-snug text-light-muted">{keepLast(source.note)}</p>
             </li>
           ))}
         </ul>
@@ -332,7 +333,7 @@ function IconList({ items, icon, muted = false }: { items: string[]; icon: strin
             name={icon}
             className={cn("mt-1 h-5 w-5 shrink-0", muted ? "text-light-muted" : "text-light-text")}
           />
-          <p className="text-body-lg leading-relaxed text-light-text">{item}</p>
+          <p className="text-body-lg leading-relaxed text-light-text">{keepLast(item)}</p>
         </li>
       ))}
     </DividedList>

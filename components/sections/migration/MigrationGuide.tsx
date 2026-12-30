@@ -233,7 +233,7 @@ function LongForm({
         <p
           className={cn("mt-4 text-body-lg font-medium leading-relaxed", muted)}
         >
-          {intro}
+          {keepLast(intro)}
         </p>
       </div>
 
@@ -292,7 +292,7 @@ function LongForm({
               {item.points?.length ? (
                 <>
                   {item.lead ? (
-                    <p className={cn("mt-6 text-body", muted)}>{item.lead}</p>
+                    <p className={cn("mt-6 text-body", muted)}>{keepLast(item.lead)}</p>
                   ) : null}
                   <PointList points={item.points} tone={tone} />
                 </>
@@ -386,7 +386,7 @@ function GuideHero({ data }: { data: MigrationGuideContent }) {
           aria-label="Breadcrumb"
           className="font-mono text-label uppercase track-label text-light-muted"
         >
-          <Link href="/services" className="transition hover:text-light-text">
+          <Link href="/services" className="tap transition hover:text-light-text">
             Services
           </Link>
           <span aria-hidden className="mx-2">
@@ -394,7 +394,7 @@ function GuideHero({ data }: { data: MigrationGuideContent }) {
           </span>
           <Link
             href="/services/website-migration"
-            className="transition hover:text-light-text"
+            className="tap transition hover:text-light-text"
           >
             Website migration
           </Link>
@@ -410,7 +410,7 @@ function GuideHero({ data }: { data: MigrationGuideContent }) {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted">
-            {data.hero.subhead}
+            {keepLast(data.hero.subhead)}
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
@@ -484,7 +484,7 @@ function GuideGlance({ data }: { data: MigrationGuideContent }) {
               <FeatureIcon name={GLANCE_ICONS[i] ?? "answer"} className="h-5 w-5 shrink-0 text-light-muted" />
               {item.label}
             </dt>
-            <dd className="text-body leading-relaxed text-light-muted md:self-center">{item.value}</dd>
+            <dd className="text-body leading-relaxed text-light-muted md:self-center">{keepLast(item.value)}</dd>
           </div>
         ))}
       </dl>
@@ -614,10 +614,10 @@ function GuideRoutes({ data }: { data: MigrationGuideContent }) {
                 <h3 className="mt-5 font-display text-h3 font-medium leading-snug tracking-tight text-balance">
                   {route.title}
                 </h3>
-                <p className="mt-4 text-body leading-relaxed text-text-muted">{route.body}</p>
+                <p className="mt-4 text-body leading-relaxed text-text-muted">{keepLast(route.body)}</p>
                 {route.points?.length ? (
                   <div className="hidden group-data-[details=on]/details:block">
-                    {route.lead ? <p className="mt-6 text-body text-text-muted">{route.lead}</p> : null}
+                    {route.lead ? <p className="mt-6 text-body text-text-muted">{keepLast(route.lead)}</p> : null}
                     <PointList points={route.points} tone="dark" />
                   </div>
                 ) : null}
@@ -629,7 +629,7 @@ function GuideRoutes({ data }: { data: MigrationGuideContent }) {
 
       {routes.footnote ? (
         <p className="measure mt-10 border-t border-border pt-8 text-body-lg leading-relaxed text-text-muted">
-          {routes.footnote}
+          {keepLast(routes.footnote)}
         </p>
       ) : null}
 
@@ -711,14 +711,14 @@ function GuideSources({ data }: { data: MigrationGuideContent }) {
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
           <h2 className="font-display text-h3 font-medium leading-snug tracking-tight">
             {sources.heading}: {sources.items.length} pages
-            {sources.verified ? <span className="text-light-muted">, verified {formatLongDate(sources.verified)}</span> : null}
+            {sources.verified ? <span className="text-light-muted">, verified <span className="whitespace-nowrap">{formatLongDate(sources.verified)}</span></span> : null}
           </h2>
           <FeatureIcon
             name="chevron-down"
             className="h-5 w-5 shrink-0 text-light-muted transition-transform duration-200 group-open/sources:rotate-180"
           />
         </summary>
-        <p className="mt-4 max-w-3xl text-body leading-relaxed text-light-muted">{sources.intro}</p>
+        <p className="mt-4 max-w-3xl text-body leading-relaxed text-light-muted">{keepLast(sources.intro)}</p>
         <ul className="type-card mt-6 grid border-t border-light-border md:grid-cols-2 md:gap-x-12">
           {sources.items.map((source) => (
             <li key={source.href} className="border-b border-light-border py-3">
@@ -726,14 +726,14 @@ function GuideSources({ data }: { data: MigrationGuideContent }) {
                 href={source.href}
                 target="_blank"
                 rel="noopener nofollow"
-                className="group inline-flex items-baseline gap-1.5 font-display text-body font-medium text-light-text transition hover:text-accent"
+                className="group tap inline-flex items-baseline gap-1.5 font-display text-body font-medium text-light-text transition hover:text-accent"
               >
                 {source.label}
                 <span aria-hidden className="btn-arrow">
                   &rarr;
                 </span>
               </a>
-              <p className="mt-0.5 text-[0.8125rem] leading-snug text-light-muted">{source.note}</p>
+              <p className="mt-0.5 text-[0.8125rem] leading-snug text-light-muted">{keepLast(source.note)}</p>
             </li>
           ))}
         </ul>
@@ -753,7 +753,7 @@ function GuideSteps({ data }: { data: MigrationGuideContent }) {
     <Section tone="light" frameClassName="!py-14 md:!py-24" id={ID.steps}>
       <div className="max-w-[68ch]">
         <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">{steps.heading}</h2>
-        <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{steps.intro}</p>
+        <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{keepLast(steps.intro)}</p>
       </div>
       <div className="mt-10 md:mt-12">
         <StepTabs
@@ -769,10 +769,10 @@ function GuideSteps({ data }: { data: MigrationGuideContent }) {
                 <h3 className="font-display text-h3 font-medium leading-snug tracking-tight text-balance">{item.title}</h3>
                 {item.duration ? <Pill tone="light">{item.duration}</Pill> : null}
               </div>
-              <p className="mt-4 text-body leading-relaxed text-light-muted">{item.body}</p>
+              <p className="mt-4 text-body leading-relaxed text-light-muted">{keepLast(item.body)}</p>
               {item.points?.length ? (
                 <>
-                  {item.lead ? <p className="mt-6 text-body text-light-muted">{item.lead}</p> : null}
+                  {item.lead ? <p className="mt-6 text-body text-light-muted">{keepLast(item.lead)}</p> : null}
                   <PointList points={item.points} tone="light" />
                 </>
               ) : null}

@@ -27,7 +27,7 @@ export function PartnerExpectations() {
             ))}
           </ul>
           <p className="mt-6 text-body text-light-muted">
-            {pExpectations.closing}
+            {keepLast(pExpectations.closing)}
           </p>
         </div>
       </div>

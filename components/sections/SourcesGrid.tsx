@@ -35,7 +35,7 @@ export function SourcesGrid({
           {heading}
         </h2>
         <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-          {intro}
+          {keepLast(intro)}
         </p>
         {verified ? (
           <p className="mt-3 font-mono text-label uppercase track-label text-light-muted">

@@ -37,7 +37,7 @@ export function ServicePageTradeoffs({ data }: { data: ServicePageContent }) {
               <h3 className="font-display text-h3 font-medium leading-tight tracking-tight">
                 {item.title}
               </h3>
-              <p className="mt-3 text-body leading-relaxed text-light-muted">{item.body}</p>
+              <p className="mt-3 text-body leading-relaxed text-light-muted">{keepLast(item.body)}</p>
               {item.source ? (
                 // mt-auto drops the source to the foot of the cell, so the
                 // three links sit on one line however long the bodies run.
@@ -47,7 +47,7 @@ export function ServicePageTradeoffs({ data }: { data: ServicePageContent }) {
                     href={item.source.href}
                     target="_blank"
                     rel="noopener nofollow"
-                    className="group inline-flex items-baseline gap-1.5 font-display font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
+                    className="group tap inline-flex items-baseline gap-1.5 font-display font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
                   >
                     {item.source.label}
                     <span aria-hidden className="btn-arrow">

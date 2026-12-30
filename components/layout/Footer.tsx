@@ -79,7 +79,7 @@ export function Footer() {
                   {/* Phones: the gap moves into each link as padding, so rows
                       keep their 31px pitch but the tap target is the full
                       row rather than the 19px line of text. */}
-                  <ul className="md:space-y-3">
+                  <ul className="lg:space-y-3">
                     {/* A link marked requiresHub (Industries),
                         requiresCompare (Compare platforms),
                         requiresCalculator, requiresResources or
@@ -98,7 +98,7 @@ export function Footer() {
                       <li key={link.href}>
                         <Link
                           href={link.href}
-                          className="inline-block py-1.5 font-display font-medium transition hover:text-accent md:py-0"
+                          className="inline-block py-1.5 font-display font-medium transition hover:text-accent lg:py-0"
                         >
                           {link.label}
                         </Link>
@@ -116,12 +116,12 @@ export function Footer() {
                 <h2 className="mb-5 font-mono text-label uppercase track-label text-light-muted">
                   {footer.guidesHeading}
                 </h2>
-                <ul className="md:space-y-3">
+                <ul className="lg:space-y-3">
                   {migrationGuides.map((guide) => (
                     <li key={guide.slug}>
                       <Link
                         href={`/services/${guide.slug}`}
-                        className="inline-block py-1.5 font-display font-medium transition hover:text-accent md:py-0"
+                        className="inline-block py-1.5 font-display font-medium transition hover:text-accent lg:py-0"
                       >
                         {guide.platform} to Wix Studio
                       </Link>
@@ -136,20 +136,20 @@ export function Footer() {
                 <h2 className="mb-5 font-mono text-label uppercase track-label text-light-muted">
                   {footer.contact.heading}
                 </h2>
-                <ul className="font-display font-medium md:space-y-3">
+                <ul className="font-display font-medium lg:space-y-3">
                   <li>
                     <a
                       href={`mailto:${footer.contact.email}`}
-                      className="inline-block py-1.5 transition hover:text-accent md:py-0"
+                      className="inline-block py-1.5 transition hover:text-accent lg:py-0"
                     >
                       {footer.contact.email}
                     </a>
                   </li>
-                  <li className="py-1.5 md:py-0">{footer.contact.city}</li>
+                  <li className="py-1.5 lg:py-0">{footer.contact.city}</li>
                   <li>
                     <a
                       href={`tel:${footer.contact.phone.replace(/\s/g, "")}`}
-                      className="inline-block py-1.5 transition hover:text-accent md:py-0"
+                      className="inline-block py-1.5 transition hover:text-accent lg:py-0"
                     >
                       {footer.contact.phone}
                     </a>
@@ -186,7 +186,7 @@ export function Footer() {
                 );
                 // A listing that asks for a link back gets one, in a new tab.
                 return p.href ? (
-                  <a key={p.alt} href={p.href} target="_blank" rel="noopener" className="flex transition-opacity hover:opacity-70">
+                  <a key={p.alt} href={p.href} target="_blank" rel="noopener" className="tap flex transition-opacity hover:opacity-70">
                     {logo}
                   </a>
                 ) : (
@@ -231,7 +231,7 @@ export function Footer() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="transition hover:text-light-text"
+                className="tap transition hover:text-light-text"
               >
                 {l.label}
               </Link>

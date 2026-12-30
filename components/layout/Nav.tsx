@@ -199,7 +199,7 @@ export function Nav({
         <div className="flex items-center gap-4 min-[1100px]:gap-5 xl:gap-8">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-body-lg font-medium lowercase tracking-tight"
+            className="flex h-11 shrink-0 items-center gap-2 whitespace-nowrap font-display text-body-lg font-medium lowercase tracking-tight"
             aria-label="Zenith Digital home"
           >
             <ZenithMark className="h-[1.375rem] w-auto shrink-0" />
@@ -301,7 +301,9 @@ export function Nav({
               closeDrawer();
               return;
             }
-            setDrawerTop(headerRef.current?.getBoundingClientRect().bottom ?? null);
+            // Without the bar's own bottom rule, which the drawer covers.
+            const bar = headerRef.current;
+            setDrawerTop(bar ? bar.getBoundingClientRect().top + bar.clientHeight : null);
             setOpen(true);
           }}
         >

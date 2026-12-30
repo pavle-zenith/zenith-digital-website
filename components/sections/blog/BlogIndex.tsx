@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FilterTab } from "@/components/ui/FilterTab";
 import { MorphPanels, TabMarker } from "@/components/ui/Morph";
@@ -82,7 +83,7 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
           bug rather than as an empty category. */}
       <MorphPanels active={category}>
         {matching.length === 0 && !lead ? (
-          <p className="mt-12 text-body-lg text-light-muted">{blogIndex.empty}</p>
+          <p className="mt-12 text-body-lg text-light-muted">{keepLast(blogIndex.empty)}</p>
         ) : (
           /* Two across with a real gap between separate bordered cards, the
              same grid the case studies page uses. */

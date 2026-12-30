@@ -40,7 +40,7 @@ export function Summit({
             {c.heading[0]} <span className="block text-light-muted">{c.heading[1]}</span>
           </h2>
           <p className="mt-3 text-body-lg text-light-text/75 md:mt-4">{c.line}</p>
-          <ul className="mx-auto mt-4 grid w-fit gap-x-8 gap-y-2.5 text-left text-body-lg font-medium md:mt-5 md:flex">
+          <ul className="mx-auto mt-4 grid w-fit gap-x-8 gap-y-2.5 text-left text-body-lg font-medium md:mt-5 lg:flex">
             {c.learn.map(({ icon, text }) => (
               <li key={text} className="flex items-center gap-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-btn bg-accent text-accent-ink">

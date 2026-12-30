@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 
+import { words } from "@/components/ui/words";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { pHero, pProjects } from "@/content/partnerships";
@@ -71,7 +72,7 @@ export function PartnershipsHero() {
       <div className="mt-6 flex flex-wrap items-end justify-between gap-8">
         <div className="max-w-2xl">
           <p className="text-body-lg font-medium leading-relaxed text-light-muted">
-            {pHero.subhead}
+            {words(pHero.subhead)}
           </p>
 
           <div className="mt-10 flex flex-wrap gap-3">

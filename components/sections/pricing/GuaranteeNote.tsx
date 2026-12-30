@@ -2,6 +2,7 @@
 
 import { useId, useRef } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import type { Guarantee } from "@/content/guarantee";
 
 /**
@@ -16,7 +17,7 @@ export function GuaranteeNote({ line, link, close, terms }: Guarantee) {
 
   return (
     <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-white/20 pt-5">
-      <p className="text-body font-medium">{line}</p>
+      <p className="text-body font-medium">{keepLast(line)}</p>
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
@@ -39,7 +40,7 @@ export function GuaranteeNote({ line, link, close, terms }: Guarantee) {
             {terms.map((t) => (
               <div key={t.title}>
                 <dt className="text-body font-medium">{t.title}</dt>
-                <dd className="mt-1 text-body text-light-muted">{t.body}</dd>
+                <dd className="mt-1 text-body text-light-muted">{keepLast(t.body)}</dd>
               </div>
             ))}
           </dl>

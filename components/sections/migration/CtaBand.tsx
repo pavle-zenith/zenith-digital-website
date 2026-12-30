@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Button } from "@/components/ui/Button";
 import { ctaScenes } from "@/content/cta";
 import { cn, isInternal } from "@/lib/utils";
@@ -74,7 +75,7 @@ export function CtaBand({
                 {heading}
               </p>
               <p className="mt-3 text-body leading-relaxed text-white/75">
-                {paragraph}
+                {keepLast(paragraph)}
               </p>
             </div>
 
@@ -101,14 +102,14 @@ export function CtaBand({
           : "border-light-border bg-light-surface",
       )}
     >
-      <p className="font-display text-body-lg font-medium">{heading}</p>
+      <p className="font-display text-body-lg font-medium">{keepLast(heading)}</p>
       <p
         className={cn(
           "mt-2 text-body leading-relaxed",
           dark ? "text-text-muted" : "text-light-muted",
         )}
       >
-        {paragraph}
+        {keepLast(paragraph)}
       </p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         {ctas.map((cta) => (

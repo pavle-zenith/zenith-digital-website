@@ -123,7 +123,7 @@ export function FitTable({
           </div>
         </div>
         {footnote ? (
-          <p className="mt-10 max-w-3xl text-body leading-relaxed text-light-muted">{footnote}</p>
+          <p className="mt-10 max-w-3xl text-body leading-relaxed text-light-muted">{keepLast(footnote)}</p>
         ) : null}
       </Section>
     );
@@ -187,7 +187,7 @@ export function FitTable({
 
       {footnote ? (
         <p className="measure mt-10 border-t border-light-border pt-8 text-body-lg leading-relaxed text-light-muted">
-          {footnote}
+          {keepLast(footnote)}
         </p>
       ) : null}
     </Section>

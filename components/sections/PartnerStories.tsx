@@ -66,7 +66,7 @@ export function PartnerStories() {
                     {s.name}
                   </span>
                 )}
-                <span className="rounded-full border border-light-border px-3 py-1 font-mono text-[11px] uppercase track-label text-light-muted">
+                <span className="rounded-full border border-light-border px-3 py-1 font-mono text-[0.75rem] uppercase track-label text-light-muted">
                   {s.relationship}
                 </span>
               </div>

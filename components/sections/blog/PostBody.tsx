@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import type { PortableTextBlock } from "@portabletext/types";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import {
@@ -99,6 +100,7 @@ export function PostBody({
   );
   const cut = firstH2 === -1 ? 0 : firstH2;
   const serializers = components(byKey);
+  const body = post.body.map(keepBlockEnd);
 
   const article = (
     // THE MEASURE MOVED OFF THE COLUMN AND ONTO EACH CHILD. The column now
@@ -112,17 +114,17 @@ export function PostBody({
           same sentence a reader met on the index card, so it introduces the
           piece instead of competing with the title above it. */}
       <p className="text-body-lg font-medium leading-relaxed text-light-text">
-        {post.excerpt}
+        {keepLast(post.excerpt)}
       </p>
       {cut > 0 ? (
         <PortableText
-          value={post.body.slice(0, cut)}
+          value={body.slice(0, cut)}
           components={serializers}
         />
       ) : null}
       {/* Second pass, same serializers and the same `byKey` map, so every
           heading keeps the id the chapters column is pointing at. */}
-      <PortableText value={post.body.slice(cut)} components={serializers} />
+      <PortableText value={body.slice(cut)} components={serializers} />
     </div>
   );
 
@@ -165,6 +167,44 @@ export function PostBody({
       </div>
     </Section>
   );
+}
+
+/** The shortest last line we accept, in characters, as in `keepLast`. */
+const LAST_LINE = 13;
+
+/**
+ * `keepLast` for a Portable Text paragraph or list item, whose ending may run
+ * across a link or a bold word: walks back from the end, turning spaces into
+ * no-break ones until the last line holds a few words. Headings are left to
+ * `text-balance`.
+ */
+function keepBlockEnd<T extends { _type: string }>(block: T): T {
+  if (block._type !== "block") return block;
+  const text = block as unknown as PortableTextBlock;
+  if (/^h\d$/.test(text.style ?? "")) return block;
+  const children = [...text.children];
+  let length = 0;
+  let joined = 0;
+  for (let i = children.length - 1; i >= 0; i--) {
+    const span = children[i];
+    if (span._type !== "span" || typeof span.text !== "string") return block;
+    const chars = [...span.text];
+    let done = false;
+    for (let j = chars.length - 1; j >= 0 && !done; j--) {
+      if (chars[j] === " " && length > 0) {
+        if (length >= LAST_LINE && joined > 0) done = true;
+        else {
+          chars[j] = "\u00a0";
+          joined++;
+        }
+      }
+      length++;
+    }
+    children[i] = { ...span, text: chars.join("") };
+    if (done) return { ...block, children };
+  }
+  // Too short to have a second line worth filling.
+  return block;
 }
 
 /**
@@ -284,7 +324,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
         <div className="mt-8">
           {value.lead ? (
             <p className={cn("leading-relaxed text-light-text", PROSE)}>
-              {value.lead}
+              {keepLast(value.lead)}
             </p>
           ) : null}
           <PointList points={value.points ?? []} tone="light" size="body-lg" />
@@ -374,7 +414,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
             </div>
             {value.caption ? (
               <figcaption className="mt-3 text-body text-light-muted">
-                {value.caption}
+                {keepLast(value.caption)}
               </figcaption>
             ) : null}
           </figure>
@@ -470,7 +510,7 @@ function ComparisonBlock({ value }: { value: PostComparisonTableBlock }) {
       </div>
       {value.caption ? (
         <figcaption className="mt-3 text-body text-light-muted">
-          {value.caption}
+          {keepLast(value.caption)}
         </figcaption>
       ) : null}
     </figure>

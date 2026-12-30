@@ -133,7 +133,7 @@ function CategoryBlock({
       {category.link ? (
         <Link
           href={category.link.href}
-          className="group mt-5 inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
+          className="group tap mt-5 inline-flex items-center gap-1.5 text-body font-medium text-light-text underline decoration-light-border underline-offset-4 transition hover:decoration-light-text"
         >
           {category.link.label}
           <span aria-hidden className="btn-arrow">

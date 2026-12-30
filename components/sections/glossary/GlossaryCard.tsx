@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { glossaryCategories, type GlossaryTerm } from "@/content/glossary";
 import { glossaryTemplate as t } from "@/content/glossary/template";
@@ -28,7 +29,7 @@ export function GlossaryCard({ term }: { term: GlossaryTerm }) {
         <ArrowLabel text={term.term} />
       </span>
       {/* No `block` here: it would override line-clamp's display and unclamp it. */}
-      <span className="mt-2 line-clamp-3 text-body leading-relaxed text-light-muted">{term.summary}</span>
+      <span className="mt-2 line-clamp-3 text-body leading-relaxed text-light-muted">{keepLast(term.summary)}</span>
     </Link>
   );
 }

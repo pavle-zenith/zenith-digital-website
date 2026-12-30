@@ -146,7 +146,7 @@ export function PostChapters({
           </p>
 
           <p className="mt-4 font-display text-body-lg font-medium leading-snug text-light-text">
-            {chapters.cta.heading}
+            {keepLast(chapters.cta.heading)}
           </p>
           <p className="mt-2 text-body leading-relaxed text-light-muted">
             {keepLast(chapters.cta.paragraph)}

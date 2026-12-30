@@ -52,7 +52,7 @@ export function AscentHero() {
             <span aria-hidden className="h-5 w-px bg-light-text/20 max-md:hidden" />
             <a href={c.guarantee.href} className="group inline-flex items-center gap-2 font-display font-medium max-md:min-h-11">
               <FeatureIcon name="shield" className="h-5 w-5 shrink-0" />
-              <span className="underline decoration-light-text/25 underline-offset-4 transition group-hover:decoration-light-text">{c.guarantee.label}</span>
+              <span className="text-balance underline decoration-light-text/25 underline-offset-4 transition group-hover:decoration-light-text">{c.guarantee.label}</span>
             </a>
           </div>
         </div>

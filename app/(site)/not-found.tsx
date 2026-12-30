@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { notFound } from "@/content/not-found";
@@ -36,7 +37,7 @@ export default function NotFoundPage() {
           {notFound.heading}
         </h1>
         <p className="mt-4 max-w-[60ch] text-body-lg leading-relaxed text-light-muted">
-          {notFound.body}
+          {keepLast(notFound.body)}
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">

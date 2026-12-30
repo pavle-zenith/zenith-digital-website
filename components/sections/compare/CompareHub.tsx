@@ -146,7 +146,7 @@ function Fit() {
     <Section tone="light" frameClassName="!py-14 md:!py-24">
       <div className="max-w-3xl">
         <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">{fit.heading}</h2>
-        <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{fit.intro}</p>
+        <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">{keepLast(fit.intro)}</p>
       </div>
 
       <div className="type-card mt-10 overflow-hidden rounded-card border border-light-border md:mt-12">

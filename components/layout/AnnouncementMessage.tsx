@@ -15,7 +15,7 @@ export function AnnouncementMessage({
 }) {
   const { desktop, phone, href } = pages[usePathname()] ?? message;
   return (
-    <Link href={href} className="group inline-flex min-w-0 items-center gap-2.5 text-[0.8125rem] font-medium">
+    <Link href={href} className="group inline-flex h-9 min-w-0 items-center gap-2.5 text-[0.8125rem] font-medium">
       <span aria-hidden className="relative flex h-2 w-2 shrink-0">
         <span className="absolute inset-0 rounded-full bg-white opacity-70 motion-safe:animate-ping motion-safe:[animation-duration:1.8s]" />
         <span className="relative h-2 w-2 rounded-full bg-white shadow-[0_0_6px_1px_rgba(255,255,255,0.65)]" />

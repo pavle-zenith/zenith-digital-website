@@ -142,7 +142,7 @@ function IndustryHero({ data }: { data: IndustryPageContent }) {
           {hubRoutable ? (
             <Link
               href="/industries"
-              className="transition hover:text-light-text"
+              className="tap transition hover:text-light-text"
             >
               {t.breadcrumbHub}
             </Link>
@@ -161,7 +161,7 @@ function IndustryHero({ data }: { data: IndustryPageContent }) {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-body-lg font-medium leading-relaxed text-light-muted text-pretty">
-            {data.hero.proof}
+            {keepLast(data.hero.proof)}
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
@@ -344,7 +344,7 @@ function Work({ data }: { data: IndustryPageContent }) {
         ) : null}
         <Link
           href={`/case-studies?industry=${data.industry}`}
-          className="group mt-4 inline-flex items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
+          className="group tap mt-4 inline-flex items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
         >
           {t.workAllLabel}{" "}
           <span aria-hidden className="btn-arrow">

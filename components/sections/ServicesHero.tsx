@@ -50,14 +50,14 @@ export function ServicesHero() {
         <h1 className="font-display text-statement font-medium tracking-tight text-balance">
           {sHero.heading}
         </h1>
-        <p className="mt-6 max-w-[54rem] text-body-lg font-medium leading-relaxed text-light-muted text-pretty">
+        <p className="mt-6 max-w-[54rem] text-body-lg font-medium leading-relaxed text-light-muted">
           {keepLast(sHero.support)}
         </p>
         {/* Gated on the hub, like every link to /industries. */}
         {hubRoutable ? (
           <Link
             href={sHero.industriesLink.href}
-            className="group mt-4 inline-flex items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
+            className="group tap mt-4 inline-flex items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
           >
             {sHero.industriesLink.label}{" "}
             <span aria-hidden className="btn-arrow">

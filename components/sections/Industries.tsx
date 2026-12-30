@@ -85,7 +85,7 @@ export function Industries({
         {allLink ? (
           <Link
             href={allLink.href}
-            className="group mt-4 inline-flex items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
+            className="group tap mt-4 inline-flex items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
           >
             {allLink.label}{" "}
             <span aria-hidden className="btn-arrow">

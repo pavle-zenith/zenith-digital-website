@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 
 /**
@@ -52,8 +53,8 @@ export function ShortAnswer({
             </a>
           ) : null}
         </div>
-        <p className="text-body-lg font-medium leading-relaxed text-light-text text-pretty">
-          {text}
+        <p className="text-body-lg font-medium leading-relaxed text-light-text">
+          {keepLast(text)}
         </p>
       </div>
     </Section>

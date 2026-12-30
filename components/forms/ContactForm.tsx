@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect } from "react";
 
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import {
   submitContact,
   type ContactFormState,
@@ -48,7 +49,7 @@ export function ContactForm() {
         role="status"
       >
         <p className="font-display text-body-lg font-medium">
-          {bookContact.success}
+          {keepLast(bookContact.success)}
         </p>
       </div>
     );

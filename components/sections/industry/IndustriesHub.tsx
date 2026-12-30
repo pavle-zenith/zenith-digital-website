@@ -247,7 +247,7 @@ function SelectedWork() {
         </h2>
         <Link
           href={w.link.href}
-          className="group inline-flex shrink-0 items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
+          className="group tap inline-flex shrink-0 items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
         >
           {w.link.label}{" "}
           <span aria-hidden className="btn-arrow">
@@ -287,7 +287,7 @@ function Principles() {
         </div>
         <Link
           href={p.link.href}
-          className="group inline-flex shrink-0 items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
+          className="group tap inline-flex shrink-0 items-center gap-1.5 font-display text-body font-medium transition hover:text-accent"
         >
           {p.link.label}{" "}
           <span aria-hidden className="btn-arrow">

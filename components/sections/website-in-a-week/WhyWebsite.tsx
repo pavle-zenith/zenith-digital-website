@@ -106,7 +106,7 @@ export function WhyWebsite({ data: c }: { data: Data }) {
             >
               <Before kind={item.kind as Kind} text={item.example} photo={c.photo} />
               <div className="flex grow flex-col p-5 pt-4 lg:p-5 xl:p-6">
-                <h3 className="font-display text-h3 leading-tight font-medium tracking-tight">{item.when}</h3>
+                <h3 className="font-display text-h3 leading-tight font-medium tracking-tight">{keepLast(item.when)}</h3>
                 <ul className="mt-4 grid gap-3.5 lg:mt-3">
                   {[item.without, item.with].map((end, i) => (
                     <li
@@ -165,7 +165,7 @@ function Before({ kind, text, photo }: { kind: Kind; text: string; photo: string
     return (
       <div className={cn(box, "justify-end! p-2!")}>
         <Image src={photo} alt="" fill sizes="(min-width: 1024px) 224px, 360px" className="object-cover object-[50%_60%]" />
-        <span className="relative rounded-btn bg-white px-3 py-2 text-[0.875rem] font-medium">{keepLast(text)}</span>
+        <span className="relative rounded-btn bg-white px-3 py-2 text-[0.875rem] font-medium text-balance">{text}</span>
       </div>
     );
   }
@@ -187,11 +187,11 @@ function Before({ kind, text, photo }: { kind: Kind; text: string; photo: string
     <div className={box}>
       <span
         className={cn(
-          "max-w-[17rem] rounded-card px-3.5 py-2.5 xl:text-body-lg xl:leading-snug",
+          "max-w-[17rem] rounded-card px-3.5 py-2.5 text-balance",
           kind === "ai" ? "self-end rounded-br-[2px] bg-accent text-accent-ink" : "self-start rounded-bl-[2px] border border-light-border bg-white",
         )}
       >
-        {keepLast(text)}
+        {text}
       </span>
     </div>
   );

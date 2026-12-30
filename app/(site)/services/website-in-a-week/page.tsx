@@ -12,6 +12,7 @@ import { Questions } from "@/components/sections/search-ascent/Questions";
 import { Summit } from "@/components/sections/search-ascent/Summit";
 import { FivePages } from "@/components/sections/website-in-a-week/FivePages";
 import { LookedUp } from "@/components/sections/website-in-a-week/LookedUp";
+import { WaysToGetOne } from "@/components/sections/website-in-a-week/WaysToGetOne";
 import { WeekEverything } from "@/components/sections/website-in-a-week/WeekEverything";
 import { WeekGuarantee } from "@/components/sections/website-in-a-week/WeekGuarantee";
 import { WeekHero } from "@/components/sections/website-in-a-week/WeekHero";
@@ -106,9 +107,10 @@ export default function WebsiteInAWeekPage() {
         <p className="mt-6 text-center text-[0.875rem] leading-snug text-balance text-light-muted">{source}</p>
       </CaseStudies>
       <FivePages data={c.fivePages} />
+      <WaysToGetOne data={c.ways} />
       <Fit data={c.fit} />
       <Goodbye data={c.goodbye} />
-      <AscentPricing data={c.pricing} guarantee={c.hero.guarantee} tag={c.pricing.tag} />
+      <AscentPricing data={c.pricing} guarantee={c.pricing.guarantee} tag={c.pricing.tag} />
       <Included data={c.included} />
       <WeekGuarantee />
       <Questions promise={c.promise} faq={c.faq} />

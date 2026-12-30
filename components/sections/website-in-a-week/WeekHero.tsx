@@ -7,7 +7,7 @@ import { Launched } from "@/components/sections/search-ascent/Launched";
 import { vars } from "@/components/sections/search-ascent/SearchPieces";
 import { AnswerScene, CheckScene, LiveScene, WriteScene } from "@/components/sections/website-in-a-week/WeekScenes";
 import { Button } from "@/components/ui/Button";
-import { FeatureIcon } from "@/components/ui/FeatureIcon";
+import { GoogleStars } from "@/components/ui/GoogleStars";
 import { LogoMarquee } from "@/components/ui/LogoMarquee";
 import { PeakVideo } from "@/components/ui/PeakVideo";
 import { Section } from "@/components/ui/Section";
@@ -41,16 +41,13 @@ export function WeekHero() {
             ))}
           </p>
           <p className="mt-4 max-w-[42rem] text-body-lg text-balance text-light-text md:mt-5">
-            {c.line} <span className="font-medium md:block">{keepLast(c.offer)}</span>
+            {c.line} <span className="block font-medium max-md:mt-2">{keepLast(c.offer)}</span>
           </p>
           <Button cta={c.cta} tone="light" size="lg" className="mt-6 w-full sm:w-auto md:mt-7" />
           <div className="mt-5 flex flex-col items-center gap-x-6 gap-y-3 md:mt-6 md:flex-row">
             <Launched />
             <span aria-hidden className="h-5 w-px bg-light-text/20 max-md:hidden" />
-            <a href={c.guarantee.href} className="group inline-flex items-center gap-2 font-display font-medium max-md:min-h-11">
-              <FeatureIcon name="shield" className="h-5 w-5 shrink-0" />
-              <span className="underline decoration-light-text/25 underline-offset-4 transition group-hover:decoration-light-text">{c.guarantee.label}</span>
-            </a>
+            <GoogleStars onLight />
           </div>
         </div>
 

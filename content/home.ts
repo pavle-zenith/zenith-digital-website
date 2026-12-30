@@ -1434,9 +1434,10 @@ export const announcement = {
       href: "#book",
     },
     [websiteInAWeekPath]: {
-      desktop: "Website in a week: live in 7 days, or you get your money back",
-      phone: "Live in 7 days, or it's free",
-      href: "#guarantee",
+      // The refund is said lower down, never up here too (owner, 30 Dec 2026).
+      desktop: "We build 4 websites a month, one at a time. Pick your Monday",
+      phone: "4 websites a month. Pick your Monday",
+      href: "#book",
     },
   } as Record<string, { desktop: string; phone: string; href: string }>,
   /** The tag on The Search Ascent's price card (/services/website-and-seo). Gone when the bar, or its count, is. */

@@ -20,7 +20,8 @@ export function WeekEverything() {
   return (
     <Section tone="light" frameClassName="!py-16 md:!py-24">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
-        <h2 className="max-w-[62rem] font-display text-statement font-medium tracking-tight text-balance">
+        {/* A step under the page's other headings (owner, 30 Dec 2026) */}
+        <h2 className="max-w-[62rem] font-display text-h2 font-medium tracking-tight text-balance">
           {c.heading[0]} <span className="block text-light-muted">{c.heading[1]}</span>
         </h2>
         <Button cta={c.cta} tone="light" className="shrink-0" />

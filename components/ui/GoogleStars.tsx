@@ -1,12 +1,14 @@
 import { bookHero } from "@/content/book-a-call";
 import { founderCore } from "@/content/founder";
+import { cn } from "@/lib/utils";
 
 /**
- * Five stars and a link to the reviews behind them, on a dark ground: the
- * booking page's hero and the pricing on /services/website-and-seo. No score,
- * here or anywhere else on the site.
+ * Five stars and a link to the reviews behind them, on a dark ground unless
+ * `onLight`: the booking page's hero, the pricing on /services/website-and-seo
+ * and the hero of /services/website-in-a-week. No score, here or anywhere else
+ * on the site.
  */
-export function GoogleStars() {
+export function GoogleStars({ onLight = false }: { onLight?: boolean }) {
   const { label, profile } = bookHero.reviews;
   const href = founderCore.links.find((l) => l.label === profile)?.href;
   return (
@@ -18,7 +20,7 @@ export function GoogleStars() {
           </svg>
         ))}
       </span>
-      <span className="underline decoration-white/30 underline-offset-4 transition group-hover:decoration-white">{label}</span>
+      <span className={cn("underline underline-offset-4 transition", onLight ? "decoration-light-text/25 group-hover:decoration-light-text" : "decoration-white/30 group-hover:decoration-white")}>{label}</span>
     </a>
   );
 }

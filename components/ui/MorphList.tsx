@@ -8,7 +8,8 @@ import { useEqualPanelHeight } from "@/lib/useEqualPanelHeight";
 /**
  * A list of titles where one is always open, its text underneath and an
  * accent bar down its left edge: the homepage's audit tabs, the partnerships
- * process, the service pages' "who this is for" and the blog's audit offer.
+ * process, the service pages' "who this is for", the blog's audit offer and
+ * Website in a Week's three parts.
  *
  * One row closes exactly as fast as the next opens while the bar slides
  * across, and every text gets the height of the longest, so nothing under the
@@ -22,8 +23,11 @@ export function MorphList({
   compact = false,
   className,
 }: {
-  /** `label` goes in front of the title, in a column of its own ("Month 2"). */
-  items: { title: string; body: string; label?: string }[];
+  /**
+   * `label` goes in front of the title, in a column of its own ("Month 2"),
+   * `end` at the far end of the title row, and `note` under the text.
+   */
+  items: { title: string; body: string; label?: string; end?: React.ReactNode; note?: React.ReactNode }[];
   open: number;
   onSelect: (i: number) => void;
   /** The number in front of each title, for a sequence. */
@@ -87,6 +91,7 @@ export function MorphList({
                 </span>
               ) : null}
               {keepLast(item.title)}
+              {item.end ? <span className="ml-auto shrink-0 pl-3">{item.end}</span> : null}
             </button>
             <div
               className={cn(
@@ -108,6 +113,7 @@ export function MorphList({
                     )}
                   >
                     {keepLast(item.body)}
+                    {item.note ? <span className="mt-4 block text-light-text">{item.note}</span> : null}
                   </p>
                 </div>
               </div>

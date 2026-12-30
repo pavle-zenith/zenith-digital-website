@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Button } from "@/components/ui/Button";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
+import { MorphList } from "@/components/ui/MorphList";
 import { Section } from "@/components/ui/Section";
 import type { websiteInAWeek } from "@/content/website-in-a-week";
 import { cn } from "@/lib/utils";
@@ -52,6 +53,9 @@ const PAGE = { w: 1440, h: 2720 };
  *
  * It plays once when it's reached, and can be paused, replayed, or started from
  * any phase. Without motion or JavaScript the finished website stands there.
+ *
+ * Beside it only the part that's being built is open, in the site's own list
+ * (owner, same day: "section the days", "it feels too cluttery").
  */
 export function WeekRebuild({ data: c }: { data: Data }) {
   const [step, setStep] = useState(LAST);
@@ -121,45 +125,46 @@ export function WeekRebuild({ data: c }: { data: Data }) {
 
   return (
     <Section tone="light" className="overflow-clip" frameClassName="!py-0">
-      <div className="grid lg:min-h-[54rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-        <div className="flex flex-col justify-between gap-8 pt-16 pb-8 max-lg:contents md:pt-24 lg:gap-12 lg:py-20 lg:pr-10 xl:pr-14">
-          <div className="max-lg:pt-16 md:max-lg:pt-24">
-            <h2 className="font-display text-statement font-medium tracking-tight">
-              {c.heading[0]} <span className="block text-light-muted">{c.heading[1]}</span>
-            </h2>
-            <p className="mt-3 text-body-lg text-light-muted md:mt-4">{keepLast(c.line)}</p>
-          </div>
+      <div className="grid lg:min-h-[50rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+        <div className="flex flex-col justify-between gap-10 max-lg:contents lg:py-20 lg:pr-10 xl:pr-14">
+          <h2 className="font-display text-statement font-medium tracking-tight max-lg:pt-16 md:max-lg:pt-24">
+            {c.heading[0]} <span className="block text-light-muted">{c.heading[1]}</span>
+          </h2>
 
-          <ol className="flex flex-col max-lg:order-3 max-lg:pt-6">
-            {c.phases.map((p, i) => {
-              const here = i === phase;
-              return (
-                <li key={p.title}>
-                  <button
-                    type="button"
-                    onClick={() => pick(i)}
-                    aria-current={here ? "step" : undefined}
-                    className={cn("group block w-full py-5 text-left transition-opacity duration-500 focus-visible:-outline-offset-2 lg:py-6", !here && !done && "opacity-70 hover:opacity-100")}
-                  >
-                    <span aria-hidden className="block h-1 overflow-hidden rounded-[2px] bg-light-border">
-                      <Bar phase={i} step={step} cut={cut} playing={playing} />
-                    </span>
-                    <span className="mt-4 block text-[0.875rem] text-light-muted">{p.days}</span>
-                    <span className="mt-1 block font-display text-h3 leading-tight font-medium tracking-tight">{p.title}</span>
-                    <span className="mt-2 block text-body leading-snug text-light-muted">{keepLast(p.body)}</span>
-                    <span className="mt-2.5 block text-body leading-snug">
-                      <span className="text-light-muted">{c.you} </span>
-                      <span className="font-medium">{p.you}</span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+          <MorphList
+            className="max-lg:order-3 max-lg:mt-8 md:max-lg:mt-12"
+            open={phase}
+            onSelect={pick}
+            items={c.phases.map((p, i) => ({
+              title: p.title,
+              body: p.body,
+              end: (
+                <span
+                  className={cn(
+                    "block rounded-[6px] px-2.5 py-1.5 font-sans text-[0.875rem] leading-none transition-colors duration-300",
+                    i === phase ? "bg-accent text-accent-ink" : "bg-light-surface text-light-muted",
+                  )}
+                >
+                  {p.days}
+                </span>
+              ),
+              // Their part, in a box of its own: it's the line people look for and miss
+              note: (
+                <span className="flex items-center gap-3 rounded-btn bg-light-surface p-3 leading-snug">
+                  <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-[6px] border border-light-border bg-white">
+                    <FeatureIcon name="user" className="h-[18px] w-[18px]" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[0.875rem] text-light-muted">{c.you}</span>
+                    <span className="mt-0.5 block font-medium">{keepLast(p.you)}</span>
+                  </span>
+                </span>
+              ),
+            }))}
+          />
 
-          <div className="max-lg:order-4 max-lg:pb-12">
+          <div className="max-lg:order-4 max-lg:pt-8 max-lg:pb-16 md:max-lg:pb-24">
             <Button cta={c.cta} tone="light" />
-            <p className="mt-4 text-[0.875rem] leading-snug text-light-muted">{keepLast(c.note)}</p>
           </div>
         </div>
 
@@ -196,21 +201,6 @@ export function WeekRebuild({ data: c }: { data: Data }) {
         </div>
       </div>
     </Section>
-  );
-}
-
-/** Fills along with the phase, on the replay's own clock. */
-function Bar({ phase, step, cut, playing }: { phase: number; step: number; cut: boolean; playing: boolean }) {
-  const from = STARTS[phase];
-  const to = STARTS[phase + 1] ?? LAST;
-  const total = STEPS.slice(from, to).reduce((sum, s) => sum + s.ms, 0);
-  const upTo = Math.min(Math.max(step + (playing ? 1 : 0), from), to);
-  const passed = step === LAST ? total : step < from ? 0 : STEPS.slice(from, upTo).reduce((sum, s) => sum + s.ms, 0);
-  return (
-    <span
-      className="block h-full origin-left bg-accent"
-      style={{ transform: `scaleX(${passed / total})`, transition: cut || !playing ? "none" : `transform ${STEPS[step].ms}ms linear` }}
-    />
   );
 }
 

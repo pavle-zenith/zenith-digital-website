@@ -1,6 +1,8 @@
 import { caseStudies, hero } from "./home";
-import { euros, packageSentences, priceLine, websiteAndSeoPath, websiteInAWeekPath, websitePackage, weekGuarantee } from "./packages";
+import { fx } from "./fx";
+import { euros, packageSentences, priceLine, websiteAndSeoPath, websiteInAWeekPath, websitePackage, weekGuarantee, weekRunningCost } from "./packages";
 import { BOOK_ID, GUARANTEE_ID, HERO_ID, searchAscent } from "./search-ascent";
+import { marketSources, whitoRanges } from "./tools/market";
 
 /**
  * /services/website-in-a-week, the sales page of Website in a week (owner, 30 Dec
@@ -12,6 +14,8 @@ import { BOOK_ID, GUARANTEE_ID, HERO_ID, searchAscent } from "./search-ascent";
  *
  * NO PRICE, PAGE COUNT OR TERM IS TYPED HERE. They come from content/packages.ts.
  * The guarantee must say the same as content/legal.ts and content/llms.txt.
+ * The refund is said four times and no more (owner, 30 Dec 2026): the hero's
+ * headline, the link on the price card, its own section and one question.
  * The made-up business is the Search Ascent page's bookkeeper.
  */
 
@@ -25,6 +29,10 @@ const rounds = Number(week.list.find((l) => /revisions/.test(l))?.match(/\d+/)?.
 const support = week.list.find((l) => /support/.test(l))?.match(/\d+ days/)?.[0];
 if (refund !== week.price) throw new Error("website-in-a-week: the refund is no longer the whole price");
 if (!rounds || !support) throw new Error("website-in-a-week: the package's list lost its revisions or its support line");
+
+/** What a freelancer charges for 5 pages: UK prices in euros, to the nearest hundred. */
+const inEuros = (pounds: number) => `€${(Math.round(pounds / fx.perEuro.GBP / 100) * 100).toLocaleString("en-GB")}`;
+const freelancer = `${inEuros(whitoRanges.freelancer5.low)} to ${inEuros(whitoRanges.freelancer5.high)}`;
 
 export { BOOK_ID, GUARANTEE_ID, HERO_ID };
 
@@ -46,7 +54,7 @@ export const websiteInAWeek = {
   },
   schema: {
     name: "Website in a week",
-    description: `A small business website of up to ${week.pages} pages for ${week.price}, one time. Zenith Digital writes every page from one short form, designs and builds it, and puts it live in ${week.delivery}. The ${days} days start on an agreed Monday, once the client's answers and photos are in. If it isn't live in time, the client gets the full ${refund} back and keeps the website. A contact form, a Google Business Profile audit, ${rounds} rounds of changes and ${support} of support are included. Domain and hosting are paid by the client.`,
+    description: `A small business website of up to ${week.pages} pages for ${week.price}, one time. Zenith Digital writes every page from one short form, designs and builds it, and puts it live in ${week.delivery}. The ${days} days start on an agreed Monday, once the client's answers and photos are in. If it isn't live in time, the client gets the full ${refund} back and keeps the website. A contact form, a Google Business Profile audit, ${rounds} rounds of changes and ${support} of support are included. The client pays for the domain and hosting, about ${weekRunningCost}.`,
     price: euros(week.price),
   },
 
@@ -55,11 +63,11 @@ export const websiteInAWeek = {
     h1: "Website in a Week",
     /** One sentence a line when there's room. */
     headline: `Your new website, live in ${week.delivery}. Or it's free.`,
-    line: `Up to ${week.pages} pages, written, designed and built for you from one short form.`,
-    offer: `${week.price}, one time.`,
+    /** What they get first, then who does what (owner, 30 Dec 2026). "Built to", never a promise of customers. */
+    line: "Get a website built to bring in business. You answer a few questions, and we write, design and build the whole thing.",
+    offer: `Up to ${week.pages} pages for ${week.price}, one time.`,
     cta: book,
     proof: hero.proof,
-    guarantee: { label: "Late? You get your money back.", href: `#${GUARANTEE_ID}` },
     /** One climber and a flag on a small summit. The video is the same picture with the flag waving and mist drifting. */
     still: `${pictures}/week-summit.webp`,
     video: `${pictures}/week-summit.mp4`,
@@ -221,7 +229,7 @@ export const websiteInAWeek = {
       website: {
         title: `Up to ${week.pages} pages, designed for you`,
         line: "In your colours, with your photos",
-        worth: `${week.price}, all in`,
+        worth: `${week.price}, one time`,
         image: "/search-ascent/ranges-day.webp",
         /** Left, right, front. */
         shots: [
@@ -348,17 +356,16 @@ export const websiteInAWeek = {
    */
   days: {
     heading: ["How we build yours in\u00a0a\u00a0week,", "day by day"],
-    line: "This is one of ours, rebuilt from the first outline to live.",
     alt: "Techtonnik's real homepage being rebuilt: first in outline, then the words, then its colours, then the graphics and projects, then on a phone, then live",
-    you: "You:",
+    you: "Your part",
     preview: "Private link",
     day: "Day {n} of 7",
     live: "Live",
     controls: { play: "Play the replay", pause: "Pause the replay", replay: "Play it again" },
     phases: [
-      { days: "Days 1 and 2", title: "We write and design", body: "Your form becomes the words. Then your colours, your logo and your photos go in.", you: "nothing, the form was your part" },
-      { days: "Days 3 to 5", title: "We build, you check", body: `Every page gets built. You see it on the Thursday, and you have ${rounds} rounds of changes.`, you: "a look on Thursday, your yes on Friday" },
-      { days: "Days 6 and 7", title: "We test it and put it live", body: "Checked on phones, on your own domain, and set up for Google and AI search.", you: "send people the link" },
+      { days: "Days 1 and 2", title: "We write and design", body: "Your form becomes the words. Then your colours, your logo and your photos go in.", you: "Nothing at all" },
+      { days: "Days 3 to 5", title: "We build, you check", body: `Every page gets built. You see it on Thursday, and get ${rounds}\u00a0rounds of changes.`, you: "Check Thursday, approve Friday" },
+      { days: "Days 6 and 7", title: "We test and launch", body: "Checked on phones, on your own domain, and set up for Google and AI search.", you: "Send people the link" },
     ],
     site: {
       address: "techtonnik.com",
@@ -371,7 +378,6 @@ export const websiteInAWeek = {
       phone: `${pictures}/techtonnik-phone.webp`,
       wallpaper: `${pictures}/techtonnik-wallpaper.webp`,
     },
-    note: starts,
     cta: book,
   },
 
@@ -476,6 +482,30 @@ export const websiteInAWeek = {
     more: { text: `Need more? ${zenith.name} has up to ${zenith.pages} pages for ${zenith.price}, once.`, label: "Compare the packages", href: "/pricing" },
   },
 
+  /**
+   * This package beside the two other ways a small business gets a website
+   * (WaysToGetOne.tsx). Keep it fair to both. The freelancer's price is Whito's UK
+   * range, converted; the rest is how each one works, with no invented figures.
+   */
+  ways: {
+    heading: ["Do it yourself, hire a freelancer,", "or have it done in a week?"],
+    caption: `${week.name} compared with a website builder and a freelancer`,
+    question: "Question",
+    pick: "Compare with",
+    image: "/search-ascent/ranges-night.webp",
+    options: [week.name, "Website builder", "Freelancer"],
+    rows: [
+      { icon: "receipt", what: "What does it cost?", cells: [`${week.price}, once`, "The yearly plan, and your evenings", `Usually ${freelancer}`] },
+      { icon: "pen", what: "Who writes it?", cells: ["We do, from one short form", "You do, or its AI does and you fix it", "Usually you"] },
+      { icon: "palette", what: "Who designs it?", cells: ["We do, for your business", "You do, from a template", "They do"] },
+      { icon: "calendar", what: "When is it live?", cells: [`In ${week.delivery}`, "When you find the time", "Depends on how busy they are"] },
+      { icon: "support", what: "Who helps you after?", cells: [`We do, free for ${support}`, "Help articles and a support chat", "They do, if you agreed on it"] },
+      { icon: "check", what: "Best if", cells: ["You want it done and off your list", "You have the time and enjoy it", "You want one person for years"] },
+    ],
+    note: `Domain and hosting are extra whichever you pick. With us they're about ${weekRunningCost}. Freelancer prices are for 5 pages in the UK, converted to euros.`,
+    source: { label: `Source: ${marketSources.whito.name}, 2026`, href: marketSources.whito.href },
+  },
+
   /** Real projects that were quick. None of them was this package, and the line under them says so. */
   results: {
     heading: "Quick is normal for us.",
@@ -575,17 +605,18 @@ export const websiteInAWeek = {
     },
   },
 
+  /** Who the client is, never how we work (owner, 30 Dec 2026: each line has to define his ideal client). */
   fit: {
     heading: "Is this for you?",
     image: "/home/rock-night.webp",
     good: {
       label: "You're a great fit if",
       points: [
-        { icon: "calendar", text: "You need a proper website soon" },
-        { icon: "file-text", text: `${week.pages} pages can say what you do` },
-        { icon: "pen", text: "You'd rather answer questions than write" },
-        { icon: "clock", text: "You can check it on the Thursday and Friday" },
-        { icon: "receipt", text: "You want one price, paid once" },
+        { icon: "briefcase", text: "You run a small business that sells a service" },
+        { icon: "handshake", text: "Most of your work comes from word of mouth" },
+        { icon: "globe", text: "You want to stop apologising for not having a website" },
+        { icon: "clock", text: "You have no time to build one yourself" },
+        { icon: "receipt", text: "One new client would pay for it" },
       ],
     },
     not: {
@@ -611,6 +642,8 @@ export const websiteInAWeek = {
     image: "/home/glacier-dark.webp",
     /** Four starts a month, because we build one at a time (owner). */
     tag: `${perMonth} a month, one at a time`,
+    /** Under the button, down to the guarantee. */
+    guarantee: { label: "Late? You get your money back.", href: `#${GUARANTEE_ID}` },
     main: {
       name: week.name,
       line: "Written, designed, built and live.",
@@ -622,7 +655,7 @@ export const websiteInAWeek = {
         { title: "Your website", points: [`Up to ${week.pages} pages`, "Every word written for you", `Live in ${week.delivery}`] },
         { title: "And with it", points: ["Google Business Profile audit", `${rounds} rounds of changes`, `${support} of free support`] },
       ],
-      note: { title: "What you pay for yourself", body: "Your domain and hosting, in your own name." },
+      note: { title: "What you pay for yourself", body: `Your domain and hosting, about ${weekRunningCost}, in your own name.` },
     },
     side: {
       plan: undefined as string | undefined,
@@ -638,7 +671,7 @@ export const websiteInAWeek = {
       note: { title: "Only need a bigger website?", body: `${zenith.name} has up to ${zenith.pages} pages for ${zenith.price}, once.` },
     },
     terms: [
-      { title: "If we're late", body: `You get all ${refund} back, and we still finish the website.` },
+      { title: "What we need from you", body: "One short form, your logo and a few photos." },
       { title: `When the ${days} days start`, body: "On a Monday we agree on, once your answers and photos are in." },
       { title: "After launch", body: `${support} of free support. You can edit it yourself, no developer needed.` },
     ],
@@ -691,7 +724,7 @@ export const websiteInAWeek = {
   promise: {
     title: "What we promise, and what a week can't do",
     ours: [
-      `Live in ${week.delivery}, or all ${refund} back`,
+      `One price, ${week.price}, and no monthly fee to us`,
       "Every page written from your answers",
       "One website at a time, so yours gets the whole week",
     ],
@@ -712,6 +745,18 @@ export const websiteInAWeek = {
         a: "One short form about your business, your logo and photos, and access to your domain if you have one. Then you look through the website on the Thursday and the Friday, and tell us what to change.",
       },
       {
+        q: "What if I don't like the design?",
+        a: `You see the whole website on the Thursday, and you have ${rounds} rounds of changes before it goes live. It also helps to show us a few websites you like on the call, so the first version is already close. The refund is for being late, not for a change of taste, so look through our websites first and check you like how we design.`,
+      },
+      {
+        q: "I already have a website. What happens to it?",
+        a: "It stays online while we build the new one on a private link. When the new one is ready, we point your domain to it. You keep the same domain and the same email address.",
+      },
+      {
+        q: "What if I don't have good photos?",
+        a: "Photos from your phone are fine, as long as they're sharp and taken in daylight. If you have none, tell us on the call and we'll choose stock photos that suit your business.",
+      },
+      {
         q: `When do the ${days} days start?`,
         a: `${starts} We build ${perMonth} a month, one at a time, and pick your Monday on the call.`,
       },
@@ -721,7 +766,7 @@ export const websiteInAWeek = {
       },
       {
         q: "How much does a 5-page website cost?",
-        a: `With us, ${week.price}, once. That covers up to ${week.pages} pages, the writing, the design, the build and ${support} of support. You pay for your domain and hosting yourself, and there's no monthly fee to us.`,
+        a: `With us, ${week.price}, once. That covers up to ${week.pages} pages, the writing, the design, the build and ${support} of support. Your domain and hosting are extra, about ${weekRunningCost}, paid by you and in your own name. There's no monthly fee to us.`,
       },
       {
         q: "Can I change the website myself later?",
@@ -761,7 +806,7 @@ export const websiteInAWeek = {
       },
       message: { label: "How can we help?", placeholder: "What you do, and when you'd like it live." },
     },
-    ticks: ["No obligation", "Fixed price", "Money back if we're late"],
+    ticks: ["No obligation", "Fixed price", "No monthly fee"],
   },
 
   /** Phones only, once the hero is gone (PriceBar.tsx). */

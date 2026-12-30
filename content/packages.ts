@@ -168,6 +168,9 @@ export const pageOneGuarantee = { searches: 10, atLeast: 3, month: 6 };
  */
 export const weekGuarantee = { refund: "€750", perMonth: 4 };
 
+/** What a Website in a week client pays for their domain and hosting, together (owner, 30 Dec 2026). llms.txt has it typed by hand. */
+export const weekRunningCost = "€120 a year";
+
 /** One package by its id, so no page has to know the order or the name. */
 export function websitePackage(id: PackageId): WebsitePackage {
   const found = packages.items.find((p) => p.id === id);

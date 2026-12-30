@@ -75,10 +75,10 @@ export function BuyersSearching() {
 }
 
 /** Whiter than in the hero: these stand on mountains, and grey patches would show through. */
-const whiter = "bg-white/90! backdrop-saturate-50";
+export const whiter = "bg-white/90! backdrop-saturate-50";
 
 /** `sent` sets when the list starts coming in, 1.6s later (hero.module.css): Google answers at once, ChatGPT thinks first. */
-function Window({ title, example, sent, children }: { title: string; example: string; sent: string; children: React.ReactNode }) {
+export function Window({ title, example, sent, children }: { title: string; example: string; sent: string; children: React.ReactNode }) {
   return (
     <PlayInView threshold={0.3}>
       <div className={cn("flex h-full flex-col", css.play)} style={vars({ "--letter": "25ms", "--sent": sent })}>
@@ -93,7 +93,7 @@ function Window({ title, example, sent, children }: { title: string; example: st
 }
 
 /** What sits between them and you. `turn` is its place in the queue. */
-function Gap({ children, turn }: { children: React.ReactNode; turn: number }) {
+export function Gap({ children, turn }: { children: React.ReactNode; turn: number }) {
   return (
     <p
       className={cn(

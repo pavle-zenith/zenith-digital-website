@@ -13,11 +13,9 @@ import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { MorphPanels } from "@/components/ui/Morph";
 import { booking } from "@/content/book-a-call";
-import { searchAscent } from "@/content/search-ascent";
+import type { searchAscent } from "@/content/search-ascent";
 import { addDays, dayKey, dayName, dayPart, MAX_PAGES, timeOf, timeRange, zoneCity, type Slot } from "@/lib/booking";
 import { cn } from "@/lib/utils";
-
-const c = searchAscent.booking.call;
 
 /**
  * The calendar of /book-a-call in half its width: the same times, details and
@@ -25,7 +23,7 @@ const c = searchAscent.booking.call;
  * repeats them are on one screen, phones included. The first open time is
  * already picked, so the button always says what it does.
  */
-export function BookingPanel() {
+export function BookingPanel({ copy: c }: { copy: typeof searchAscent.booking.call }) {
   const box = useRef<HTMLDivElement>(null);
   const near = useNear(box);
   const flow = useBookingFlow({ together: true, enabled: near });
@@ -128,6 +126,7 @@ export function BookingPanel() {
                           zone={zone}
                           hour12={hour12}
                           onPick={flow.setSlot}
+                          label={c.times}
                         />
                       </>
                     )}
@@ -246,12 +245,14 @@ function Times({
   zone,
   hour12,
   onPick,
+  label,
 }: {
   times: Slot[];
   choice: Slot | null;
   zone: string;
   hour12: boolean;
   onPick: (slot: Slot) => void;
+  label: string;
 }) {
   const loading = times.length === 0;
   const list = useRef<HTMLUListElement>(null);
@@ -268,7 +269,7 @@ function Times({
     <div className="relative min-h-11 flex-1 max-sm:-mx-5">
       <ul
         ref={list}
-        aria-label={c.times}
+        aria-label={label}
         className="scroll-smooth max-sm:flex max-sm:gap-2 max-sm:overflow-x-auto max-sm:px-5 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden sm:absolute sm:inset-0 sm:grid sm:content-start sm:gap-2 sm:overflow-y-auto sm:overscroll-contain sm:pr-2 sm:pb-6 sm:[scrollbar-width:thin] md:max-[1099.98px]:grid-cols-2"
       >
         {loading

@@ -231,7 +231,7 @@ export const trades: IndustryPageContent = {
       },
       {
         q: "How quickly can you replace a website the last designer abandoned?",
-        a: `${week.name}: up to 5 pages, live ${week.timeline} after we have all your content. ${atw.client} came to us after its previous web designers bailed out, needing a clean site in place quickly; the old site stays up until the new one is ready.`,
+        a: `${week.name}: up to 5 pages, live ${week.timeline} after we have your answers and photos. ${atw.client} came to us after its previous web designers bailed out, needing a clean site in place quickly; the old site stays up until the new one is ready.`,
       },
     ],
   },

@@ -327,7 +327,7 @@ export const costCalculatorPage = {
       },
       {
         q: "How long does it take to build a website?",
-        a: `With Zenith Digital, ${b.week.name} (up to ${b.week.pages} pages) is live ${b.week.delivery} after we have all your content, ${b.zenith.name} (up to ${b.zenith.pages} pages) takes ${b.zenith.delivery}, and a landing page is ${lower(b.landing.timeline)}. A migration takes ${b.migrationTimeline}.`,
+        a: `With Zenith Digital, ${b.week.name} (up to ${b.week.pages} pages) is live ${b.week.delivery} after we have your answers and photos, ${b.zenith.name} (up to ${b.zenith.pages} pages) takes ${b.zenith.delivery}, and a landing page is ${lower(b.landing.timeline)}. A migration takes ${b.migrationTimeline}.`,
       },
       {
         q: "How is a website migration priced?",

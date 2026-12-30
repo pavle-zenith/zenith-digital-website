@@ -599,6 +599,12 @@ body {
   background-image: linear-gradient(#aebfd2, #d5dfe9 42%);
 }
 
+/* The sky above public/website-in-a-week/week-route.webp (its own route in
+   website-in-a-week/WeekDays.tsx): the colours along its top edge. */
+@utility week-route-sky {
+  background-image: linear-gradient(to right, #ecf0f3, #c6d0dc 50%, #8d9fb5);
+}
+
 /* The sky above public/search-ascent/climb-summit.webp (Summit.tsx), from the
    pale ground of the questions above it. */
 @utility summit-sky {

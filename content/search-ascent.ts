@@ -532,7 +532,7 @@ export const searchAscent = {
     line: `${money(total)} over ${months} months, website included. What is one new client worth to you?`,
     /** Cracked ice, close to black. AI-generated. */
     image: "/home/glacier-dark.webp",
-    ascent: {
+    main: {
       name: ascent.name,
       line: "A new website, then monthly work to get it found.",
       price: ascent.price,
@@ -549,7 +549,9 @@ export const searchAscent = {
       ],
       note: { title: `The website alone is ${zenith.price}`, body: `Here it's included, and yours after month ${months}.` },
     },
-    keep: {
+    side: {
+      /** What its button picks in the message form. Without one it's a plain link. */
+      plan: "keep" as string | undefined,
       name: "Already have a website?",
       line: "Get the monthly work on its own.",
       price: monthlyWorkOnly.price,

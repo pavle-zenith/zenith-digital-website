@@ -221,7 +221,15 @@ function SmallPackage({ item }: { item: WebsitePackage }) {
         <Price item={item} className="mt-5 text-[2.5rem] md:text-[3rem]" />
         <p className="mt-2 text-body text-white/75">{words(item.terms)}</p>
         <div className="mt-auto pt-6">
-          <BookLink item={item} className={cn(buttonOutline, "w-full lg:w-auto lg:px-10")} />
+          {item.page ? (
+            <Link href={item.page.href} className={cn(button, buttonOutline, "w-full lg:w-auto lg:px-10")}>
+              {item.page.label}
+              <span className="sr-only">: {item.name}</span>
+              <Arrow />
+            </Link>
+          ) : (
+            <BookLink item={item} className={cn(buttonOutline, "w-full lg:w-auto lg:px-10")} />
+          )}
         </div>
       </div>
       <div className="max-md:mt-2 md:pt-1">

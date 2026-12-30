@@ -113,7 +113,7 @@ export const fCategories: FaqCategory[] = [
     items: [
       {
         q: "How fast can we launch?",
-        a: `Website in a week is live ${week.delivery} after we have all your content. The Zenith, up to 12 pages, is live in 30 days, once we have what we need from you. Landing pages go live in about a week.`,
+        a: `Website in a week is live ${week.delivery} after we have your answers and photos. The Zenith, up to 12 pages, is live in 30 days, once we have what we need from you. Landing pages go live in about a week.`,
       },
       {
         q: "What does the process look like?",

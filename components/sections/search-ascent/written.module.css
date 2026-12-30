@@ -8,18 +8,22 @@
   /* The cards run out at both ends */
   mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   content-visibility: auto;
-  /* The two rows' own height, shared out: a wrong guess here moves the whole page
-     under a visitor who jumps to the booking section. */
-  contain-intrinsic-height: auto 13.8rem;
+  /* Both rows are as tall as the taller one, drawn or not. With a height that only
+     comes right once a row is on screen, the page jumps as you scroll past. After a
+     change to the quotes, check that no card needs more than this. */
+  --row: 15.1rem;
+  min-height: var(--row);
+  contain-intrinsic-height: var(--row);
 }
 @media (min-width: 640px) {
   .row {
-    contain-intrinsic-height: auto 12.7rem;
+    --row: 13.9rem;
   }
 }
 .track {
   display: flex;
   width: max-content;
+  min-height: var(--row);
   animation: drift var(--loop) linear infinite;
 }
 .back .track {

@@ -373,6 +373,20 @@ export const termsOfService: LegalDocument = {
       ],
     },
     {
+      // Owner's guarantee, 30 Dec 2026. Its numbers are weekGuarantee in content/packages.ts.
+      heading: "Website in a week",
+      blocks: [
+        {
+          type: "p",
+          text: "Website in a week costs €750, paid upfront, for a website of up to 5 pages. We write the pages from the form you fill in. The 7 days start on the Monday we agree on, once you have paid and we have your completed form, your logo and photos, and access to your domain if you want the website on it.",
+        },
+        {
+          type: "p",
+          text: "If your website isn't live by the end of the 7 days, we refund the full €750 within 14 days and still finish the website, which stays yours. The clock stops while we wait for something from you, such as feedback, approval or a login, and while something outside our control holds us up, such as an outage at a hosting or domain provider. If the website is ready and you ask us to wait, or your domain isn't connected yet, it counts as live once it's ready on a temporary address. Work beyond the 5 pages, or added after the week starts, isn't covered.",
+        },
+      ],
+    },
+    {
       heading: "Third-party platforms",
       blocks: [
         {

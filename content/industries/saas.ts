@@ -230,7 +230,7 @@ export const saas: IndustryPageContent = {
       },
       {
         q: "How fast can you launch a SaaS website before a fundraise or launch?",
-        a: `${zenith.name} takes ${zenith.timeline}, and ${week.name} is live ${week.timeline} after we have all your content; a single landing page is ${lower(landing.timeline)}. ${knode.client}'s ${knodePages}-page site went from kickoff to live in ${knodeBuild}, in time for its ${knodeRaise} conversations.`,
+        a: `${zenith.name} takes ${zenith.timeline}, and ${week.name} is live ${week.timeline} after we have your answers and photos; a single landing page is ${lower(landing.timeline)}. ${knode.client}'s ${knodePages}-page site went from kickoff to live in ${knodeBuild}, in time for its ${knodeRaise} conversations.`,
       },
       {
         q: "Can our team update the website without a developer?",

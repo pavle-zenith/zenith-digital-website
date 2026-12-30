@@ -4,13 +4,14 @@
   margin-top: var(--room);
 }
 /* The picture behind the hero, hung from the window: `top` puts the first
-   climber's head (0.2225 of the width down the picture) a little under the text.
+   climber's head (`--head`, 0.2225 of the width down this picture) a little under
+   the text. A page with another picture sets its own.
    It fades to white behind the text, and again beside the window. */
 .hang {
   --width: 230vw;
   position: absolute;
   z-index: -10;
-  top: calc(-0.2225 * var(--width) - var(--room) + 1.5rem);
+  top: calc(-1 * var(--head, 0.2225) * var(--width) - var(--room) + 1.5rem);
   left: 50%;
   width: var(--width);
   aspect-ratio: 20 / 9;
@@ -54,6 +55,28 @@
   visibility: visible;
   opacity: 1;
   transition: opacity 0.4s ease-out 0.1s;
+}
+
+/* Pieces of /services/website-in-a-week's scenes: in after --d, and out after --d. */
+.play .in {
+  animation: rise 0.5s var(--ease) var(--d, 0s) both;
+}
+.play .on {
+  animation: show 0.35s ease-out var(--d, 0s) both;
+}
+.off {
+  opacity: 0;
+}
+.play .off {
+  animation: hide 0.35s ease-out var(--d, 0s) both;
+}
+.play .press-at {
+  animation: press 0.25s ease-out var(--d, 0s);
+}
+@keyframes hide {
+  from {
+    opacity: 1;
+  }
 }
 
 /* The line under the open tab. When it's full, the next tab opens. */

@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
  * covers the calendar or the form. Off screen it's `inert`, so its button is
  * out of the tab order too. Same layer as MobileBar, under the cookie banner.
  */
-export function PriceBar({ after }: { after: string }) {
+export function PriceBar({ after, data = searchAscent.bar }: { after: string; data?: typeof searchAscent.bar }) {
   const [shown, setShown] = useState(false);
-  const { price, note, cta } = searchAscent.bar;
+  const { price, note, cta } = data;
 
   useEffect(() => {
     const hero = document.getElementById(after);

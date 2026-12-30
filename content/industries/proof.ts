@@ -127,7 +127,7 @@ export const PACKAGES: Record<PackageKey, Package> = {
  */
 const { week, zenith } = PACKAGES;
 export const PRICES = {
-  both: `${zenith.name} is ${zenith.price} for ${lower(zenith.scope)} in ${zenith.timeline}, with bookings and automations connected. A smaller site, ${lower(week.scope)}, is ${week.price}, live ${week.timeline} after we have all your content.`,
+  both: `${zenith.name} is ${zenith.price} for ${lower(zenith.scope)} in ${zenith.timeline}, with bookings and automations connected. A smaller site, ${lower(week.scope)}, is ${week.price}, live ${week.timeline} after we have your answers and photos.`,
   all: `${packageSentences.zenith} ${packageSentences.week} ${packageSentences.ascent}`,
 };
 

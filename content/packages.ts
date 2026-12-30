@@ -16,6 +16,8 @@ export type PackageId = "week" | "zenith" | "ascent";
 
 /** The Search Ascent's own page, which its card leads to. */
 export const websiteAndSeoPath = "/services/website-and-seo";
+/** Website in a week's. */
+export const websiteInAWeekPath = "/services/website-in-a-week";
 
 export const packages = {
   heading: "Three ways to get a website, each at a fixed price",
@@ -93,7 +95,7 @@ export const packages = {
       id: "week" as PackageId,
       icon: "calendar",
       name: "Website in a week",
-      lead: "A proper website for your business, live in a week.",
+      lead: "A proper website for your business, written for you and live in a week.",
       price: "€750",
       per: "one-time",
       terms: "Paid upfront",
@@ -102,7 +104,8 @@ export const packages = {
       included: null as { title: string; body: string; then: string } | null,
       list: [
         "Up to 5 pages, on Wix Studio or custom built",
-        "Live 7 days after we have all your content",
+        "Every word written from one short form you fill in",
+        "Live in 7 days, or you get your money back",
         "A contact form that emails you",
         // On either build: custom ones come with a simple editor for text and images.
         "Easy to edit yourself, no developer needed",
@@ -112,7 +115,7 @@ export const packages = {
         "2 rounds of revisions",
         "30 days of free support",
       ],
-      page: null as { label: string; href: string } | null,
+      page: { label: "See how it works", href: websiteInAWeekPath } as { label: string; href: string } | null,
       cta: { label: "Book a call", href: "/book-a-call" },
     },
   ],
@@ -156,6 +159,15 @@ export const monthlyWorkOnly = {
  */
 export const pageOneGuarantee = { searches: 10, atLeast: 3, month: 6 };
 
+/**
+ * Website in a week's guarantee (owner, 30 Dec 2026): not live in 7 days, and
+ * the client gets all of it back and keeps the website. The 7 days start on an
+ * agreed Monday, once their answers and photos are in, and stop while we wait
+ * for them. `perMonth`: one website at a time, so four starts a month. The terms
+ * are in content/legal.ts and must say the same, and so must content/llms.txt.
+ */
+export const weekGuarantee = { refund: "€750", perMonth: 4 };
+
 /** One package by its id, so no page has to know the order or the name. */
 export function websitePackage(id: PackageId): WebsitePackage {
   const found = packages.items.find((p) => p.id === id);
@@ -189,7 +201,7 @@ const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 export const packageSentences = {
   zenith: `${zenith.name} is ${zenith.price} for up to ${zenith.pages} pages in ${zenith.delivery}, with every word written for you.`,
-  week: `${week.name} is ${week.price} for up to ${week.pages} pages, live ${week.delivery} after we have all your content.`,
+  week: `${week.name} is ${week.price} for up to ${week.pages} pages, written for you from one short form and live in ${week.delivery}, or you get your money back.`,
   ascent: `${ascent.name} is ${priceLine(ascent)} with a ${minimumMonths(ascent.terms)}-month minimum: ${lowerFirst(ascent.lead)}`,
   monthlyWorkOnly: `If you keep the website you have, the monthly work on its own is ${monthlyWorkOnly.price} ${monthlyWorkOnly.per} with a ${minimumMonths(monthlyWorkOnly.terms)}-month minimum.`,
 };

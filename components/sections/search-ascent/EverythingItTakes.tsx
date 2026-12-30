@@ -20,6 +20,9 @@ type Row = { icon: string; label: string; status: string; done?: boolean };
  *
  * Each card acts out its picture once when it's reached and rests on the
  * finished one. No shadows: a rim or a hairline parts a panel from what's behind it.
+ *
+ * Its pieces are also what /services/website-in-a-week's cards are built from
+ * (WeekEverything.tsx).
  */
 export function EverythingItTakes() {
   const { website, pages, ai, found, technical, report, support } = c.cards;
@@ -196,16 +199,16 @@ export function EverythingItTakes() {
   );
 }
 
-const WIDE = "(min-width: 1024px) 60vw, (min-width: 768px) 100vw, 170vw";
-const NARROW = "(min-width: 1024px) 45vw, (min-width: 768px) 60vw, 150vw";
-const SMALL = "(min-width: 1024px) 45vw, (min-width: 768px) 60vw, 140vw";
+export const WIDE = "(min-width: 1024px) 60vw, (min-width: 768px) 100vw, 170vw";
+export const NARROW = "(min-width: 1024px) 45vw, (min-width: 768px) 60vw, 150vw";
+export const SMALL = "(min-width: 1024px) 45vw, (min-width: 768px) 60vw, 140vw";
 /** A shape, not anyone's figures. */
 const BARS = [22, 26, 24, 32, 30, 38, 46, 60, 74, 92];
 
-const rise = (delay: number) => ({ animation: `wf-rise .5s var(--ease-morph) ${delay}s both` });
+export const rise = (delay: number) => ({ animation: `wf-rise .5s var(--ease-morph) ${delay}s both` });
 
 /** A photo that comes out of the haze under the title, with the scene standing on it. */
-function Card({
+export function Card({
   title,
   line,
   image,
@@ -251,7 +254,7 @@ function Card({
 }
 
 /** Solid white with a hairline: it stands on a photo and on other white. */
-function Panel({ className, delay, children }: { className?: string; delay: number; children: React.ReactNode }) {
+export function Panel({ className, delay, children }: { className?: string; delay: number; children: React.ReactNode }) {
   return (
     <div className={cn("rounded-card border border-light-border bg-light-bg p-4", className)} style={rise(delay)}>
       {children}
@@ -259,7 +262,7 @@ function Panel({ className, delay, children }: { className?: string; delay: numb
   );
 }
 
-function PanelTitle({ children }: { children: React.ReactNode }) {
+export function PanelTitle({ children }: { children: React.ReactNode }) {
   return (
     <p className="flex items-baseline justify-between gap-3 text-body font-medium">
       {children}
@@ -268,7 +271,7 @@ function PanelTitle({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Rows({ rows, start, ruled = false }: { rows: Row[]; start: number; ruled?: boolean }) {
+export function Rows({ rows, start, ruled = false }: { rows: Row[]; start: number; ruled?: boolean }) {
   return (
     <ul className={cn(ruled ? "border-t border-light-border" : "mt-1.5")}>
       {rows.map((row, i) => (
@@ -291,7 +294,7 @@ function Rows({ rows, start, ruled = false }: { rows: Row[]; start: number; rule
 }
 
 /** A client's real homepage in a browser window. `from` slides it out from behind the front one. */
-function Site({ shot, className, delay, from }: { shot: { src: string; alt: string }; className: string; delay: number; from?: string }) {
+export function Site({ shot, className, delay, from }: { shot: { src: string; alt: string }; className: string; delay: number; from?: string }) {
   return (
     <div
       className={cn("absolute overflow-hidden rounded-t-card border-3 border-b-0 border-white/60 bg-light-bg bg-clip-padding", className)}
@@ -312,7 +315,7 @@ function Site({ shot, className, delay, from }: { shot: { src: string; alt: stri
 }
 
 /** Dashed lines that run from left to right, stretched to whatever gap they're in. */
-function Lines({ paths, delay, className }: { paths: string[]; delay: number; className?: string }) {
+export function Lines({ paths, delay, className }: { paths: string[]; delay: number; className?: string }) {
   return (
     <svg
       viewBox="0 0 100 210"

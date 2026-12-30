@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
-import { searchAscent } from "@/content/search-ascent";
+import type { searchAscent } from "@/content/search-ascent";
 import { clientCard, PLACEHOLDER_AVATAR, testimonial } from "@/content/testimonials";
 import { cn } from "@/lib/utils";
 import css from "./written.module.css";
@@ -15,8 +15,8 @@ const LOOPS = ["84s", "96s"];
  * the same ice. The words come from content/testimonials-data.ts, cut only
  * at the end of a sentence.
  */
-export function WrittenWall() {
-  const { heading, label, rows } = searchAscent.clients.written;
+export function WrittenWall({ data }: { data: typeof searchAscent.clients.written }) {
+  const { heading, label, rows } = data;
   return (
     <div className="mt-16 md:mt-24">
       <h3 className="text-center font-display text-h2 font-medium tracking-tight">{heading}</h3>

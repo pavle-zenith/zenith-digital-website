@@ -9,6 +9,7 @@ import { PlayInView } from "@/components/ui/PlayInView";
 import { Section } from "@/components/ui/Section";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
 import { GUARANTEE_ID, searchAscent } from "@/content/search-ascent";
+import type { CtaLink } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -21,9 +22,63 @@ import { cn } from "@/lib/utils";
  * the questions below.
  */
 export function PageOneGuarantee() {
-  const { heading, line, cta, image, check, terms } = searchAscent.guarantee;
-  const come = (at: number) => ({ animation: `wf-rise .5s var(--ease-morph) ${0.2 + at * 0.3}s both` });
+  const { check, ...copy } = searchAscent.guarantee;
+  return (
+    <GuaranteeCard {...copy}>
+      <div role="img" aria-label={check.alt} className={cn("tone-light p-1.5 text-light-text", glassRimNight, "bg-white/90! backdrop-saturate-50")}>
+        <p className="flex items-baseline justify-between gap-3 px-3 pt-2.5 pb-3 font-display font-medium md:text-body-lg xl:px-3.5">
+          {check.title}
+          <span className={cn("font-sans text-[0.875rem] font-normal", glassMuted)}>{check.example}</span>
+        </p>
+        <ul className="grid gap-1.5">
+          {check.rows.map(({ search, page }, i) => (
+            <li key={search} className={cn("min-h-13 justify-between", glassRow, glassSolid)} style={come(i)}>
+              <span className="flex min-w-0 items-center gap-2.5">
+                <FeatureIcon name="search" className="h-4 w-4 shrink-0 text-light-text/60 max-sm:hidden" />
+                <span className="truncate">{search}</span>
+              </span>
+              <span className={cn("flex items-center gap-2 whitespace-nowrap", page === 1 ? "font-medium" : glassMuted)}>
+                Page {page}
+                {page === 1 ? <VerifiedCheck className="text-positive-ink" /> : <span className="w-[18px]" />}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className={cn("px-3 py-3 text-[0.875rem] leading-tight xl:px-3.5", glassMuted)}>{check.more}</p>
+        <div className="flex items-center justify-between gap-4 rounded-btn bg-accent px-3 py-4 text-accent-ink xl:px-3.5" style={come(check.rows.length + 1)}>
+          <span>
+            <span className="block font-medium">{check.next}</span>
+            <span className="block text-[0.875rem] text-white/80">{check.why}</span>
+          </span>
+          <span className="flex items-baseline gap-3 font-display font-medium">
+            <s className="text-body-lg text-white/70">{check.price}</s>
+            <span className="text-[2.25rem] leading-none tracking-tight md:text-[2.75rem]">{check.free}</span>
+          </span>
+        </div>
+      </div>
+    </GuaranteeCard>
+  );
+}
 
+/** When a row of the window comes in. */
+export const come = (at: number) => ({ animation: `wf-rise .5s var(--ease-morph) ${0.2 + at * 0.3}s both` });
+
+/** The card itself: the promise on the left, and a window that shows it on the right. Also on /services/website-in-a-week. */
+export function GuaranteeCard({
+  heading,
+  line,
+  cta,
+  image,
+  terms,
+  children,
+}: {
+  heading: string[];
+  line: string;
+  cta: CtaLink;
+  image: string;
+  terms: { text: string; label: string; href: string };
+  children: React.ReactNode;
+}) {
   return (
     <Section id={GUARANTEE_ID} tone="light" className="scroll-mt-16" frameClassName="!py-16 md:!py-24">
       <div className="tone-dark relative isolate grid grid-cols-1 overflow-hidden rounded-card bg-bg text-white lg:grid-cols-2">
@@ -48,37 +103,7 @@ export function PageOneGuarantee() {
 
         <div className="flex flex-col justify-center p-3 sm:p-10 lg:py-16 lg:pr-14 lg:pl-10 xl:pr-20 xl:pl-14">
           <PlayInView threshold={0.4}>
-            <div role="img" aria-label={check.alt} className={cn("tone-light p-1.5 text-light-text", glassRimNight, "bg-white/90! backdrop-saturate-50")}>
-              <p className="flex items-baseline justify-between gap-3 px-3 pt-2.5 pb-3 font-display font-medium md:text-body-lg xl:px-3.5">
-                {check.title}
-                <span className={cn("font-sans text-[0.875rem] font-normal", glassMuted)}>{check.example}</span>
-              </p>
-              <ul className="grid gap-1.5">
-                {check.rows.map(({ search, page }, i) => (
-                  <li key={search} className={cn("min-h-13 justify-between", glassRow, glassSolid)} style={come(i)}>
-                    <span className="flex min-w-0 items-center gap-2.5">
-                      <FeatureIcon name="search" className="h-4 w-4 shrink-0 text-light-text/60 max-sm:hidden" />
-                      <span className="truncate">{search}</span>
-                    </span>
-                    <span className={cn("flex items-center gap-2 whitespace-nowrap", page === 1 ? "font-medium" : glassMuted)}>
-                      Page {page}
-                      {page === 1 ? <VerifiedCheck className="text-positive-ink" /> : <span className="w-[18px]" />}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className={cn("px-3 py-3 text-[0.875rem] leading-tight xl:px-3.5", glassMuted)}>{check.more}</p>
-              <div className="flex items-center justify-between gap-4 rounded-btn bg-accent px-3 py-4 text-accent-ink xl:px-3.5" style={come(check.rows.length + 1)}>
-                <span>
-                  <span className="block font-medium">{check.next}</span>
-                  <span className="block text-[0.875rem] text-white/80">{check.why}</span>
-                </span>
-                <span className="flex items-baseline gap-3 font-display font-medium">
-                  <s className="text-body-lg text-white/70">{check.price}</s>
-                  <span className="text-[2.25rem] leading-none tracking-tight md:text-[2.75rem]">{check.free}</span>
-                </span>
-              </div>
-            </div>
+            {children}
           </PlayInView>
         </div>
       </div>

@@ -4,7 +4,7 @@ import type { IndustrySlug } from "./case-studies";
 import { attribution, testimonial } from "./testimonials-data";
 import { COST_CALCULATOR_PATH } from "./tools/status";
 import { transformationPlacements } from "./transformations";
-import { websiteAndSeoPath } from "./packages";
+import { websiteAndSeoPath, websiteInAWeekPath } from "./packages";
 import { customWebsitesLive, customWebsitesPath } from "./service-pages/status";
 
 /**
@@ -1025,7 +1025,7 @@ export const faqSection = {
     },
     {
       q: "How fast can we actually launch?",
-      a: "Website in a week is live 7 days after we have all your content, with up to 5 pages. The Zenith has up to 12 pages, every word written for you, and is live in 30 days, once we have what we need from you.",
+      a: "Website in a week is live 7 days after we have your answers and photos, with up to 5 pages. The Zenith has up to 12 pages, every word written for you, and is live in 30 days, once we have what we need from you.",
     },
     {
       q: "How do you work with clients?",
@@ -1206,6 +1206,12 @@ export const servicesMenu = {
             href: websiteAndSeoPath,
           },
           {
+            icon: "calendar",
+            label: "Website in a week",
+            desc: "Up to 5 pages, written for you, €750",
+            href: websiteInAWeekPath,
+          },
+          {
             icon: "code",
             label: "Custom websites",
             desc: "Next.js and Sanity, for sites a builder can't carry",
@@ -1261,6 +1267,12 @@ export const servicesMenu = {
             label: "Website and SEO",
             desc: "A new website, then monthly work on Google and AI search",
             href: websiteAndSeoPath,
+          },
+          {
+            icon: "calendar",
+            label: "Website in a week",
+            desc: "Up to 5 pages, written for you, €750",
+            href: websiteInAWeekPath,
           },
           {
             icon: "transfer",
@@ -1421,6 +1433,11 @@ export const announcement = {
       phone: "Free call: see who your buyers find",
       href: "#book",
     },
+    [websiteInAWeekPath]: {
+      desktop: "Website in a week: live in 7 days, or you get your money back",
+      phone: "Live in 7 days, or it's free",
+      href: "#guarantee",
+    },
   } as Record<string, { desktop: string; phone: string; href: string }>,
   /** The tag on The Search Ascent's price card (/services/website-and-seo). Gone when the bar, or its count, is. */
   spotsTag: "{spotsLeft} {month} spots left",
@@ -1531,5 +1548,6 @@ export const nav = {
   /** Pages with their own booking section and a fixed price: the main button goes there instead of asking for a quote. */
   ctaOn: {
     "/services/website-and-seo": { label: "Book a call", href: "#book", variant: "primary" },
+    "/services/website-in-a-week": { label: "Book a call", href: "#book", variant: "primary" },
   } as Record<string, CtaLink>,
 };

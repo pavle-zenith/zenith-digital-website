@@ -83,14 +83,14 @@ export const includedMatrix = {
     {
       label: "Your website",
       rows: [
-        { label: "Live in", cells: [ascent.delivery, zenith.delivery, `${week.delivery}, once we have your content`] },
+        { label: "Live in", cells: [ascent.delivery, zenith.delivery, `${week.delivery}, once we have your answers and photos`] },
         { label: "Pages", cells: [ascent, zenith, week].map((p) => `Up to ${p.pages}`) },
         {
           label: "Built on",
           cells: ["Wix Studio, custom code or Shopify", "Wix Studio, custom code or Shopify", "Wix Studio or custom code"],
         },
         { label: "Planned around what your buyers search for", cells: [true, true, false] },
-        { label: "Every word written for you", cells: [true, true, false] },
+        { label: "Every word written for you", cells: [true, true, "From your answers"] },
         { label: "Easy to edit yourself, no developer needed", cells: [true, true, true] },
         { label: "A contact form that emails you", cells: [true, true, true] },
         { label: "Bookings and automations connected", cells: [true, true, false] },

@@ -67,7 +67,7 @@ export const localBusiness: IndustryPageContent = {
     },
   },
 
-  inShort: `Zenith Digital designs and builds websites on Wix Studio for barbers, restaurants, shops and local services: prices or the menu, opening hours and directions on the first screen, booking or ordering one tap away, and your details set up for search and the map. ${week.name} is ${week.price} for ${lower(week.scope)}, live ${week.timeline} after we have all your content. ${zenith.name}, with bookings connected and room for more pages, is ${zenith.price}.`,
+  inShort: `Zenith Digital designs and builds websites on Wix Studio for barbers, restaurants, shops and local services: prices or the menu, opening hours and directions on the first screen, booking or ordering one tap away, and your details set up for search and the map. ${week.name} is ${week.price} for ${lower(week.scope)}, live ${week.timeline} after we have your answers and photos. ${zenith.name}, with bookings connected and room for more pages, is ${zenith.price}.`,
 
   fit: {
     heading: "Who we work best with among local businesses",

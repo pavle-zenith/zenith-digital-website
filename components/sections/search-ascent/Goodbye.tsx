@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 import css from "./goodbye.module.css";
 
 /** One rolling line between the climb and the price: what the package takes away. */
-export function Goodbye() {
-  const { lead, items } = searchAscent.goodbye;
+export function Goodbye({ data = searchAscent.goodbye }: { data?: typeof searchAscent.goodbye }) {
+  const { lead, items } = data;
   const lines = [
     { text: items[items.length - 1], look: cn(css.copy, css.gone) },
     ...items.map((text) => ({ text, look: "" })),

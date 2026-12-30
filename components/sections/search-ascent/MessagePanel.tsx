@@ -10,11 +10,10 @@ import { MESSAGE_ID, PLAN_EVENT } from "@/components/sections/search-ascent/Plan
 import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { bookContact } from "@/content/book-a-call";
-import { searchAscent } from "@/content/search-ascent";
+import type { searchAscent } from "@/content/search-ascent";
 import { trackLead } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
-const c = searchAscent.booking.message;
 const { name, email, website, check } = bookContact.fields;
 
 /** Frosted glass over the snow. The photo is dark enough on its own, so white text holds. */
@@ -26,7 +25,7 @@ const field =
  * action, checks and errors, plus which plan it's about. "Ask about this plan"
  * in the pricing section picks that for them (PlanLink.tsx).
  */
-export function MessagePanel() {
+export function MessagePanel({ copy: c, page }: { copy: typeof searchAscent.booking.message; page: string }) {
   const [state, formAction, pending] = useActionState<ContactFormState, FormData>(submitContact, { status: "idle" });
   const [plan, setPlan] = useState("");
   const box = useRef<HTMLDivElement>(null);
@@ -97,7 +96,7 @@ export function MessagePanel() {
             </Field>
           </div>
           <input type="hidden" name="plan" value={plan} />
-          <input type="hidden" name="page" value={searchAscent.path} />
+          <input type="hidden" name="page" value={page} />
 
           <label className="flex flex-1 flex-col">
             <span className="mb-1.5 font-medium">{c.message.label}</span>

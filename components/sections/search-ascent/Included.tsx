@@ -20,8 +20,8 @@ const light = [
  * rows of tiles it ran to a full screen, and three on a phone). The row runs to
  * the side line, so the next card always shows.
  */
-export function Included() {
-  const { heading, items, prev, next } = searchAscent.included;
+export function Included({ data = searchAscent.included }: { data?: typeof searchAscent.included }) {
+  const { heading, items, prev, next } = data;
   return (
     <Section tone="light" frameClassName="!py-16 md:!py-24">
       <SnapSlider

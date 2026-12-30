@@ -24,8 +24,8 @@ const row = cn("min-h-[4.25rem] gap-3 py-3 md:gap-3.5", glassRow);
  * better). The good fit is the bright one and gets ticked off as you reach it.
  * The other is dark glass with dashed rows, and says where to go instead.
  */
-export function Fit() {
-  const { heading, image, good, not } = searchAscent.fit;
+export function Fit({ data = searchAscent.fit }: { data?: typeof searchAscent.fit }) {
+  const { heading, image, good, not } = data;
   return (
     <div className="relative isolate overflow-hidden bg-light-bg">
       <div aria-hidden className="absolute inset-0 -z-10 mx-auto max-w-site bg-night">

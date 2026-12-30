@@ -346,7 +346,7 @@ export const landingPages: ServicePageContent = {
       },
       {
         q: "What if I need three or more?",
-        a: `Then a small website is the better buy. ${week.name} covers up to ${week.pages} pages for ${week.price}, live ${week.delivery} after we have all your content. Agencies running page after page for clients, like MOD Digital with 15+ so far, work with us as partners instead.`,
+        a: `Then a small website is the better buy. ${week.name} covers up to ${week.pages} pages for ${week.price}, live ${week.delivery} after we have your answers and photos. Agencies running page after page for clients, like MOD Digital with 15+ so far, work with us as partners instead.`,
       },
     ],
   },

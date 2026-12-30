@@ -9,6 +9,7 @@ import { migrationGuides } from "@/content/migration-guides";
 import { packages, priceLine, websitePackage } from "@/content/packages";
 import { PRICING_UPDATED, pricingPage } from "@/content/pricing";
 import { searchAscent } from "@/content/search-ascent";
+import { websiteInAWeek } from "@/content/website-in-a-week";
 import { servicePages } from "@/content/service-pages";
 import { landingPackage } from "@/content/service-pages/landing-pages";
 import { COST_CALCULATOR_PATH, costCalculatorLive } from "@/content/tools/status";
@@ -141,6 +142,7 @@ export const llmInfo = {
         href: `/services/${p.slug}`,
       })),
       { label: searchAscent.schema.name, desc: searchAscent.schema.description, href: searchAscent.path },
+      { label: websiteInAWeek.schema.name, desc: websiteInAWeek.schema.description, href: websiteInAWeek.path },
     ],
     // The service pages describe Wix Studio work; this line says the other
     // platforms come at the same prices (owner, 19 Nov 2026). Shopify starts at

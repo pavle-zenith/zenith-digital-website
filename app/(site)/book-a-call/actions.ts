@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 
 import { bookContact } from "@/content/book-a-call";
 import { searchAscent } from "@/content/search-ascent";
+import { websiteInAWeek } from "@/content/website-in-a-week";
 
 import {
   isEmail,
@@ -63,9 +64,9 @@ export async function submitContact(
   const website = rawWebsite ? normalizeUrl(rawWebsite) : null;
   const check = String(formData.get("check") ?? "").trim();
 
-  // Only on /services/website-and-seo, and only one of the plans on that page.
-  const plan = searchAscent.booking.message.plan.options.find((p) => p.id === formData.get("plan"));
-  const fromAscent = formData.get("page") === searchAscent.path;
+  // Only on the two sales pages, and only one of the plans on that page.
+  const salesPage = [searchAscent, websiteInAWeek].find((p) => p.path === formData.get("page"));
+  const plan = salesPage?.booking.message.plan.options.find((p) => p.id === formData.get("plan"));
 
   // React resets the form after every submission, so an error has to carry
   // the typed values back or the visitor loses everything they wrote.
@@ -102,7 +103,7 @@ export async function submitContact(
     phone: phone || null,
     website,
     message,
-    ...(fromAscent && { payload: { page: searchAscent.path, ...(plan && { plan: plan.label }) } }),
+    ...(salesPage && { payload: { page: salesPage.path, ...(plan && { plan: plan.label }) } }),
   };
 
   // Looks like spam: kept for review, not emailed, answered as a success.
@@ -130,7 +131,7 @@ export async function submitContact(
       phone && `Phone: ${phone}`,
       website && `Website: ${website}`,
       plan ? `Plan: ${[plan.label, plan.price].filter(Boolean).join(", ")}` : null,
-      fromAscent && `Sent from: ${searchAscent.path}`,
+      salesPage ? `Sent from: ${salesPage.path}` : null,
       "",
       message,
     ],

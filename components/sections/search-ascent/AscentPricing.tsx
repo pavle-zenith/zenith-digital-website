@@ -25,11 +25,18 @@ const pad = "px-5 md:px-7 lg:px-9";
  * lists and foot line up across them. The ice behind it is close to black and
  * stops at the side lines.
  */
-export function AscentPricing() {
-  const c = searchAscent.pricing;
-  const { ascent, keep } = c;
-  const { guarantee } = searchAscent.hero;
-  const spots = resolveSpotsTag(announcement);
+export function AscentPricing({
+  data: c = searchAscent.pricing,
+  guarantee = searchAscent.hero.guarantee,
+  tag = resolveSpotsTag(announcement),
+}: {
+  data?: typeof searchAscent.pricing;
+  /** The short line under the main button, down to the guarantee. */
+  guarantee?: { label: string; href: string };
+  /** Beside the main name. The spots left in the announcement bar, unless a page has its own. */
+  tag?: string | null;
+}) {
+  const { main, side } = c;
 
   return (
     <div className="relative isolate overflow-hidden bg-light-surface">
@@ -50,37 +57,41 @@ export function AscentPricing() {
         <div className="mx-auto mt-8 grid max-w-[67.5rem] gap-4 md:mt-12 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-y-0">
           <article className={cn("rounded-card border-3 border-white/35 bg-white bg-clip-padding py-6 text-light-text md:row-span-5 md:grid md:grid-rows-subgrid lg:py-9", pad)}>
             <header className="flex flex-col items-start gap-x-4 gap-y-3 lg:grid lg:grid-cols-[1fr_auto] lg:content-start lg:gap-y-1.5">
-              <h3 className="font-display text-h3 leading-tight font-medium tracking-tight max-lg:order-2">{ascent.name}</h3>
-              {spots ? (
+              <h3 className="font-display text-h3 leading-tight font-medium tracking-tight max-lg:order-2">{main.name}</h3>
+              {tag ? (
                 <p className="rounded-btn border border-accent/10 bg-light-surface px-2.5 py-1 text-[0.875rem] leading-snug font-medium whitespace-nowrap max-lg:order-1">
-                  {spots}
+                  {tag}
                 </p>
               ) : null}
-              <p className="text-body leading-normal text-light-muted max-lg:order-3 max-lg:-mt-2 lg:col-span-2">{keepLast(ascent.line)}</p>
+              <p className="text-body leading-normal text-light-muted max-lg:order-3 max-lg:-mt-2 lg:col-span-2">{keepLast(main.line)}</p>
             </header>
-            <Price {...ascent} />
+            <Price {...main} />
             <div className="mt-6">
-              <Button cta={ascent.cta} tone="light" size="lg" className="!w-full" />
+              <Button cta={main.cta} tone="light" size="lg" className="!w-full" />
               <a href={guarantee.href} className="group mt-3 flex min-h-11 items-center justify-center gap-2 font-medium lg:min-h-0">
                 <FeatureIcon name="shield" className="h-5 w-5 shrink-0" />
                 <span className="underline decoration-light-text/25 underline-offset-4 transition group-hover:decoration-light-text">{guarantee.label}</span>
               </a>
             </div>
-            <Lists lists={ascent.lists} main />
-            <Note {...ascent.note} main />
+            <Lists lists={main.lists} main />
+            <Note {...main.note} main />
           </article>
 
           <article className={cn("py-6 md:row-span-5 md:grid md:grid-rows-subgrid lg:py-9", glass, pad)}>
             <header className="flex flex-col gap-1 md:justify-end lg:justify-start lg:gap-1.5">
-              <h3 className="font-display text-h3 leading-tight font-medium tracking-tight">{keepLast(keep.name)}</h3>
-              <p className="text-body leading-normal text-white/85">{keepLast(keep.line)}</p>
+              <h3 className="font-display text-h3 leading-tight font-medium tracking-tight">{keepLast(side.name)}</h3>
+              <p className="text-body leading-normal text-white/85">{keepLast(side.line)}</p>
             </header>
-            <Price {...keep} />
+            <Price {...side} />
             <div className="mt-6">
-              <PlanLink cta={{ ...keep.cta, variant: "secondary" }} plan="keep" className="!w-full" />
+              {side.plan ? (
+                <PlanLink cta={{ ...side.cta, variant: "secondary" }} plan={side.plan} className="!w-full" />
+              ) : (
+                <Button cta={{ ...side.cta, variant: "secondary" }} tone="dark" size="lg" className="!w-full" />
+              )}
             </div>
-            <Lists lists={keep.lists} />
-            <Note {...keep.note} />
+            <Lists lists={side.lists} />
+            <Note {...side.note} />
           </article>
 
           <ul className={cn("grid gap-5 py-6 sm:grid-cols-3 md:col-span-2 md:mt-4 md:gap-6 lg:py-7", glass, pad)}>

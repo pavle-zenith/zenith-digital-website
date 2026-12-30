@@ -436,6 +436,17 @@ The second set of textures (cloud sea, flank, frost, glacier, ridges, snow, spin
 - **Phones:** a bar with the price and the button along the bottom, from the end of the hero to the booking section.
 - **Shared pieces it brought:** `GoogleStars` (five stars and a link, never a score; also in the booking hero) and `Launched` (three faces and the count).
 
+### Website in a Week Page
+`/services/website-in-a-week` (owner, 30 Dec 2026: "same formula" as the Website and SEO page), in `components/sections/website-in-a-week/`, with its copy in `content/website-in-a-week.ts`. It uses that page's own sections with other content (`data` props on `Fit`, `Clients`, `AscentPricing`, `Included`, `Questions`, `Summit`, `Goodbye`, `PriceBar`, `SixMonths`, and `GuaranteeCard`), so a change to one of them changes both pages. Check both.
+- **The argument:** small websites get stuck waiting for the client's words, so we write them from one short form, build one website at a time, and refund all of it if we're late. Everything on the page serves that. No figure about how slow other agencies are: those windows say "Example".
+- **Its own pictures:** one climber beside a planted flag on a small summit (`week-summit`, still and 12-second loop: the flag waves, mist drifts), and a smooth hill at first light for the day-by-day route (`week-route`). The route is traced in `WeekDays.tsx`; a new picture needs new numbers. `--head` in `WeekHero` keeps the flag just under the text.
+- **Hero window** (`WeekScenes`): one made-up website from the form to its first enquiry. On phones the notes stand under the page, never on its words.
+- **The problem** (`LookedUp`): two glass windows over the night ranges, in `BuyersSearching`'s own parts: a Google listing with no website, and an old website. Both end with a competitor getting the call, and both say "Example".
+- **What they get** (`WeekEverything`): seven picture cards in `EverythingItTakes`'s own parts. The three websites are real clients', the rest is the made-up bookkeeper. The page counts, rounds and price come from `content/packages.ts`.
+- **Order:** light and dark sections take turns. Never put `Clients`, `Fit` and the price next to each other: three dark ones in a row.
+- **Results** are real projects that were quick, and the line under them says they were priced on their own. Replace them with real Website in a week projects as soon as there are some.
+- **The guarantee's numbers** are `weekGuarantee` in `content/packages.ts`. `content/legal.ts` and `content/llms.txt` are typed by hand and must say the same.
+
 ### Case Studies Page
 Owner, 29 Dec 2026.
 - **The full grid** (`CaseStudyGrid` with `backdrop`): topographic contour lines (`/home/contour-dark-lines.svg`) on Light Border, from rail to rail, never the full screen. The drawing is one screen tall and holds still while the cards travel over it, so there is no seam however long the list is. A mountain photo was tried here first; the owner chose the lines because they're simpler.

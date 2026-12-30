@@ -64,12 +64,12 @@ export function KeepsGrowing() {
 }
 
 /** The clear border keeps its text in line with the dashed rows'. */
-const full = cn("border border-transparent", glassSolid);
-const empty = "rounded-btn border border-dashed border-white/25";
-const quiet = "whitespace-nowrap text-white/75";
+export const full = cn("border border-transparent", glassSolid);
+export const empty = "rounded-btn border border-dashed border-white/25";
+export const quiet = "whitespace-nowrap text-white/75";
 
 /** A texture with one glass window on it, then what it says. Beside each other on tablets, so three fit on a screen. */
-function Card({
+export function Card({
   title,
   body,
   image,
@@ -116,7 +116,7 @@ function Card({
 }
 
 /** `at` is its turn to come in. */
-function Row({ at, className, children }: { at: number; className?: string; children: React.ReactNode }) {
+export function Row({ at, className, children }: { at: number; className?: string; children: React.ReactNode }) {
   return (
     <li
       className={cn("flex min-h-12 items-center justify-between gap-2.5 px-3 text-[0.875rem] leading-snug xl:text-body", className)}
@@ -127,7 +127,7 @@ function Row({ at, className, children }: { at: number; className?: string; chil
   );
 }
 
-function Done({ children }: { children: React.ReactNode }) {
+export function Done({ children }: { children: React.ReactNode }) {
   return (
     <span className="flex items-center gap-2 whitespace-nowrap">
       {children}

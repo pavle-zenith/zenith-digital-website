@@ -9,6 +9,7 @@ import { COST_CALCULATOR_PATH, costCalculatorLive } from "@/content/tools/status
 import { publishedResources, resourcesHubLive } from "@/content/resources";
 import { glossaryLive, publishedTerms } from "@/content/glossary";
 import { searchAscent } from "@/content/search-ascent";
+import { websiteInAWeek } from "@/content/website-in-a-week";
 import { servicePages } from "@/content/service-pages";
 import { sanityFetchSafe } from "@/sanity/lib/client";
 import { postSlugsQuery } from "@/sanity/lib/queries";
@@ -77,13 +78,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    // The Search Ascent's own page, outside the [slug] collection.
-    {
-      url: `${SITE}${searchAscent.path}`,
-      lastModified: new Date(searchAscent.updated),
+    // The two packages with a page of their own, outside the [slug] collection.
+    ...[searchAscent, websiteInAWeek].map((page) => ({
+      url: `${SITE}${page.path}`,
+      lastModified: new Date(page.updated),
       changeFrequency: "monthly" as const,
       priority: 0.9,
-    },
+    })),
     // Migration guide spokes. Same route, lower priority than the core
     // services: they're decision-stage entry points rather than the pages the
     // whole site points at.

@@ -251,7 +251,7 @@ export const aboutFaq = {
     },
     {
       q: "How long does a build take?",
-      a: "The Zenith, up to 12 pages, is live in 30 days on any of the three platforms, once we have what we need from you. Website in a week is live 7 days after we have all your content. Landing pages go live in about a week.",
+      a: "The Zenith, up to 12 pages, is live in 30 days on any of the three platforms, once we have what we need from you. Website in a week is live 7 days after we have your answers and photos. Landing pages go live in about a week.",
     },
     {
       q: "Does Zenith Digital only build on Wix?",

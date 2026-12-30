@@ -7,8 +7,7 @@ import { searchAscent } from "@/content/search-ascent";
 import { clientCard } from "@/content/testimonials";
 
 /** Three clients on video in the homepage's cards, sixteen more in writing under them, on dark ice. */
-export function Clients() {
-  const c = searchAscent.clients;
+export function Clients({ data: c = searchAscent.clients }: { data?: typeof searchAscent.clients }) {
   const { link } = c.written;
   return (
     <VideoTestimonials
@@ -25,7 +24,7 @@ export function Clients() {
         }),
       }}
     >
-      <WrittenWall />
+      <WrittenWall data={c.written} />
       <div className="mt-8 flex flex-col items-center gap-6 md:mt-10 md:gap-8">
         <Link href={link.href} className="group inline-flex min-h-11 items-center gap-2 font-display font-medium underline decoration-white/40 underline-offset-4 transition hover:decoration-white">
           {link.label}

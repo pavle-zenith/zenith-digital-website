@@ -21,22 +21,27 @@ const CLIMB = "duration-[1100ms] ease-morph";
  * Traced off /search-ascent/route-ranges.webp in a 2100 x 900 box, so a new
  * picture needs new numbers, here and in CAMPS.
  */
-const ROUTE = [
+type Point = readonly [number, number];
+type Camp = { x: number; y: number; reached: number };
+/** A picture's own route and camps, traced in the same 2100 x 900 box. `centre` is what stands in the middle of a narrow screen, as a share of the width. */
+export type RouteMap = { route: readonly Point[]; camps: Camp[]; sky: string; centre: number };
+
+const ROUTE: readonly Point[] = [
   [800, 898], [850, 878], [895, 845], [940, 818], [1000, 805], [1100, 797], [1200, 780], [1290, 762], [1345, 748],
   [1368, 735], [1362, 715], [1335, 702], [1270, 690], [1190, 675], [1110, 660], [1068, 655], [1120, 645], [1180, 628],
   [1240, 600], [1300, 560], [1350, 520], [1395, 480], [1440, 440], [1480, 395], [1500, 350], [1505, 320], [1500, 295],
   [1478, 262], [1475, 240], [1505, 205], [1535, 182],
-] as const;
+];
 
 /** A smooth line through every point (Catmull-Rom), so the bends look walked and not ruled. */
-const PATH = ROUTE.slice(1).reduce((d, p2, i) => {
-  const p1 = ROUTE[i];
-  const p0 = ROUTE[i - 1] ?? p1;
-  const p3 = ROUTE[i + 2] ?? p2;
+const pathOf = (route: readonly Point[]) => route.slice(1).reduce((d, p2, i) => {
+  const p1 = route[i];
+  const p0 = route[i - 1] ?? p1;
+  const p3 = route[i + 2] ?? p2;
   const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
   const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
   return `${d}C${[...c1, ...c2, ...p2].map((n) => Math.round(n * 10) / 10).join(" ")}`;
-}, `M${ROUTE[0].join(" ")}`);
+}, `M${route[0].join(" ")}`);
 
 /** One camp per step, in % of the picture. `reached` is how far along the route it stands. */
 const CAMPS = [
@@ -48,7 +53,9 @@ const CAMPS = [
   { x: 73.1, y: 20.22, reached: 1 },
 ];
 
-type Step = { when: string; title: string; body: string; expect: string; published: number };
+const SIX_MONTHS: RouteMap = { route: ROUTE, camps: CAMPS, sky: "route-ranges-sky", centre: 0.6 };
+
+type Step = { when: string; title: string; body: string; expect: string; published?: number };
 
 /**
  * The first six months, one step at a time (owner, 30 Dec 2026: "too clunky and
@@ -63,18 +70,24 @@ type Step = { when: string; title: string; body: string; expect: string; publish
  */
 export function SixMonths({
   data,
+  map = SIX_MONTHS,
 }: {
   data: {
     heading: string[];
     line: string;
     note: string;
     image: string;
-    counter: { label: string; none: string };
+    /** What the last row counts. Without it there is no such row. */
+    counter?: { label: string; none: string };
     expect: string;
     steps: Step[];
   };
+  map?: RouteMap;
 }) {
-  const { steps } = data;
+  const { steps, counter } = data;
+  const { camps } = map;
+  const path = pathOf(map.route);
+  const published = steps.map((s) => s.published ?? 0);
   const { active, go, taken, panel } = useClimb(steps.length, STEP_MS);
   const still = useMedia("(prefers-reduced-motion: reduce)");
   const at = still && !taken ? steps.length - 1 : active;
@@ -129,8 +142,8 @@ export function SixMonths({
         </div>
 
         <div className="relative isolate lg:h-[40rem]">
-          <div aria-hidden className="route-ranges-sky @container relative -z-10 h-[22rem] overflow-hidden md:max-lg:h-[30rem] lg:absolute lg:inset-0 lg:h-auto">
-            <div className="absolute bottom-0 left-[calc(50cqw-0.6*var(--w))] aspect-[21/9] w-(--w) [--w:max(54rem,140cqw)] lg:left-[max(-4rem,100cqw-var(--w))] lg:[--w:max(100cqw,79rem)]">
+          <div aria-hidden className={cn(map.sky, "@container relative -z-10 h-[22rem] overflow-hidden md:max-lg:h-[30rem] lg:absolute lg:inset-0 lg:h-auto")}>
+            <div className="absolute bottom-0 left-[calc(50cqw-var(--centre)*var(--w))] aspect-[21/9] w-(--w) [--w:max(54rem,140cqw)] lg:left-[max(-4rem,100cqw-var(--w))] lg:[--w:max(100cqw,79rem)]" style={{ "--centre": map.centre } as React.CSSProperties}>
               <Image
                 src={data.image}
                 alt=""
@@ -139,16 +152,17 @@ export function SixMonths({
                 className="object-cover [mask-image:linear-gradient(transparent,#000_24%)]"
               />
               <svg viewBox="0 0 2100 900" className="absolute inset-0 h-full w-full">
-                <Route className="text-accent/60" width={6} dash="0.1 19" />
+                <Route d={path} className="text-accent/60" width={6} dash="0.1 19" />
                 <Route
+                  d={path}
                   className={cn("text-accent transition-[stroke-dashoffset]", CLIMB)}
                   width={8}
                   dash="1 1"
                   whole
-                  offset={1 - CAMPS[at].reached}
+                  offset={1 - camps[at].reached}
                 />
               </svg>
-              {CAMPS.map((camp, i) => (
+              {camps.map((camp, i) => (
                 <span
                   key={camp.y}
                   style={{ left: `${camp.x}%`, top: `${camp.y}%` }}
@@ -178,7 +192,7 @@ export function SixMonths({
                   </div>
                 ))}
               </MorphStack>
-              <Published {...data.counter} value={steps[at].published} total={steps[steps.length - 1].published} />
+              {counter ? <Published {...counter} value={published[at]} total={published[steps.length - 1]} /> : null}
             </div>
           </div>
         </div>
@@ -187,19 +201,21 @@ export function SixMonths({
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {taken ? `${steps[at].when}: ${steps[at].title}. ${data.counter.label}: ${steps[at].published || data.counter.none}.` : ""}
+        {taken ? `${steps[at].when}: ${steps[at].title}. ${counter ? `${counter.label}: ${published[at] || counter.none}.` : `${data.expect}: ${steps[at].expect}.`}` : ""}
       </p>
     </Section>
   );
 }
 
 function Route({
+  d,
   className,
   width,
   dash,
   whole = false,
   offset,
 }: {
+  d: string;
   className: string;
   width: number;
   dash: string;
@@ -209,7 +225,7 @@ function Route({
 }) {
   return (
     <path
-      d={PATH}
+      d={d}
       pathLength={whole ? 1 : undefined}
       strokeDasharray={dash}
       style={offset === undefined ? undefined : { strokeDashoffset: offset }}

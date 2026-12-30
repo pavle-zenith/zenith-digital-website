@@ -366,7 +366,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
       },
       {
         q: "How long does a Wix Studio website take?",
-        a: "30 days for The Zenith, up to 12 pages, once we have what we need from you. Website in a week, up to 5 pages, is live 7 days after we have all your content. Knode AI's ten-page SaaS site went from nothing to live in three weeks while the company was raising.",
+        a: "30 days for The Zenith, up to 12 pages, once we have what we need from you. Website in a week, up to 5 pages, is live 7 days after we have your answers and photos. Knode AI's ten-page SaaS site went from nothing to live in three weeks while the company was raising.",
       },
       {
         q: "Is Wix Studio good for SEO?",

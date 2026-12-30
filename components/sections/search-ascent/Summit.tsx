@@ -18,8 +18,14 @@ import { BOOK_ID, searchAscent } from "@/content/search-ascent";
  * on phones), and the bottom padding is what keeps the climbers clear of the
  * words above them, so the two go together.
  */
-export function Summit() {
-  const c = searchAscent.booking;
+export function Summit({
+  data: c = searchAscent.booking,
+  page = searchAscent.path,
+}: {
+  data?: typeof searchAscent.booking;
+  /** The page the message form says it was sent from. */
+  page?: string;
+}) {
   return (
     <div className="summit-sky relative isolate overflow-hidden">
       <div
@@ -48,9 +54,9 @@ export function Summit() {
 
         <div className="mx-auto mt-8 grid max-w-[72.5rem] gap-2 rounded-card border-3 border-white/35 bg-white/55 bg-clip-padding p-2 backdrop-blur-2xl backdrop-saturate-150 max-sm:-mx-2 md:mt-10 min-[1100px]:grid-cols-2">
           <BookingProvider>
-            <BookingPanel />
+            <BookingPanel copy={c.call} />
           </BookingProvider>
-          <MessagePanel />
+          <MessagePanel copy={c.message} page={page} />
         </div>
 
         <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 font-medium md:gap-x-7">

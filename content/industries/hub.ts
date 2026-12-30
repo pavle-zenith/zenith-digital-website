@@ -235,7 +235,7 @@ export const industriesHub = {
       },
       {
         q: "How long does a typical project take?",
-        a: `${zenith.name}, with ${lower(zenith.scope)}, takes ${zenith.timeline}. ${week.name}, with ${lower(week.scope)}, is live ${week.timeline} after we have all your content. A landing page is ${lower(landing.timeline)}. Knode AI went live in ${knodeBuild}, and Scottish Luxury Experience in ${sleBuild}.`,
+        a: `${zenith.name}, with ${lower(zenith.scope)}, takes ${zenith.timeline}. ${week.name}, with ${lower(week.scope)}, is live ${week.timeline} after we have your answers and photos. A landing page is ${lower(landing.timeline)}. Knode AI went live in ${knodeBuild}, and Scottish Luxury Experience in ${sleBuild}.`,
       },
       {
         q: "How much does an industry website cost?",

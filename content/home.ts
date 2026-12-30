@@ -319,74 +319,105 @@ export const comparison = {
   ],
 };
 
-// 6. Services (bento grid)
-export const services = {
-  heading: "Builds, migrations, campaigns, and white-label production",
-  intro:
-    "From a first Wix Studio build to migrations, campaigns, and white-label work for agencies.",
-  cta: {
-    label: "All services",
-    href: "/services",
-    variant: "primary",
-  } as CtaLink,
-  // Stripe-style grid: row 1 = two wide (span 3 of 6), row 2 = three equal
-  // Stripe-style grid (6 cols): three rows of two equal cards (span 3).
-  // `image` is the per-service generated mockup.
-  items: [
-    {
-      title: "Website design & development",
+/**
+ * 6. "What we do" (owner's design, 30 Dec 2026): seven picture cards, each one a link
+ * to its page, and a row for people who keep their website. No prices, guarantees or
+ * "Recommended" here: the pricing section does that. The websites are real clients'.
+ * Everything else is made up, so never put a figure beside a client's name.
+ */
+export const whatWeDo = {
+  heading: ["Websites, search and ads,", "all done by one team"],
+  cta: { label: "All services", href: "/services", variant: "primary" } as CtaLink,
+  cards: {
+    design: {
+      title: "Website design",
+      line: "Planned, written, designed and built for you",
       href: "/services/wix-studio-website-design",
-      description:
-        "Fast, structured, conversion-ready sites that turn visitors into paying clients.",
-      image: "/services/web-design.webp",
-      span: 3,
+      image: "/search-ascent/ranges-day.webp",
+      projects: [
+        { client: "Scottish Luxury Experience", image: "/case-studies/scottish-luxury-experience/card.webp" },
+        { client: "Knode", image: "/home/project-knode.webp" },
+        { client: "Yacht Junky", image: "/case-studies/yacht-junky/card.webp" },
+        { client: "Iskra", image: "/case-studies/iskra/card.webp" },
+        { client: "Emma Jordan", image: "/case-studies/emma-jordan/card.webp" },
+      ],
     },
-    {
-      title: "Landing pages",
-      href: "/services/landing-pages",
-      description:
-        "High-converting pages for campaigns, launches, and lead capture.",
-      image: "/services/landing-pages.webp",
-      span: 3,
-    },
-    {
-      title: "White-label design & development",
-      href: "/partnerships",
-      description:
-        "Unbranded builds for agencies and freelancers to resell under their own brand.",
-      image: "/services/white-label.webp",
-      span: 3,
-    },
-    {
-      title: "SEO, AEO & PPC campaigns",
-      href: "/services/seo-aeo-ppc",
-      description:
-        "Search and paid campaigns tied to your site so every euro lands somewhere built to convert.",
-      image: "/services/seo-aeo.webp",
-      span: 3,
-    },
-    {
-      title: "Website migrations",
-      href: "/services/website-migration",
-      description:
-        "Move to Wix Studio from any platform, with every URL mapped and redirected.",
-      // Interactive before/after slider instead of a static mockup. Client
-      // name intentionally not shown on the card.
-      beforeAfter: {
-        before: "/before-after/foxstays-before.jpg",
-        after: "/before-after/foxstays-after.jpg",
+    seo: {
+      title: "Website and monthly SEO",
+      line: "So people find you on Google and ChatGPT",
+      href: websiteAndSeoPath,
+      image: "/search-ascent/ranges-night.webp",
+      query: "bookkeeper for a small business",
+      found: {
+        title: "Found in search",
+        engines: ["Google", "ChatGPT"],
+        alt: "Example chart: people finding a website on Google and in ChatGPT, rising over six months",
       },
-      span: 3,
+      visits: "Website visits",
+      months: ["Month 1", "6"],
     },
-    {
-      title: "Wix Studio development",
+    week: {
+      title: "Website in a week",
+      line: "Up to 5 pages, live in 7 days",
+      href: websiteInAWeekPath,
+      image: "/website-in-a-week/ranges-after-dark.webp",
+      // BW Kitchens' homepage (owner's choice): a picture of our work, so never say here how long it took
+      plain: "/home/week-bw-kitchens-plain.webp",
+      page: "/home/week-bw-kitchens-page.webp",
+      alt: "BW Kitchens' real website, going from an outline to the finished homepage",
+      days: ["Monday", "Sunday"],
+    },
+    landing: {
+      title: "Landing pages for ads",
+      line: "Each ad opens a page about the same thing",
+      href: "/services/landing-pages",
+      image: "/search-ascent/route-ranges.webp",
+      ad: { tag: "Ad", title: "Plantsperson's Course", text: "A year at Hunting Brook\u00a0Gardens" },
+      page: {
+        src: "/search-ascent/site-hunting-brook.webp",
+        alt: "The landing page for Jimi Blake's Plantsperson's Course at Hunting Brook Gardens",
+      },
+      enquiries: { alt: "Calls, emails and sales come in", icons: ["phone", "mail", "dollar"] },
+    },
+    migration: {
+      title: "Website migration",
+      line: "A new home, with your old links still working",
+      href: "/services/website-migration",
+      image: "/home/peak-night.webp",
+      // The client isn't named, here or in the alt text (owner)
+      before: { src: "/home/migration-before.webp", alt: "A client website before we moved it", width: 900, height: 599 },
+      after: { src: "/home/migration-after.webp", alt: "The same website after we moved it", width: 900, height: 599 },
+      from: "/about-us.html",
+      to: "/about",
+      status: "Redirected",
+    },
+    custom: {
+      title: "Custom features",
+      line: "Bookings, calculators, member areas",
       href: "/services/wix-studio-development",
-      description:
-        "Custom code, CMS architecture, and integrations on top of Wix Studio.",
-      image: "/services/wix-studio.webp",
-      span: 3,
+      image: "/search-ascent/ridge-ranges.webp",
+      // June 2026, whose 8th is a Monday
+      month: "June",
+      weekdays: ["M", "T", "W", "T", "F", "S", "S"],
+      dates: { first: 8, last: 28 },
+      stay: { from: 12, to: 15 },
+      button: "Book 3 nights",
     },
-  ],
+    whiteLabel: {
+      title: "White-label for agencies",
+      line: "We build it, your name goes on it",
+      href: "/partnerships",
+      image: "/home/ice-night.webp",
+      logo: "Your logo",
+      name: { label: "Our name", status: "Not shown" },
+    },
+  },
+  keep: {
+    question: "Happy with your website as it is?",
+    answer: "We can do its SEO, AI search and ads.",
+    label: "SEO, AEO & PPC",
+    href: "/services/seo-aeo-ppc",
+  },
 };
 
 // 6a. Featured before/after (Transformation), its own section straight after
@@ -927,12 +958,12 @@ export const audit = {
    * The animated example in front of the mountain: the audit page's made-up
    * website, and a report on it that changes as each check in the heading finds
    * its problem and then fixes it. `part` is what the corner marks close on.
-   * The scores are made up for a made-up site, so the card always says "Example".
+   * The scores are made up for a made-up site. The card doesn't say "Example"
+   * (owner, 30 Dec 2026: it's clear it's an illustration).
    */
   example: {
     name: "Example audit of a made-up website",
-    window: "Example website",
-    label: "Example audit",
+    label: "Audit",
     outOf: 100,
     fixed: "All fixed",
     controls: { play: "Play the example", pause: "Pause the example" },

@@ -271,10 +271,7 @@ function Browser({ c, step, near }: { c: Data; step: number; near: boolean }) {
           <FeatureIcon name="lock" className="h-3.5 w-3.5 shrink-0 text-light-muted" />
           <span className="truncate">{live ? site.address : c.preview}</span>
         </span>
-        <span className={cn("flex shrink-0 items-center gap-1.5 font-medium tabular-nums", live && "text-positive-ink")}>
-          {live ? <span className="h-2 w-2 rounded-full bg-current" /> : null}
-          {live ? c.live : c.day.replace("{n}", String(day))}
-        </span>
+        <span className="shrink-0 font-medium tabular-nums">{c.day.replace("{n}", String(day))}</span>
       </div>
 
       <div className="relative min-h-0 grow overflow-hidden [container-type:size]">

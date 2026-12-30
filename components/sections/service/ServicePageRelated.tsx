@@ -44,8 +44,7 @@ export function ServicePageRelated({ data }: { data: ServicePageContent }) {
               className="group flex flex-col bg-light-bg p-6 transition hover:bg-light-surface"
             >
               {/* Drag-to-compare widget when the item carries a before/after
-                  pair (migration always does), otherwise the static mockup.
-                  Same rule as the homepage services grid. */}
+                  pair (migration always does), otherwise the static mockup. */}
               {item.beforeAfter ? (
                 <div className="mb-6">
                   <BeforeAfterSlider

@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  * window is ours. It counts pages only, never visitors or positions.
  */
 export function KeepsGrowing() {
-  const { heading, example, others, buyers, ours } = searchAscent.growing;
+  const { heading, others, buyers, ours } = searchAscent.growing;
   return (
     <Section tone="light" className="!bg-light-surface" frameClassName="!py-16 md:!py-24">
       <h2 className="mx-auto max-w-[56rem] text-center font-display text-statement font-medium tracking-tight text-balance">
@@ -38,7 +38,7 @@ export function KeepsGrowing() {
           ))}
         </Card>
 
-        <Card {...buyers} example={example}>
+        <Card {...buyers}>
           {buyers.searches.map((search, i) => (
             <Row key={search} at={i} className={empty}>
               <span className="flex items-center gap-2.5">
@@ -74,7 +74,6 @@ export function Card({
   body,
   image,
   panel,
-  example,
   bright = false,
   children,
 }: {
@@ -82,7 +81,6 @@ export function Card({
   body: string;
   image: string;
   panel: string;
-  example?: string;
   bright?: boolean;
   children: React.ReactNode;
 }) {
@@ -99,10 +97,7 @@ export function Card({
                 : "rounded-card border-3 border-white/15 bg-white/10 bg-clip-padding text-white backdrop-blur-xl",
             )}
           >
-            <p className="flex items-baseline justify-between gap-3 px-3 pt-2 pb-2.5 font-display font-medium">
-              {panel}
-              {example ? <span className="font-sans text-[0.875rem] font-normal text-white/75">{example}</span> : null}
-            </p>
+            <p className="px-3 pt-2 pb-2.5 font-display font-medium">{panel}</p>
             <ul className="grid gap-1.5">{children}</ul>
           </div>
         </div>

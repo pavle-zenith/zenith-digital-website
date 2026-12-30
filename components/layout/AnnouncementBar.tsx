@@ -14,8 +14,7 @@ import { resolveAnnouncement } from "@/lib/announcement";
  * (globals.css), which every sticky offset and anchor margin on the site
  * adds, so nothing lands underneath the pair.
  *
- * The ticker: a white dot with a slow ping, the one bit of motion that says
- * "this is live". Still for prefers-reduced-motion.
+ * No blinking dot in front of the message (owner, 30 Dec 2026).
  */
 export function AnnouncementBar() {
   const message = resolveAnnouncement(announcement);

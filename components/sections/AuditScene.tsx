@@ -10,7 +10,7 @@ import { colourAt, useCount } from "@/components/sections/free-audit/demo/Score"
 import { useDemoPlayer } from "@/components/sections/free-audit/demo/useDemoPlayer";
 import { type Box, type DemoMeasure, useDemoTargets } from "@/components/sections/free-audit/demo/useDemoTargets";
 import css from "@/components/sections/free-audit/demo/demo.module.css";
-import { Glass, glassMuted, glassSolid } from "@/components/sections/free-audit/ShowcaseCard";
+import { Glass, glassSolid } from "@/components/sections/free-audit/ShowcaseCard";
 import { MorphStack } from "@/components/ui/Morph";
 import { audit } from "@/content/home";
 import { cn } from "@/lib/utils";
@@ -88,9 +88,6 @@ export function AuditScene() {
             {[0, 1, 2].map((dot) => (
               <span key={dot} className="h-1.5 w-1.5 rounded-full bg-light-text/25" />
             ))}
-          </span>
-          <span aria-hidden className={cn(label, glassMuted)}>
-            {c.window}
           </span>
           <button
             type="button"

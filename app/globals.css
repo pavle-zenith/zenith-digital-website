@@ -993,6 +993,15 @@ body {
     clip-path: inset(0 100% 0 0);
   }
 }
+/* wf-unroll: a page picture running down over the one before it. */
+@keyframes wf-unroll {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
 /* wf-draw: a connector drawing itself (SVG path with pathLength="1" and
    stroke-dasharray 1). */
 @keyframes wf-draw {

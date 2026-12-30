@@ -91,16 +91,15 @@ export const searchAscent = {
   /** The hero's window (HeroTabs.tsx): four scenes that act the package out. All but the first are made up, so they're labelled. */
   tabs: {
     label: "What you get, in four short scenes",
-    example: "Example",
     pause: "Pause",
     play: "Play",
     /** Behind all four scenes. Snow at night, AI-generated. */
     ground: "/book-a-call/snow-night.webp",
     items: [
       { id: "website", label: "Your new website", short: "Website" },
-      { id: "ads", label: "Your ads convert more", short: "Ads", example: true },
-      { id: "google", label: "Found on Google", short: "Google", example: true },
-      { id: "chat", label: "Named by ChatGPT", short: "ChatGPT", example: true },
+      { id: "ads", label: "Your ads convert more", short: "Ads" },
+      { id: "google", label: "Found on Google", short: "Google" },
+      { id: "chat", label: "Named by ChatGPT", short: "ChatGPT" },
     ],
     /** Real client websites, column by column. MOD Digital's own site stays out: it sells a similar offer. */
     website: {
@@ -189,7 +188,6 @@ export const searchAscent = {
     heading: ["Your buyers are searching right now.", "They're finding someone else."],
     line: "People call the names they find. If yours isn't there, you never hear about it.",
     image: `${pictures}/ranges-night.webp`,
-    example: "Example",
     you: "Your website",
     google: {
       title: "When they search Google",
@@ -217,12 +215,10 @@ export const searchAscent = {
   /**
    * Why that happens, and what we do instead, in three cards (KeepsGrowing.tsx;
    * owner, 30 Dec 2026). They count the pages we publish, never visitors, so
-   * they promise nothing we don't control. The searches are made up, so that
-   * card says "Example". The pictures are ice and snow close up, AI-generated.
+   * they promise nothing we don't control. The searches are made up. The pictures are ice and snow close up, AI-generated.
    */
   growing: {
     heading: ["Most websites stop at launch.", "Yours keeps growing."],
-    example: "Example",
     others: {
       title: "The project ends at launch",
       body: `The site goes live and everyone moves on. ${months}\u00a0months later it still has the same pages.`,
@@ -257,7 +253,6 @@ export const searchAscent = {
   everything: {
     heading: ["Everything it takes to get found,", "done for you every month"],
     cta: book,
-    example: "Example",
     cards: {
       website: {
         title: "A new website, built to bring in enquiries",
@@ -296,7 +291,7 @@ export const searchAscent = {
         answer: "works with law firms and lists its monthly prices.",
         source: "yourbusiness.com",
         named: "You were named",
-        checked: "Checked this month, example",
+        checked: "Checked this month",
       },
       found: {
         title: "More ways for buyers to find you",
@@ -604,7 +599,6 @@ export const searchAscent = {
     check: {
       alt: `An example check after month ${checked}: only 2 of ${agreed} agreed searches are on Google's first page, so month ${checked + 1} costs nothing`,
       title: `Checked after month ${checked}`,
-      example: "Example",
       rows: [
         { search: "bookkeeper near me", page: 1 },
         { search: "bookkeeper cost", page: 1 },

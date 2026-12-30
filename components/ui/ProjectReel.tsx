@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 import { cn, servesRaw } from "@/lib/utils";
@@ -39,39 +37,75 @@ export function ProjectReel({
       className={cn("group frame-bleed flex flex-col gap-4 overflow-hidden", className)}
     >
       {rows.map((row, r) => (
-        <ul
-          key={r}
-          className={cn(
-            "flex w-max gap-4 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]",
-            r % 2 === 0 ? "animate-marquee-slow" : "animate-marquee-slow-reverse",
-          )}
-          style={{
-            animationDuration: `${row.length * SECONDS_PER_SHOT}s`,
-            ...(paused ? { animationPlayState: "paused" } : null),
-          }}
-        >
-          {[...row, ...row].map((item, i) => {
-            const copy = i >= row.length;
-            return (
-              <li
-                key={`${item.image}-${i}`}
-                aria-hidden={copy || undefined}
-                className="relative aspect-[4/3] w-[240px] shrink-0 overflow-hidden rounded-[6px] border border-light-border bg-light-surface sm:w-[320px] lg:w-[400px]"
-              >
-                <Image
-                  src={item.image}
-                  unoptimized={servesRaw(item.image)}
-                  alt={copy ? "" : siteAlt(item.client)}
-                  fill
-                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 320px, 240px"
-                  className="object-cover"
-                />
-              </li>
-            );
-          })}
-        </ul>
+        <ReelRow key={r} items={row} reverse={r % 2 === 1} paused={paused} siteAlt={siteAlt} />
       ))}
     </div>
+  );
+}
+
+/**
+ * One row of it. The pointer or the keyboard anywhere in the nearest `group`
+ * holds it still. On its own it's in the homepage's "Website design" card, without
+ * a pause button (owner, 30 Dec 2026).
+ */
+export function ReelRow({
+  items,
+  reverse = false,
+  paused = false,
+  seconds = SECONDS_PER_SHOT,
+  siteAlt = (client) => `${client} website`,
+  width = "w-[240px] sm:w-[320px] lg:w-[400px]",
+  sizes = "(min-width: 1024px) 400px, (min-width: 640px) 320px, 240px",
+  frame = "rounded-[6px] border border-light-border bg-light-surface",
+  className,
+}: {
+  items: ReelItem[];
+  reverse?: boolean;
+  paused?: boolean;
+  /** Time each picture takes to pass. */
+  seconds?: number;
+  siteAlt?: (client: string) => string;
+  /** The pictures' width classes, and the `sizes` that go with them. */
+  width?: string;
+  sizes?: string;
+  /** Each picture's border, corners and the colour behind it while it loads. */
+  frame?: string;
+  className?: string;
+}) {
+  return (
+    <ul
+      // The space after the last picture makes both copies equally wide, so -50% has no seam.
+      // `!` because .animate-marquee-* sets its own play state, outside Tailwind's layers.
+      className={cn(
+        "flex w-max gap-4 pr-4 group-hover:[animation-play-state:paused]! group-focus-within:[animation-play-state:paused]!",
+        reverse ? "animate-marquee-slow-reverse" : "animate-marquee-slow",
+        className,
+      )}
+      style={{
+        animationDuration: `${items.length * seconds}s`,
+        ...(paused ? { animationPlayState: "paused" } : null),
+      }}
+    >
+      {[...items, ...items].map((item, i) => {
+        const copy = i >= items.length;
+        return (
+          <li
+            key={`${item.image}-${i}`}
+            aria-hidden={copy || undefined}
+            className={cn("relative aspect-[4/3] shrink-0 overflow-hidden", frame, width)}
+          >
+            <Image
+              src={item.image}
+              unoptimized={servesRaw(item.image)}
+              alt={copy ? "" : siteAlt(item.client)}
+              fill
+              sizes={sizes}
+              className="object-cover"
+            />
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

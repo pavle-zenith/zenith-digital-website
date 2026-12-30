@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Button } from "@/components/ui/Button";
@@ -16,14 +17,15 @@ type Row = { icon: string; label: string; status: string; done?: boolean };
 /**
  * What the monthly price buys, each part shown doing its job: seven cards of
  * three sizes, a mountain in every one (owner's design, 29 Dec 2026). The
- * websites are real clients'. Everything else is a made-up bookkeeper and says
- * "Example" on it: never put a real result, score or position in these.
+ * websites are real clients'. Everything else is a made-up bookkeeper: never put a
+ * real result, score or position in these. They don't say "Example" (owner, 30 Dec
+ * 2026: it's clear they're illustrations).
  *
  * Each card acts out its picture once when it's reached and rests on the
  * finished one. No shadows: a rim or a hairline parts a panel from what's behind it.
  *
- * Its pieces are also what /services/website-in-a-week's cards are built from
- * (WeekEverything.tsx).
+ * Its pieces are also what /services/website-in-a-week's cards (WeekEverything.tsx)
+ * and the homepage's "What we do" (WhatWeDo.tsx) are built from.
  */
 export function EverythingItTakes() {
   const { website, pages, ai, found, technical, report, support } = c.cards;
@@ -68,7 +70,7 @@ export function EverythingItTakes() {
             </div>
           </div>
           <Panel className="absolute bottom-4 right-4 w-[15rem] md:max-xl:[&_li:first-child]:hidden xl:bottom-6 xl:right-6 xl:w-[16rem]" delay={1.1}>
-            <PanelTitle example={c.example}>{pages.list.title}</PanelTitle>
+            <PanelTitle>{pages.list.title}</PanelTitle>
             <Rows rows={pages.list.rows} start={1.35} />
           </Panel>
         </Card>
@@ -152,10 +154,7 @@ export function EverythingItTakes() {
                   className="stroke-positive-ink [animation:gauge-draw_1.1s_var(--ease-morph)_.4s_both]"
                 />
               </svg>
-              <p className="text-body leading-snug">
-                <span className="block text-body-lg font-medium">{technical.state}</span>
-                <span className="text-light-muted">{c.example}</span>
-              </p>
+              <p className="text-body-lg leading-snug font-medium">{technical.state}</p>
             </div>
             <Rows rows={technical.rows} start={0.9} ruled />
           </Panel>
@@ -163,7 +162,7 @@ export function EverythingItTakes() {
 
         <Card {...report} className="h-[23rem] md:h-[27rem] lg:col-span-4" sizes={SMALL} position="object-[50%_60%]">
           <Panel className="absolute inset-x-4 top-3 md:inset-x-6 md:top-5" delay={0.15}>
-            <PanelTitle example={c.example}>{report.month}</PanelTitle>
+            <PanelTitle>{report.month}</PanelTitle>
             <div aria-hidden className="mt-2 flex h-20 items-end gap-[7px] border-b border-light-border">
               {BARS.map((h, i) => (
                 <span
@@ -189,7 +188,6 @@ export function EverythingItTakes() {
               <p className="flex items-center gap-2 font-medium">
                 <ZenithMark className="h-3.5 w-auto shrink-0" />
                 {support.from}
-                <span className="ml-auto pl-3 text-[0.875rem] font-normal text-light-muted">{c.example}</span>
               </p>
               <p className="mt-1">{keepLast(support.answer)}</p>
             </div>
@@ -208,11 +206,19 @@ const BARS = [22, 26, 24, 32, 30, 38, 46, 60, 74, 92];
 
 export const rise = (delay: number) => ({ animation: `wf-rise .5s var(--ease-morph) ${delay}s both` });
 
-/** A photo that comes out of the haze under the title, with the scene standing on it. */
+/**
+ * A photo that comes out of the haze under the title, with the scene standing on it.
+ *
+ * With an `href` the whole card is one link. The link is the title's, stretched over
+ * the card, so a screen reader hears the title and not the whole scene. It gets an
+ * arrow in the corner that fills on hover while the photo comes a little closer.
+ */
 export function Card({
   title,
   line,
   image,
+  href,
+  replay,
   night = false,
   className,
   position,
@@ -222,21 +228,40 @@ export function Card({
   title: string;
   line: string;
   image: string;
+  href?: string;
+  /** Play the scene again when a mouse comes back to the card. */
+  replay?: boolean;
   night?: boolean;
   className?: string;
   position?: string;
   sizes: string;
   children: React.ReactNode;
 }) {
+  const heading = (
+    <>
+      {title} <span className={cn("block", night ? "text-text-muted" : "text-light-muted")}>{line}</span>
+    </>
+  );
   return (
     <article
       className={cn(
         "type-card relative isolate flex flex-col overflow-hidden rounded-card",
         night ? "bg-bg text-text" : "bg-light-surface text-light-text",
+        href && "group outline-offset-2 outline-(--focus-ring) has-[a:focus-visible]:outline-2",
         className,
       )}
     >
-      <Image src={image} alt="" fill sizes={sizes} className={cn("-z-20 object-cover", position)} />
+      <Image
+        src={image}
+        alt=""
+        fill
+        sizes={sizes}
+        className={cn(
+          "-z-20 object-cover",
+          position,
+          href && "motion-safe:transition-transform motion-safe:duration-1200 motion-safe:ease-morph motion-safe:group-hover:scale-[1.035]",
+        )}
+      />
       <div
         aria-hidden
         className={cn(
@@ -244,10 +269,34 @@ export function Card({
           night ? "from-bg via-bg/90 via-25%" : "from-light-surface via-light-surface/95 via-25%",
         )}
       />
-      <h3 className="px-5 pt-5 font-display text-h3 font-medium leading-tight tracking-tight text-balance md:px-7 md:pt-7">
-        {title} <span className={cn("block", night ? "text-text-muted" : "text-light-muted")}>{line}</span>
+      <h3
+        className={cn(
+          "font-display text-h3 font-medium leading-tight tracking-tight text-balance",
+          href ? "pl-5 pr-16 pt-5 md:pl-7 md:pr-19 md:pt-7" : "px-5 pt-5 md:px-7 md:pt-7",
+        )}
+      >
+        {href ? (
+          <Link href={href} className="outline-none! after:absolute after:inset-0 after:z-10">
+            {heading}
+          </Link>
+        ) : (
+          heading
+        )}
       </h3>
-      <PlayInView className="relative mt-1 min-h-0 flex-1" threshold={0.35}>
+      {href ? (
+        <span
+          aria-hidden
+          className={cn(
+            "absolute right-4 top-4.5 grid h-9 w-9 place-items-center rounded-btn border transition-colors md:right-6 md:top-6",
+            night
+              ? "border-white/30 bg-white/10 group-hover:border-white group-hover:bg-white group-hover:text-accent"
+              : "border-btn-line bg-light-bg group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink",
+          )}
+        >
+          <FeatureIcon name="arrow-up-right" className="h-[18px] w-[18px]" />
+        </span>
+      ) : null}
+      <PlayInView className="relative mt-1 min-h-0 flex-1" threshold={0.35} replay={replay}>
         <div className="absolute inset-0">{children}</div>
       </PlayInView>
     </article>
@@ -263,13 +312,8 @@ export function Panel({ className, delay, children }: { className?: string; dela
   );
 }
 
-export function PanelTitle({ example, children }: { example?: string; children: React.ReactNode }) {
-  return (
-    <p className="flex items-baseline justify-between gap-3 text-body font-medium">
-      {children}
-      {example ? <span className="text-[0.875rem] font-normal text-light-muted">{example}</span> : null}
-    </p>
-  );
+export function PanelTitle({ children }: { children: React.ReactNode }) {
+  return <p className="text-body font-medium">{children}</p>;
 }
 
 export function Rows({ rows, start, ruled = false }: { rows: Row[]; start: number; ruled?: boolean }) {
@@ -295,7 +339,20 @@ export function Rows({ rows, start, ruled = false }: { rows: Row[]; start: numbe
 }
 
 /** A client's real homepage in a browser window. `from` slides it out from behind the front one. */
-export function Site({ shot, className, delay, from }: { shot: { src: string; alt: string }; className: string; delay: number; from?: string }) {
+export function Site({
+  shot,
+  className,
+  delay,
+  from,
+  sizes = "(min-width: 768px) 560px, 85vw",
+}: {
+  /** 1440 by 1080, unless it says otherwise. */
+  shot: { src: string; alt: string; width?: number; height?: number };
+  className: string;
+  delay: number;
+  from?: string;
+  sizes?: string;
+}) {
   return (
     <div
       className={cn("absolute overflow-hidden rounded-t-card border-3 border-b-0 border-white/60 bg-light-bg bg-clip-padding", className)}
@@ -310,7 +367,7 @@ export function Site({ shot, className, delay, from }: { shot: { src: string; al
           <span key={i} className="h-2 w-2 rounded-full bg-light-border" />
         ))}
       </span>
-      <Image src={shot.src} alt={shot.alt} width={1440} height={1080} sizes="(min-width: 768px) 560px, 85vw" className="h-auto w-full" />
+      <Image src={shot.src} alt={shot.alt} width={shot.width ?? 1440} height={shot.height ?? 1080} sizes={sizes} className="h-auto w-full" />
     </div>
   );
 }

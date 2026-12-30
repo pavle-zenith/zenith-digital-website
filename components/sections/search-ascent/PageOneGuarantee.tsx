@@ -27,10 +27,7 @@ export function PageOneGuarantee() {
   return (
     <GuaranteeCard {...copy}>
       <div role="img" aria-label={check.alt} className={cn("tone-light p-1.5 text-light-text", glassRimNight, "bg-white/90! backdrop-saturate-50")}>
-        <p className="flex items-baseline justify-between gap-3 px-3 pt-2.5 pb-3 font-display font-medium md:text-body-lg xl:px-3.5">
-          {check.title}
-          <span className={cn("font-sans text-[0.875rem] font-normal", glassMuted)}>{check.example}</span>
-        </p>
+        <p className="px-3 pt-2.5 pb-3 font-display font-medium md:text-body-lg xl:px-3.5">{check.title}</p>
         <ul className="grid gap-1.5">
           {check.rows.map(({ search, page }, i) => (
             <li key={search} className={cn("min-h-13 justify-between", glassRow, glassSolid)} style={come(i)}>

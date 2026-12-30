@@ -62,7 +62,7 @@ export function AscentHero() {
           <HeroTabs
             tabs={items}
             ground={ground}
-            labels={{ group: labels.label, example: labels.example, pause: labels.pause, play: labels.play }}
+            labels={{ group: labels.label, pause: labels.pause, play: labels.play }}
             scenes={[<WallScene key="website" />, <AdsScene key="ads" />, <GoogleScene key="google" />, <ChatScene key="chat" />]}
           />
         </div>

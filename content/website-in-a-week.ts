@@ -123,7 +123,6 @@ export const websiteInAWeek = {
     live: {
       alt: `An example week: seven days are ticked off, the website goes live and the first enquiry comes in`,
       days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-      state: "Live",
       enquiry: "New enquiry",
       from: "From your contact form",
     },
@@ -360,7 +359,6 @@ export const websiteInAWeek = {
     you: "Your part",
     preview: "Private link",
     day: "Day {n} of 7",
-    live: "Live",
     controls: { play: "Play the replay", pause: "Pause the replay", replay: "Play it again" },
     phases: [
       { days: "Days 1 and 2", title: "We write and design", body: "Your form becomes the words. Then your colours, your logo and your photos go in.", you: "Nothing at all" },

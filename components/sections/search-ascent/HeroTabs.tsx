@@ -10,8 +10,6 @@ type Tab = {
   id: string;
   label: string;
   short: string;
-  /** Its scene is made up, and says so. */
-  example?: boolean;
 };
 
 /**
@@ -35,7 +33,7 @@ export function HeroTabs({
   scenes: React.ReactNode[];
   /** The texture behind all of them, which stays put while they change. */
   ground: string;
-  labels: { group: string; example?: string; pause: string; play: string };
+  labels: { group: string; pause: string; play: string };
 }) {
   const root = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -130,11 +128,6 @@ export function HeroTabs({
         ))}
 
         <div className="absolute bottom-3 right-3 z-10 flex items-center gap-2 text-[0.875rem] font-medium leading-none text-light-text md:bottom-4 md:right-4">
-          {labels.example ? (
-            <span className={cn("rounded-btn bg-white/85 px-2.5 py-2 transition-opacity duration-300", !tabs[index].example && "opacity-0")}>
-              {labels.example}
-            </span>
-          ) : null}
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}

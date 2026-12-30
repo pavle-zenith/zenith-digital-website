@@ -217,7 +217,7 @@ function Bubble({ who, ours = false, className, style, children }: { who: string
 
 /** 4. Seven days tick off, the website is live, and its form does its job. */
 export function LiveScene() {
-  const { alt, days, state, enquiry, from } = c.live;
+  const { alt, days, enquiry, from } = c.live;
   return (
     <Scene alt={alt}>
       <div className="relative mx-auto grid w-full max-w-[46rem] gap-2.5 md:gap-3">
@@ -234,12 +234,6 @@ export function LiveScene() {
         <Site
           short
           photo={<Photo />}
-          bar={
-            <span className={cn("flex items-center gap-1.5 font-medium text-positive-ink", css.in)} style={at(3.4)}>
-              <span className="h-2 w-2 rounded-full bg-current" />
-              {state}
-            </span>
-          }
         />
         <div className={cn("flex items-center gap-3 rounded-card border-3 border-white/35 bg-white bg-clip-padding p-2 pr-4 md:absolute md:right-[-1.5rem] md:bottom-4 md:p-3 md:pr-6", css.in)} style={at(4.6)}>
           <span className={cn(chip, "bg-accent text-accent-ink")}>

@@ -3,7 +3,7 @@ import { Hero } from "@/components/sections/Hero";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { CtaBanner } from "@/components/sections/CtaBanner";
-import { Services } from "@/components/sections/Services";
+import { WhatWeDo } from "@/components/sections/WhatWeDo";
 import { Transformation } from "@/components/sections/Transformation";
 import { VideoTestimonials } from "@/components/sections/VideoTestimonials";
 import { Problem } from "@/components/sections/Problem";
@@ -34,7 +34,7 @@ export default function HomePage() {
       <JsonLd data={faqSchema} />
       {/* Frozen head: hero -> proof -> case studies -> CTA */}
       <Hero />
-      <Services />
+      <WhatWeDo />
       <VideoTestimonials />
       <CaseStudies />
       <CtaBanner data={caseStudiesCta} />

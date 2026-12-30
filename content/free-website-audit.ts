@@ -241,9 +241,9 @@ export const auditDemo = {
       text: "The messaging, layout and proof all have to change, so a rebuild beats patching. If yours only needs a few fixes, we'll say that instead.",
     },
   ] as DemoState[],
-  /** Always "example": real audits are done by hand and don't come with a score. */
+  /** Made-up numbers for a made-up site: real audits are done by hand and don't come with a score. */
   score: {
-    label: "Example score",
+    label: "Score",
     scale: "Out of 100",
     outOf: 100,
     lines: [

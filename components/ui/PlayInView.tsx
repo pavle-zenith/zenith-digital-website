@@ -17,11 +17,14 @@ export function PlayInView({
   children,
   className,
   threshold = 0.45,
+  replay = false,
 }: {
   children: React.ReactNode;
   className?: string;
   /** How much of it must show before it starts. */
   threshold?: number;
+  /** Once it's finished, a mouse coming back to the card around it plays it again. */
+  replay?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<"server" | "hold" | "play">("server");
@@ -43,6 +46,19 @@ export function PlayInView({
     io.observe(el);
     return () => io.disconnect();
   }, [threshold]);
+
+  useEffect(() => {
+    const el = ref.current;
+    const card = replay ? el?.closest("article") : null;
+    if (!el || !card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const again = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const scene = el.getAnimations({ subtree: true });
+      if (scene.every((a) => a.playState === "finished")) scene.forEach((a) => a.play());
+    };
+    card.addEventListener("pointerenter", again);
+    return () => card.removeEventListener("pointerenter", again);
+  }, [replay]);
 
   return (
     <div ref={ref} className={cn("min-w-0", className, phase === "hold" && "hold-animations")}>

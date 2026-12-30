@@ -7,9 +7,20 @@
       {
         "rule": "design-system-font-size",
         "value": "48px",
+        "files": [
+          "components/layout/Footer.tsx"
+        ],
         "createdAt": "2026-08-21T20:00:10.003Z",
-        "reason": "Footer clipped wordmark: a one-off display object, not type on a shared ramp. Its clamp(48px,12vw,186px) is capped so the mark never outgrows the 1440px frame column. Assessment B judged this a false positive in the 2026-08-21 critique. Scoped to Footer.tsx on 2026-08-23: the original value-only entry suppressed every 48px font-size in the tree.",
-        "file": "components/layout/Footer.tsx"
+        "reason": "Footer clipped wordmark: a one-off display object, not type on a shared ramp. Its clamp(48px,12vw,186px) is capped so the mark never outgrows the 1440px frame column. Assessment B judged this a false positive in the 2026-08-21 critique. Scoped to Footer.tsx on 2026-08-23: the original value-only entry suppressed every 48px font-size in the tree."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "components/sections/WhatWeDo.tsx"
+        ],
+        "createdAt": "2026-12-30T20:09:40.560Z",
+        "reason": "Agent: not an accent stripe. border-b-3 completes the even 3px white window frame that Site already draws on the other three sides (EverythingItTakes.tsx), as in the approved what-we-do design."
       }
     ]
   },

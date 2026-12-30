@@ -73,7 +73,7 @@ export function WeekHero() {
           <HeroTabs
             tabs={items}
             ground={ground}
-            labels={{ group: labels.label, example: labels.example, pause: labels.pause, play: labels.play }}
+            labels={{ group: labels.label, pause: labels.pause, play: labels.play }}
             scenes={[<AnswerScene key="answer" />, <WriteScene key="write" />, <CheckScene key="check" />, <LiveScene key="live" />]}
           />
         </div>

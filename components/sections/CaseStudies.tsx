@@ -7,6 +7,12 @@ import { Section } from "@/components/ui/Section";
 import { caseStudies } from "@/content/home";
 import { detailSlugs } from "@/content/case-studies";
 
+/*
+ * `thumb` is a square picture with the browser window at about 77% of its width
+ * (public/portfolio-blocky, made with `npm run square-card`). This box is nearly
+ * square on desktop, so a 4:3 card.webp loses its sides and the window touches the edges.
+ */
+
 /** Four cuts of one picture, for the panels in turn. */
 const CUTS = [
   "object-[50%_0%]",
@@ -19,8 +25,8 @@ const CUTS = [
  * Case studies showcase (ported from the live site). Section header (heading left,
  * intro right), then a single column of rows. Each row is TWO SEPARATE cards side by
  * side: a website thumbnail card on the left, and a per-client branded panel card on
- * the right (rock, logo, title, two stats, and a "View case study" button —
- * pointing at the study's detail page once it ships one, the live site until then).
+ * the right (rock, logo, title, stats, and a "View case study" button to the study's
+ * detail page, or "Visit the website" while it has none).
  */
 export type CaseStudiesData = {
   heading: string;
@@ -33,6 +39,8 @@ export type CaseStudiesData = {
     logo: string;
     thumb: string;
     title: string;
+    /** One sentence more. No testimonials in these cards (owner, 30 Dec 2026). */
+    detail?: string;
     stats: { value: string; label: string }[];
     liveUrl: string;
   }[];
@@ -79,7 +87,7 @@ export function CaseStudies({
         {data.items.map((cs, i) => (
           <div
             key={cs.client}
-            className="grid gap-3 lg:min-h-[420px] lg:gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)]"
+            className="grid gap-3 lg:min-h-[420px] lg:gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)] lg:max-xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]"
           >
             {/* Left card: thumbnail */}
             <div className="relative aspect-[4/3] overflow-hidden sm:aspect-video lg:aspect-auto lg:min-h-[280px] rounded-[8px] border border-light-border bg-light-surface">
@@ -133,8 +141,9 @@ export function CaseStudies({
                 <h3 className="max-w-2xl font-display text-h3 font-medium leading-[1.25] tracking-tight text-balance sm:text-[1.75rem] sm:leading-[1.2]">
                   {cs.title}
                 </h3>
+                {cs.detail ? <p className="-mt-3 max-w-[38rem] text-body leading-snug text-white/75 sm:-mt-4">{keepLast(cs.detail)}</p> : null}
                 <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-                  <div className="flex gap-10">
+                  <div className="flex flex-wrap gap-x-10 gap-y-5">
                     {cs.stats.map((s) => (
                       <div key={s.label}>
                         <div className="font-display text-h3 font-medium leading-none">
@@ -163,7 +172,7 @@ export function CaseStudies({
                       rel="noopener"
                       className="group btn w-full shrink-0 whitespace-nowrap btn-white sm:w-auto"
                     >
-                      View case study{" "}
+                      Visit the website{" "}
                       <span aria-hidden className="btn-arrow">
                         &rarr;
                       </span>

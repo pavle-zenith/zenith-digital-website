@@ -78,13 +78,13 @@ export function BuyersSearching() {
 export const whiter = "bg-white/90! backdrop-saturate-50";
 
 /** `sent` sets when the list starts coming in, 1.6s later (hero.module.css): Google answers at once, ChatGPT thinks first. */
-export function Window({ title, example, sent, children }: { title: string; example: string; sent: string; children: React.ReactNode }) {
+export function Window({ title, example, sent, children }: { title: string; example?: string; sent: string; children: React.ReactNode }) {
   return (
     <PlayInView threshold={0.3}>
       <div className={cn("flex h-full flex-col", css.play)} style={vars({ "--letter": "25ms", "--sent": sent })}>
         <div className="flex items-baseline justify-between gap-3 px-1">
           <h3 className="text-body-lg font-medium">{title}</h3>
-          <span className="text-[0.875rem] text-text/80">{example}</span>
+          {example ? <span className="text-[0.875rem] text-text/80">{example}</span> : null}
         </div>
         <div className="tone-light mt-3 flex grow flex-col text-light-text">{children}</div>
       </div>

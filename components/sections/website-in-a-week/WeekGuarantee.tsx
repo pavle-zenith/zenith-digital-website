@@ -11,10 +11,7 @@ export function WeekGuarantee() {
   return (
     <GuaranteeCard {...copy}>
       <div role="img" aria-label={w.alt} className={cn("tone-light p-1.5 text-light-text", glassRimNight, "bg-white/90! backdrop-saturate-50")}>
-        <p className="flex items-baseline justify-between gap-3 px-3 pt-2.5 pb-3 font-display font-medium md:text-body-lg xl:px-3.5">
-          {w.title}
-          <span className={cn("font-sans text-[0.875rem] font-normal", glassMuted)}>{w.example}</span>
-        </p>
+        <p className="px-3 pt-2.5 pb-3 font-display font-medium md:text-body-lg xl:px-3.5">{w.title}</p>
         <ul className="grid gap-1.5">
           {w.rows.map(({ icon, what, state, done }, i) => (
             <li key={what} className={cn("min-h-13 justify-between", glassRow, glassSolid)} style={come(i)}>

@@ -12,7 +12,7 @@ const c = websiteInAWeek.everything;
  * What €750 buys, each part shown doing its job, in The Search Ascent's seven
  * picture cards (EverythingItTakes.tsx; owner, 30 Dec 2026: "really helpful for
  * conversions"). The websites are real clients'. Everything else is a made-up
- * bookkeeper and says "Example": never a real result there.
+ * bookkeeper: never a real result there.
  */
 export function WeekEverything() {
   const { website, words, edit, enquiries, profile, changes, support } = c.cards;
@@ -150,7 +150,6 @@ export function WeekEverything() {
               <p className="flex items-center gap-2 font-medium">
                 <ZenithMark className="h-3.5 w-auto shrink-0" />
                 {support.from}
-                <span className="ml-auto pl-3 text-[0.875rem] font-normal text-light-muted">{websiteInAWeek.tabs.example}</span>
               </p>
               <p className="mt-1">{keepLast(support.answer)}</p>
             </div>

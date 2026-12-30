@@ -1,0 +1,99 @@
+/* A year on their phone, on one clock: four things come in, each pushes the rest
+   down a place, the month moves on, and the website's reminder fades and sinks. */
+.phone {
+  --row: 3.625rem;
+  --clock: 6s var(--ease-morph) 0.7s both;
+}
+.months {
+  animation: months var(--clock);
+}
+.list {
+  animation: push var(--clock);
+}
+.bright {
+  animation: dim var(--clock);
+}
+/* Each lands as the list makes room for it. */
+.arrival {
+  animation: arrive 0.5s var(--ease-morph) calc(0.7s + 0.84s + var(--i) * 1.32s) both;
+}
+
+@keyframes push {
+  0%,
+  14% {
+    transform: translateY(calc(var(--row) * -4));
+  }
+  23%,
+  36% {
+    transform: translateY(calc(var(--row) * -3));
+  }
+  45%,
+  58% {
+    transform: translateY(calc(var(--row) * -2));
+  }
+  67%,
+  80% {
+    transform: translateY(calc(var(--row) * -1));
+  }
+  89%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes months {
+  0%,
+  14% {
+    transform: none;
+  }
+  23%,
+  36% {
+    transform: translateY(-20%);
+  }
+  45%,
+  58% {
+    transform: translateY(-40%);
+  }
+  67%,
+  80% {
+    transform: translateY(-60%);
+  }
+  89%,
+  100% {
+    transform: translateY(-80%);
+  }
+}
+@keyframes dim {
+  0%,
+  14% {
+    opacity: 1;
+  }
+  23%,
+  36% {
+    opacity: 0.6;
+  }
+  45%,
+  58% {
+    opacity: 0.25;
+  }
+  67%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* The last thing on the list, crossed off. */
+.strike {
+  transform-origin: 0 50%;
+  animation: strike 0.5s var(--ease-morph) 2.9s both;
+}
+@keyframes strike {
+  from {
+    transform: scaleX(0);
+  }
+}

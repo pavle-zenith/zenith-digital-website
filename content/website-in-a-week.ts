@@ -65,18 +65,17 @@ export const websiteInAWeek = {
     video: `${pictures}/week-summit.mp4`,
   },
 
-  /** The hero's window: four scenes from the form to the live website (WeekScenes.tsx). All made up, so all are labelled. */
+  /** The hero's window: four scenes from the form to the live website (WeekScenes.tsx). All made up, with no "Example" tag on this page (owner, 30 Dec 2026). */
   tabs: {
     label: "How it works, in four short scenes",
-    example: "Example",
     pause: "Pause",
     play: "Play",
     ground: "/home/ice-night.webp",
     items: [
-      { id: "answer", label: "You answer a short form", short: "You answer", example: true },
-      { id: "write", label: "We write every page", short: "We write", example: true },
-      { id: "check", label: "You ask for changes", short: "You check", example: true },
-      { id: "live", label: `It's live in ${week.delivery}`, short: "It's live", example: true },
+      { id: "answer", label: "You answer a short form", short: "You answer" },
+      { id: "write", label: "We write every page", short: "We write" },
+      { id: "check", label: "You ask for changes", short: "You check" },
+      { id: "live", label: `It's live in ${week.delivery}`, short: "It's live" },
     ],
     /** The made-up website all four scenes build. */
     site: {
@@ -133,7 +132,6 @@ export const websiteInAWeek = {
     line: "If your website is old, half-finished or missing, they call the next name on the list.",
     /** Mountain chains at night, AI-generated. */
     image: "/search-ascent/ranges-night.webp",
-    example: "Example",
     google: {
       title: "When they find you on Google",
       query: "your business",
@@ -162,41 +160,54 @@ export const websiteInAWeek = {
     cta: { label: "Fix this in a week", href: `#${BOOK_ID}` },
   },
 
-  /** Why small websites drag on, and what we do about it (WhyItDrags.tsx). The first two are examples, and the quote is real. */
+  /**
+   * Why the website never gets done, in the owner's own shoes (WhyItDrags.tsx; owner,
+   * 30 Dec 2026: "you have a business to run, marketing seems like a big deal", the
+   * elephant in the room). Each card is a little scene of its own: a year of
+   * notifications, questions crashing into a pile, and one calm list.
+   */
   drags: {
-    heading: ["A small website doesn't take months to build.", "It takes months to finish."],
-    example: "Example",
-    write: {
-      title: "You're asked to write it all",
-      body: "You get a list of pages and a blank document. You also have a business to run, so it waits.",
+    heading: ["Your website shouldn't be", "the elephant in the room."],
+    line: ["Everyone knows it needs doing.", "Nobody brings it up."],
+    busy: {
+      title: "You have a business to run",
+      body: "Customers come first, as they should. The website waits for a quiet week that never comes.",
       image: "/home/glacier-dark.webp",
-      panel: "Still needed from you",
-      rows: ["Homepage text", "About page", "Services", "Prices"],
-      missing: "Missing",
-    },
-    queue: {
-      title: "Your project waits in line",
-      body: "Your website is one of many, so it only moves when somebody has the time.",
-      image: "/book-a-call/snow-night.webp",
-      panel: "Your project",
-      rows: [
-        { when: "Week 1", what: "Deposit paid" },
-        { when: "Week 4", what: "First draft" },
-        { when: "Week 8", what: "No news" },
-        { when: "Week 12", what: "Nearly there" },
+      caption: "Your phone",
+      /** One for the reminder, then one for each thing that comes in: phone.module.css counts on five and four. */
+      months: ["January", "March", "June", "September", "December"],
+      reminder: { icon: "globe", title: "Sort out the website", text: "Reminder from January" },
+      /** In the order they come in. */
+      arrivals: [
+        { icon: "mail", title: "New message", text: "Can you come Monday?" },
+        { icon: "receipt", title: "Invoice due", text: "Pay the supplier" },
+        { icon: "calendar", title: "Two new jobs", text: "Both need a quote" },
+        { icon: "clock", title: "3 missed calls", text: "Call them back today" },
       ],
+    },
+    big: {
+      title: "Marketing feels like a big deal",
+      body: "SEO, hosting, ads, who to trust. The more you read, the bigger it gets, so you close the laptop.",
+      image: "/book-a-call/snow-night.webp",
+      caption: "Sunday, 11pm",
+      /** The order they fall in. A changed question needs scripts/bake-pile.mjs. */
+      questions: ["Do I need SEO?", "Which platform?", "Hosting?", "Who writes it all?", "Ads?", "Is my logo OK?", "How much?", "Who can I trust?", "A blog?"],
+      last: "Where do I even start?",
     },
     ours: {
-      title: "One form, then one week",
-      body: "We write the words, and we build one website at a time. That week, it's yours.",
+      title: "One form, and it's off your list",
+      body: `You answer a few questions. We write, design and build it, and it's live in ${week.delivery}.`,
       image: "/home/ice-night.webp",
-      panel: "Your website",
+      caption: "With us",
+      task: "Sort out the website",
+      done: "Done",
       rows: [
-        { when: "Words", what: "We write them" },
-        { when: "Place in line", what: "First" },
-        { when: "Your changes", what: `${rounds} rounds` },
-        { when: "Live", what: `In ${week.delivery}` },
+        { who: "You", what: "Answer one short form" },
+        { who: "Us", what: "Write every page" },
+        { who: "Us", what: "Design it for you" },
+        { who: "Us", what: "Build it and test it" },
       ],
+      live: `Live in ${week.delivery}`,
     },
     /** content/testimonials-data.ts */
     quote: "cody-atherton",
@@ -295,21 +306,174 @@ export const websiteInAWeek = {
     },
   },
 
-  /** One step per camp on the hill (SixMonths.tsx, with this picture's own route). */
-  days: {
-    heading: ["Monday to Monday,", "day by day"],
-    line: "What we do each day, and the little we need from you.",
-    note: starts,
-    image: `${pictures}/week-route.webp`,
-    expect: "What you do",
-    steps: [
-      { when: "Monday", title: "We plan and write", body: `Your form becomes the words for up to ${week.pages} pages.`, expect: "Nothing. Your form was your part" },
-      { when: "Tuesday", title: "We design your homepage", body: "In your colours, with your logo, your photos and the real words in place.", expect: "Nothing today either" },
-      { when: "Wednesday", title: "We build every page", body: "It works on every phone, and the contact form lands in your inbox.", expect: "Get on with your week" },
-      { when: "Thursday", title: "You see the whole website", body: "On a private link, before anyone else does.", expect: "Look through it and tell us what to change" },
-      { when: "Friday", title: "We make your changes", body: `You have ${rounds} rounds, so nothing has to be perfect the first time.`, expect: "One more look, then your yes" },
-      { when: "Next Monday", title: "Your website is live", body: "Tested, on your own domain, with its page titles set up for Google and AI search.", expect: "Send people the link" },
+  /**
+   * Two rows of real client websites drifting past (WeekWebsites.tsx; owner, 30 Dec
+   * 2026). The pictures are the case studies' own cards. None of them was this
+   * package, so nothing here may say they took a week. Left out: the ones already on this
+   * page, and Hunting Brook, whose picture still shows a 2026 start date.
+   */
+  websites: {
+    heading: "Websites we've made",
+    label: "Websites we've made",
+    controls: { play: "Play the slider", pause: "Pause the slider" },
+    rows: [
+      [
+        { client: "Ameci Pizza Kitchen", image: "/case-studies/ameci-pizza-culver/card.webp" },
+        { client: "Highland Fling", image: "/case-studies/highland-fling/card.webp" },
+        { client: "Sunny Side Scribbles", image: "/case-studies/sunny-side-scribbles/card.webp" },
+        { client: "Pressure Test Scotland", image: "/case-studies/pressure-test-scotland/card.webp" },
+        { client: "Villa Maria", image: "/case-studies/villa-maria/card.webp" },
+        { client: "Jim Steele", image: "/case-studies/jim-steele/card.webp" },
+        { client: "BW Kitchens", image: "/case-studies/bw-kitchens/card.webp" },
+        { client: "Bradsells", image: "/case-studies/bradsells/card.webp" },
+      ],
+      [
+        { client: "Scottish Luxury Experience", image: "/case-studies/scottish-luxury-experience/card.webp" },
+        { client: "Mindful Productivity", image: "/case-studies/mindful-productivity/card.webp" },
+        { client: "Bonnie Barbers", image: "/case-studies/bonnie-barbers/card.webp" },
+        { client: "Kevan Christie", image: "/case-studies/kevan-christie/card.webp" },
+        { client: "LMF HR", image: "/case-studies/lmf-hr/card.webp" },
+        { client: "The House Painter's Encyclopedia", image: "/case-studies/house-painters-encyclopedia/card.webp" },
+        { client: "ATW Trucking", image: "/case-studies/atw-trucking/card.webp" },
+        { client: "Readmedial", image: "/case-studies/readmedial/card.webp" },
+      ],
     ],
+  },
+
+  /**
+   * The week in three phases, beside a real website of ours being rebuilt
+   * (WeekRebuild.tsx). The phases say how we build yours. About Techtonnik's website say
+   * only what content/case-studies.ts does: its refresh and move took one week.
+   * "Yours" in the heading follows on from the websites above it.
+   */
+  days: {
+    heading: ["How we build yours in\u00a0a\u00a0week,", "day by day"],
+    line: "This is one of ours, rebuilt from the first outline to live.",
+    alt: "Techtonnik's real homepage being rebuilt: first in outline, then the words, then its colours, then the graphics and projects, then on a phone, then live",
+    you: "You:",
+    preview: "Private link",
+    day: "Day {n} of 7",
+    live: "Live",
+    controls: { play: "Play the replay", pause: "Pause the replay", replay: "Play it again" },
+    phases: [
+      { days: "Days 1 and 2", title: "We write and design", body: "Your form becomes the words. Then your colours, your logo and your photos go in.", you: "nothing, the form was your part" },
+      { days: "Days 3 to 5", title: "We build, you check", body: `Every page gets built. You see it on the Thursday, and you have ${rounds} rounds of changes.`, you: "a look on Thursday, your yes on Friday" },
+      { days: "Days 6 and 7", title: "We test it and put it live", body: "Checked on phones, on your own domain, and set up for Google and AI search.", you: "send people the link" },
+    ],
+    site: {
+      address: "techtonnik.com",
+      href: "/case-studies/techtonnik",
+      credit: "Techtonnik's real website.",
+      fact: "Its refresh and move took us 1 week.",
+      /** Its homepage as it went live, the same with its graphics taken out, on a phone, and its wallpaper. */
+      page: `${pictures}/techtonnik-page.webp`,
+      plain: `${pictures}/techtonnik-plain.webp`,
+      phone: `${pictures}/techtonnik-phone.webp`,
+      wallpaper: `${pictures}/techtonnik-wallpaper.webp`,
+    },
+    note: starts,
+    cta: book,
+  },
+
+  /**
+   * Why a website at all (WhyWebsite.tsx). The scenes are made up. The numbers are
+   * real, read on 30 Dec 2026, and say only what their source says:
+   * - $521k: content/case-studies.ts, Scottish Luxury Experience. It took ads as well.
+   * - 42%: citations in about 200,000 local searches on ChatGPT and Google's AI.
+   * - 39% and 54%: surveys of people in the US. DreamHost sells hosting.
+   * Never write that ads "convert more" with a website: we have no source for that.
+   */
+  why: {
+    heading: ["Why get a website?", "It makes everything else you do pay off."],
+    line: "Four things you may already be doing, with and without one.",
+    day: "/search-ascent/ranges-day.webp",
+    night: `${pictures}/ranges-after-dark.webp`,
+    photo: `${pictures}/garden-bench.webp`,
+    states: ["Without a website", "With a website"],
+    items: [
+      {
+        kind: "ad",
+        when: "You pay for an ad",
+        example: "Garden design near you",
+        without: { title: "It opens your Instagram", text: "They scroll a little, then leave." },
+        with: { title: "It opens a page about just that", text: "They read it and ask for a quote." },
+        stat: { value: "$521k", text: "in booked trips in 7 months, from ads to a website we built", by: "The Scottish Luxury Experience, with ads by MOD Digital", href: "/case-studies/scottish-luxury-experience" },
+      },
+      {
+        kind: "ai",
+        when: "Someone asks ChatGPT",
+        example: "Who designs small gardens near me?",
+        without: { title: "It has nothing of yours to read", text: "So it talks about somebody else." },
+        with: { title: "It can learn from your website", text: "What you do, where, and what it costs." },
+        stat: { value: "42%", text: "of the sources AI uses for local searches are businesses' own websites", by: "BrightLocal, 2026", href: "https://www.brightlocal.com/research/local-ai-visibility-study/" },
+      },
+      {
+        kind: "friend",
+        when: "A friend recommends you",
+        example: "You should call them, they did our garden",
+        without: { title: "They look you up and find nothing", text: "Now they're not so sure." },
+        with: { title: "They see your work and your prices", text: "And a button to get in touch." },
+        stat: { value: "39%", text: "of people have turned a local business down because it had no website", by: "DreamHost, US survey, 2026", href: "https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/" },
+      },
+      {
+        kind: "review",
+        when: "You get a great review",
+        example: "New review",
+        without: { title: "They look for your website", text: "There isn't one, so it ends there." },
+        with: { title: "They click through to your website", text: "And the review has done its job." },
+        stat: { value: "54%", text: "of people go to the business's website after reading good reviews", by: "BrightLocal, US survey, 2026", href: "https://www.brightlocal.com/research/local-consumer-review-survey/" },
+      },
+    ],
+  },
+
+  /** What goes on the five pages, for four kinds of business (FivePages.tsx). Plans, so no invented facts in them. */
+  fivePages: {
+    heading: [`Is ${week.pages} pages enough?`, "For most small businesses, yes."],
+    line: "Pick what you do, and see how we'd use them.",
+    pick: "What you do",
+    sets: [
+      {
+        label: "Trades",
+        pages: [
+          { name: "Home", job: "What you do, where, and how to reach you", blocks: [{ kind: "photo", text: "Your best job" }, { kind: "line", icon: "map-pin", text: "The areas you cover" }, { kind: "quote", text: "What a customer says" }, { kind: "button", text: "Get a quote" }] },
+          { name: "Services", job: "Every job you take on, in plain words", blocks: [{ kind: "rows", icon: "wrench", text: "What you do", rows: ["The big jobs", "The small jobs", "Emergencies"] }, { kind: "button", text: "Ask about a job" }] },
+          { name: "Our work", job: "Photos that do the convincing", blocks: [{ kind: "grid", text: "Before and after" }, { kind: "line", icon: "clock", text: "How long each one took" }] },
+          { name: "About", job: "Who turns up at the door", blocks: [{ kind: "person", text: "You and your team" }, { kind: "rows", text: "Why people trust you", rows: ["Insurance", "Qualifications", "Guarantee"] }] },
+          { name: "Contact", job: "A form they can finish on a phone", blocks: [{ kind: "form", text: "Get a quote", rows: ["Name", "What's the job?", "Phone"] }, { kind: "button", text: "Send" }, { kind: "line", icon: "clock", text: "Opening hours" }] },
+        ],
+      },
+      {
+        label: "Lawyers and accountants",
+        pages: [
+          { name: "Home", job: "Who you help, and with what", blocks: [{ kind: "photo", icon: "users", text: "You with a client" }, { kind: "line", icon: "briefcase", text: "Who you work with" }, { kind: "quote", text: "What a client says" }, { kind: "button", text: "Ask a question" }] },
+          { name: "Services", job: "What you handle, one by one", blocks: [{ kind: "rows", icon: "file-text", text: "What we handle", rows: ["Your main service", "The one after that", "One-off advice"] }, { kind: "button", text: "Tell us what you need" }] },
+          { name: "Prices", job: "How you charge, so nobody has to guess", blocks: [{ kind: "rows", icon: "receipt", text: "What it costs", rows: ["Fixed prices", "Monthly plans", "First call"] }, { kind: "line", icon: "answer", text: "What's not included" }] },
+          { name: "About", job: "The people they'll be talking to", blocks: [{ kind: "person", text: "You and your team" }, { kind: "rows", text: "Why people trust you", rows: ["Qualifications", "Memberships", "Experience"] }] },
+          { name: "Contact", job: "An easy first step", blocks: [{ kind: "form", text: "Ask a question", rows: ["Name", "How can we help?", "Email"] }, { kind: "button", text: "Send" }, { kind: "line", icon: "map-pin", text: "Where your office is" }] },
+        ],
+      },
+      {
+        label: "Coaches and trainers",
+        pages: [
+          { name: "Home", job: "Who it's for, and what changes", blocks: [{ kind: "photo", icon: "users", text: "You with a client" }, { kind: "line", icon: "check", text: "Who you're right for" }, { kind: "quote", text: "What a client says" }, { kind: "button", text: "Ask about a session" }] },
+          { name: "Sessions", job: "What a session is like", blocks: [{ kind: "rows", icon: "clock", text: "Ways to work with you", rows: ["One-to-one", "Small groups", "Online"] }, { kind: "button", text: "Which one suits me?" }] },
+          { name: "Prices", job: "One look and they know", blocks: [{ kind: "rows", icon: "receipt", text: "What it costs", rows: ["Single session", "Monthly", "First session"] }, { kind: "line", icon: "calendar", text: "How to cancel or move" }] },
+          { name: "About", job: "Your story, kept short", blocks: [{ kind: "person", text: "You" }, { kind: "rows", text: "Why people trust you", rows: ["Your training", "How you work", "Who you've helped"] }] },
+          { name: "Contact", job: "The first message made easy", blocks: [{ kind: "form", text: "Say hello", rows: ["Name", "What's your goal?", "Email"] }, { kind: "button", text: "Send" }, { kind: "line", icon: "map-pin", text: "Where you train" }] },
+        ],
+      },
+      {
+        label: "Consultants",
+        pages: [
+          { name: "Home", job: "The problem you solve, in one line", blocks: [{ kind: "photo", icon: "user", text: "A good photo of you" }, { kind: "line", icon: "building", text: "Who you've worked with" }, { kind: "quote", text: "What a client says" }, { kind: "button", text: "Talk to me" }] },
+          { name: "Services", job: "What they can hire you for", blocks: [{ kind: "rows", icon: "briefcase", text: "Ways to work together", rows: ["A project", "Every month", "One day"] }, { kind: "button", text: "Tell me about yours" }] },
+          { name: "Results", job: "Work you can talk about", blocks: [{ kind: "rows", icon: "chart", text: "One project at a time", rows: ["What was wrong", "What you did", "What changed"] }, { kind: "quote", text: "The client, in their words" }] },
+          { name: "About", job: "Why you, and not a bigger firm", blocks: [{ kind: "person", text: "You" }, { kind: "rows", text: "Why people trust you", rows: ["Where you've worked", "Talks and articles", "How you work"] }] },
+          { name: "Contact", job: "A short way in", blocks: [{ kind: "form", text: "Start a project", rows: ["Name", "What do you need?", "Email"] }, { kind: "button", text: "Send" }, { kind: "line", icon: "clock", text: "When you'll reply" }] },
+        ],
+      },
+    ],
+    more: { text: `Need more? ${zenith.name} has up to ${zenith.pages} pages for ${zenith.price}, once.`, label: "Compare the packages", href: "/pricing" },
   },
 
   /** Real projects that were quick. None of them was this package, and the line under them says so. */
@@ -322,7 +486,7 @@ export const websiteInAWeek = {
         client: "Techtonnik",
         slug: "techtonnik",
         logo: "/logos-white/techtonnik.png",
-        thumb: "/case-studies/techtonnik/card.webp",
+        thumb: "/portfolio-blocky/techtonnik.webp",
         liveUrl: "https://www.techtonnik.com",
         title: "A software company's website, refreshed and moved to custom code",
         stats: [
@@ -334,7 +498,7 @@ export const websiteInAWeek = {
         client: "Katie Hailey",
         slug: "katie-hailey",
         logo: "",
-        thumb: "/case-studies/katie-hailey/card.webp",
+        thumb: "/portfolio-blocky/katie-hailey.webp",
         liveUrl: "https://www.katiehailey.com",
         title: "Yoga, sound healing and retreats, with event booking she runs herself",
         stats: [
@@ -343,15 +507,43 @@ export const websiteInAWeek = {
         ],
       },
       {
+        client: "Pressure Test Scotland",
+        slug: "pressure-test-scotland",
+        logo: "",
+        thumb: "/portfolio-blocky/pressure-test-scotland.webp",
+        liveUrl: "https://www.pressuretestscotland.co.uk",
+        title: "A water mains tester whose quote form is the first thing you see",
+        detail: "Every service has its own page, and every quote request is stored, not just emailed. Built with Wellington Web Co.",
+        stats: [
+          { value: "3 weeks", label: "From brief to launch" },
+          { value: "1 form", label: "On the first screen" },
+        ],
+      },
+      {
+        client: "Just Stay",
+        slug: "just-stay",
+        logo: "",
+        thumb: "/portfolio-blocky/just-stay.webp",
+        liveUrl: "https://www.juststaytoday.co.uk",
+        title: "Short stays for guests, and a steady way to sign up landlords",
+        detail: "Guests book direct, landlords leave their details, and the list of properties keeps itself up to date.",
+        stats: [
+          { value: "4 weeks", label: "Kickoff to launch" },
+          { value: "2 in 1", label: "Guest bookings and landlord enquiries" },
+        ],
+      },
+      {
         client: "STiLBY",
         slug: "stilby",
         logo: "/logos-white/stilby.png",
-        thumb: "/case-studies/stilby/card.webp",
+        thumb: "/portfolio-blocky/stilby.webp",
         liveUrl: "https://www.stilby.eu",
-        title: "Websites to open up Montenegro and Slovakia",
+        title: "Made-to-measure facade pieces for architects, ready for two new markets",
+        detail: "They make decorative elements for buildings, inside and out. A catalogue, their projects and a page for architects, built to take them into Montenegro and Slovakia.",
         stats: [
           { value: "2 weeks", label: "To launch" },
           { value: "3", label: "Languages" },
+          { value: "2", label: "New markets" },
         ],
       },
     ],
@@ -479,7 +671,6 @@ export const websiteInAWeek = {
     window: {
       alt: `An example of a missed deadline: on day ${days + 1} the website isn't live yet, the full ${refund} goes back, and we finish it anyway`,
       title: `Day ${days + 1}`,
-      example: "Example",
       rows: [
         { icon: "globe", what: "Your website", state: "Not live yet" },
         { icon: "receipt", what: "Your refund", state: "Sent", done: true },

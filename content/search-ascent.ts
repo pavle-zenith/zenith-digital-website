@@ -376,7 +376,7 @@ export const searchAscent = {
         slug: "hunting-brook-gardens",
         // No logo in the repo, so the card writes the name.
         logo: "",
-        thumb: "/case-studies/hunting-brook-gardens/card.webp",
+        thumb: "/portfolio-blocky/hunting-brook-gardens.webp",
         liveUrl: "",
         title: "The landing pages that sell Jimi Blake's garden courses and events",
         stats: [

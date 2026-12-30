@@ -67,7 +67,7 @@ export function EverythingItTakes() {
             </div>
           </div>
           <Panel className="absolute bottom-4 right-4 w-[15rem] md:max-xl:[&_li:first-child]:hidden xl:bottom-6 xl:right-6 xl:w-[16rem]" delay={1.1}>
-            <PanelTitle>{pages.list.title}</PanelTitle>
+            <PanelTitle example={c.example}>{pages.list.title}</PanelTitle>
             <Rows rows={pages.list.rows} start={1.35} />
           </Panel>
         </Card>
@@ -162,7 +162,7 @@ export function EverythingItTakes() {
 
         <Card {...report} className="h-[23rem] md:h-[27rem] lg:col-span-4" sizes={SMALL} position="object-[50%_60%]">
           <Panel className="absolute inset-x-4 top-3 md:inset-x-6 md:top-5" delay={0.15}>
-            <PanelTitle>{report.month}</PanelTitle>
+            <PanelTitle example={c.example}>{report.month}</PanelTitle>
             <div aria-hidden className="mt-2 flex h-20 items-end gap-[7px] border-b border-light-border">
               {BARS.map((h, i) => (
                 <span
@@ -262,11 +262,11 @@ export function Panel({ className, delay, children }: { className?: string; dela
   );
 }
 
-export function PanelTitle({ children }: { children: React.ReactNode }) {
+export function PanelTitle({ example, children }: { example?: string; children: React.ReactNode }) {
   return (
     <p className="flex items-baseline justify-between gap-3 text-body font-medium">
       {children}
-      <span className="text-[0.875rem] font-normal text-light-muted">{c.example}</span>
+      {example ? <span className="text-[0.875rem] font-normal text-light-muted">{example}</span> : null}
     </p>
   );
 }

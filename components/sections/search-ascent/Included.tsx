@@ -27,8 +27,10 @@ export function Included({ data = searchAscent.included }: { data?: typeof searc
       <SnapSlider
         by={3}
         header={
-          <h2 className="font-display text-statement font-medium tracking-tight text-balance">
-            {heading[0]} <span className="block text-light-muted">{heading[1]}</span>
+          // One line wherever it fits beside the arrows (owner, 30 Dec 2026). The width is
+          // what the arrows leave on a small phone; the price itself never splits.
+          <h2 className="max-sm:max-w-[13.6rem] font-display text-statement font-medium tracking-tight text-balance">
+            {heading[0]} <span className="whitespace-nowrap text-light-muted">{heading[1]}</span>
           </h2>
         }
         labels={{ prev, next, region: heading.join(" ") }}

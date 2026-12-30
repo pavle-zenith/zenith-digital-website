@@ -10,12 +10,15 @@ import { Included } from "@/components/sections/search-ascent/Included";
 import { PriceBar } from "@/components/sections/search-ascent/PriceBar";
 import { Questions } from "@/components/sections/search-ascent/Questions";
 import { Summit } from "@/components/sections/search-ascent/Summit";
+import { FivePages } from "@/components/sections/website-in-a-week/FivePages";
 import { LookedUp } from "@/components/sections/website-in-a-week/LookedUp";
-import { WeekDays } from "@/components/sections/website-in-a-week/WeekDays";
 import { WeekEverything } from "@/components/sections/website-in-a-week/WeekEverything";
 import { WeekGuarantee } from "@/components/sections/website-in-a-week/WeekGuarantee";
 import { WeekHero } from "@/components/sections/website-in-a-week/WeekHero";
+import { WeekRebuild } from "@/components/sections/website-in-a-week/WeekRebuild";
+import { WeekWebsites } from "@/components/sections/website-in-a-week/WeekWebsites";
 import { WhyItDrags } from "@/components/sections/website-in-a-week/WhyItDrags";
+import { WhyWebsite } from "@/components/sections/website-in-a-week/WhyWebsite";
 import { HERO_ID, websiteInAWeek as c } from "@/content/website-in-a-week";
 import { ORG_ID, SITE } from "@/lib/schema";
 import { defaultShareImages } from "@/lib/shareImage";
@@ -93,13 +96,16 @@ export default function WebsiteInAWeekPage() {
       <JsonLd data={graph} />
       <WeekHero />
       <LookedUp />
+      <WhyWebsite data={c.why} />
       <WhyItDrags />
       <WeekEverything />
-      <WeekDays />
+      <WeekWebsites data={c.websites} />
+      <WeekRebuild data={c.days} />
       <Clients data={c.clients} />
       <CaseStudies data={results} centered>
         <p className="mt-6 text-center text-[0.875rem] leading-snug text-balance text-light-muted">{source}</p>
       </CaseStudies>
+      <FivePages data={c.fivePages} />
       <Fit data={c.fit} />
       <Goodbye data={c.goodbye} />
       <AscentPricing data={c.pricing} guarantee={c.hero.guarantee} tag={c.pricing.tag} />

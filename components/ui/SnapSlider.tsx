@@ -59,7 +59,7 @@ export function SnapSlider({
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-6 md:gap-8">
+      <div className="flex flex-wrap items-end justify-between gap-6 max-sm:gap-x-3 md:gap-8">
         <div className="max-w-3xl">{header}</div>
         <div
           className={cn(

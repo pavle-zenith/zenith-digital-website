@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  * The problem, twice, over mountain chains at night: someone looks you up, finds
  * no website or an old one, and calls somebody else (owner, 30 Dec 2026, after
  * the big problem section on The Search Ascent's page). Same windows, rows and
- * timing as BuyersSearching.tsx. Both are made up, so both say "Example".
+ * timing as BuyersSearching.tsx. Both are made up.
  */
 export function LookedUp() {
   const c = websiteInAWeek.looked;
@@ -34,7 +34,7 @@ export function LookedUp() {
         <p className="mx-auto mt-3 max-w-[36rem] text-center text-body-lg text-balance text-text/80 md:mt-4">{c.line}</p>
 
         <div className="mx-auto mt-8 grid max-w-[72rem] gap-8 md:mt-12 lg:grid-cols-2 lg:gap-5">
-          <Window title={google.title} example={c.example} sent="0.1s">
+          <Window title={google.title} sent="0.1s">
             <div className={cn("flex grow flex-col p-1.5", glassRimNight, whiter)}>
               <GoogleBar query={google.query} className="md:min-h-14" />
               <div className={cn("grow gap-3 py-3 md:gap-3.5 md:py-4", glassRow, css.listed)} style={vars({ "--i": 0 })}>
@@ -52,7 +52,7 @@ export function LookedUp() {
             </div>
           </Window>
 
-          <Window title={website.title} example={c.example} sent="1.2s">
+          <Window title={website.title} sent="1.2s">
             <div className={cn("flex grow flex-col p-1.5", glassRimNight, whiter)}>
               <p className={cn("min-h-[3.25rem] gap-2.5 text-body font-medium md:min-h-14 md:text-body-lg", glassRow, glassSolid)}>
                 <FeatureIcon name="globe" className="h-[18px] w-[18px] shrink-0" />

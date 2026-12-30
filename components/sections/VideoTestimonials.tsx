@@ -88,6 +88,14 @@ type VideoData = {
   items: VideoItem[];
   /** A dark photo behind the section, in place of the studio texture. */
   backdrop?: string;
+  /** Said after the heading, on a line of its own in the muted colour. */
+  headingEnd?: string;
+  /**
+   * The backdrop is a texture, ice at night: it stops at the side lines, with
+   * white beyond them, and its blue stays out of the cards' glass (owner,
+   * 30 Dec 2026).
+   */
+  ice?: boolean;
 };
 
 /**
@@ -110,6 +118,8 @@ export function VideoTestimonials({
   trackId,
   layout = "grid",
   fullQuotes = false,
+  centered = false,
+  children,
 }: {
   data?: VideoData;
   slider?: boolean;
@@ -131,6 +141,10 @@ export function VideoTestimonials({
   layout?: "grid" | "quotes-column" | "feature";
   /** Show each quote whole rather than its first sentence. */
   fullQuotes?: boolean;
+  /** A centred heading at statement size, with no intro beside it. */
+  centered?: boolean;
+  /** Under the videos, on the same mountain. */
+  children?: React.ReactNode;
 }) {
   const quotesColumn = layout === "quotes-column" && !slider;
   const feature = layout === "feature" && !slider;
@@ -208,11 +222,18 @@ export function VideoTestimonials({
   };
 
   return (
-    <div className="relative isolate overflow-hidden">
+    <div className={cn("relative isolate overflow-hidden", data.ice && "bg-light-bg")}>
       {/* Dark tone only: the mountain (homepage), or the faint studio texture */}
       {dark && data.backdrop ? (
-        <div className="absolute inset-0 -z-10 bg-night">
-          <Image src={data.backdrop} alt="" fill sizes="100vw" className="object-cover object-[50%_0%] opacity-70" aria-hidden />
+        <div className={cn("absolute inset-0 -z-10 bg-night", data.ice && "mx-auto max-w-site")}>
+          <Image
+            src={data.backdrop}
+            alt=""
+            fill
+            sizes={data.ice ? "(max-width: 767px) 400vw, (min-width: 1440px) 1920px, 200vw" : "100vw"}
+            className={cn("object-cover opacity-70", !data.ice && "object-[50%_0%]")}
+            aria-hidden
+          />
         </div>
       ) : dark ? (
         <div className="absolute inset-0 -z-10 bg-bg">
@@ -238,7 +259,12 @@ export function VideoTestimonials({
       >
         {/* Header: heading left, intro right (plus arrows in slider mode).
             Skipped entirely when the section has no heading or intro. */}
-        {hasHeader ? (
+        {centered ? (
+          <h2 className="text-center font-display text-statement font-medium tracking-tight text-balance">
+            {data.heading}
+            {data.headingEnd ? <span className="block text-white/70"> {data.headingEnd}</span> : null}
+          </h2>
+        ) : hasHeader ? (
           <div className="grid gap-4 md:grid-cols-2 md:items-start md:gap-8">
             {data.heading ? (
               <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">
@@ -302,6 +328,7 @@ export function VideoTestimonials({
                 key={item.name}
                 item={item}
                 quote={fullQuotes ? item.quote : firstSentence(item.quote)}
+                rim={cn(glassRimNight, data.ice && "backdrop-saturate-50")}
                 onOpen={() => setActive(i)}
                 className={
                   slider ? "md:w-[calc((100%-1.5rem)/2)] md:shrink-0 md:snap-start lg:w-[calc((100%-3rem)/3)]" : undefined
@@ -456,6 +483,7 @@ export function VideoTestimonials({
             </div>
           ) : null}
         </div>
+        {children}
       </Section>
 
       {/* Blurred video overlay. Portaled to <body>: this section's wrapper is
@@ -544,16 +572,18 @@ export function VideoTestimonials({
 function GlassVideoCard({
   item,
   quote,
+  rim,
   onOpen,
   className,
 }: {
   item: VideoItem;
   quote: string;
+  rim: string;
   onOpen: () => void;
   className?: string;
 }) {
   // tone-light: a white ground in a dark section, so it takes the ink focus ring back.
-  const card = cn("tone-light group flex flex-col p-1.5 text-left text-light-text", glassRimNight, className);
+  const card = cn("tone-light group flex flex-col p-1.5 text-left text-light-text", rim, className);
   const inside = (
     <>
       <span className="relative block aspect-square w-full overflow-hidden rounded-[4px] bg-surface">

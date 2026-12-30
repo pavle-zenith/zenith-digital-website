@@ -87,7 +87,7 @@ export function Audit() {
             />
             <button
               type="submit"
-              className="btn-animated group inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-[6px] px-6 py-3 sm:w-auto text-body font-medium text-accent-ink transition"
+              className="btn-animated group btn w-full shrink-0 sm:w-auto"
             >
               {audit.cta.label}{" "}
               <span aria-hidden className="btn-arrow">

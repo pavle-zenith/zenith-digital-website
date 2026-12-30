@@ -39,7 +39,7 @@ export function FaqMaster() {
             <div className="mt-8 flex flex-col gap-3">
               <a
                 href={`mailto:${fContact.email}`}
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-[6px] btn-animated px-6 py-3 text-body font-medium text-accent-ink"
+                className="group btn w-full btn-animated"
               >
                 {fContact.email}{" "}
                 <span aria-hidden className="btn-arrow">
@@ -48,7 +48,7 @@ export function FaqMaster() {
               </a>
               <a
                 href={`tel:${fContact.phone.replace(/\s/g, "")}`}
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-[6px] border border-light-border bg-light-bg px-6 py-3 text-body font-medium text-light-text transition hover:bg-light-surface"
+                className="group btn w-full btn-line"
               >
                 {fContact.phone}{" "}
                 <span aria-hidden className="btn-arrow">

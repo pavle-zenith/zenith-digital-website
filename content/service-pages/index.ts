@@ -1,3 +1,4 @@
+import { websiteAndSeoPath } from "../packages";
 import { wixStudioWebsiteDesign } from "./wix-studio-website-design";
 import { wixStudioDevelopment } from "./wix-studio-development";
 import { websiteMigration } from "./website-migration";
@@ -34,8 +35,8 @@ const PREVIEW = process.env.PREVIEW_UNPUBLISHED === "1";
 /** Pages that get a route: the live set, plus unpublished ones in preview. */
 export const routableServicePages = PREVIEW ? allServicePages : servicePages;
 
-/** Live slugs, for the hub links and the sitemap. */
-export const servicePageSlugs = new Set(servicePages.map((p) => p.slug));
+/** Live slugs, for the hub links. The Search Ascent's page has a route of its own, not a [slug] one. */
+export const servicePageSlugs = new Set([...servicePages.map((p) => p.slug), websiteAndSeoPath.split("/").at(-1)!]);
 
 export function getServicePage(slug: string): ServicePageContent | undefined {
   return routableServicePages.find((p) => p.slug === slug);

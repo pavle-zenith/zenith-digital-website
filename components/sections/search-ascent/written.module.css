@@ -1,0 +1,50 @@
+/*
+ * Two rows of written testimonials drifting past each other (WrittenWall.tsx).
+ * Each row holds its cards twice, so half its width is one loop. Off screen the
+ * browser skips the row altogether (content-visibility), and its motion with it.
+ */
+.row {
+  overflow: hidden;
+  /* The cards run out at both ends */
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  content-visibility: auto;
+  /* The two rows' own height, shared out: a wrong guess here moves the whole page
+     under a visitor who jumps to the booking section. */
+  contain-intrinsic-height: auto 13.8rem;
+}
+@media (min-width: 640px) {
+  .row {
+    contain-intrinsic-height: auto 12.7rem;
+  }
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: drift var(--loop) linear infinite;
+}
+.back .track {
+  animation-direction: reverse;
+}
+/* Whoever is reading, with a mouse or the keyboard, stops it */
+.row:hover .track,
+.row:focus-visible .track {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Without motion each row is scrolled by hand, and holds its cards once. */
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    overflow-x: auto;
+  }
+  .track {
+    animation: none;
+  }
+  .again {
+    display: none;
+  }
+}

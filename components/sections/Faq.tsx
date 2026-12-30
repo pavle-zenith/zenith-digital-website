@@ -22,13 +22,22 @@ type FaqData = {
 export function Faq({
   data = faqSection,
   frameClassName = "!py-16 md:!py-20",
+  firstOpen = false,
+  pale = false,
+  children,
 }: {
   data?: FaqData;
   /** The section's vertical padding, for a page with its own rhythm. */
   frameClassName?: string;
+  /** Starts with the first answer showing. */
+  firstOpen?: boolean;
+  /** On the pale ground, with white cards. */
+  pale?: boolean;
+  /** Under the heading, in the left column. */
+  children?: React.ReactNode;
 }) {
   return (
-    <Section tone="light" frameClassName={frameClassName}>
+    <Section tone="light" className={cn(pale && "!bg-light-surface")} frameClassName={frameClassName}>
       {/* With only a heading above it, the list sits closer on phones */}
       <div
         className={cn(
@@ -39,8 +48,8 @@ export function Faq({
         {/* Left: sticky heading */}
         <div className="lg:sticky lg:top-[calc(6rem+var(--announce-h))] lg:self-start">
           <h2 className="font-display text-h2 font-medium leading-tight tracking-tight">
-            {data.heading.map((line) => (
-              <span key={line} className="block">
+            {data.heading.map((line, i) => (
+              <span key={line} className={cn("block", pale && i > 0 && "text-light-muted")}>
                 {line}
               </span>
             ))}
@@ -57,10 +66,11 @@ export function Faq({
               ))}
             </div>
           ) : null}
+          {children}
         </div>
 
         {/* Right: accordion of bordered cards */}
-        <FaqAccordion items={data.items} />
+        <FaqAccordion items={data.items} firstOpen={firstOpen} cardClassName={cn(pale && "bg-light-bg")} />
       </div>
     </Section>
   );

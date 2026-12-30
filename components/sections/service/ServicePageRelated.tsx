@@ -78,7 +78,7 @@ export function ServicePageRelated({ data }: { data: ServicePageContent }) {
               {/* Secondary-button styling on a span, not a nested <a>: the whole
                   card is already the link, and an anchor inside an anchor is
                   invalid and traps keyboard users on a second tab stop. */}
-              <span className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[6px] border border-light-border px-6 py-3 text-body font-medium text-light-text transition group-hover:bg-light-bg sm:w-auto sm:self-start">
+              <span className="mt-6 btn w-full border border-light-border text-light-text transition group-hover:bg-light-bg sm:w-auto sm:self-start">
                 Explore this service
                 <span aria-hidden className="btn-arrow">
                   &rarr;

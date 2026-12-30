@@ -31,7 +31,7 @@ export function AuditBy() {
           <div className="mt-8 flex flex-col-reverse gap-7 sm:flex-row sm:items-center sm:gap-6 lg:gap-5 xl:gap-7">
             <Link
               href={c.cta.href}
-              className="group inline-flex h-13 w-full shrink-0 items-center justify-center gap-2 rounded-[6px] bg-white px-6 text-body font-medium text-bg transition hover:bg-white/90 active:scale-[.99] sm:w-auto"
+              className="group btn btn-white h-13 w-full shrink-0 active:scale-[.99] sm:w-auto"
             >
               {c.cta.label}
               <span aria-hidden className="btn-arrow">

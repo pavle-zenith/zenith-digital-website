@@ -631,7 +631,7 @@ export const pApply = {
   heading: "Apply to partner",
   founder: {
     headline: "All quotes go to Pavle.",
-    note: "Applications come straight to the founder. No sales team, no account managers, no queue. If we're a fit, you'll know within one business day.",
+    note: "Applications come straight to the founder. No sales team, no account managers, no queue. If we're a fit, you'll know the same day.",
     name: "Pavle Maoduš",
     role: "Founder, Zenith Digital",
     photo: "/team/pavle.jpg",
@@ -658,6 +658,6 @@ export const pApply = {
   },
   submit: "Send application",
   success:
-    "Application received. We'll come back to you within one business day.",
+    "Application received. We'll come back to you the same day.",
   errorFallback: "Or email us directly at hello@thezenithdigital.com.",
 };

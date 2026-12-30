@@ -587,10 +587,10 @@ const inputCls =
   "mt-1.5 w-full scroll-mb-28 rounded-btn border border-light-border bg-light-bg px-4 py-3 text-body text-light-text outline-none transition placeholder:text-light-muted focus:border-light-muted aria-invalid:border-negative";
 
 const primaryCls =
-  "btn-animated group inline-flex flex-1 items-center justify-center gap-2 rounded-btn border border-transparent px-6 py-3.5 text-body font-medium text-accent-ink transition active:scale-[.99] disabled:opacity-60";
+  "btn-animated group btn flex-1 border-transparent active:scale-[.99] disabled:opacity-60";
 
 const backCls =
-  "inline-flex shrink-0 items-center justify-center rounded-btn border border-light-border px-5 py-3.5 text-body font-medium text-light-text transition hover:bg-light-surface active:scale-[.99]";
+  "btn shrink-0 btn-line active:scale-[.99]";
 
 const linkCls = "font-medium text-light-text underline underline-offset-4 transition hover:text-accent";
 

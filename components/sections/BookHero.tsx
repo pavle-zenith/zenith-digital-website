@@ -4,11 +4,11 @@ import { BookingCard } from "@/components/sections/booking/BookingCard";
 import { BeforeBooking, HeroWords } from "@/components/sections/booking/BookingProvider";
 import { WriteLink } from "@/components/sections/booking/WriteLink";
 import { ContactIcon } from "@/components/ui/ContactIcon";
+import { GoogleStars } from "@/components/ui/GoogleStars";
 import { LogoMarquee } from "@/components/ui/LogoMarquee";
 import { PeakVideo } from "@/components/ui/PeakVideo";
 import { Section } from "@/components/ui/Section";
 import { bookHero } from "@/content/book-a-call";
-import { founderCore } from "@/content/founder";
 import { logos } from "@/content/home";
 
 /**
@@ -24,7 +24,9 @@ export function BookHero() {
       divide={false}
       // Nav looks for this: the bar stays dark while it is over the hero.
       id="night-hero"
-      className="relative isolate overflow-hidden !bg-night"
+      // The card changes height at every step on phones and scrolls itself to
+      // the top. The browser holding the page still would push it off the mark.
+      className="relative isolate overflow-hidden !bg-night max-md:[overflow-anchor:none]"
       frameClassName="!py-0"
     >
       <div className="relative">
@@ -65,40 +67,12 @@ export function BookHero() {
           <LogoMarquee
             tone="dark"
             logos={logos.items}
-            caption={<Reviews />}
+            caption={<GoogleStars />}
             className="max-sm:!pb-9 max-sm:!pt-6 sm:max-lg:!gap-4 sm:max-lg:!py-6"
           />
         </BeforeBooking>
       </div>
     </Section>
-  );
-}
-
-/** Five stars and where they are. No score, here or anywhere else on the site. */
-function Reviews() {
-  const { label, profile } = bookHero.reviews;
-  const href = founderCore.links.find((l) => l.label === profile)?.href;
-  const stars = (
-    <span className="inline-flex gap-0.5" aria-hidden>
-      {Array.from({ length: 5 }, (_, i) => (
-        <svg key={i} viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor">
-          <path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z" />
-        </svg>
-      ))}
-    </span>
-  );
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener"
-      className="group inline-flex min-h-11 items-center gap-3 lg:min-h-0"
-    >
-      {stars}
-      <span className="underline decoration-white/30 underline-offset-4 transition group-hover:decoration-white">
-        {label}
-      </span>
-    </a>
   );
 }
 

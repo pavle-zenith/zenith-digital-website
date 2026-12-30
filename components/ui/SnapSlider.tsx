@@ -24,6 +24,7 @@ export function SnapSlider({
   fitAt,
   trackClassName = "pb-1",
   tone = "light",
+  by = 1,
 }: {
   children: React.ReactNode;
   /** Left of the arrows (server-rendered heading block). */
@@ -36,6 +37,8 @@ export function SnapSlider({
   trackClassName?: string;
   /** The arrows' fill matches the section ground. */
   tone?: "light" | "dark";
+  /** Cards per click of an arrow, or as many as fit if that's fewer. For long rows. */
+  by?: number;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const slides = Children.toArray(children);
@@ -50,7 +53,8 @@ export function SnapSlider({
     if (dir === -1 && el.scrollLeft <= 2) return el.scrollTo({ left: max, behavior: "smooth" });
     const first = el.querySelector<HTMLElement>("[data-slide]");
     const stride = first ? first.getBoundingClientRect().width + GAP : el.clientWidth;
-    el.scrollBy({ left: dir * stride, behavior: "smooth" });
+    const cards = Math.max(1, Math.min(by, Math.floor(el.clientWidth / stride)));
+    el.scrollBy({ left: dir * stride * cards, behavior: "smooth" });
   };
 
   return (

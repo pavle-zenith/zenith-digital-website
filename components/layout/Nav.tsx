@@ -148,7 +148,8 @@ export function Nav({
     };
   }, [open]);
 
-  const [audit, quote] = nav.ctas;
+  const [audit, ask] = nav.ctas;
+  const quote = nav.ctaOn[pathname] ?? ask;
   // Resources > Learn: "All resources" first once the /resources hub has a
   // route (with "Migration guides" opening its moving filter), then the
   // glossary and the cost calculator once each has one.
@@ -263,10 +264,8 @@ export function Nav({
           <Link
             href={audit.href}
             className={cn(
-              "group inline-flex items-center gap-2 rounded-[6px] border px-4 py-2 text-body font-medium transition",
-              night
-                ? "border-white/15 bg-white/10 text-white hover:bg-white/20"
-                : "border-light-border bg-light-surface text-light-text hover:bg-light-border",
+              "group btn min-h-11 px-4 py-2",
+              night ? "border border-white/15 bg-white/10 text-white transition hover:bg-white/20" : "btn-line",
             )}
           >
             {/* Short label from lg to xl, where the full one doesn't fit. */}
@@ -280,12 +279,9 @@ export function Nav({
           {onBooking ? null : (
             <Button
               cta={quote}
-              tone="light"
-              className={cn(
-                "!px-4 !py-2 text-body",
-                // White fill on the dark bar, where the accent disappears.
-                night && "!bg-white !bg-none !text-bg hover:!bg-white/90",
-              )}
+              // White fill on the dark bar, where the accent disappears.
+              tone={night ? "dark" : "light"}
+              className="min-h-11 px-4 py-2"
             />
           )}
         </div>

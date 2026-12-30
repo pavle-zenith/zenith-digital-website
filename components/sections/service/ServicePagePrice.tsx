@@ -1,7 +1,10 @@
+import Link from "next/link";
+
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Packages } from "@/components/sections/Packages";
 import { PriceBlock } from "@/components/sections/pricing/PriceBlock";
 import { Section } from "@/components/ui/Section";
+import { words } from "@/components/ui/words";
 import type { ServicePageContent } from "@/content/service-pages";
 
 /**
@@ -34,6 +37,22 @@ export function ServicePagePrice({ data }: { data: ServicePageContent }) {
   return (
     <>
       <Packages heading={pricing.heading} intro={pricing.note} />
+      {pricing.aside ? (
+        <Section tone="light" frameClassName="!py-8 md:!py-11">
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-12">
+            <p className="text-body-lg font-medium">{words(pricing.aside.text)}</p>
+            <Link
+              href={pricing.aside.link.href}
+              className="group btn w-full shrink-0 whitespace-nowrap btn-line sm:w-auto sm:self-start md:self-center"
+            >
+              {pricing.aside.link.label}
+              <span aria-hidden className="btn-arrow">
+                &rarr;
+              </span>
+            </Link>
+          </div>
+        </Section>
+      ) : null}
       {pricing.pullQuote ? (
         <Section tone="light" frameClassName="!py-12 md:!py-20">
           <p className="mx-auto max-w-3xl text-center font-display text-[clamp(1.375rem,2.4vw,1.75rem)] font-medium leading-snug tracking-tight text-balance text-light-text">

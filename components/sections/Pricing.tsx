@@ -49,7 +49,7 @@ export function Pricing({ data: pricing, className }: { data: PricingData; class
           </div>
           <Link
             href={pricing.cta.href}
-            className="group inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-[6px] bg-white px-6 py-3 text-body font-medium text-bg transition hover:bg-white/90 sm:w-auto"
+            className="group btn w-full shrink-0 btn-white sm:w-auto"
           >
             {pricing.cta.label}{" "}
             <span aria-hidden className="btn-arrow">
@@ -113,8 +113,8 @@ export function Pricing({ data: pricing, className }: { data: PricingData; class
                     <Link
                       href={tier.cta.href}
                       className={cn(
-                        "group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-[6px] px-6 py-3 text-body font-medium transition",
-                        featured ? "bg-white text-bg hover:bg-white/90" : "btn-animated text-accent-ink",
+                        "group mt-8 btn w-full transition",
+                        featured ? "btn-white" : "btn-animated",
                       )}
                     >
                       {tier.cta.label}{" "}

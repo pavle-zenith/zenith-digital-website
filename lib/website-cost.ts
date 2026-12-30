@@ -35,7 +35,7 @@ type Package = {
   price: string;
   /** "Paid upfront", "50% to start, 50% at launch". */
   terms: string;
-  /** "5 weeks". */
+  /** "30 days". */
   delivery: string;
   /** The most pages it covers. */
   pages: number;
@@ -335,7 +335,10 @@ export function estimate(raw: CostInput, book: PriceBook): Estimate {
     timeline = ascent.delivery;
   }
 
-  const platform = platformPlan(book, input.platform, store);
+  const plan = platformPlan(book, input.platform, store);
+  // The monthly price covers the hosting (owner, 30 Dec 2026).
+  const platform: PlatformPlan =
+    monthly && plan.price.kind !== "quoted" ? { ...plan, price: { kind: "fixed", value: eur(0) } } : plan;
 
   const included =
     need === "landing"

@@ -127,10 +127,10 @@ export function CtaBand({
 function BannerButton({ cta }: { cta: CtaLink }) {
   const secondary = cta.variant === "secondary";
   const cls = cn(
-    "group inline-flex w-full items-center justify-center gap-2 rounded-[6px] px-6 py-3 text-body font-medium transition active:scale-[.99] sm:w-auto",
+    "group btn w-full transition active:scale-[.99] sm:w-auto",
     secondary
       ? "border border-white/30 text-white hover:bg-white/10"
-      : "bg-white text-bg hover:bg-white/90",
+      : "btn-white",
   );
   const label = (
     <>

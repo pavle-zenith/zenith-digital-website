@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 
 import { bookContact } from "@/content/book-a-call";
+import { searchAscent } from "@/content/search-ascent";
 
 import {
   isEmail,
@@ -18,7 +19,7 @@ import {
 
 /** What the visitor typed, sent back with an error so the form can refill it. */
 export type ContactValues = Partial<
-  Record<"name" | "email" | "phone" | "website" | "message" | "check", string>
+  Record<"name" | "email" | "phone" | "website" | "message" | "check" | "plan", string>
 >;
 
 export type ContactFormState =
@@ -27,7 +28,8 @@ export type ContactFormState =
   | { status: "error"; message: string; values?: ContactValues };
 
 /**
- * Contact form on /book-a-call. Two delivery legs, both best-effort: the row
+ * Contact form on /book-a-call, and the message form on /services/website-and-seo,
+ * which also asks which plan it's about. Two delivery legs, both best-effort: the row
  * lands in Supabase (the durable record) and a notification goes out through
  * Resend. A submission counts as delivered if either leg succeeds, so the form
  * keeps working while one of them is unconfigured or having a bad day, and a
@@ -61,9 +63,13 @@ export async function submitContact(
   const website = rawWebsite ? normalizeUrl(rawWebsite) : null;
   const check = String(formData.get("check") ?? "").trim();
 
+  // Only on /services/website-and-seo, and only one of the plans on that page.
+  const plan = searchAscent.booking.message.plan.options.find((p) => p.id === formData.get("plan"));
+  const fromAscent = formData.get("page") === searchAscent.path;
+
   // React resets the form after every submission, so an error has to carry
   // the typed values back or the visitor loses everything they wrote.
-  const values: ContactValues = { name, email, phone, website: rawWebsite, message, check };
+  const values: ContactValues = { name, email, phone, website: rawWebsite, message, check, plan: plan?.id };
   const fail = (text: string): ContactFormState => ({
     status: "error",
     message: text,
@@ -96,6 +102,7 @@ export async function submitContact(
     phone: phone || null,
     website,
     message,
+    ...(fromAscent && { payload: { page: searchAscent.path, ...(plan && { plan: plan.label }) } }),
   };
 
   // Looks like spam: kept for review, not emailed, answered as a success.
@@ -122,6 +129,8 @@ export async function submitContact(
       `Email: ${email}`,
       phone && `Phone: ${phone}`,
       website && `Website: ${website}`,
+      plan ? `Plan: ${[plan.label, plan.price].filter(Boolean).join(", ")}` : null,
+      fromAscent && `Sent from: ${searchAscent.path}`,
       "",
       message,
     ],

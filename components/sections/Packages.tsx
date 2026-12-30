@@ -10,6 +10,7 @@ import { Section } from "@/components/ui/Section";
 import { liveGuarantee } from "@/content/guarantee";
 import { packages, type WebsitePackage } from "@/content/packages";
 import { costCalculatorRoutable } from "@/content/tools/status";
+import { words } from "@/components/ui/words";
 import { cn } from "@/lib/utils";
 
 /**
@@ -94,9 +95,9 @@ export function Packages({
 const quietBox = "rounded-card border border-white/15 bg-night/50 p-5 backdrop-blur-xl md:p-8";
 
 const button =
-  "group inline-flex items-center justify-center gap-2 rounded-btn px-6 py-3 text-body font-medium whitespace-nowrap transition";
+  "group btn whitespace-nowrap transition";
 const buttonOutline = "border border-white/40 text-white hover:border-white/70 hover:bg-white/10";
-const buttonSolid = "btn-animated border border-accent text-accent-ink";
+const buttonSolid = "btn-animated";
 
 /**
  * One of the two halves: name and lead, then price and button, then what's
@@ -142,10 +143,7 @@ function MainPackage({ item, lead = false }: { item: WebsitePackage; lead?: bool
         {lead ? <AscentScene /> : <NightPeak />}
         <Price item={item} className="text-[3.25rem] lg:text-[4.5rem]" />
         <p className={cn("mt-3 text-body", soft)}>{words(item.terms)}</p>
-        <BookLink
-          item={item}
-          className={cn(lead ? buttonSolid : buttonOutline, "mt-6 w-full sm:max-md:w-auto lg:mt-7 lg:w-auto lg:px-10")}
-        />
+        <PackageLinks item={item} lead={lead} />
       </div>
 
       <div
@@ -245,6 +243,33 @@ function Price({ item, className }: { item: WebsitePackage; className: string })
   );
 }
 
+/**
+ * A package with a page of its own sends people there first, and to a call second.
+ * Stacked, because side by side the second one covers the front climber.
+ */
+function PackageLinks({ item, lead }: { item: WebsitePackage; lead: boolean }) {
+  const main = cn(lead ? buttonSolid : buttonOutline, "w-full sm:max-md:w-auto");
+  return (
+    <div className="mt-6 flex flex-col gap-3 sm:max-md:flex-row lg:mt-7 lg:w-fit">
+      {item.page ? (
+        <>
+          <Link href={item.page.href} className={cn(button, main)}>
+            {item.page.label}
+            <span className="sr-only">: {item.name}</span>
+            <Arrow />
+          </Link>
+          <BookLink
+            item={item}
+            className="w-full border border-light-text/25 bg-white/50 hover:bg-white/80 sm:max-md:w-auto"
+          />
+        </>
+      ) : (
+        <BookLink item={item} className={cn(main, "lg:px-10")} />
+      )}
+    </div>
+  );
+}
+
 function BookLink({ item, className }: { item: WebsitePackage; className: string }) {
   return (
     <Link href={item.cta.href} className={cn(button, className)}>
@@ -266,21 +291,6 @@ export function Ticks({ list, className }: { list: string[]; className?: string 
       ))}
     </ul>
   );
-}
-
-/** Keeps "6-month" and the like in one piece, on top of `keepLast`. */
-function words(text: string) {
-  return keepLast(text)
-    .split(/(\w+-\w+)/)
-    .map((part, i) =>
-      i % 2 ? (
-        <span key={i} className="whitespace-nowrap">
-          {part}
-        </span>
-      ) : (
-        part
-      ),
-    );
 }
 
 function Arrow() {

@@ -30,7 +30,7 @@
 | Volume | 100+ websites shipped |
 | Revenue | €1M+ tracked client revenue |
 | Ads | 5.96x average ROAS |
-| Speed | Live in 5 weeks or less |
+| Speed | Live in 30 days or less |
 | Reliability | Zero downtime since 2019 |
 | Scottish Luxury Experience | $521k in 7 months. Live in 4 weeks |
 | Bel'Istria | 257% more impressions, year on year. Migrated off Wix Classic, 70+ pages ranking, top spot in AI answers |
@@ -38,7 +38,7 @@
 | Hunting Brook Gardens | €140k in course sales |
 | MOD Digital | 15+ landing pages driving €1M+ in client campaign revenue |
 | Knode AI | Raising a Series A |
-| Public pricing | The Search Ascent €590 a month (a new website, then monthly work on Google and AI search) · The Zenith €2,350 (up to 12 pages, 5 weeks) · Website in a week €750 (up to 5 pages, 7 days) |
+| Public pricing | The Search Ascent €590 a month (a new website, then monthly work on Google and AI search) · The Zenith €2,350 (up to 12 pages, 30 days) · Website in a week €750 (up to 5 pages, 7 days) |
 
 ### Never print
 
@@ -272,7 +272,7 @@ Icons are Lucide outline paths at stroke 2 in a 24 viewBox.
 
 **7.9 Stat band.**
 - **Layout:** 2–4 stats in one hairline-grid row, each cell with a numeral at 120–150px plus its caption.
-- **Canonical set:** 100+ websites shipped · €1M+ tracked client revenue · 5.96x average ROAS · live in 5 weeks or less.
+- **Canonical set:** 100+ websites shipped · €1M+ tracked client revenue · 5.96x average ROAS · live in 30 days or less.
 
 **7.10 Screenshot.**
 - **Frame:** a real client screenshot with a 2px `paper-rule` border, a 14px radius, a white backing and no tilt.
@@ -427,7 +427,7 @@ Footer series label on every slide: `CASE STUDY · BEL'ISTRIA`. The bridge runs 
 | # | Template | Ground | Copy |
 |---|---|---|---|
 | 1 | T1 | B5 | Headline **Wix Studio or custom?** · lead **Most businesses need the first. We build both. Here's how we decide.** · accent pill **Wix Legend Partner** |
-| 2 | T4 | B1 | Chip **1** · headline **Wix Studio wins when your team edits weekly** · body **New pages, posts and case studies go live without a developer. Live in 5 weeks or less.** |
+| 2 | T4 | B1 | Chip **1** · headline **Wix Studio wins when your team edits weekly** · body **New pages, posts and case studies go live without a developer. Live in 30 days or less.** |
 | 3 | T4 | B1 | Chip **2** · headline **Custom wins when the site is the product** · body **Complex integrations, unusual interactions, or code you need to own outright.** |
 | 4 | T6 | B2 | Headline **Side by side** · columns **Custom** / **Wix Studio** · rows: Edit without a developer · Hosting included · Any layout or interaction · You own the code (ticks and crosses per column, Wix Studio on the right) |
 | 5 | T7 | B4 | Headline **This website is our custom work** · stat band **100+** `WEBSITES SHIPPED` · **€1M+** `TRACKED CLIENT REVENUE` · pill **Wix Legend Partner** in its outline style |

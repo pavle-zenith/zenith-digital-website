@@ -33,14 +33,14 @@ export function CookieBanner({
         <button
           type="button"
           onClick={onAccept}
-          className="btn-animated group inline-flex w-full items-center justify-center rounded-btn px-5 py-2.5 text-body font-medium text-accent-ink transition sm:w-auto"
+          className="btn-animated group btn w-full sm:w-auto"
         >
           {consentBanner.accept}
         </button>
         <button
           type="button"
           onClick={onDecline}
-          className="inline-flex w-full items-center justify-center rounded-btn border border-light-border px-5 py-2.5 text-body font-medium text-light-text transition hover:bg-light-surface sm:w-auto"
+          className="btn w-full btn-line sm:w-auto"
         >
           {consentBanner.decline}
         </button>

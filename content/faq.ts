@@ -72,7 +72,7 @@ export const fCategories: FaqCategory[] = [
       },
       {
         q: "Do you use templates?",
-        a: "We don't buy or resell them. The Zenith, our 5-week website, is designed from scratch around your buyers. Templates are what our clients are usually escaping.",
+        a: "We don't buy or resell them. The Zenith, our 30-day website, is designed from scratch around your buyers. Templates are what our clients are usually escaping.",
       },
       {
         q: "Can you migrate us without losing rankings?",
@@ -99,7 +99,7 @@ export const fCategories: FaqCategory[] = [
       },
       {
         q: "What's not included?",
-        a: "Content photography, video production, and logo design are scoped separately if you need them. Hosting runs on your own Wix account (~£150/year), so there's nothing to rent from us.",
+        a: "Content photography, video production, and logo design are scoped separately if you need them. Hosting runs on your own Wix account (~£150/year), so there's nothing to rent from us. With The Search Ascent, your domain and hosting are included.",
       },
       {
         q: "How do payments work?",
@@ -113,7 +113,7 @@ export const fCategories: FaqCategory[] = [
     items: [
       {
         q: "How fast can we launch?",
-        a: `Website in a week is live ${week.delivery} after we have all your content. The Zenith, up to 12 pages, takes 5 weeks. Landing pages go live in about a week.`,
+        a: `Website in a week is live ${week.delivery} after we have all your content. The Zenith, up to 12 pages, is live in 30 days, once we have what we need from you. Landing pages go live in about a week.`,
       },
       {
         q: "What does the process look like?",

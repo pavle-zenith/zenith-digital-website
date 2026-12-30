@@ -4,6 +4,7 @@ import type { IndustrySlug } from "./case-studies";
 import { attribution, testimonial } from "./testimonials-data";
 import { COST_CALCULATOR_PATH } from "./tools/status";
 import { transformationPlacements } from "./transformations";
+import { websiteAndSeoPath } from "./packages";
 import { customWebsitesLive, customWebsitesPath } from "./service-pages/status";
 
 /**
@@ -147,7 +148,7 @@ export const hero = {
 // 2. Stat strip
 export const stats: Metric[] = [
   { value: "100+", label: "Websites shipped since 2019" },
-  { value: "5 weeks", label: "To launch The Zenith" },
+  { value: "30 days", label: "To launch The Zenith" },
   { value: "€1M+", label: "Campaign revenue, MOD Digital" },
   { value: "5.96x", label: "Average ROAS, managed campaigns" },
 ];
@@ -224,14 +225,14 @@ export const whyZenith = {
         rows: [
           { name: "Design", note: "You see it first", status: "Approved", done: true },
           { name: "Redirects", note: "Every old URL mapped", status: "Done", done: true },
-          { name: "Launch", note: "In 5 weeks", status: "Next", done: false },
+          { name: "Launch", note: "In 30 days", status: "Next", done: false },
         ],
       },
       reasons: [
         {
           icon: "calendar",
           title: "Live in weeks, not months",
-          body: "A full site takes 5 weeks, and you approve the design before anything is built. A small one is live 7 days after we have your content.",
+          body: "A full site takes 30 days, and you approve the design before anything is built. A small one is live 7 days after we have your content.",
         },
         {
           icon: "search",
@@ -294,7 +295,7 @@ export const comparison = {
       name: "Zenith Digital",
       ours: true,
       cost: "From €750, fixed",
-      time: "7 days to 5 weeks",
+      time: "7 to 30 days",
       get: `${sameTeam}. Set up for Google and AI search, 30 days of free support, and a site you own. In The Zenith, every word is written for you.`,
     },
     {
@@ -413,7 +414,7 @@ export const caseStudiesCta = {
   heading: ["The websites behind", "100+ business wins"],
   paragraph:
     "Browse the full portfolio of Wix Studio and custom builds, with the numbers behind each one.",
-  checks: ["Fixed price", "Live in 5\u00a0weeks or less", "Free support after launch"],
+  checks: ["Fixed price", "Live in 30\u00a0days or less", "Free support after launch"],
   cta: { label: "View all case studies", href: "/case-studies" },
 };
 
@@ -670,7 +671,7 @@ export const included = {
   image: "/home/ridge-day.webp",
   heading: "Everything you'd expect in a website",
   intro:
-    "All of it comes with The Zenith, our 5-week website, built in rather than sold back to you as extras.",
+    "All of it comes with The Zenith, our 30-day website, built in rather than sold back to you as extras.",
   tabs: [
     {
       label: "Reliability & Security",
@@ -728,7 +729,7 @@ export const included = {
         {
           icon: "rocket",
           title: "Fast handover",
-          text: "Live in 5 weeks, with a walkthrough so your team can edit everything.",
+          text: "Live in 30 days, with a walkthrough so your team can edit everything.",
         },
       ],
     },
@@ -774,7 +775,7 @@ export const processSection = {
     {
       step: "Step 5",
       label: "Launch",
-      heading: "Live in 5 weeks, with a full handover",
+      heading: "Live in 30 days, with a full handover",
       points: ["QA, SEO, and speed checks", "Handover so your team can edit"],
     },
   ],
@@ -1024,7 +1025,7 @@ export const faqSection = {
     },
     {
       q: "How fast can we actually launch?",
-      a: "Website in a week is live 7 days after we have all your content, with up to 5 pages. The Zenith has up to 12 pages, every word written for you, and takes 5 weeks.",
+      a: "Website in a week is live 7 days after we have all your content, with up to 5 pages. The Zenith has up to 12 pages, every word written for you, and is live in 30 days, once we have what we need from you.",
     },
     {
       q: "How do you work with clients?",
@@ -1199,6 +1200,12 @@ export const servicesMenu = {
             href: "/services/wix-studio-website-design",
           },
           {
+            icon: "chart",
+            label: "Website and SEO",
+            desc: "A new website, then monthly work on Google and AI search",
+            href: websiteAndSeoPath,
+          },
+          {
             icon: "code",
             label: "Custom websites",
             desc: "Next.js and Sanity, for sites a builder can't carry",
@@ -1248,6 +1255,12 @@ export const servicesMenu = {
             label: "Website design",
             desc: "Conversion-first custom builds, from €750",
             href: "/services/wix-studio-website-design",
+          },
+          {
+            icon: "chart",
+            label: "Website and SEO",
+            desc: "A new website, then monthly work on Google and AI search",
+            href: websiteAndSeoPath,
           },
           {
             icon: "transfer",
@@ -1398,6 +1411,20 @@ export const announcement = {
     },
   },
   /**
+   * Pages with a message of their own, by path, in place of the ones above.
+   * The Search Ascent's page books on the page itself, so its bar says what the
+   * call is for and goes there (owner, 30 Dec 2026).
+   */
+  pages: {
+    [websiteAndSeoPath]: {
+      desktop: "Free 20-minute call: see who shows up when buyers search for what you sell",
+      phone: "Free call: see who your buyers find",
+      href: "#book",
+    },
+  } as Record<string, { desktop: string; phone: string; href: string }>,
+  /** The tag on The Search Ascent's price card (/services/website-and-seo). Gone when the bar, or its count, is. */
+  spotsTag: "{spotsLeft} {month} spots left",
+  /**
    * Scheduled messages: each overrides the default from `start` to `end`
    * (ISO dates, both inclusive, Belgrade time). The first match wins.
    * `phone` falls back to `desktop`; `href` to the one above. Example:
@@ -1501,4 +1528,8 @@ export const nav = {
       variant: "primary",
     } as CtaLink,
   ],
+  /** Pages with their own booking section and a fixed price: the main button goes there instead of asking for a quote. */
+  ctaOn: {
+    "/services/website-and-seo": { label: "Book a call", href: "#book", variant: "primary" },
+  } as Record<string, CtaLink>,
 };

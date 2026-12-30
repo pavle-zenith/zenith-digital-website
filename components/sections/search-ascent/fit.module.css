@@ -1,0 +1,13 @@
+/* The good-fit rows get ticked off one after another. PlayInView holds it until the window is reached. */
+.tick {
+  flex-shrink: 0;
+  animation: tick 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.25s + var(--i) * 0.16s);
+}
+
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}

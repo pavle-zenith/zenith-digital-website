@@ -71,7 +71,7 @@ export const projectRequest = {
     next: [
       "Answer four questions. It takes about a minute.",
       "I read every request myself. There's no sales team.",
-      "Within one working day you get a price range, a timeline and anything I need to check. No call needed, no obligation.",
+      "The same day, you get a price range, a timeline and anything I need to check. No call needed, no obligation.",
     ],
     founder: {
       name: "Pavle Maoduš, founder of Zenith Digital",
@@ -215,7 +215,7 @@ export const projectRequest = {
 
   success: {
     heading: (firstName: string) => `Thanks, ${firstName}. It's with me now.`,
-    body: "I'll read it and reply within one working day, with a price range, a timeline and anything I need to check with you. If something can't be priced from the form, I'll ask you directly.",
+    body: "I'll read it and reply the same day, with a price range, a timeline and anything I need to check with you. If something can't be priced from the form, I'll ask you directly.",
     more: "Something to add in the meantime?",
     emailLink: "Email Pavle",
     whatsappLink: "WhatsApp",

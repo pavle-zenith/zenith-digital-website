@@ -1,4 +1,4 @@
-import { packageSentences, packages, websitePackage } from "@/content/packages";
+import { minimumMonths as minimumOf, monthlyWorkOnly, packageSentences, packages, websitePackage } from "@/content/packages";
 import { pPricing } from "@/content/partnerships";
 import { wixStudio, perMonthYearly } from "@/content/comparisons/vendors";
 import { landingPackage, landingPages } from "@/content/service-pages/landing-pages";
@@ -47,8 +47,7 @@ export function priceAmount(price: string): string | null {
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 /** What the minimum term of The Search Ascent adds up to: "€3,540". */
-const minimumMonths = Number(ascent.terms.match(/(\d+)-month/)?.[1]);
-if (!minimumMonths) throw new Error("pricing: The Search Ascent lost its minimum term");
+const minimumMonths = minimumOf(ascent.terms);
 const minimumTotal = `€${(Number(priceAmount(ascent.price)) * minimumMonths).toLocaleString("en-GB")}`;
 
 // ---------------------------------------------------------------------------
@@ -103,6 +102,7 @@ export const includedMatrix = {
         { label: "Works on every phone", cells: [true, true, true] },
         { label: "Rounds of revisions", cells: ["3", "3", "2"] },
         { label: "Support after launch", cells: ["Every month", FREE_SUPPORT, FREE_SUPPORT] },
+        { label: "Domain and hosting", cells: ["Included", "Paid by you", "Paid by you"] },
         { label: "The site is yours", cells: [`After month ${minimumMonths}`, "At launch", "At launch"] },
       ],
     },
@@ -177,10 +177,11 @@ export const otherServices = {
       icon: "search",
       badge: "Ongoing",
       drivers: seo.drivers.map((d) => d.title),
-      // The fixed monthly option is a package. Ads and bigger campaigns have no
-      // published number: the scope follows the budget and the audit.
+      // The fixed monthly option is a package, or the monthly work alone for a
+      // website that stays. Ads and bigger campaigns have no published number:
+      // the scope follows the budget and the audit.
       price: `${ascent.price} ${ascent.per}`,
-      priceNote: `${ascent.name}: ${lower(ascent.lead)} Ads and bigger campaigns are quoted.`,
+      priceNote: `${ascent.name}: ${lower(ascent.lead)} Or ${monthlyWorkOnly.price} ${monthlyWorkOnly.per} if you keep the website you have. Ads and bigger campaigns are quoted.`,
       decides: decides(seo.drivers),
       href: "/services/seo-aeo-ppc",
       offer: false,
@@ -244,7 +245,7 @@ export const pricingPage = {
   },
   notIncluded: {
     heading: "What's not in the price",
-    intro: "Platform and third-party costs, paid by you directly to the provider, so you own every account.",
+    intro: `Platform and third-party costs, paid by you directly to the provider, so you own every account. With ${ascent.name}, your domain and hosting are included.`,
     // Owner, 20 Nov 2026: confirmed. Platform, domain, paid apps and ad spend
     // are paid by the client directly to the provider.
     items: [
@@ -299,7 +300,7 @@ export const pricingPage = {
       },
       {
         q: "Who owns the website?",
-        a: `You do. With ${zenith.name} and ${week.name}, the site is yours at launch. With ${ascent.name}, where the website comes with the monthly price, it's yours after month ${minimumMonths}.`,
+        a: `You do. With ${zenith.name} and ${week.name}, the site is yours at launch. With ${ascent.name}, where the website comes with the monthly price, it's yours after month ${minimumMonths}. If you stop then, we transfer the domain and hosting to you.`,
       },
       {
         q: "What happens after the free support period?",
@@ -321,4 +322,4 @@ export const pricingPage = {
 };
 
 pricingPage.faq.items[0].a = pricingPage.inShort.text;
-pricingPage.faq.items[2].a = `Platform and third-party costs, which you pay directly so you own every account: the platform plan (Wix Studio from ${perMonthYearly(wixStudio.plans.basic.perMonth)}, a Shopify plan, or hosting for a custom build), your domain, any paid apps or plugins you add, and ad spend.`;
+pricingPage.faq.items[2].a = `Platform and third-party costs, which you pay directly so you own every account: the platform plan (Wix Studio from ${perMonthYearly(wixStudio.plans.basic.perMonth)}, a Shopify plan, or hosting for a custom build), your domain, any paid apps or plugins you add, and ad spend. With ${ascent.name}, your domain and hosting are included.`;

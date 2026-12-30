@@ -1,3 +1,4 @@
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { cn } from "@/lib/utils";
 
 /**
@@ -28,7 +29,7 @@ export function SceneCard({
         </div>
         {children}
         {note ? (
-          <p className="mt-4 text-body text-light-muted">{note}</p>
+          <p className="mt-4 text-body text-light-muted">{keepLast(note)}</p>
         ) : null}
       </div>
     </div>

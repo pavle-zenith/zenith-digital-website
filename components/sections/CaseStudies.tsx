@@ -22,22 +22,61 @@ const CUTS = [
  * the right (rock, logo, title, two stats, and a "View case study" button —
  * pointing at the study's detail page once it ships one, the live site until then).
  */
-export function CaseStudies() {
+export type CaseStudiesData = {
+  heading: string;
+  intro: string;
+  panelImage: string;
+  items: {
+    client: string;
+    slug: string;
+    /** White, for the dark panel. Without one the client's name stands in. */
+    logo: string;
+    thumb: string;
+    title: string;
+    stats: { value: string; label: string }[];
+    liveUrl: string;
+  }[];
+};
+
+export function CaseStudies({
+  data = caseStudies,
+  centered = false,
+  children,
+}: {
+  /** The homepage's by default. */
+  data?: CaseStudiesData;
+  /** A centred heading and line, instead of one on each side. */
+  centered?: boolean;
+  /** Under the rows, inside the same section. */
+  children?: React.ReactNode;
+}) {
   return (
     <Section tone="light" frameClassName="!py-16 md:!py-20">
       {/* Header */}
-      <div className="mb-8 grid gap-4 md:mb-12 md:grid-cols-2 md:items-start md:gap-8">
-        <h2 className="font-display text-h2 font-medium leading-tight tracking-tight text-balance">
-          {caseStudies.heading}
+      <div
+        className={cn(
+          "mb-8 md:mb-12",
+          centered
+            ? "text-center"
+            : "grid gap-4 md:grid-cols-2 md:items-start md:gap-8",
+        )}
+      >
+        <h2
+          className={cn(
+            "font-display font-medium tracking-tight text-balance",
+            centered ? "text-statement" : "text-h2 leading-tight",
+          )}
+        >
+          {data.heading}
         </h2>
-        <p className="text-body-lg font-medium text-light-muted">
-          {keepLast(caseStudies.intro)}
+        <p className={cn("text-body-lg", centered ? "mt-3 text-balance text-light-muted md:mt-4" : "font-medium text-light-muted")}>
+          {keepLast(data.intro)}
         </p>
       </div>
 
       {/* Column of rows; each row = two separate cards with a gap between them */}
       <div className="flex flex-col gap-10 lg:gap-8">
-        {caseStudies.items.map((cs, i) => (
+        {data.items.map((cs, i) => (
           <div
             key={cs.client}
             className="grid gap-3 lg:min-h-[420px] lg:gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)]"
@@ -58,7 +97,7 @@ export function CaseStudies() {
                 28 Dec 2026), cut differently for each so no two look alike. */}
             <div className="type-card tone-dark relative flex flex-col justify-between gap-16 overflow-hidden rounded-[8px] bg-night p-5 text-white sm:p-8 lg:gap-8">
               <Image
-                src={caseStudies.panelImage}
+                src={data.panelImage}
                 alt=""
                 fill
                 sizes="(max-width: 1023px) 640px, (min-width: 1440px) 860px, 60vw"
@@ -110,7 +149,7 @@ export function CaseStudies() {
                   {detailSlugs.has(cs.slug) ? (
                     <Link
                       href={`/case-studies/${cs.slug}`}
-                      className="group inline-flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[6px] bg-white px-5 py-2.5 sm:w-auto text-body font-medium text-light-text transition hover:bg-white/90"
+                      className="group btn w-full shrink-0 whitespace-nowrap btn-white sm:w-auto"
                     >
                       View case study{" "}
                       <span aria-hidden className="btn-arrow">
@@ -122,7 +161,7 @@ export function CaseStudies() {
                       href={cs.liveUrl}
                       target="_blank"
                       rel="noopener"
-                      className="group inline-flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[6px] bg-white px-5 py-2.5 sm:w-auto text-body font-medium text-light-text transition hover:bg-white/90"
+                      className="group btn w-full shrink-0 whitespace-nowrap btn-white sm:w-auto"
                     >
                       View case study{" "}
                       <span aria-hidden className="btn-arrow">
@@ -136,6 +175,7 @@ export function CaseStudies() {
           </div>
         ))}
       </div>
+      {children}
     </Section>
   );
 }

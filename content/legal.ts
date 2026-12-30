@@ -361,6 +361,15 @@ export const termsOfService: LegalDocument = {
           type: "p",
           text: "The Search Ascent is billed monthly, with a minimum term of 6 months. The website included in it becomes yours after month 6, once those payments are made. If you end it before month 6, the remaining months of the minimum term are due. After month 6 it continues month to month until either of us ends it with 30 days' notice.",
         },
+        {
+          type: "p",
+          // The guarantee's numbers are pageOneGuarantee in content/packages.ts: keep them the same.
+          text: "The Search Ascent comes with a guarantee. In the first month we agree 10 searches with you in writing, all of them searches that keyword data shows people make. After month 6 we check them on Google in the country we agreed on. If fewer than 3 are on the first page of the unpaid results, you pay no monthly fee from month 7, and we carry on with the monthly work until 3 of them are. The fee then starts again from the next month. You can still end it with 30 days' notice at any time after month 6. The guarantee applies when the first 6 monthly payments are made, and when you gave us what we needed and let us publish the work we planned. Time lost waiting for either is added before we check. It covers the monthly fee and does not include refunds of earlier payments or ad spend.",
+        },
+        {
+          type: "p",
+          text: "If you keep the website you have and take only the monthly work, it is billed monthly with a minimum term of 3 months. If you end it sooner, the remaining months of the minimum term are due. After month 3 it continues month to month until either of us ends it with 30 days' notice.",
+        },
       ],
     },
     {

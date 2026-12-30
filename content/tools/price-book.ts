@@ -1,5 +1,5 @@
 import { sanity, shopify, vercel, wixStudio } from "@/content/comparisons/vendors";
-import { euros, websitePackage, type WebsitePackage } from "@/content/packages";
+import { euros, minimumMonths, websitePackage, type WebsitePackage } from "@/content/packages";
 import { landingPackage, landingPrices } from "@/content/service-pages/landing-pages";
 import { migrationTimeline, websiteMigration } from "@/content/service-pages/website-migration";
 import type { PriceBook } from "@/lib/website-cost";
@@ -19,15 +19,12 @@ const week = websitePackage("week");
 
 const oneTime = ({ name, price, terms, delivery, pages }: WebsitePackage) => ({ name, price, terms, delivery, pages });
 
-const minimumMonths = Number(ascent.terms.match(/(\d+)-month/)?.[1]);
-if (!minimumMonths) throw new Error("price-book: The Search Ascent lost its minimum term");
-
 const plan = (p: { name: string; perMonth: number }) => ({ name: p.name, perMonth: p.perMonth });
 
 export const priceBook: PriceBook = {
   week: oneTime(week),
   zenith: oneTime(zenith),
-  ascent: { name: ascent.name, perMonth: euros(ascent.price), minimumMonths, delivery: ascent.delivery },
+  ascent: { name: ascent.name, perMonth: euros(ascent.price), minimumMonths: minimumMonths(ascent.terms), delivery: ascent.delivery },
   // The migration price is its own page's. Up to 5 pages it's the "from" price;
   // past that, or with the bigger extras, it's what The Zenith costs. Unchanged
   // on purpose: the owner sets migration prices separately (29 Dec 2026).

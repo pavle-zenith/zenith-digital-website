@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { glassRim } from "@/components/sections/free-audit/ShowcaseCard";
@@ -10,6 +9,7 @@ import { MorphStack } from "@/components/ui/Morph";
 import { Section } from "@/components/ui/Section";
 import { processSection } from "@/content/home";
 import type { CtaLink } from "@/lib/types";
+import { useClimb } from "@/lib/useClimb";
 import { cn } from "@/lib/utils";
 
 type ProcessData = {
@@ -24,9 +24,6 @@ type ProcessData = {
 };
 
 const STEP_MS = 4500;
-
-/** How far a swipe must go, in pixels, to change the step. */
-const SWIPE = 40;
 
 /** Everything on the mountain moves together: mist, path and camera. */
 const CLIMB = "duration-[1200ms] ease-morph";
@@ -73,32 +70,7 @@ export function Process({
 } = {}) {
   const { steps, labels } = data;
   const last = steps.length - 1;
-  const [active, setActive] = useState(0);
-  const [taken, setTaken] = useState(false);
-  const [held, setHeld] = useState(false);
-  const [onScreen, setOnScreen] = useState(false);
-  const panel = useRef<HTMLDivElement>(null);
-  const swipeFrom = useRef<number | null>(null);
-
-  useEffect(() => {
-    const el = panel.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (taken || held || !onScreen || active === last) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setTimeout(() => setActive(active + 1), STEP_MS);
-    return () => clearTimeout(timer);
-  }, [active, held, last, onScreen, taken]);
-
-  const go = (i: number) => {
-    setTaken(true);
-    setActive((i + steps.length) % steps.length);
-  };
+  const { active, go, taken, panel } = useClimb(steps.length, STEP_MS);
 
   // A named process shows its name once: in the heading, or as a label over it.
   const showName = !data.heading.includes(data.name);
@@ -120,22 +92,9 @@ export function Process({
       </div>
 
       <div
-        ref={panel}
+        {...panel}
         role="group"
         aria-label={data.name}
-        onMouseEnter={() => setHeld(true)}
-        onMouseLeave={() => setHeld(false)}
-        onFocus={() => setHeld(true)}
-        onBlur={() => setHeld(false)}
-        onPointerDown={(e) => {
-          if (e.pointerType !== "mouse") swipeFrom.current = e.clientX;
-        }}
-        onPointerUp={(e) => {
-          const by = swipeFrom.current === null ? 0 : e.clientX - swipeFrom.current;
-          swipeFrom.current = null;
-          if (Math.abs(by) > SWIPE) go(active + (by < 0 ? 1 : -1));
-        }}
-        onPointerCancel={() => (swipeFrom.current = null)}
         className="frame-bleed @container relative isolate mt-8 touch-pan-y overflow-hidden bg-light-surface md:mt-12"
       >
         {/* The mountain. On phones it is wider than the screen and follows the climb. */}

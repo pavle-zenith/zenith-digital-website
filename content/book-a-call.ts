@@ -57,8 +57,14 @@ export const booking = {
   place: "Google Meet",
   promises: ["Your site reviewed live", "The fixes worth doing first", "No obligation, no pressure"],
 
+  // The row along the top of the card on phones, where each step is a screen
+  steps: { label: "Booking steps", day: "Date", time: "Time", details: "Details" },
+  /** On phones, beside what was picked. The rest of the sentence is read out. */
+  change: "Change",
+
   pick: {
     loading: "Loading open times",
+    change: "Change the day",
     range: "{from} to {to}",
     previous: "Previous four weeks",
     next: "Next four weeks",
@@ -234,7 +240,7 @@ export const bookFaq = {
 // 6. The contact form, last on the page: the way in for anyone who won't book
 export const bookContact = {
   heading: "Rather write?",
-  paragraph: "Send the details and we'll come back with a written answer, usually the same day.",
+  paragraph: "Send the details and we'll come back with a written answer, the same day.",
   image: "/book-a-call/snow-night.webp",
   direct: [
     { icon: "mail", label: EMAIL, href: `mailto:${EMAIL}` },
@@ -260,7 +266,7 @@ export const bookContact = {
   },
   submit: "Send message",
   success:
-    "Got it. We'll reply to the email address you gave us, usually the same day.",
+    "Got it. We'll reply to the email address you gave us, the same day.",
   errorFallback: `You can also email ${EMAIL} directly.`,
 };
 

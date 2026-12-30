@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { CircleMark } from "@/components/ui/CircleMark";
 import { Section } from "@/components/ui/Section";
 import { comparison } from "@/content/home";
 import { cn } from "@/lib/utils";
@@ -94,7 +95,7 @@ export function ComparisonTable() {
                 </Cell>
                 <Cell ours={o.ours} className="col-span-2 lg:col-span-1">
                   <span className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-3">
-                    <Mark good={o.ours} label={o.ours ? marks.good : marks.bad} />
+                    <CircleMark good={o.ours} label={`${o.ours ? marks.good : marks.bad}: `} />
                     <span>{keepLast(o.get)}</span>
                   </span>
                 </Cell>
@@ -133,36 +134,5 @@ function Cell({
       ) : null}
       <span className={cn("block", strong ? "font-medium" : !ours && quiet)}>{children}</span>
     </td>
-  );
-}
-
-/** A tick or a cross in a circle: told apart by shape as well as weight. */
-function Mark({ good = false, label }: { good?: boolean; label: string }) {
-  return (
-    <span className="mt-0.5">
-      <svg
-        viewBox="0 0 24 24"
-        className="h-5 w-5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        {good ? (
-          <>
-            <circle cx="12" cy="12" r="11" fill="currentColor" stroke="none" />
-            <path d="m7.5 12.5 3 3 6-6.5" stroke="var(--color-bg)" strokeWidth="2.25" />
-          </>
-        ) : (
-          <>
-            <circle cx="12" cy="12" r="10" />
-            <path d="m15 9-6 6m0-6 6 6" />
-          </>
-        )}
-      </svg>
-      <span className="sr-only">{label}: </span>
-    </span>
   );
 }

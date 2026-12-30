@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 
+import { Change, type BookingStep } from "@/components/sections/booking/BookingSteps";
 import { ZoneSelect } from "@/components/sections/booking/ZoneSelect";
 import { MorphPanels, TabMarker } from "@/components/ui/Morph";
 import { booking } from "@/content/book-a-call";
@@ -27,13 +28,29 @@ const WEEKDAYS = Array.from({ length: 7 }, (_, i) => dayName(addDays(MONDAY, i))
 
 export const openTimes = (n: number) => (n === 1 ? c.open.one : c.open.other).replace("{count}", String(n));
 
+/** "4 Jan to 31 Jan", the four weeks on screen. */
+export function rangeOf(days: string[]) {
+  const date = (key: string) => dayName(key, true).split(" ").slice(1).join(" ");
+  return days.length > 0 ? c.range.replace("{from}", date(days[0])).replace("{to}", date(days[days.length - 1])) : c.loading;
+}
+
+type WeeksProps = Pick<
+  Props,
+  "days" | "today" | "open" | "day" | "picked" | "phone" | "onDay" | "onPage" | "page"
+>;
+
 type Props = {
+  /** On phones the day and the time are a screen each, and `step` says which. */
+  phone: boolean;
+  step: BookingStep;
   /** The screen's 28 days, or none until the browser has said what day it is. */
   days: string[];
   today: string;
   /** Open times by day, or null while they load. */
   open: Map<string, Slot[]> | null;
+  /** The day whose times are shown: the one picked, or the first open one. */
   day: string | null;
+  picked: string | null;
   slot: Slot | null;
   page: number;
   zone: string;
@@ -42,6 +59,7 @@ type Props = {
   now: number;
   onDay: (day: string) => void;
   onSlot: (slot: Slot) => void;
+  onBack: () => void;
   onPage: (page: number) => void;
   onZone: (zone: string) => void;
 };
@@ -51,6 +69,9 @@ type Props = {
  * day is a filled square and a closed one is only a number. Picking a time is
  * the step's one action, so there's no button to confirm it.
  *
+ * On phones it's two screens: picking a day goes on to its times, with the
+ * time zone they are in right above them.
+ *
  * The calendar is one stop for the Tab key: arrows move between open days,
  * skipping the closed ones.
  */
@@ -59,17 +80,21 @@ export function PickTime(p: Props) {
   const loading = !open;
   const times = (day && open?.get(day)) || [];
   const empty = open !== null && days.every((d) => !open.has(d));
+  const zoneSelect = (
+    <ZoneSelect zone={p.zone || "UTC"} detected={p.detected || "UTC"} hour12={p.hour12} now={p.now} onChange={p.onZone} />
+  );
 
   return (
     <div className="grid h-full md:grid-cols-[minmax(0,1fr)_17.5rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="flex min-w-0 flex-col gap-4 p-5 sm:gap-3 sm:p-6 lg:gap-4 lg:p-7">
+      <div
+        className={cn(
+          "flex min-w-0 flex-col gap-4 p-5 sm:gap-3 sm:p-6 lg:gap-4 lg:p-7",
+          p.step === "time" && "max-md:hidden",
+        )}
+      >
         <div className="flex min-h-10 items-center justify-between gap-4">
           <h3 id="booking-range" className="font-display text-body-lg font-medium tracking-tight sm:text-[1.25rem]">
-            {days.length > 0
-              ? c.range
-                  .replace("{from}", dayName(days[0], true).split(" ").slice(1).join(" "))
-                  .replace("{to}", dayName(days[days.length - 1], true).split(" ").slice(1).join(" "))
-              : c.loading}
+            {rangeOf(days)}
           </h3>
           <div className="flex shrink-0 gap-2">
             <Arrow back label={c.previous} disabled={p.page === 0} onClick={() => p.onPage(p.page - 1)} />
@@ -80,12 +105,15 @@ export function PickTime(p: Props) {
           <Weeks {...p} />
         </MorphPanels>
         {/* Bottom of the pane, so a taller list of times doesn't leave it floating */}
-        <div className={cn("mt-1 lg:mt-auto", !p.zone && "invisible")}>
-          <ZoneSelect zone={p.zone || "UTC"} detected={p.detected || "UTC"} hour12={p.hour12} now={p.now} onChange={p.onZone} />
-        </div>
+        <div className={cn("mt-1 max-md:hidden lg:mt-auto", !p.zone && "invisible")}>{p.phone ? null : zoneSelect}</div>
       </div>
 
-      <div className="border-t border-light-border px-5 py-6 sm:p-6 md:border-l md:border-t-0 lg:p-7">
+      <div
+        className={cn(
+          "border-light-border p-5 sm:p-6 md:border-l lg:p-7",
+          p.step === "time" ? null : empty ? "max-md:border-t" : "max-md:hidden",
+        )}
+      >
         <p role="status" className="sr-only">
           {loading ? c.loading : day ? `${dayName(day)}, ${openTimes(times.length)}` : ""}
         </p>
@@ -94,10 +122,21 @@ export function PickTime(p: Props) {
         ) : empty ? (
           <Empty last={p.page === MAX_PAGES - 1} onNext={() => p.onPage(p.page + 1)} />
         ) : day ? (
-          <MorphPanels active={`${day}${p.zone}`}>
-            <h3 className="flex min-h-10 items-center font-display text-body-lg font-medium tracking-tight sm:text-[1.25rem]">
-              {dayName(day)}
-            </h3>
+          // On phones the whole step already glides in
+          <MorphPanels active={p.phone ? p.zone : `${day}${p.zone}`}>
+            <header>
+              <div className="flex items-center justify-between gap-4 md:min-h-10">
+                <h3
+                  id="booking-day"
+                  tabIndex={-1}
+                  className="font-display text-body-lg font-medium leading-snug tracking-tight outline-none sm:text-[1.25rem]"
+                >
+                  {dayName(day)}
+                </h3>
+                <Change label={c.change} onClick={p.onBack} />
+              </div>
+              {p.phone ? <div className="sm:mt-3">{zoneSelect}</div> : null}
+            </header>
             {DAY_PARTS.map((part) => {
               const inPart = times.filter((t) => dayPart(t.start, p.zone) === part);
               if (inPart.length === 0) return null;
@@ -140,8 +179,10 @@ export function PickTime(p: Props) {
   );
 }
 
-function Weeks({ days, today, open, day, onDay, onPage, page }: Props) {
+export function Weeks({ days, today, open, day, picked, phone, onDay, onPage, page }: WeeksProps) {
   const grid = useRef<HTMLDivElement>(null);
+  // A marked day on a phone would look like one already chosen.
+  const marked = phone && day !== picked ? null : day;
   const openDays = days.filter((d) => open?.has(d));
 
   function onKeyDown(e: React.KeyboardEvent) {
@@ -194,7 +235,7 @@ function Weeks({ days, today, open, day, onDay, onPage, page }: Props) {
         ))}
       </div>
       <div ref={grid} role="rowgroup" onKeyDown={onKeyDown} className="relative isolate grid gap-2 sm:gap-1 lg:gap-1.5">
-        <TabMarker active={day} />
+        <TabMarker active={marked} />
         {Array.from({ length: WEEKS }, (_, week) => (
           <div key={week} role="row" className="grid grid-cols-7 gap-1.5 sm:gap-1 lg:gap-1.5">
             {Array.from({ length: 7 }, (_, i) => {
@@ -228,7 +269,7 @@ function Weeks({ days, today, open, day, onDay, onPage, page }: Props) {
                   </span>
                 );
               }
-              const on = d === day;
+              const on = d === marked;
               return (
                 <span key={d} role="gridcell" aria-current={d === today ? "date" : undefined}>
                   <button
@@ -237,7 +278,7 @@ function Weeks({ days, today, open, day, onDay, onPage, page }: Props) {
                     data-tab-on={on || undefined}
                     aria-pressed={on}
                     aria-label={`${dayName(d)}, ${openTimes(slots.length)}`}
-                    tabIndex={on ? 0 : -1}
+                    tabIndex={d === day ? 0 : -1}
                     onClick={() => onDay(d)}
                     className={cn(
                       cell,
@@ -259,7 +300,7 @@ function Weeks({ days, today, open, day, onDay, onPage, page }: Props) {
   );
 }
 
-function Arrow({ back, label, disabled, onClick }: { back?: boolean; label: string; disabled: boolean; onClick: () => void }) {
+export function Arrow({ back, label, disabled, onClick }: { back?: boolean; label: string; disabled: boolean; onClick: () => void }) {
   return (
     <button
       type="button"
@@ -301,7 +342,16 @@ function TimesLoading() {
   );
 }
 
-function Empty({ last, onNext }: { last: boolean; onNext: () => void }) {
+export function Empty({
+  last,
+  onNext,
+  write = "#contact",
+}: {
+  last: boolean;
+  onNext: () => void;
+  /** The form for anyone who would rather write. */
+  write?: string;
+}) {
   const button =
     "inline-flex min-h-11 w-full items-center justify-center rounded-btn border px-4 font-medium transition";
   return (
@@ -316,7 +366,7 @@ function Empty({ last, onNext }: { last: boolean; onNext: () => void }) {
             {c.empty.next}
           </button>
         )}
-        <a href="#contact" className={cn(button, "border-light-text/15 hover:bg-light-surface")}>
+        <a href={write} className={cn(button, "border-light-text/15 hover:bg-light-surface")}>
           {c.empty.write}
         </a>
       </div>

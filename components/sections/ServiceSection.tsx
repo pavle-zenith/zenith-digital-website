@@ -52,10 +52,10 @@ export function ServiceSection({
             <Link
               href={data.cta.href}
               className={cn(
-                "group inline-flex w-full items-center justify-center gap-2 rounded-[6px] px-6 py-3 text-body font-medium transition sm:w-auto",
+                "group btn w-full transition sm:w-auto",
                 dark
-                  ? "bg-white text-bg hover:bg-white/90"
-                  : "btn-animated text-accent-ink",
+                  ? "btn-white"
+                  : "btn-animated",
               )}
             >
               {data.cta.label}{" "}

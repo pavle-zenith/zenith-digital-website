@@ -22,7 +22,8 @@ export function MorphList({
   compact = false,
   className,
 }: {
-  items: { title: string; body: string }[];
+  /** `label` goes in front of the title, in a column of its own ("Month 2"). */
+  items: { title: string; body: string; label?: string }[];
   open: number;
   onSelect: (i: number) => void;
   /** The number in front of each title, for a sequence. */
@@ -80,6 +81,11 @@ export function MorphList({
                   {String(i + 1).padStart(2, "0")}
                 </span>
               ) : null}
+              {item.label ? (
+                <span className="w-32 shrink-0 pr-4 font-mono text-label font-normal uppercase track-label text-light-muted">
+                  {item.label}
+                </span>
+              ) : null}
               {item.title}
             </button>
             <div
@@ -97,7 +103,7 @@ export function MorphList({
                     data-panel-body
                     className={cn(
                       "text-body leading-relaxed text-light-muted transition-opacity",
-                      compact ? "px-4 pb-4" : "pb-6 pl-5.5 pr-4",
+                      compact ? "px-4 pb-4" : cn("pb-6 pr-4", item.label ? "pl-[9.375rem]" : "pl-5.5"),
                       isOpen ? "delay-150 duration-300" : "opacity-0 duration-150",
                     )}
                   >

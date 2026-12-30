@@ -355,7 +355,7 @@ export function QuestionDeck({
                     setPicks(items.map(() => null));
                     go(0);
                   }}
-                  className="inline-flex w-full items-center justify-center rounded-[6px] border border-light-border px-6 py-3 text-body font-medium text-light-text transition hover:bg-light-surface sm:w-auto"
+                  className="btn w-full btn-line sm:w-auto"
                 >
                   {copy.restart}
                 </button>

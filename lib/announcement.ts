@@ -55,6 +55,20 @@ function fill(template: string, values: Record<string, string>) {
   );
 }
 
+/** This month before the 15th, next month from the 15th on. */
+const bookingMonth = ({ month, day }: { month: number; day: number }) => (day < 15 ? month : nextOf(month));
+
+/**
+ * "3 January spots left", for a price card: the bar's own month and count, so
+ * the two can't disagree. Null when the bar is off, full or without a count.
+ */
+export function resolveSpotsTag(announcement: AnnouncementConfig, now: Date = new Date()): string | null {
+  const spots = announcement.spotsLeft;
+  if (!announcement.enabled || spots === undefined || spots <= 0) return null;
+  const tag = fill(announcement.spotsTag, { month: monthName(bookingMonth(today(now))), spotsLeft: String(spots) });
+  return spots === 1 ? tag.replace(/\bspots\b/, "spot") : tag;
+}
+
 export function resolveAnnouncement(
   announcement: AnnouncementConfig,
   now: Date = new Date(),
@@ -62,8 +76,7 @@ export function resolveAnnouncement(
   if (!announcement.enabled) return null;
   const { month, day, iso } = today(now);
 
-  // This month before the 15th, next month from the 15th on.
-  const booking = day < 15 ? month : nextOf(month);
+  const booking = bookingMonth({ month, day });
   const spots = announcement.spotsLeft;
   const values = {
     month: monthName(booking),

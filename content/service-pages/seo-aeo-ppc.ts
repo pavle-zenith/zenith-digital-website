@@ -1,6 +1,7 @@
 import type { CtaLink } from "@/lib/types";
 import { stats } from "@/content/home";
 import { packageSentences } from "../packages";
+import { keepYourWebsite } from "../search-ascent";
 import type { ServicePageContent } from "./types";
 
 /**
@@ -9,8 +10,10 @@ import type { ServicePageContent } from "./types";
  *
  * The SEO vs AEO block is deliberately quotable: it's the section an LLM would
  * lift to answer "what is answer engine optimization", which is the demo.
- * The fixed monthly price here is The Search Ascent (owner, 29 Dec 2026). Ads and
- * bigger campaigns stay quoted.
+ * The fixed monthly prices here are The Search Ascent's and, for people who keep
+ * their website, the monthly work on its own (owner, 29 Dec 2026). Ads and bigger
+ * campaigns stay quoted. This page is for people who already have a site;
+ * /services/website-and-seo is for people who need a new one too.
  */
 
 const ctas: CtaLink[] = [
@@ -53,7 +56,7 @@ export const seoAeoPpc: ServicePageContent = {
     ctas,
   },
 
-  inShort: `Zenith Digital runs SEO, answer-engine optimization and Google and Meta ad campaigns as one engagement for Wix Studio websites that are live but aren't being found on Google or in AI answers. Paid campaigns start in week ${campaignWeek}, once the pages behind them are worth sending traffic to, and ranking movement on competitive terms typically takes ${rankingTime}. Across client campaigns, return on ad spend has averaged ${roas}. ${packageSentences.ascent} Ad campaigns are quoted.`,
+  inShort: `Zenith Digital runs SEO, answer-engine optimization and Google and Meta ad campaigns as one engagement for Wix Studio websites that are live but aren't being found on Google or in AI answers. Paid campaigns start in week ${campaignWeek}, once the pages behind them are worth sending traffic to, and ranking movement on competitive terms typically takes ${rankingTime}. Across client campaigns, return on ad spend has averaged ${roas}. ${packageSentences.monthlyWorkOnly} ${packageSentences.ascent} Ad campaigns are quoted.`,
 
   whoFor: {
     heading: "Where you probably are right now",
@@ -272,6 +275,7 @@ export const seoAeoPpc: ServicePageContent = {
   pricing: {
     heading: "What SEO and AI search work costs",
     note: `${packageSentences.ascent} Ads and bigger campaigns are quoted, because the work depends on what you spend and who you're up against.`,
+    aside: keepYourWebsite,
     drivers: [
       {
         title: "Ad spend and channels",
@@ -330,7 +334,7 @@ export const seoAeoPpc: ServicePageContent = {
       },
       {
         q: "How much does SEO cost with Zenith Digital?",
-        a: `${packageSentences.ascent} Every month we write and publish 4 new SEO pages and blog articles for you. You also get your existing pages improved, AI search tracking, technical SEO, a report and website support. Google and Meta ads, and bigger campaigns, are quoted after a call, because the work depends on your ad spend and your competition.`,
+        a: `${packageSentences.ascent} ${packageSentences.monthlyWorkOnly} Every month we write and publish 4 new SEO pages and blog articles for you. You also get your existing pages improved, AI search tracking, technical SEO, a report and website support. Google and Meta ads, and bigger campaigns, are quoted after a call, because the work depends on your ad spend and your competition.`,
       },
       {
         q: "How long until SEO results?",

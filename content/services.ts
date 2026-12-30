@@ -2,7 +2,9 @@ import type { CtaLink } from "@/lib/types";
 
 import { caseStudyCards, detailSlugs, getCaseStudyDetail } from "./case-studies";
 import { whyWixItem } from "./faq";
+import { priceLine, websitePackage } from "./packages";
 import { commercials } from "./partnerships";
+import { searchAscent } from "./search-ascent";
 import { customWebsiteDevelopment as custom } from "./service-pages/custom-website-development";
 import { landingPrices } from "./service-pages/landing-pages";
 import { customWebsitesLive } from "./service-pages/status";
@@ -36,7 +38,7 @@ export const sHero = {
   ],
 };
 
-// 3–8. The six service sections, one shared template. `id` doubles as the
+// 3–10. The service sections, one shared template. `id` doubles as the
 // future /services/[slug] slug.
 export type ServiceSlide = {
   /** Claim-style sentence, Stripe register ("Hertz unifies commerce..."). */
@@ -92,7 +94,7 @@ export const sServices: ServiceEntry[] = [
       { text: "“Conversion skyrocketed” · Genroks AI", href: "/case-studies" },
     ],
     meta: [
-      { label: "Timeline: 7 days to 5 weeks" },
+      { label: "Timeline: 7 to 30 days" },
       { label: "From €750", href: "/pricing" },
     ],
     cta: { label: "Start a build", href: "/book-a-call" },
@@ -140,7 +142,8 @@ export const sServices: ServiceEntry[] = [
       },
     ],
   },
-  // Custom websites, second in the build group, once its page is published.
+  websiteAndSeoEntry(),
+  // Custom websites, next in the build group, once its page is published.
   ...(customWebsitesLive ? [customWebsitesEntry()] : []),
   {
     id: "website-migrations",
@@ -478,7 +481,53 @@ function customWebsitesEntry(): ServiceEntry {
   };
 }
 
-// 10. Proof — the shared tabular Testimonials section renders here (see
+/** The Search Ascent, read off its own page's content. */
+function websiteAndSeoEntry(): ServiceEntry {
+  const { everything, schema, slug } = searchAscent;
+  const ascent = websitePackage("ascent");
+  return {
+    id: slug,
+    pageSlug: slug,
+    pageLabel: "How The Search Ascent works",
+    title: schema.name,
+    when: `You need a new website, and you need people to find it. ${ascent.name} is both: a new website, then monthly work on Google and AI search, for one monthly price.`,
+    deliverables: [
+      `A website of up to ${ascent.pages} pages, planned, written, designed and built`,
+      `${everything.cards.pages.title}, written and published every month`,
+      ...ascent.list.slice(1, 4),
+    ],
+    proof: [],
+    meta: [{ label: `${priceLine(ascent)}, ${schema.minimumMonths}-month minimum`, href: searchAscent.path }],
+    cta: { label: "Book a call", href: "/book-a-call" },
+    slides: [
+      {
+        title: "Bel'Istria got a new website first, then steady work on Google and AI search.",
+        image: "/service-slides/seo-belistria.webp",
+        client: "Bel'Istria",
+        logo: "/logos-white/belistria.png",
+      },
+    ],
+    usps: [
+      {
+        icon: "file",
+        title: "New pages every month",
+        text: "We plan, write and publish them, so you can show up for more of what your buyers search for.",
+      },
+      {
+        icon: "shield",
+        title: `Yours after month ${schema.minimumMonths}`,
+        text: "No website fee upfront. Once the minimum term is paid, the website belongs to you.",
+      },
+      {
+        icon: "chart",
+        title: "A report in plain words",
+        text: "What we did, what moved and what didn't, every month.",
+      },
+    ],
+  };
+}
+
+// 12. Proof — the shared tabular Testimonials section renders here (see
 // app/services/page.tsx); no page-specific proof content needed.
 
 // 11. FAQ — services-specific; emits its own FAQPage JSON-LD on /services.

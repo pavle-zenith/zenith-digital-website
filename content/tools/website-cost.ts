@@ -177,6 +177,8 @@ export const calculatorCopy = {
       .map((i) => lower(i.title))
       .join(", ")
       .replace(/, ([^,]*)$/, ", and $1")}.`,
+    /** Paid monthly, the domain is in the price. */
+    notIncludedMonthly: "Not included: paid apps and plugins, and ad spend.",
     cta: { label: "Get an exact price", href: "/book-a-call" },
     secondary: { label: "See every price", href: "/pricing" },
     approx: "≈ converted or rounded.",
@@ -321,7 +323,7 @@ export const costCalculatorPage = {
       },
       {
         q: "What does a website cost to run each year?",
-        a: `Mostly the platform plan: Wix Studio ${b.plans.wixBasic.name} is ${wixYear} a year (${b.plans.wixStandard.name}, ${yearOf("wix", ["store"])}, for a store), Shopify ${b.plans.shopifyBasic.name} is ${yearOf("shopify")} billed yearly, and a custom-code site on Vercel ${b.plans.vercelPro.name} with Sanity's free plan is ${yearOf("custom")}. Add your domain, renewed yearly, and any paid apps you choose. Work after the ${supportDays} of free support is optional.`,
+        a: `Mostly the platform plan: Wix Studio ${b.plans.wixBasic.name} is ${wixYear} a year (${b.plans.wixStandard.name}, ${yearOf("wix", ["store"])}, for a store), Shopify ${b.plans.shopifyBasic.name} is ${yearOf("shopify")} billed yearly, and a custom-code site on Vercel ${b.plans.vercelPro.name} with Sanity's free plan is ${yearOf("custom")}. Add your domain, renewed yearly, and any paid apps you choose. With ${ascent.name}, domain and hosting are included. Work after the ${supportDays} of free support is optional.`,
       },
       {
         q: "How long does it take to build a website?",
@@ -341,7 +343,7 @@ export const costCalculatorPage = {
       },
       {
         q: "What does the estimate leave out?",
-        a: `Your domain, any paid apps or plugins you add, and ad spend, which you pay directly so you own every account. Multiple languages, stores over ${RULES.storeProducts} products and sites over ${b.zenith.pages} pages are scoped on the call.`,
+        a: `Your domain, any paid apps or plugins you add, and ad spend, which you pay directly so you own every account. With ${ascent.name}, domain and hosting are included. Multiple languages, stores over ${RULES.storeProducts} products and sites over ${b.zenith.pages} pages are scoped on the call.`,
       },
     ],
   },

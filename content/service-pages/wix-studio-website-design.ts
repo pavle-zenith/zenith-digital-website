@@ -10,7 +10,7 @@ import type { ServicePageContent } from "./types";
  * Every figure here already exists elsewhere on the site (Wix Legend Partner,
  * 100+ sites, Knode's raise, Scottish Luxury's pipeline), and the prices are read
  * from content/packages.ts. What the page describes, from the inclusions to the
- * five weeks, is The Zenith; the smaller package only appears by name.
+ * 30 days, is The Zenith; the smaller package only appears by name.
  */
 
 const ctas: CtaLink[] = [
@@ -168,7 +168,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
   included: {
     heading: "What's included",
     intro:
-      `All eight come with ${zenith.name}, our 5-week website. Nothing here is an upsell you discover halfway through.`,
+      `All eight come with ${zenith.name}, our ${zenith.delivery.replace(/ days$/, "-day")} website. Nothing here is an upsell you discover halfway through.`,
     items: [
       {
         icon: "compass",
@@ -257,7 +257,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
       {
         title: "Launch and handover",
         focus: ["Domain and redirects", "Analytics setup", "Loom walkthrough"],
-        duration: "Week 5",
+        duration: "By day 30",
         body: "Domain, redirects, analytics, and search console set up, then the Loom walkthrough. The site is yours, on your own Wix account, from that day.",
       },
     ],
@@ -366,7 +366,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
       },
       {
         q: "How long does a Wix Studio website take?",
-        a: "Five weeks for The Zenith, up to 12 pages. Website in a week, up to 5 pages, is live 7 days after we have all your content. Knode AI's ten-page SaaS site went from nothing to live in three weeks while the company was raising.",
+        a: "30 days for The Zenith, up to 12 pages, once we have what we need from you. Website in a week, up to 5 pages, is live 7 days after we have all your content. Knode AI's ten-page SaaS site went from nothing to live in three weeks while the company was raising.",
       },
       {
         q: "Is Wix Studio good for SEO?",

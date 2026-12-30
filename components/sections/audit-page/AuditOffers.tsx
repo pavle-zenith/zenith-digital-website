@@ -135,10 +135,10 @@ export function AuditOffers({ offers }: { offers: AuditPage["offers"] }) {
               <Link
                 href={option.cta.href}
                 className={cn(
-                  "group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-[6px] px-6 py-3 text-body font-medium transition active:scale-[.99]",
+                  "group mt-8 btn w-full transition active:scale-[.99]",
                   option.recommended
-                    ? "btn-animated text-accent-ink"
-                    : "bg-white text-bg hover:bg-white/90",
+                    ? "btn-animated"
+                    : "btn-white",
                 )}
               >
                 {option.cta.label}

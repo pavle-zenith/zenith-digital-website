@@ -64,7 +64,7 @@ export function ProposalHero({ hero }: { hero: ProposalPage["hero"] }) {
               {/* White-filled: the accent fill is invisible on navy. */}
               <a
                 href={hero.primaryCta.href}
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-white px-6 py-3 text-body font-medium text-bg transition hover:bg-white/90 active:scale-[.99] sm:w-auto"
+                className="group btn w-full btn-white active:scale-[.99] sm:w-auto"
               >
                 {hero.primaryCta.label}
                 <span aria-hidden className="btn-arrow">

@@ -91,7 +91,7 @@ export type Package = {
   name: string;
   /** "€750", "€399": exactly as published. */
   price: string;
-  /** "7 days", "5 weeks", "Live in about a week". */
+  /** "7 days", "30 days", "Live in about a week". */
   timeline: string;
   /** "Up to 5 pages", "for one page, plus €299 for a second". */
   scope: string;

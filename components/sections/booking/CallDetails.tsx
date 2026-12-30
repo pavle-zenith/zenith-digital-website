@@ -25,6 +25,7 @@ export function CallDetails({
   pending,
   problem,
   sent,
+  narrow = false,
   onChange,
   onWrong,
   onSubmit,
@@ -35,6 +36,8 @@ export function CallDetails({
   problem: string | null;
   /** Sent without an answer: nothing may send it again. */
   sent: boolean;
+  /** In a panel half as wide as the card: the button takes the full width. */
+  narrow?: boolean;
   onChange: (patch: Partial<BookingDetails>) => void;
   onWrong: (fields: BookingField[]) => void;
   /** `fax` is the honeypot's value. */
@@ -123,16 +126,17 @@ export function CallDetails({
   };
 
   return (
-    <form ref={form} noValidate onSubmit={submit} className="px-5 py-6 sm:p-6 lg:p-7">
+    <form ref={form} noValidate onSubmit={submit} className="p-5 sm:p-6 lg:p-7">
       <h3
         id="booking-details"
         tabIndex={-1}
-        className="flex min-h-10 items-center font-display text-body-lg font-medium leading-snug tracking-tight outline-none sm:text-[1.25rem]"
+        // On phones the step row above already says it
+        className="flex min-h-10 items-center font-display text-body-lg font-medium leading-snug tracking-tight outline-none max-md:sr-only sm:text-[1.25rem]"
       >
         {c.heading}
       </h3>
 
-      <div className="mt-3 grid gap-5 sm:grid-cols-2 sm:gap-4 lg:mt-4 lg:gap-5">
+      <div className="grid gap-5 sm:grid-cols-2 sm:gap-4 md:mt-3 lg:mt-4 lg:gap-5">
         {text("name", { type: "text", autoComplete: "name", required: true, maxLength: 100 })}
         {text("email", {
           type: "email",
@@ -172,11 +176,11 @@ export function CallDetails({
       />
 
       {sent ? null : (
-        <div className="mt-5 flex flex-col gap-3 lg:mt-6 sm:flex-row sm:items-center sm:gap-5">
-          <SubmitButton pending={pending} className="w-full shrink-0 sm:w-auto">
+        <div className={cn("mt-5 flex flex-col gap-3 lg:mt-6", !narrow && "sm:flex-row sm:items-center sm:gap-5")}>
+          <SubmitButton pending={pending} className={cn("w-full shrink-0", narrow ? "btn-lg" : "sm:w-auto")}>
             {pending ? c.pending : c.submit}
           </SubmitButton>
-          <p className="text-light-muted max-sm:text-center max-sm:text-balance">{c.note}</p>
+          <p className={cn("text-light-muted", narrow ? "text-center text-balance" : "max-sm:text-center max-sm:text-balance")}>{c.note}</p>
         </div>
       )}
       {problem ? (

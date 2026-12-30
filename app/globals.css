@@ -115,6 +115,12 @@
   /* Radius — restrained, Stripe-style (6px controls, 8px surfaces) */
   --radius-btn: 6px;
   --radius-card: 8px;
+
+  /* Buttons (see .btn-animated, .btn-white and .btn-line below) */
+  --color-btn-white-hover: #e6ebf6;
+  --color-btn-line: #d5dae6;
+  --shadow-btn-ink: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 24px -12px rgba(2, 1, 58, 0.65);
+  --shadow-btn-white: inset 0 -2px 0 rgba(10, 16, 32, 0.08), 0 14px 28px -14px rgba(0, 0, 0, 0.5);
 }
 
 /* Section vertical rhythm (§7) */
@@ -334,12 +340,47 @@ body {
   animation-play-state: paused;
 }
 
-/* Animated buttons. .btn-animated: a single-hue gradient (accent ->
-   accent-hover) that pans across the fill on hover — the one permitted
-   gradient-like effect. .btn-arrow: the arrow nudges right when the parent
-   (.group) is hovered. Both collapse under prefers-reduced-motion via the
-   global override above. */
+/* Buttons (owner, 30 Dec 2026: they should look like something you can press).
+   Two parts on every button. The shape is .btn (48px high) or .btn plus .btn-lg
+   (58px, for a hero and at most one button in a section). The look is one of:
+   .btn-animated  the main button on light: Midnight Ink, a faint gradient that
+                  pans across on hover, the one permitted gradient-like effect.
+   .btn-white     the main button on navy or a dark photo, where ink disappears.
+   .btn-line      the second button on light. Flat.
+   The light line along the top (or the darker one along the bottom of the white
+   one) and the soft shadow below are the owner's exception to the Zero Lift
+   Rule: buttons only. Pressing one drops the shadow.
+   Use components/ui/Button.tsx where you can; these are for the rest. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: var(--radius-btn);
+    padding: 10px 24px;
+    font-size: 1rem;
+    line-height: 24px;
+    font-weight: 500;
+  }
+  .btn-lg {
+    min-height: 58px;
+    padding: 14px 30px;
+    font-size: 1.125rem;
+  }
+}
+.btn-animated,
+.btn-white,
+.btn-line {
+  transition:
+    background-position 0.5s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    scale 0.15s ease;
+}
 .btn-animated {
+  color: var(--color-accent-ink);
   background-image: linear-gradient(
     110deg,
     var(--color-accent) 0%,
@@ -347,11 +388,32 @@ body {
   );
   background-size: 220% 100%;
   background-position: 0% 50%;
-  transition: background-position 0.5s ease;
+  box-shadow: var(--shadow-btn-ink);
 }
 .btn-animated:hover {
   background-position: 100% 50%;
 }
+.btn-white {
+  color: var(--color-light-text);
+  background-color: var(--color-light-bg);
+  box-shadow: var(--shadow-btn-white);
+}
+.btn-white:hover {
+  background-color: var(--color-btn-white-hover);
+}
+.btn-line {
+  border: 1px solid var(--color-btn-line);
+  color: var(--color-light-text);
+  background-color: var(--color-light-bg);
+}
+.btn-line:hover {
+  background-color: var(--color-light-surface);
+}
+.btn-animated:is(:active, :disabled),
+.btn-white:is(:active, :disabled) {
+  box-shadow: none;
+}
+/* .btn-arrow: the arrow nudges right when the parent (.group) is hovered. */
 /* Always set arrows in the body face: the display face renders the arrow glyph
    as a thin chevron, so arrows would otherwise differ between display-set and
    body-set buttons. */
@@ -530,6 +592,24 @@ body {
    along the video's own top edge. Homepage pricing, The Search Ascent's card. */
 @utility ascent-sky {
   background-image: linear-gradient(to right, #ced6e1, #bcc9d9 45%, #8da5c1);
+}
+/* The sky above public/search-ascent/route-ranges.webp (SixMonths.tsx), which
+   only covers the lower part of its half. */
+@utility route-ranges-sky {
+  background-image: linear-gradient(#aebfd2, #d5dfe9 42%);
+}
+
+/* The sky above public/search-ascent/climb-summit.webp (Summit.tsx), from the
+   pale ground of the questions above it. */
+@utility summit-sky {
+  background-image:
+    linear-gradient(var(--color-light-surface), transparent 22rem),
+    linear-gradient(to right, #e6e9ed, #dce1e8 28%, #c6d0da 55%, #b0bccb 80%, #a6b5c6);
+}
+
+/* components/ui/PlayInView.tsx: waiting at the first frame until it's on screen. */
+.hold-animations * {
+  animation-play-state: paused !important;
 }
 
 @utility swipe-row {
@@ -729,6 +809,16 @@ body {
   }
   to {
     transform: scaleY(1);
+  }
+}
+/* A line chart drawing itself from left to right. A little past the edges, so
+   the line's own width and round ends aren't cut. */
+@keyframes chart-draw {
+  from {
+    clip-path: inset(-10px 100% -10px -10px);
+  }
+  to {
+    clip-path: inset(-10px -10px -10px -10px);
   }
 }
 /* A row joining a queue from the left. */

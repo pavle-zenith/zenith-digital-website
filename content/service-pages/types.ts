@@ -248,6 +248,8 @@ export type ServicePageContent = {
     note: string;
     /** One line on the money, on its own under the packages. */
     pullQuote?: string;
+    /** One line and a link in the same place, for a price the packages above don't show. */
+    aside?: { text: string; link: { label: string; href: string } };
     /**
      * Set on services sold at a price of their own (migrations, landing pages):
      * the page shows that price and what it covers, not the website packages.

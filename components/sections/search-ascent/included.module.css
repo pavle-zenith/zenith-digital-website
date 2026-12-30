@@ -1,0 +1,18 @@
+/* A card's glow: one soft light from above, over near-black, with a fine grain
+   so it reads as snow at night and not as a flat web gradient. --x and --y are
+   where the light comes from. */
+.tile {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(circle 24rem at var(--x) var(--y), #c9d6e3, #7f97b3 24%, #42597a 46%, #1c2a42 72%, transparent), #0a0f1c;
+}
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.5' intercept='-.25'/%3E%3CfeFuncG type='linear' slope='1.5' intercept='-.25'/%3E%3CfeFuncB type='linear' slope='1.5' intercept='-.25'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")
+    0 0 / 160px;
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+}

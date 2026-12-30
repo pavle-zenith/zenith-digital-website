@@ -107,7 +107,7 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
           <button
             type="button"
             onClick={() => setVisible((v) => v + blogIndex.pageSize)}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-[6px] border border-light-border px-6 py-3 text-body font-medium text-light-text transition hover:bg-light-surface sm:w-auto"
+            className="btn w-full btn-line sm:w-auto"
           >
             {blogIndex.loadMoreLabel}
           </button>

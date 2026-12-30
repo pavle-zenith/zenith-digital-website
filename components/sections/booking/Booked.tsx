@@ -30,8 +30,8 @@ export function Person() {
   );
 }
 
-/** Step 3. Shown only for a booking Cal.com has confirmed. */
-export function Booked({ call }: { call: BookedCall }) {
+/** Step 3. Shown only for a booking Cal.com has confirmed. `narrow` puts the two halves under each other. */
+export function Booked({ call, narrow = false }: { call: BookedCall; narrow?: boolean }) {
   const { start, end, zone, hour12, uid, icsUid, meet } = call;
   const event = {
     start,
@@ -56,7 +56,7 @@ export function Booked({ call }: { call: BookedCall }) {
   const [from, to] = timeRange(start, end, zone, hour12);
 
   return (
-    <div className="grid md:grid-cols-2">
+    <div className={cn("grid", !narrow && "md:grid-cols-2")}>
       <section aria-labelledby="booked-time" className="flex flex-col p-5 sm:p-7 lg:p-8">
         <h2 id="booked-time" className="font-display text-h3 font-medium leading-tight tracking-tight">
           {dayName(dayKey(start, zone))}
@@ -107,7 +107,7 @@ export function Booked({ call }: { call: BookedCall }) {
 
       <section
         aria-labelledby="booked-next"
-        className="border-t border-light-border p-5 sm:p-7 md:border-l md:border-t-0 lg:p-8"
+        className={cn("border-t border-light-border p-5 sm:p-7 lg:p-8", !narrow && "md:border-l md:border-t-0")}
       >
         <h2 id="booked-next" className="font-display text-h3 font-medium leading-tight tracking-tight">
           {c.next.heading}

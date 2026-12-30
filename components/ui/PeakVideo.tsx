@@ -29,7 +29,8 @@ function loadFile(src: string) {
 
 /**
  * A mountain's drifting cloud, laid over its still: the homepage's hero and
- * closing section, and the free audit's hero, closing section and step 2. `src` is the file, whose first
+ * closing section, the free audit's hero, closing section and step 2, and the
+ * hero of /services/website-and-seo. `src` is the file, whose first
  * frame is the still. It is asked for only once the page has finished loading,
  * and only without reduced motion or data saver. It fills the still's box and
  * fades in when it plays, so nothing moves and a blocked autoplay just leaves

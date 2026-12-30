@@ -38,6 +38,7 @@ export function GET() {
       `- Website live in: ${p.delivery}`,
       ...(p.included ? [`- ${p.included.title} ${p.included.body}`, `- ${p.included.then}`] : ["- Included:"]),
       ...p.list.map((f) => `  - ${f}`),
+      ...(p.page ? [`- More: ${SITE}${p.page.href}`] : []),
       "",
     );
   }

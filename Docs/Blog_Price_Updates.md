@@ -1,6 +1,6 @@
 # Blog posts: new prices, ready to paste into Sanity
 
-Four posts still show the old packages. Paste these in **after** the new prices are live on the site, not before.
+Six posts still show old prices. The first four need the most work, the last two are one sentence each. Number 7 at the end isn't a price, it's one new link. Paste these in **after** the new prices are live on the site, not before.
 
 Landing pages are €399 for one page, plus €299 for a second.
 
@@ -10,7 +10,7 @@ Landing pages are €399 for one page, plus €299 for a second.
 
 **Opening answer.** Replace "As a reference point, Zenith Digital publishes fixed prices: from €1,250…" to the end of the paragraph with:
 
-> As a reference point, Zenith Digital publishes fixed prices: €750 for up to five pages, live 7 days after we have all your content, €2,350 for up to twelve pages in 5 weeks with every word written for you, and €399 for a single campaign landing page. You can also pay monthly: The Search Ascent is €590 a month with a 6-month minimum. A new website, then monthly work on Google and AI search.
+> As a reference point, Zenith Digital publishes fixed prices: €750 for up to five pages, live 7 days after we have all your content, €2,350 for up to twelve pages in 30 days with every word written for you, and €399 for a single campaign landing page. You can also pay monthly: The Search Ascent is €590 a month with a 6-month minimum. A new website, then monthly work on Google and AI search.
 
 **Package table.** Replace the landing page row and the three package rows:
 
@@ -18,7 +18,7 @@ Landing pages are €399 for one page, plus €299 for a second.
 |---|---|---|
 | Landing page | One campaign page, designed, written and built, with a form and conversion tracking | €399, plus €299 for a second, live in about a week |
 | Website in a week | Up to 5 pages on Wix Studio or custom built, a contact form, easy to edit yourself, page titles and descriptions set up for Google and AI search, 2 rounds of revisions | €750, live 7 days after we have all your content |
-| The Zenith | Up to 12 pages, every word written for you, bookings, forms and automations connected, easy to edit yourself, 3 rounds of revisions | €2,350, 5 weeks |
+| The Zenith | Up to 12 pages, every word written for you, bookings, forms and automations connected, easy to edit yourself, 3 rounds of revisions | €2,350, 30 days |
 | The Search Ascent | A new website, then monthly work on Google and AI search | €590 a month, 6-month minimum |
 
 **"Both website packages include 30 days of support":** still true for Website in a week and The Zenith. Change it to:
@@ -44,7 +44,7 @@ Landing pages are €399 for one page, plus €299 for a second.
 
 **FAQ answer.** Replace the second sentence with:
 
-> As a reference, Zenith Digital's fixed prices start at €750 for up to five pages, live 7 days after we have all your content, and €2,350 for up to twelve pages in 5 weeks with every word written for you.
+> As a reference, Zenith Digital's fixed prices start at €750 for up to five pages, live 7 days after we have all your content, and €2,350 for up to twelve pages in 30 days with every word written for you.
 
 **Sources.** Replace "The Minimum from €1,250, The Studio €2,350, The Zenith custom. Checked 17 November 2026." with:
 
@@ -74,7 +74,7 @@ The post's main answer is "two to five weeks for most professional builds". That
 
 **"At Zenith Digital a five-page site ships in about two weeks and the twelve-page Studio tier in about five…"** Replace with:
 
-> At Zenith Digital a site of up to five pages goes live 7 days after we have all your content, and a site of up to twelve pages takes 5 weeks. Those are published commitments rather than estimates.
+> At Zenith Digital a site of up to five pages goes live 7 days after we have all your content, and a site of up to twelve pages takes 30 days once we have what we need from you. Those are published commitments rather than estimates.
 
 **"Copywriting is included in the Studio tier partly because…"** Replace "the Studio tier" with "The Zenith".
 
@@ -82,7 +82,7 @@ The post's main answer is "two to five weeks for most professional builds". That
 
 **The takeaway.** Replace the first sentence with:
 
-> Budget a week for a five-page site once your content is ready, and five weeks for a twelve-page site with the copy written for you. Then protect the date by managing your own clock: copy decided, images gathered, one decision-maker, feedback in days.
+> Budget a week for a five-page site once your content is ready, and 30 days for a twelve-page site with the copy written for you. Then protect the date by managing your own clock: copy decided, images gathered, one decision-maker, feedback in days.
 
 **FAQ answer about a five-page site.** Replace with:
 
@@ -116,7 +116,7 @@ This one already contradicts itself: it says €1,250 in some places, and €1,7
 |---|---|---|
 | Price | €750 | €2,350 |
 | Pages | Up to 5 | Up to 12 |
-| Delivery | 7 days after we have all your content | 5 weeks |
+| Delivery | 7 days after we have all your content | 30 days |
 | Copy | You supply it | Every word written for you |
 | Contact form | Included | Included |
 | Bookings and automations | Not included | Included |
@@ -138,3 +138,31 @@ Caption: "Zenith Digital's two one-time website packages".
 **FAQ answer.** Replace the first sentence with:
 
 > At Zenith Digital, €750 for a site of up to five pages and €2,350 for up to twelve pages with every word written for you, both as fixed prices.
+
+---
+
+## 5. Should you outsource web development or hire in-house? (`outsource-web-development-or-hire`)
+
+**"You pay for delivered work".** Replace the second sentence, "As one reference point, Zenith Digital's partner landing pages start from €600…", with:
+
+> As one reference point, Zenith Digital's partner landing pages are €299 per page and production retainers start from €1,099 a month, both published on the partnerships page.
+
+---
+
+## 6. Why your ads get clicks but no leads: 6 landing page fixes (`ads-clicks-but-no-leads`)
+
+**The answer that ends "at €750 per page".** Replace its last sentence, "Our landing page service builds campaign pages…", with:
+
+> Our landing page service builds campaign pages designed, written and live in about a week, at €399 for one page, plus €299 for a second.
+
+---
+
+## 7. A new link, not a price: Will a website redesign hurt your Google rankings? (`website-redesign-google-rankings`)
+
+This post already shows on Google for "who handles redesigns with seo in mind", so it should lead to the new website and SEO page. Paste it in **after** that page is live.
+
+**End of "How to redesign a website without losing rankings".** Keep the sentence about the migration guides, and add this paragraph under it:
+
+> If you want one team to handle the redesign and the SEO after it, that is our website and SEO package: a new website, then monthly work on Google and AI search.
+
+Link the words "website and SEO package" to `/services/website-and-seo`.

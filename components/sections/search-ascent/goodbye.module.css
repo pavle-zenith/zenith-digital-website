@@ -1,0 +1,109 @@
+/*
+ * "Say goodbye to" and five things rolling past it (Goodbye.tsx). The line in
+ * the middle is the one being said: it gets crossed out, then rolls up and away.
+ * Off screen the browser skips it (content-visibility), motion included.
+ *
+ * Five lines in 11 seconds, so each has a fifth of the loop. Another number of
+ * lines needs other keyframes. The list starts with a copy of the last one and
+ * ends with copies of the first two, which is what makes the loop seamless.
+ */
+.window {
+  content-visibility: auto;
+  contain-intrinsic-width: auto 16rem;
+  --line: 1.35em;
+  height: calc(var(--line) * 3);
+  overflow: hidden;
+  line-height: var(--line);
+  mask-image: linear-gradient(
+    transparent 0,
+    rgb(0 0 0 / 0.35) 12%,
+    rgb(0 0 0 / 0.3) 31%,
+    #000 36%,
+    #000 64%,
+    rgb(0 0 0 / 0.3) 69%,
+    rgb(0 0 0 / 0.35) 88%,
+    transparent
+  );
+}
+.list {
+  animation: roll 11s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+.line {
+  position: relative;
+  display: inline-block;
+}
+.line::after {
+  content: "";
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  top: 56%;
+  height: 0.065em;
+  border-radius: 1em;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  animation: strike 11s linear calc(var(--i) * 2.2s) infinite;
+}
+.gone::after {
+  transform: none;
+  animation: none;
+}
+.next::after {
+  animation: none;
+}
+@keyframes roll {
+  0%,
+  15% {
+    transform: none;
+  }
+  20%,
+  35% {
+    transform: translateY(calc(var(--line) * -1));
+  }
+  40%,
+  55% {
+    transform: translateY(calc(var(--line) * -2));
+  }
+  60%,
+  75% {
+    transform: translateY(calc(var(--line) * -3));
+  }
+  80%,
+  95% {
+    transform: translateY(calc(var(--line) * -4));
+  }
+  100% {
+    transform: translateY(calc(var(--line) * -5));
+  }
+}
+@keyframes strike {
+  0%,
+  9.5% {
+    transform: scaleX(0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  13%,
+  42% {
+    transform: none;
+  }
+  42.01%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* Without motion all five stand under each other. */
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    height: auto;
+    mask-image: none;
+  }
+  .list,
+  .line::after {
+    animation: none;
+  }
+  .copy {
+    display: none;
+  }
+}

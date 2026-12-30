@@ -19,10 +19,10 @@ export function PriceBlock({ id = "pricing", data, tone = "dark" }: { id?: strin
   const dark = tone === "dark";
   const soft = dark ? "text-white/75" : "text-light-muted";
   const rule = dark ? "border-border" : "border-light-border";
-  const primary = dark ? "border-white bg-white text-bg hover:bg-white/90" : "btn-animated border-accent text-accent-ink";
+  const primary = dark ? "btn-white" : "btn-animated";
   const secondary = dark
-    ? "border-white/40 text-white hover:border-white/70 hover:bg-white/10"
-    : "border-light-border text-light-text hover:bg-light-surface";
+    ? "border border-white/40 text-white transition hover:border-white/70 hover:bg-white/10"
+    : "btn-line";
 
   return (
     <Section tone={tone} frameClassName="!py-14 md:!py-24" id={id}>
@@ -40,7 +40,7 @@ export function PriceBlock({ id = "pricing", data, tone = "dark" }: { id?: strin
                 key={cta.href}
                 href={cta.href}
                 className={cn(
-                  "group inline-flex w-full items-center justify-center gap-2 rounded-btn border px-6 py-3 text-body font-medium transition sm:w-auto",
+                  "group btn w-full sm:w-auto",
                   i ? secondary : primary,
                 )}
               >

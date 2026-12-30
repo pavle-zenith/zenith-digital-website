@@ -10,12 +10,12 @@
  */
 const guarantee = {
   on: false as boolean,
-  line: "Live in 5 weeks, or €470 off your final payment.",
+  line: "Live in 30 days, or €470 off your final payment.",
   link: "How it works",
   close: "Close",
   terms: [
     {
-      title: "When the 5 weeks start",
+      title: "When the 30 days start",
       body: "When we have your deposit and everything on the content checklist.",
     },
     {

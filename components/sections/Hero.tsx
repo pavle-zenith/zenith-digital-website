@@ -15,8 +15,8 @@ import { cn } from "@/lib/utils";
  * on the first screen.
  *
  * Column order: glass label with the service name (the H1) and the Wix partner
- * tier, the outcome headline, subhead, two buttons, then clients' faces with the
- * count beside the Wix credentials.
+ * tier, the outcome headline, subhead, two buttons, then the Wix credentials
+ * beside clients' faces with the count.
  */
 
 /**
@@ -85,32 +85,12 @@ export function Hero() {
                 key={cta.href}
                 cta={cta}
                 tone="dark"
-                className={
-                  cta.variant === "secondary"
-                    ? "!border-white/30 hover:!bg-white/10"
-                    : "!bg-white !bg-none !text-bg hover:!bg-white/90"
-                }
               />
             ))}
           </div>
 
           {/* Who vouches for us, right above the clients' logos */}
           <div className="flex items-center justify-center gap-5 py-7 sm:gap-7 md:pb-[clamp(1.75rem,calc(50svh-24.5rem),8rem)] md:pt-8">
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <div className="flex -space-x-3">
-                {hero.proof.avatars.map((src) => (
-                  <span
-                    key={src}
-                    className="relative h-8 w-8 overflow-hidden rounded-[6px] ring-2 ring-white sm:h-9 sm:w-9"
-                  >
-                    <Image src={src} alt="" fill sizes="36px" className="object-cover" />
-                  </span>
-                ))}
-              </div>
-              <span className="font-display font-medium text-white max-sm:max-w-[6.5em] max-sm:text-left max-sm:text-label max-sm:leading-tight">
-                {hero.proof.label}
-              </span>
-            </div>
             <ul className="flex shrink-0 items-center gap-2 sm:gap-3">
               {hero.certifications.map((c) => (
                 <li key={c.src}>
@@ -127,6 +107,21 @@ export function Hero() {
                 </li>
               ))}
             </ul>
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="flex -space-x-3">
+                {hero.proof.avatars.map((src) => (
+                  <span
+                    key={src}
+                    className="relative h-8 w-8 overflow-hidden rounded-[6px] ring-2 ring-white sm:h-9 sm:w-9"
+                  >
+                    <Image src={src} alt="" fill sizes="36px" className="object-cover" />
+                  </span>
+                ))}
+              </div>
+              <span className="font-display font-medium text-white max-sm:max-w-[6.5em] max-sm:text-left max-sm:text-label max-sm:leading-tight">
+                {hero.proof.label}
+              </span>
+            </div>
           </div>
         </div>
 

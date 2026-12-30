@@ -136,7 +136,7 @@ function HandoffField({
           Button renders a link, and this has to submit. */}
       <button
         type="submit"
-        className="group btn-animated inline-flex w-full items-center justify-center gap-2 rounded-[6px] px-5 py-2.5 text-body font-medium text-accent-ink transition active:scale-[.99] sm:w-auto"
+        className="group btn-animated btn w-full active:scale-[.99] sm:w-auto"
       >
         {ctaLabel}
         <span aria-hidden className="btn-arrow">

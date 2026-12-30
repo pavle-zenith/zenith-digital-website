@@ -77,7 +77,7 @@ export function AuditHero({
             <a
               href={hero.pdfHref}
               download
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-white px-6 py-3 text-body font-medium text-bg transition hover:bg-white/90 active:scale-[.99] sm:w-auto"
+              className="group btn w-full btn-white active:scale-[.99] sm:w-auto"
             >
               <DownloadIcon className="h-[18px] w-[18px] shrink-0" />
               {/* One text run, so label and size wrap together on a phone

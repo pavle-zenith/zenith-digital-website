@@ -46,7 +46,7 @@ export function GuaranteeNote({ line, link, close, terms }: Guarantee) {
           <button
             type="button"
             onClick={() => dialog.current?.close()}
-            className="btn-animated mt-7 w-full rounded-btn px-6 py-3 text-body font-medium text-accent-ink sm:w-auto"
+            className="btn btn-animated mt-7 w-full sm:w-auto"
           >
             {close}
           </button>

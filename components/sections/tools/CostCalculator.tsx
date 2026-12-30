@@ -665,7 +665,7 @@ function EstimatePanel() {
     },
     {
       label: e.platform,
-      value: formatShown(plan, e.quoted),
+      value: monthly && plan.kind === "fixed" ? e.included : formatShown(plan, e.quoted),
       detail: est.platform.price.kind === "quoted" ? e.customStore : `${est.platform.name}, ${e.months}`,
     },
     { label: e.extras, value: extras },
@@ -721,7 +721,7 @@ function EstimatePanel() {
       </div>
 
       <p className="mt-5 text-[0.75rem] leading-relaxed text-text-muted">
-        {e.notIncluded} {anyApprox ? `${e.approx} ` : ""}
+        {monthly ? e.notIncludedMonthly : e.notIncluded} {anyApprox ? `${e.approx} ` : ""}
         {e.footnote}
       </p>
     </aside>
@@ -746,10 +746,12 @@ function Bar({ build, plan, label, copy }: { build: Shown; plan: Shown; label: s
           <span className="h-1.5 w-1.5 rounded-[1px] bg-white" />
           {label}
         </span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-[1px] bg-text-muted" />
-          {copy.estimate.bar.platform}
-        </span>
+        {plan.high > 0 ? (
+          <span className="flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-[1px] bg-text-muted" />
+            {copy.estimate.bar.platform}
+          </span>
+        ) : null}
       </div>
     </div>
   );
@@ -760,8 +762,8 @@ function PanelLink({ href, primary, children }: { href: string; primary?: boolea
     <Link
       href={href}
       className={cn(
-        "group inline-flex w-full items-center justify-center gap-2 rounded-[6px] px-6 py-3 text-body font-medium transition active:scale-[.99]",
-        primary ? "bg-white text-bg hover:bg-white/90" : "border border-border text-text hover:bg-surface-2",
+        "group btn w-full transition active:scale-[.99]",
+        primary ? "btn-white" : "border border-border text-text hover:bg-surface-2",
       )}
     >
       {children}
@@ -821,7 +823,7 @@ export function CostMobileBar() {
         <button
           type="button"
           onClick={toBreakdown}
-          className="shrink-0 rounded-[6px] bg-white px-5 py-2.5 text-body font-medium text-bg transition hover:bg-white/90"
+          className="btn btn-white min-h-11 shrink-0 px-5 py-2"
         >
           {copy.mobileBar.button}
         </button>

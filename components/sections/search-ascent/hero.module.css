@@ -1,0 +1,501 @@
+/* The window, with room above it for the summit. */
+.stand {
+  --room: 42vw;
+  margin-top: var(--room);
+}
+/* The picture behind the hero, hung from the window: `top` puts the first
+   climber's head (0.2225 of the width down the picture) a little under the text.
+   It fades to white behind the text, and again beside the window. */
+.hang {
+  --width: 230vw;
+  position: absolute;
+  z-index: -10;
+  top: calc(-0.2225 * var(--width) - var(--room) + 1.5rem);
+  left: 50%;
+  width: var(--width);
+  aspect-ratio: 20 / 9;
+  transform: translateX(-49%);
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / 0.45) 22%, #000 42%, #000 68%, transparent);
+}
+@media (min-width: 768px) {
+  .stand {
+    --room: clamp(11rem, 15.5vw, 19rem);
+  }
+  .hang {
+    --width: max(102vw, 60rem);
+  }
+}
+
+/*
+ * The four scenes in the hero's window (HeroScenes.tsx). Every element's base
+ * style is the finished picture, and `.play` only adds how it got there, so a
+ * scene without motion is simply the finished one.
+ *
+ * Each scene is a size container: cqw and cqh are the window's own width and
+ * height, so a scene keeps its proportions from phone to desktop.
+ */
+.scene {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  /* They cross over the texture, which stays where it is. */
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease-out,
+    visibility 0s 0.25s;
+}
+.play {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.4s ease-out 0.1s;
+}
+
+/* The line under the open tab. When it's full, the next tab opens. */
+.fill {
+  transform-origin: 0 50%;
+  animation: fill 7.5s linear both;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* 1. The wall: four columns, drifting past each other */
+.wall {
+  --gap: 1.4cqw;
+  position: absolute;
+  inset: 0 var(--gap);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+.track > * {
+  flex: none;
+  margin-bottom: var(--gap);
+}
+/* Every column holds its four sites twice, so half its height is one loop. */
+.column:nth-child(even) .track {
+  transform: translateY(-50%);
+}
+.play .column {
+  animation: slide-up 1.1s var(--ease) both;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+.play .column:nth-child(even) {
+  animation-name: slide-down;
+}
+.play .track {
+  animation: drift 46s linear infinite;
+}
+.play .column:nth-child(even) .track {
+  animation-direction: reverse;
+}
+.play .count {
+  animation: rise 0.6s var(--ease) 1.1s both;
+}
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(32cqw);
+  }
+}
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-32cqw);
+  }
+}
+@keyframes drift {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* 2. The ad, --h the panel's height. Your ad starts in the middle of five places
+   and goes to the top when it's clicked, and the page comes up under it. */
+.feed {
+  --h: 80cqh;
+  height: var(--h);
+}
+.other {
+  top: calc((var(--slot) + 0.5) * var(--h) / 5);
+  transform: translateY(-50%);
+  opacity: 0;
+}
+.play .other {
+  animation: leave 1.95s linear both;
+}
+.play .ad {
+  animation: from-middle 0.55s var(--ease) 1.8s both;
+}
+.tap {
+  opacity: 0;
+}
+.play .tap {
+  animation: tap 1.35s var(--ease) 0.55s both;
+}
+.play .tap .click {
+  animation-delay: 1.45s;
+}
+.play .page {
+  animation: page-up 0.65s var(--ease) 1.9s both;
+}
+.play .ask {
+  animation: press 0.25s ease-out 4.1s;
+}
+.asking {
+  opacity: 0;
+}
+.play .asking {
+  animation: leave 4.35s linear both;
+}
+.play .sent {
+  animation: show 0.2s ease-out 4.3s both;
+}
+.play .enquiry {
+  animation: rise 0.5s var(--ease) both;
+  animation-delay: calc(4.6s + var(--i) * 0.5s);
+}
+@keyframes from-middle {
+  from {
+    transform: translateY(calc(var(--h) / 2 - 50% - 9px));
+  }
+}
+@keyframes page-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes tap {
+  0% {
+    opacity: 0;
+    transform: translate(5rem, 8rem);
+  }
+  30% {
+    opacity: 1;
+  }
+  65%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* 2 to 4. A line being typed: --from when it starts, --i a letter's place in it */
+.letter {
+  position: relative;
+}
+.letter::after {
+  content: "";
+  position: absolute;
+  inset-block: 0.1em;
+  right: -2px;
+  width: 1.5px;
+  background: currentColor;
+  opacity: 0;
+}
+.play .letter {
+  animation: show 1ms linear calc(var(--from, 0.5s) + var(--i) * var(--letter, 50ms)) both;
+}
+.play .letter::after {
+  animation: hold var(--letter, 50ms) linear calc(var(--from, 0.5s) + var(--i) * var(--letter, 50ms));
+}
+.play .letter:last-child::after {
+  animation-duration: 0.4s;
+}
+/* It only moves: a fade would switch off the glass's blur for as long as it lasts. */
+.play .panel {
+  animation: lift 0.6s var(--ease);
+}
+@keyframes lift {
+  from {
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hold {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes press {
+  40% {
+    transform: scale(0.92);
+  }
+}
+
+/* 3. The home page: name, bar and button in the middle. Then the bar goes up to
+   its place and the results come in. Four places; yours ends on top. */
+.home {
+  top: 13cqh;
+  font-size: clamp(3rem, 11cqh, 4.5rem);
+  line-height: 1;
+}
+.home,
+.button {
+  opacity: 0;
+}
+.button {
+  top: calc(32cqh + 4.5rem);
+}
+.play .home,
+.play .button {
+  animation: leave 2.35s linear both;
+}
+.play .press {
+  animation: press 0.25s ease-out 1.9s;
+}
+.play .bar {
+  animation: settle 0.55s var(--ease) 2.2s both;
+}
+.play .bar .go,
+.play .kinds {
+  animation: show 0.3s ease-out 2.45s both;
+}
+@keyframes leave {
+  0%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(31cqh);
+  }
+}
+.result {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 25%;
+  transform: translateY(calc(var(--at) * 100%));
+}
+.play .result {
+  animation: 6.2s ease-in-out both;
+}
+.play .result:nth-child(1) {
+  animation-name: climb;
+}
+.play .result:nth-child(2) {
+  animation-name: pass-1;
+}
+.play .result:nth-child(3) {
+  animation-name: pass-2;
+}
+.play .result:nth-child(4) {
+  animation-name: pass-3;
+}
+.play .pointer {
+  animation: point 0.9s var(--ease) 5.1s both;
+}
+.click {
+  opacity: 0;
+}
+.play .click {
+  animation: click 0.7s ease-out 6s;
+}
+@keyframes climb {
+  0%,
+  41% {
+    opacity: 0;
+    transform: translateY(calc(300% + 1.5rem));
+  }
+  48%,
+  54% {
+    opacity: 1;
+    transform: translateY(300%);
+  }
+  61%,
+  64% {
+    transform: translateY(200%);
+  }
+  71%,
+  74% {
+    transform: translateY(100%);
+  }
+  82%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes pass-1 {
+  0%,
+  37% {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  44%,
+  74% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  82%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+@keyframes pass-2 {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translateY(calc(100% + 1.5rem));
+  }
+  45%,
+  64% {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+  71%,
+  100% {
+    transform: translateY(200%);
+  }
+}
+@keyframes pass-3 {
+  0%,
+  39% {
+    opacity: 0;
+    transform: translateY(calc(200% + 1.5rem));
+  }
+  46%,
+  54% {
+    opacity: 1;
+    transform: translateY(200%);
+  }
+  61%,
+  100% {
+    transform: translateY(300%);
+  }
+}
+@keyframes point {
+  from {
+    opacity: 0;
+    transform: translate(5rem, 9rem);
+  }
+}
+@keyframes click {
+  from {
+    opacity: 0.95;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* 4. The question is sent (at --sent), ChatGPT thinks, and the list comes in, --i a
+   row's place in it. BuyersSearching.tsx plays this one too, quicker. */
+.play .send {
+  animation: press 0.25s ease-out var(--sent, 2.55s);
+}
+.play .mark {
+  animation: show 0.3s ease-out calc(var(--sent, 2.55s) + 0.2s) both;
+}
+.dots {
+  opacity: 0;
+}
+.play .dots {
+  animation: think 1.1s calc(var(--sent, 2.55s) + 0.25s) both;
+}
+.play .dots > * {
+  animation: bounce 0.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--sent, 2.55s) + 0.25s + var(--i) * 0.13s);
+}
+.play .said {
+  animation: show 0.4s ease-out calc(var(--sent, 2.55s) + 1.3s) both;
+}
+.play .listed {
+  animation: rise 0.5s var(--ease) both;
+  animation-delay: calc(var(--sent, 2.55s) + 1.6s + var(--i) * 0.18s);
+}
+.play .tick {
+  animation: pop 0.45s var(--ease) calc(var(--sent, 2.55s) + 2.35s) both;
+}
+.play .where > * {
+  animation: rise 0.5s var(--ease) both;
+  animation-delay: calc(5.2s + var(--i) * 0.18s);
+}
+@keyframes think {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes bounce {
+  to {
+    opacity: 0.4;
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Two whole columns, and the edge of one more on either side */
+  .wall {
+    --gap: 3cqw;
+    inset-inline: -42cqw;
+  }
+  .feed {
+    --h: 61cqh;
+  }
+  /* The newest enquiry on top, the edges of the others under it */
+  .pile {
+    z-index: var(--i);
+    transform: translateY(calc((2 - var(--i)) * 7px)) scale(calc(1 - (2 - var(--i)) * 0.045));
+    transform-origin: 50% 100%;
+  }
+}
+
+/* Straight to the finished picture: the global rule shortens animations but
+   leaves their delays, which would hold each piece back at its first frame. */
+@media (prefers-reduced-motion: reduce) {
+  .play *,
+  .play *::after {
+    animation: none !important;
+  }
+}

@@ -8,6 +8,7 @@ import { hubLive, industryHref, industryPages } from "@/content/industries";
 import { migrationGuides } from "@/content/migration-guides";
 import { packages, priceLine, websitePackage } from "@/content/packages";
 import { PRICING_UPDATED, pricingPage } from "@/content/pricing";
+import { searchAscent } from "@/content/search-ascent";
 import { servicePages } from "@/content/service-pages";
 import { landingPackage } from "@/content/service-pages/landing-pages";
 import { COST_CALCULATOR_PATH, costCalculatorLive } from "@/content/tools/status";
@@ -133,11 +134,14 @@ export const llmInfo = {
 
   services: {
     heading: "Services",
-    items: servicePages.map((p) => ({
-      label: p.hero.name,
-      desc: p.schema.description,
-      href: `/services/${p.slug}`,
-    })),
+    items: [
+      ...servicePages.map((p) => ({
+        label: p.hero.name,
+        desc: p.schema.description,
+        href: `/services/${p.slug}`,
+      })),
+      { label: searchAscent.schema.name, desc: searchAscent.schema.description, href: searchAscent.path },
+    ],
     // The service pages describe Wix Studio work; this line says the other
     // platforms come at the same prices (owner, 19 Nov 2026). Shopify starts at
     // The Zenith (owner, 29 Dec 2026).

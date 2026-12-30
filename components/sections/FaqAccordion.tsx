@@ -18,11 +18,17 @@ import { cn } from "@/lib/utils";
 export function FaqAccordion({
   items,
   className,
+  cardClassName,
+  firstOpen = false,
 }: {
   items: { q: string; a: string }[];
   className?: string;
+  /** For the cards, on a ground that isn't white. */
+  cardClassName?: string;
+  /** Starts with the first answer showing. */
+  firstOpen?: boolean;
 }) {
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<number | null>(firstOpen ? 0 : null);
 
   return (
     <div className={cn("flex flex-col gap-3", className)}>
@@ -31,7 +37,10 @@ export function FaqAccordion({
         return (
           <div
             key={item.q}
-            className="type-card rounded-[8px] border border-light-border transition hover:border-light-muted/40"
+            className={cn(
+              "type-card rounded-[8px] border border-light-border transition hover:border-light-muted/40",
+              cardClassName,
+            )}
           >
             <button
               type="button"

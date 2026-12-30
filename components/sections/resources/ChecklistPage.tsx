@@ -62,7 +62,7 @@ export function ChecklistPage({ data, hubHref }: { data: ChecklistResource; hubH
                     <a
                       href={d.href}
                       download={d.href.split("/").pop()}
-                      className="group inline-flex w-full items-center justify-center gap-3 rounded-[6px] border border-light-border bg-light-bg px-5 py-3 text-body font-medium text-light-text transition hover:bg-light-surface sm:w-auto"
+                      className="group btn w-full btn-line sm:w-auto"
                     >
                       <DownloadIcon />
                       {d.label}

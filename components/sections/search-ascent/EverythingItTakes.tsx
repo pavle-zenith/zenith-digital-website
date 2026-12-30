@@ -6,6 +6,7 @@ import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { PlayInView } from "@/components/ui/PlayInView";
 import { Section } from "@/components/ui/Section";
 import { ZenithMark } from "@/components/ui/ZenithMark";
+import { money } from "@/components/ui/money";
 import { searchAscent } from "@/content/search-ascent";
 import { cn } from "@/lib/utils";
 
@@ -45,7 +46,7 @@ export function EverythingItTakes() {
             className="absolute bottom-4 left-4 rounded-btn bg-accent px-3.5 py-2 text-body font-medium leading-snug text-accent-ink md:bottom-6 md:left-6"
             style={{ animation: "wf-pop .45s var(--ease-morph) 1.2s both" }}
           >
-            {website.worth}
+            {money(website.worth)}
           </p>
         </Card>
 

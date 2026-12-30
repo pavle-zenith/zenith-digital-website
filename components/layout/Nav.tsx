@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { ZenithMark } from "@/components/ui/ZenithMark";
+import { money } from "@/components/ui/money";
 import { cn } from "@/lib/utils";
 import { nav, resourcesMenu, servicesMenu } from "@/content/home";
 import type { IndustryMenu } from "@/content/industries";
@@ -664,7 +665,7 @@ function MenuLinks({
               </span>
               {it.desc ? (
                 <span className="mt-0.5 block text-[0.8125rem] leading-snug text-light-muted">
-                  {it.desc}
+                  {money(it.desc)}
                 </span>
               ) : null}
             </span>

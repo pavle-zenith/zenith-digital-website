@@ -1075,3 +1075,15 @@ body {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+
+/* Our prices in the visitor's currency, until React has loaded and writes them in
+   itself (components/ui/LocalPrice.tsx). No attribute on <html> means euros. */
+:is([data-currency="GBP"], [data-currency="USD"]) .money > span {
+  display: none;
+}
+[data-currency="GBP"] .money::before {
+  content: attr(data-gbp);
+}
+[data-currency="USD"] .money::before {
+  content: attr(data-usd);
+}

@@ -9,6 +9,7 @@ import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { GoogleStars } from "@/components/ui/GoogleStars";
 import { Section } from "@/components/ui/Section";
 import { words } from "@/components/ui/words";
+import { money } from "@/components/ui/money";
 import { announcement } from "@/content/home";
 import { searchAscent } from "@/content/search-ascent";
 import { resolveSpotsTag } from "@/lib/announcement";
@@ -47,7 +48,7 @@ export function AscentPricing({
         <h2 className="text-center font-display text-statement font-medium tracking-tight text-balance">
           {c.heading[0]} <span className="block text-white/70">{c.heading[1]}</span>
         </h2>
-        <p className="mt-3 text-center text-body-lg text-balance text-white/85 md:mt-4">{c.line}</p>
+        <p className="mt-3 text-center text-body-lg text-balance text-white/85 md:mt-4">{money(c.line)}</p>
         <div className="mt-5 flex flex-col items-center justify-center gap-x-8 gap-y-2 sm:flex-row md:mt-6">
           <Launched />
           <span aria-hidden className="h-5 w-px bg-white/25 max-sm:hidden" />
@@ -112,7 +113,7 @@ function Price({ price, per, under }: { price: string; per: string; under: strin
   return (
     <div className="mt-5 md:mt-6">
       <p className="flex flex-wrap items-baseline gap-x-2.5">
-        <span className="font-display text-[4rem] leading-none font-medium tracking-[-0.04em] lg:text-[4.75rem]">{price}</span>
+        <span className="font-display text-[4rem] leading-none font-medium tracking-[-0.04em] lg:text-[4.75rem]">{money(price)}</span>
         <span className="text-body-lg">{per}</span>
       </p>
       <p className="mt-2.5 text-body leading-normal font-medium">{words(under)}</p>

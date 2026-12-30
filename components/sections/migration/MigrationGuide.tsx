@@ -18,6 +18,7 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { ClientLogos } from "@/components/sections/ClientLogos";
 import { PriceBlock } from "@/components/sections/pricing/PriceBlock";
 import { Transformation } from "@/components/sections/Transformation";
+import { ArrowLabel } from "@/components/sections/glossary/GlossaryCard";
 import { cn, formatLongDate, servesRaw } from "@/lib/utils";
 import { CtaBand } from "./CtaBand";
 import { TransfersTable } from "./TransfersTable";
@@ -847,10 +848,7 @@ function GuideRelated({ data }: { data: MigrationGuideContent }) {
                 i === 0 ? "mt-2" : "mt-6",
               )}
             >
-              {item.label}{" "}
-              <span className="btn-arrow whitespace-nowrap" aria-hidden>
-                &rarr;
-              </span>
+              <ArrowLabel text={item.label} />
             </h3>
           </Link>
         ))}

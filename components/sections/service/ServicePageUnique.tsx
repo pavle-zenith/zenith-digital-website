@@ -91,7 +91,7 @@ export function ServicePageUnique({ data }: { data: ServicePageContent }) {
             <div className="type-card mt-10 grid gap-px overflow-hidden rounded-card border border-border bg-border md:mt-12 md:grid-cols-2">
               {[unique.left, unique.right].map((side) => (
                 <div key={side.title} className="type-card bg-bg/70 p-8 backdrop-blur-md">
-                  <h3 className="font-display text-h3 font-medium leading-tight tracking-tight">
+                  <h3 className="font-display text-h3 font-medium leading-tight tracking-tight text-balance">
                     {side.title}
                   </h3>
                   <p className="mt-4 text-body leading-relaxed text-text-muted">
@@ -213,7 +213,7 @@ export function ServicePagePlatforms({ data }: { data: ServicePageContent }) {
                   ) : null}
                 </span>
 
-                <h3 className="mt-6 font-display text-h3 font-medium leading-tight tracking-tight">
+                <h3 className="mt-6 font-display text-h3 font-medium leading-tight tracking-tight text-balance">
                   {item.name}
                 </h3>
                 <p className="mt-3 text-body leading-relaxed text-light-muted">

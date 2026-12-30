@@ -7,7 +7,7 @@ import { GoalStack } from "@/components/sections/free-audit/GoalStack";
 import { AskedAbout, Loading, Path, Strangers } from "@/components/sections/free-audit/LookingPanels";
 import { ShowcaseCard } from "@/components/sections/free-audit/ShowcaseCard";
 import { AUDIT_SECTION_PY } from "@/components/sections/free-audit/rhythm";
-import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { keepLast, keepLastPlain } from "@/components/sections/free-audit/keepLast";
 import { GOAL_ORDER, auditGoals, lookingFor as c } from "@/content/free-website-audit";
 import { cn } from "@/lib/utils";
 
@@ -62,7 +62,7 @@ export function LookingFor() {
           image={c.strangers.image}
           position="object-[30%_50%]"
           title={c.strangers.title}
-          body={<Filled text={keepLast(c.strangers.body)} />}
+          body={<Filled text={keepLastPlain(c.strangers.body)} />}
         >
           <Strangers />
         </ShowcaseCard>

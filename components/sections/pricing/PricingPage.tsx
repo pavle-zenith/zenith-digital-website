@@ -13,6 +13,7 @@ import { HeroTexture } from "@/components/sections/compare/ComparePage";
 import { CARD_LIFT, CardWash } from "@/components/sections/pricing/cardStyles";
 import { ShortAnswer } from "@/components/sections/ShortAnswer";
 import { SnapSlider } from "@/components/ui/SnapSlider";
+import { money } from "@/components/ui/money";
 import {
   PRICING_UPDATED,
   includedMatrix,
@@ -175,7 +176,7 @@ function Included() {
           <div key={col} className="overflow-hidden rounded-card border border-light-border">
             <p className="flex items-baseline justify-between gap-3 bg-light-surface px-4 py-3">
               <span className="font-display text-body-lg font-medium">{col}</span>
-              <span className="font-display text-body font-medium tabular-nums">{m.groups[0].rows[0].cells[j]}</span>
+              <span className="font-display text-body font-medium tabular-nums">{cell(m.groups[0].rows[0].cells[j])}</span>
             </p>
             <ul className="divide-y divide-light-border">
               {m.groups.flatMap((group) => group.rows).slice(1).map((row) => {
@@ -250,13 +251,13 @@ function Services() {
                 <p className="relative mt-4 flex flex-wrap items-baseline gap-x-2">
                   {price[1] ? <span className="text-body font-medium text-light-muted">{price[1].trim()}</span> : null}
                   <span className="font-display text-[clamp(2rem,3vw,2.5rem)] font-medium leading-none tracking-tight tabular-nums">
-                    {price[2]}
+                    {money(price[2])}
                   </span>
                   {price[3] ? <span className="text-body text-light-muted">{price[3].trim()}</span> : null}
                 </p>
               ) : (
                 <p className="relative mt-4 font-display text-[clamp(1.375rem,2vw,1.625rem)] font-medium leading-snug tracking-tight">
-                  {row.price}
+                  {money(row.price)}
                 </p>
               )}
               {row.priceNote ? <p className="mt-2 text-[0.8125rem] text-light-muted">{keepLast(row.priceNote)}</p> : null}

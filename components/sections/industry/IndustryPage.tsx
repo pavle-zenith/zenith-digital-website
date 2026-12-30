@@ -16,6 +16,7 @@ import { Packages } from "@/components/sections/Packages";
 import { StepScene } from "@/components/sections/industry/step-scenes";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { VideoTestimonials } from "@/components/sections/VideoTestimonials";
+import { ArrowLabel } from "@/components/sections/glossary/GlossaryCard";
 import {
   caseStudyCards,
   detailSlugs,
@@ -378,13 +379,7 @@ function Related({ data }: { data: IndustryPageContent }) {
               {item.kind}
             </span>
             <h3 className="mt-2 font-display text-h3 font-medium leading-snug tracking-tight">
-              {/* A no-break space ties the arrow to the last word, so it
-                  never wraps onto a line of its own. */}
-              {item.label}
-              {"\u00a0"}
-              <span className="btn-arrow whitespace-nowrap" aria-hidden>
-                &rarr;
-              </span>
+              <ArrowLabel text={item.label} />
             </h3>
             <p className="mt-3 text-body leading-relaxed text-light-muted">
               {keepLast(item.desc)}

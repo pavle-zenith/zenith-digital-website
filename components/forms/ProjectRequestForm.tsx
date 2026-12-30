@@ -17,6 +17,7 @@ import {
 } from "react";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { useCurrency } from "@/components/ui/LocalPrice";
 import {
   submitProjectRequest,
   type ProjectRequestState,
@@ -28,6 +29,7 @@ import {
   type TextQuestion,
 } from "@/content/project-request";
 import { trackLead, trackStep } from "@/lib/analytics";
+import { priceText } from "@/lib/currency";
 import {
   SCREENS,
   VIA_PATTERN,
@@ -814,6 +816,9 @@ function Budget({
 }) {
   const band = BANDS.findIndex((o) => o.value === value);
   const at = Math.max(band, 0);
+  const currency = useCurrency();
+  // The visitor sees their own currency; the request reaches us as the same band in euros.
+  const label = (i: number) => (i < 0 ? c.budget.empty : priceText(BANDS[i].label, currency));
   const pct = band < 0 ? 0 : (at / (BANDS.length - 1)) * 100;
   const pickAt = (i: number) => onChange(BANDS[i].value);
   // A first touch on the handle where it already rests changes nothing, so
@@ -831,7 +836,7 @@ function Budget({
           band < 0 && "text-light-muted",
         )}
       >
-        {band < 0 ? c.budget.empty : BANDS[band].label}
+        {label(band)}
       </p>
       <input
         type="range"
@@ -841,7 +846,7 @@ function Budget({
         value={at}
         aria-labelledby={labelledBy}
         aria-describedby={describedBy}
-        aria-valuetext={band < 0 ? c.budget.empty : BANDS[band].label}
+        aria-valuetext={label(band)}
         onChange={(event) => pickAt(Number(event.target.value))}
         onPointerDown={touch}
         onKeyDown={touch}
@@ -851,8 +856,8 @@ function Budget({
         style={{ "--fill": `${pct}%` } as CSSProperties}
       />
       <div aria-hidden className="mt-4 flex justify-between text-body text-light-muted">
-        <span>{BANDS[0].label}</span>
-        <span>{BANDS[BANDS.length - 1].label}</span>
+        <span>{label(0)}</span>
+        <span>{label(BANDS.length - 1)}</span>
       </div>
       <span aria-hidden className="mt-8 mb-6 block w-full border-t border-light-border" />
       <Pill

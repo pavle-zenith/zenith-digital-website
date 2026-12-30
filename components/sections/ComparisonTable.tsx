@@ -3,6 +3,7 @@ import Image from "next/image";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { CircleMark } from "@/components/ui/CircleMark";
 import { Section } from "@/components/ui/Section";
+import { money } from "@/components/ui/money";
 import { comparison } from "@/content/home";
 import { cn } from "@/lib/utils";
 
@@ -88,7 +89,7 @@ export function ComparisonTable() {
                   {o.name}
                 </th>
                 <Cell label={cost} ours={o.ours} strong>
-                  {o.cost}
+                  {money(o.cost)}
                 </Cell>
                 <Cell label={time} ours={o.ours} strong>
                   {keepLast(o.time)}

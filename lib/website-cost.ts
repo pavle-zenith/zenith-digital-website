@@ -1,4 +1,5 @@
 import { fx, type Currency } from "@/content/fx";
+import { inWords, localAmount, priceText } from "@/lib/currency";
 
 /**
  * The website cost calculator's pricing logic (cost calculator brief, 20 Nov
@@ -16,12 +17,15 @@ import { fx, type Currency } from "@/content/fx";
  * those content files. Anything without a published number is "quoted" and
  * stays out of the totals.
  *
- * Money stays in its own currency (ours EUR, vendors USD) inside an
- * Estimate. Conversion happens only in `show()` and `yearOne()`, at render,
- * at the ECB rates in content/fx.ts. Every figure shown is rounded to the
+ * Our own prices are never converted: `bookIn()` swaps the whole book for the
+ * set pounds or dollars in content/currencies.ts before anything is worked out,
+ * and they show exactly as published, so €399 stays €399 and £329 stays £329.
+ *
+ * Everyone else's money stays in its own currency (vendors USD, market GBP)
+ * inside an Estimate. Conversion happens only in `show()` and `yearOne()`, at
+ * render, at the ECB rates in content/fx.ts. Those figures are rounded to the
  * nearest 10 in all three currencies, and flagged `approx` when converting
- * or rounding changed it, so the page can mark it "≈". Our own prices in euros
- * are the exception: they show exactly as published, so €399 stays €399.
+ * or rounding changed them, so the page can mark them "≈".
  */
 
 /* ------------------------------------------------------------------ *
@@ -44,9 +48,11 @@ type Package = {
 type Plan = { name: string; perMonth: number };
 
 export type PriceBook = {
+  /** What our prices below are in. Vendor plans are always USD. */
+  currency: Currency;
   week: Package;
   zenith: Package;
-  /** The monthly package, with The Zenith's website in it. EUR. */
+  /** The monthly package, with The Zenith's website in it. */
   ascent: { name: string; perMonth: number; minimumMonths: number; delivery: string };
   /**
    * Moving a site keeps its own published price until the owner changes it
@@ -55,7 +61,7 @@ export type PriceBook = {
   migration: { name: string; price: string; priceNote: string; pages: number; upTo: string };
   landing: {
     name: string;
-    /** EUR, from landingPrices: the first page, then what a second one adds. */
+    /** From landingPrices: the first page, then what a second one adds. */
     first: number;
     second: number;
     maxPages: number;
@@ -122,7 +128,8 @@ export function defaultInput(book: PriceBook): CostInput {
  * Output
  * ------------------------------------------------------------------ */
 
-export type Money = { amount: number; currency: Currency };
+/** `ours`: a price of our own, shown exactly as published. */
+export type Money = { amount: number; currency: Currency; ours?: true };
 
 export type Price =
   | { kind: "fixed"; value: Money }
@@ -176,19 +183,35 @@ export type Estimate = {
   quoted: QuotedItem[];
 };
 
-/** "From €1,250" -> 1250. */
-export function euros(price: string): number {
-  const m = price.match(/€\s?([\d,]+)/);
-  if (!m) throw new Error(`website-cost: no euro amount in "${price}"`);
+/** "From €1,250" -> 1250, "£625" -> 625. */
+export function amountIn(price: string): number {
+  const m = price.match(/[€£$]\s?([\d,]+)/);
+  if (!m) throw new Error(`website-cost: no amount in "${price}"`);
   return Number(m[1].replace(/,/g, ""));
 }
 
-const eur = (amount: number): Money => ({ amount, currency: "EUR" });
+export const ours = (amount: number, currency: Currency): Money => ({ amount, currency, ours: true });
 const usd = (amount: number): Money => ({ amount, currency: "USD" });
 
+/** The same book with our prices in another currency (content/currencies.ts). */
+export function bookIn(book: PriceBook, currency: Currency): PriceBook {
+  if (currency === book.currency) return book;
+  const text = (price: string) => priceText(price, currency);
+  const n = (euros: number) => localAmount(euros, currency);
+  return {
+    ...book,
+    currency,
+    week: { ...book.week, price: text(book.week.price) },
+    zenith: { ...book.zenith, price: text(book.zenith.price) },
+    ascent: { ...book.ascent, perMonth: n(book.ascent.perMonth) },
+    migration: { ...book.migration, price: text(book.migration.price), upTo: text(book.migration.upTo) },
+    landing: { ...book.landing, first: n(book.landing.first), second: n(book.landing.second) },
+  };
+}
+
 /** A published price string as a Price: "From €1,250" or "€750". */
-function priceOf(published: string): Price {
-  const value = eur(euros(published));
+function priceOf(published: string, currency: Currency): Price {
+  const value = ours(amountIn(published), currency);
   return /^from\b/i.test(published) ? { kind: "from", value } : { kind: "fixed", value };
 }
 
@@ -253,13 +276,14 @@ export function estimate(raw: CostInput, book: PriceBook): Estimate {
   const store = need !== "landing" && extras.includes("store");
   const zenithExtras = extras.filter((e) => ZENITH_EXTRAS.includes(e));
   const { week, zenith, ascent, migration } = book;
+  const own = (amount: number) => ours(amount, book.currency);
 
   let build: Estimate["build"];
   let timeline: string | null;
   const packageBuild = (p: Package, tier: "week" | "zenith"): Estimate["build"] => ({
     tier,
     name: p.name,
-    price: priceOf(p.price),
+    price: priceOf(p.price, book.currency),
     pages,
     rangeExtra: null,
     quotedReason: null,
@@ -270,7 +294,7 @@ export function estimate(raw: CostInput, book: PriceBook): Estimate {
     build = {
       tier: "landing",
       name: book.landing.name,
-      price: { kind: "fixed", value: eur(book.landing.first + (pages - 1) * book.landing.second) },
+      price: { kind: "fixed", value: own(book.landing.first + (pages - 1) * book.landing.second) },
       pages,
       rangeExtra: null,
       quotedReason: null,
@@ -289,8 +313,8 @@ export function estimate(raw: CostInput, book: PriceBook): Estimate {
     };
     timeline = null;
   } else if (need === "migration") {
-    const low = eur(euros(migration.price));
-    const high = eur(euros(migration.upTo));
+    const low = own(amountIn(migration.price));
+    const high = own(amountIn(migration.upTo));
     const larger = store || pages > migration.pages || zenithExtras.length >= RULES.migrationExtras;
     // One extra sits between the two published prices (owner, 20 Nov 2026).
     const between = !larger && zenithExtras.length === 1;
@@ -326,7 +350,7 @@ export function estimate(raw: CostInput, book: PriceBook): Estimate {
     build = {
       tier: "ascent",
       name: ascent.name,
-      price: { kind: "fixed", value: eur(ascent.perMonth * 12) },
+      price: { kind: "fixed", value: own(ascent.perMonth * 12) },
       pages,
       rangeExtra: null,
       quotedReason: null,
@@ -338,7 +362,7 @@ export function estimate(raw: CostInput, book: PriceBook): Estimate {
   const plan = platformPlan(book, input.platform, store);
   // The monthly price covers the hosting (owner, 30 Dec 2026).
   const platform: PlatformPlan =
-    monthly && plan.price.kind !== "quoted" ? { ...plan, price: { kind: "fixed", value: eur(0) } } : plan;
+    monthly && plan.price.kind !== "quoted" ? { ...plan, price: { kind: "fixed", value: own(0) } } : plan;
 
   const included =
     need === "landing"
@@ -383,12 +407,12 @@ const round10 = (n: number) => Math.round(n / 10) * 10;
 /**
  * One amount in the display currency, rounded to the nearest 10 in every
  * currency (owner, 20 Nov 2026), so a vendor's US$144 shows as ≈US$140 in
- * dollars just as it shows ≈€130 in euros. `approx` when converting or
- * rounding changed the figure. Only our own prices are in euros, and in euros
- * they stay exactly as published.
+ * dollars just as it shows ≈€140 in euros. `approx` when converting or
+ * rounding changed the figure. Our own prices come in the display currency
+ * already (`bookIn`) and stay exactly as published.
  */
 export function convert(m: Money, to: Currency): { amount: number; approx: boolean } {
-  if (m.currency === "EUR" && to === "EUR") return { amount: m.amount, approx: false };
+  if (m.currency === to && (m.ours || to === "EUR")) return { amount: m.amount, approx: false };
   const exact = m.currency === to ? m.amount : (m.amount / fx.perEuro[m.currency]) * fx.perEuro[to];
   const amount = round10(exact);
   return { amount, approx: m.currency !== to || amount !== m.amount };
@@ -429,14 +453,12 @@ export function yearOne(e: Estimate, to: Currency): Shown {
   };
 }
 
-const SYMBOL: Record<Currency, string> = { EUR: "€", GBP: "£", USD: "US$" };
-
-/** "€1,250", "£110", "US$144". */
+/** "€1,250", "£110", "$144". */
 export function money(amount: number, currency: Currency): string {
-  return `${SYMBOL[currency]}${Math.round(amount).toLocaleString("en-GB")}`;
+  return inWords(Math.round(amount), currency);
 }
 
-/** "€750", "≈£630", "€1,250 to €2,350", "From ≈US$1,370", or the quoted word. */
+/** "€750", "≈£110", "€1,250 to €2,350", "From $1,325", or the quoted word. */
 export function formatShown(s: Shown, quotedLabel = "Quoted"): string {
   if (s.kind === "quoted") return quotedLabel;
   const approx = s.approx ? "≈" : "";

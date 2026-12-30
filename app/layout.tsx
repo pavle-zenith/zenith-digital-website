@@ -6,6 +6,7 @@ import { inter, saansMono, sfPro } from "./fonts";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/analytics/Analytics";
 import { VercelAnalytics } from "@/components/analytics/VercelAnalytics";
+import { currencyScript } from "@/lib/currency";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -65,8 +66,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${sfPro.variable} ${saansMono.variable} ${inter.variable}`}
+      // The line below sets data-currency before React starts.
+      suppressHydrationWarning
     >
       <head>
+        {/* The visitor's currency, before anything is drawn (lib/currency.ts). */}
+        <script id="currency" dangerouslySetInnerHTML={{ __html: currencyScript }} />
         {/* Google Consent Mode v2 defaults. A plain inline script in <head>,
             not next/script: it has to execute synchronously in document order,
             before the GA tag mounts in the body below. Until the visitor

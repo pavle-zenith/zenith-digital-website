@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { keepLast, keepLastPlain } from "@/components/sections/free-audit/keepLast";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { glossaryCategories, type GlossaryTerm } from "@/content/glossary";
 import { glossaryTemplate as t } from "@/content/glossary/template";
@@ -35,18 +35,18 @@ export function GlossaryCard({ term }: { term: GlossaryTerm }) {
 }
 
 /**
- * A link label with the site's inline arrow, the arrow kept on the same line
- * as the last word so it never wraps onto a line of its own.
+ * A link label with the site's inline arrow. The last few words and the arrow are
+ * one piece, so the arrow never wraps onto a line of its own (a no-break space
+ * alone doesn't hold it). Every card title with an arrow uses it.
  */
 export function ArrowLabel({ text }: { text: string }) {
-  const cut = text.lastIndexOf(" ");
-  const head = cut > 0 ? text.slice(0, cut + 1) : "";
-  const last = cut > 0 ? text.slice(cut + 1) : text;
+  const label = keepLastPlain(text);
+  const cut = label.lastIndexOf(" ") + 1;
   return (
     <>
-      {head}
+      {label.slice(0, cut)}
       <span className="whitespace-nowrap">
-        {last}{" "}
+        {label.slice(cut)}{" "}
         <span aria-hidden className="btn-arrow">
           &rarr;
         </span>

@@ -573,6 +573,7 @@ export const searchAscent = {
   /** Everything in the package, under its price (Included.tsx). The website that comes with it is The Zenith, audit included. */
   included: {
     heading: ["All of this,", `for ${ascent.price} ${ascent.per}`],
+    region: "What you get",
     prev: "Previous parts of the package",
     next: "Next parts of the package",
     /** What comes at the start, then what comes every month. One line each, so the titles line up. */

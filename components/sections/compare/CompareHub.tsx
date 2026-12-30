@@ -108,7 +108,7 @@ function ProjectChip({ slug }: { slug: string }) {
   const chip =
     "inline-flex flex-wrap items-baseline gap-x-1.5 rounded-[6px] border border-light-border bg-light-bg px-2 py-1 text-[0.8125rem] leading-snug";
   return detailSlugs.has(slug) ? (
-    <Link href={`/case-studies/${slug}`} className={cn(chip, "transition hover:border-light-muted/60 hover:bg-light-surface")}>
+    <Link href={`/case-studies/${slug}`} className={cn(chip, "tap transition hover:border-light-muted/60 hover:bg-light-surface")}>
       {body}
     </Link>
   ) : (
@@ -190,7 +190,7 @@ function Fit() {
                   </th>
                   <td className="px-5 py-5 align-middle text-[0.9375rem] leading-snug text-light-muted max-md:block max-md:p-0 md:w-[24%]">
                     <span className={cellLabel}>{fit.columns.bestIf}</span>
-                    {row.bestIf}
+                    {keepLast(row.bestIf)}
                   </td>
                   <td className="px-5 py-5 align-middle max-md:block max-md:p-0 md:w-[41%]">
                     <span className={cellLabel}>{fit.columns.builtWith}</span>

@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { CompareColumns, type CompareOption } from "@/components/ui/CompareColumns";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
+import { setCurrency, useCurrency } from "@/components/ui/LocalPrice";
 import { CURRENCIES, type Currency } from "@/content/fx";
 import type { MarketRange } from "@/content/tools/market";
 import type { CalculatorCopy } from "@/content/tools/website-cost";
@@ -15,15 +16,14 @@ import {
   LANDING_QUOTED,
   RULES,
   WEBSITE_ONLY,
+  bookIn,
   defaultInput,
   estimate,
-  euros,
   formatShown,
   inEuro,
   money,
   show,
   yearOne,
-  formatPrice,
   type CostInput,
   type Estimate,
   type ExtraKey,
@@ -38,7 +38,8 @@ import {
  *
  * The server renders all of this with the default answers (new website,
  * 5 pages, Wix Studio, EUR), so crawlers and AI answers read a full estimate
- * in the HTML. On the client the same `estimate()` reruns on every change.
+ * in the HTML. On the client the same `estimate()` reruns on every change, on the
+ * same book in the visitor's currency.
  * Prices arrive in `book` (content/tools/price-book.ts) and words in `copy`,
  * both plain data from the server, so this bundle carries no content files.
  *
@@ -70,24 +71,8 @@ function useCost(): Ctx {
   return ctx;
 }
 
-const STORE_KEY = "zenith-cost-currency";
-
-/** GBP for en-GB, USD for en-US, else the server's EUR. */
-function preferredCurrency(): Currency | null {
-  try {
-    const saved = window.localStorage.getItem(STORE_KEY);
-    if (saved && (CURRENCIES as string[]).includes(saved)) return saved as Currency;
-  } catch {
-    // Storage blocked: fall through to the browser language.
-  }
-  const lang = (navigator.languages?.[0] ?? navigator.language ?? "").toLowerCase();
-  if (lang === "en-gb") return "GBP";
-  if (lang === "en-us") return "USD";
-  return null;
-}
-
 export function CostProvider({
-  book,
+  book: published,
   copy,
   market,
   children,
@@ -97,15 +82,11 @@ export function CostProvider({
   market: MarketData;
   children: React.ReactNode;
 }) {
-  const [input, setInput] = useState<CostInput>(() => defaultInput(book));
-  const [currency, setCurrencyState] = useState<Currency>("EUR");
+  const [input, setInput] = useState<CostInput>(() => defaultInput(published));
+  // The whole site's currency: the visitor's own, or the one picked here (lib/currency.ts).
+  const currency = useCurrency();
+  const book = useMemo(() => bookIn(published, currency), [published, currency]);
   const [notice, setNotice] = useState<Estimate["switched"]>(null);
-
-  // After hydration, so the server HTML (EUR) and the first client render match.
-  useEffect(() => {
-    const preferred = preferredCurrency();
-    if (preferred) setCurrencyState(preferred);
-  }, []);
 
   const est = useMemo(() => estimate(input, book), [input, book]);
 
@@ -129,14 +110,7 @@ export function CostProvider({
       est,
       currency,
       notice,
-      setCurrency: (c) => {
-        setCurrencyState(c);
-        try {
-          window.localStorage.setItem(STORE_KEY, c);
-        } catch {
-          // Not remembered; the choice still holds for this visit.
-        }
-      },
+      setCurrency,
       update: (patch) => commit({ ...input, ...patch }),
       setNeed: (need) => {
         setNotice(null);
@@ -196,7 +170,6 @@ function quotedLine(est: Estimate, copy: CalculatorCopy) {
   return `${list} ${one ? copy.estimate.scoped.one : copy.estimate.scoped.many}`;
 }
 
-const euro = (amount: number): Price => ({ kind: "fixed", value: { amount, currency: "EUR" } });
 
 const range = (r: MarketRange): Price => ({
   kind: "range",
@@ -604,7 +577,7 @@ function Products({ over }: { over: boolean }) {
 /** The Search Ascent comes with a new website, so it's offered for those only. */
 function AfterStep() {
   const { copy, est, book, currency, update } = useCost();
-  const perMonth = formatPrice(euro(book.ascent.perMonth), currency);
+  const perMonth = money(book.ascent.perMonth, currency);
   return (
     <Step n={copy.after.n} title={copy.after.title}>
       {est.canBeMonthly ? (
@@ -656,10 +629,10 @@ function EstimatePanel() {
       label: monthly ? monthly.build : e.build,
       value: formatShown(build, e.quoted),
       detail: monthly
-        ? `${est.build.name}, ${monthly.at} ${formatPrice(euro(book.ascent.perMonth), currency)}`
+        ? `${est.build.name}, ${monthly.at} ${money(book.ascent.perMonth, currency)}`
         : buildDetail(est, copy),
       note: monthly
-        ? `${monthly.included[0]} ${formatPrice(euro(euros(book.zenith.price)), currency)} ${monthly.included[1]} ${monthly.minimum} ${formatPrice(euro(book.ascent.perMonth * book.ascent.minimumMonths), currency)}.`
+        ? `${monthly.included[0]} ${book.zenith.price} ${monthly.included[1]} ${monthly.minimum} ${money(book.ascent.perMonth * book.ascent.minimumMonths, currency)}.`
         : est.build.tier === "range" && est.build.rangeExtra
           ? `${extraLabel(est.build.rangeExtra, copy)}. ${e.rangeNote}`
           : undefined,

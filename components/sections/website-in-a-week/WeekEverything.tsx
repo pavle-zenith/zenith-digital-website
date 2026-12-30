@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { Section } from "@/components/ui/Section";
 import { ZenithMark } from "@/components/ui/ZenithMark";
+import { money } from "@/components/ui/money";
 import { websiteInAWeek } from "@/content/website-in-a-week";
 
 const c = websiteInAWeek.everything;
@@ -59,7 +60,7 @@ export function WeekEverything() {
             className="absolute bottom-4 left-4 rounded-btn bg-accent px-3.5 py-2 text-body leading-snug font-medium text-accent-ink md:bottom-6 md:left-6"
             style={{ animation: "wf-pop .45s var(--ease-morph) 1.2s both" }}
           >
-            {website.worth}
+            {money(website.worth)}
           </p>
         </Card>
 
@@ -104,7 +105,7 @@ export function WeekEverything() {
                 <span className="text-body">{edit.row.label}</span>
                 <span className="grid justify-items-end font-display text-[1.375rem] font-medium *:[grid-area:1/1]">
                   <span style={{ animation: "wf-type .35s ease-out 1.3s both" }}>
-                    {edit.row.to}
+                    {money(edit.row.to)}
                     <span aria-hidden className="ml-0.5 inline-block h-[1em] w-0.5 bg-accent align-[-0.12em] [animation:wf-dot_1.1s_steps(1)_6_both]" />
                   </span>
                 </span>
@@ -112,7 +113,7 @@ export function WeekEverything() {
               {edit.others.map(({ label, value }) => (
                 <div key={label} className="flex min-h-12 items-center justify-between gap-3 rounded-btn bg-light-surface px-3.5 text-light-muted">
                   <span className="text-body">{label}</span>
-                  <span className="font-display text-body-lg font-medium">{value}</span>
+                  <span className="font-display text-body-lg font-medium">{money(value)}</span>
                 </div>
               ))}
             </div>

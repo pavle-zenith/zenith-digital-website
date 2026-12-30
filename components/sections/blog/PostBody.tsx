@@ -1,3 +1,4 @@
+import { Children, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
@@ -17,6 +18,7 @@ import { AuditPanel } from "@/components/sections/blog/AuditPanel";
 import { CtaBand } from "@/components/sections/migration/CtaBand";
 import { StatusChip } from "@/components/sections/migration/TransfersTable";
 import { PointList } from "@/components/sections/migration/PointList";
+import { money } from "@/components/ui/money";
 import { post as furniture } from "@/content/blog";
 import { headingAnchors, NAV_MIN_SECTIONS } from "@/lib/blog";
 import { cn, isInternal } from "@/lib/utils";
@@ -207,6 +209,10 @@ function keepBlockEnd<T extends { _type: string }>(block: T): T {
   return block;
 }
 
+/** Our prices inside running text, in the visitor's currency (components/ui/money.ts). */
+const inline = (children: ReactNode) =>
+  Children.map(children, (child) => (typeof child === "string" ? money(child) : child));
+
 /**
  * The serializers are built per render because the heading ids depend on the
  * document: the same walk that feeds the navigator hands each H2/H3 its id, so
@@ -217,7 +223,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
     block: {
       normal: ({ children }) => (
         <p className={cn("mt-6 leading-relaxed text-light-text", PROSE)}>
-          {children}
+          {inline(children)}
         </p>
       ),
       h2: ({ value, children }) => (
@@ -228,7 +234,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
             ANCHOR_OFFSET,
           )}
         >
-          {children}
+          {inline(children)}
         </h2>
       ),
       h3: ({ value, children }) => (
@@ -239,14 +245,14 @@ function components(byKey: Record<string, string>): PortableTextComponents {
             ANCHOR_OFFSET,
           )}
         >
-          {children}
+          {inline(children)}
         </h3>
       ),
       // A pulled quote, marked by a single accent hairline rather than quote
       // glyphs or a tinted card. Elevation comes from rules here (CLAUDE.md §15).
       blockquote: ({ children }) => (
         <blockquote className="mt-8 border-l-2 border-accent-line pl-6 text-body-lg font-medium leading-relaxed text-light-text">
-          {children}
+          {inline(children)}
         </blockquote>
       ),
     },
@@ -269,7 +275,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
             aria-hidden
             className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
           />
-          <span>{children}</span>
+          <span>{inline(children)}</span>
         </li>
       ),
       number: ({ children, index }) => (
@@ -285,16 +291,16 @@ function components(byKey: Record<string, string>): PortableTextComponents {
           >
             {`${(index ?? 0) + 1}.`}
           </span>
-          <span>{children}</span>
+          <span>{inline(children)}</span>
         </li>
       ),
     },
 
     marks: {
       strong: ({ children }) => (
-        <strong className="font-medium text-light-text">{children}</strong>
+        <strong className="font-medium text-light-text">{inline(children)}</strong>
       ),
-      em: ({ children }) => <em className="italic">{children}</em>,
+      em: ({ children }) => <em className="italic">{inline(children)}</em>,
       link: ({ value, children }) => {
         const href = (value?.href as string) ?? "";
         const cls =
@@ -302,7 +308,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
         if (isInternal(href)) {
           return (
             <Link href={href} className={cls}>
-              {children}
+              {inline(children)}
             </Link>
           );
         }
@@ -313,7 +319,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
             target="_blank"
             rel="noopener noreferrer"
           >
-            {children}
+            {inline(children)}
           </a>
         );
       },
@@ -495,7 +501,7 @@ function ComparisonBlock({ value }: { value: PostComparisonTableBlock }) {
                         : "text-light-text",
                     )}
                   >
-                    {cell}
+                    {keepLast(cell)}
                   </td>
                 ))}
                 {hasStatus ? (

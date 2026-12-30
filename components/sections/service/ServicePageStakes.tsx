@@ -43,7 +43,7 @@ export function ServicePageStakes({ data }: { data: ServicePageContent }) {
               </span>
               {/* mt-auto drops the copy to the foot of the cell, so titles
                   sit on one line across a row of uneven bodies. */}
-              <h3 className="mt-auto pt-10 font-display text-h3 font-medium leading-tight tracking-tight">
+              <h3 className="mt-auto pt-10 font-display text-h3 font-medium leading-tight tracking-tight text-balance">
                 {item.title}
               </h3>
               <p className="mt-3 text-body leading-relaxed text-light-muted">

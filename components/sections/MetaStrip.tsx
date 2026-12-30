@@ -101,7 +101,7 @@ export function MetaStrip({
               </dt>
               {/* Capped so a long value takes two even lines in its cell
                   rather than the row's whole width. */}
-              <dd className="text-right font-display font-medium sm:mt-1.5 sm:max-w-[12rem] sm:text-left sm:text-balance">
+              <dd className="text-right font-display font-medium sm:mt-1.5 sm:max-w-[12rem] text-balance sm:text-left">
                 {row.value}
               </dd>
             </div>

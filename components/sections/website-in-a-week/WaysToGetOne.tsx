@@ -1,33 +1,42 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
-import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { TabMarker } from "@/components/ui/Morph";
 import { Section } from "@/components/ui/Section";
+import { money } from "@/components/ui/money";
 import type { websiteInAWeek } from "@/content/website-in-a-week";
 import { TAB_OFF, TAB_ON } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 
 type Data = typeof websiteInAWeek.ways;
 
-/** The overlay behind our column starts and ends on these same shares. */
-const COLUMNS = "md:grid-cols-[22%_28%_25%_25%]";
+/** Our colour behind the second column starts and ends on these same shares. */
+const COLUMNS = "grid grid-cols-2 md:grid-cols-[17%_29%_27%_27%]";
+const cellPad = "px-4 md:px-6 lg:px-7";
 
 /**
  * This package beside a website builder and a freelancer (owner, 30 Dec 2026:
- * "add the table"). A real table, so it can be read and quoted cell by cell. Our
- * column is one piece of night mountain from top to bottom. On phones it holds
- * two columns at a time, ours and the one picked above it, with each question on
- * a line of its own. The explicit roles stay because browsers drop a table's own
+ * "add the table", then "tidy up this table"). The price is the big line, then
+ * four short rows. Ours is one flat block of the brand colour from top to bottom,
+ * with nothing behind the words; the others are plain text on white.
+ *
+ * A real table, so it can be read and quoted cell by cell. On phones it holds two
+ * columns at a time, ours and the one picked above it, and each cell carries its
+ * own small label. The explicit roles stay because browsers drop a table's own
  * once its display changes.
  */
 export function WaysToGetOne({ data: c }: { data: Data }) {
   const [other, setOther] = useState(0);
   /** Column 0 is ours; on phones only the picked one stands beside it. */
   const away = (i: number) => i > 0 && i - 1 !== other && "max-md:hidden";
+  const label = (text: string, i: number) => (
+    <span aria-hidden className={cn("mb-0.5 block text-[0.875rem] leading-snug font-normal md:hidden", i === 0 ? "text-white/75" : "text-light-muted")}>
+      {text}
+    </span>
+  );
+  const rowHead = "max-md:sr-only text-body leading-snug font-medium";
 
   return (
     <Section tone="light" frameClassName="!py-16 md:!py-24">
@@ -35,7 +44,7 @@ export function WaysToGetOne({ data: c }: { data: Data }) {
         {c.heading[0]} <span className="block text-light-muted">{c.heading[1]}</span>
       </h2>
 
-      <div role="group" aria-label={c.pick} className="relative isolate mt-7 grid grid-cols-2 gap-1.5 rounded-card border border-light-border bg-light-bg p-1.5 md:hidden">
+      <div role="group" aria-label={c.pick} className="relative isolate mt-8 grid grid-cols-2 gap-1.5 rounded-card border border-light-border bg-light-bg p-1.5 md:hidden">
         <TabMarker active={other} />
         {c.options.slice(1).map((name, i) => (
           <button
@@ -51,14 +60,12 @@ export function WaysToGetOne({ data: c }: { data: Data }) {
         ))}
       </div>
 
-      <div className="relative isolate mt-5 md:mt-14">
-        <div aria-hidden className="absolute -inset-y-3 left-[22%] -z-10 w-[28%] overflow-hidden rounded-card bg-night max-md:hidden">
-          <Image src={c.image} alt="" fill sizes="420px" className="object-cover opacity-55" />
-        </div>
+      <div className="relative isolate mx-auto mt-4 max-w-[72rem] md:mt-12">
+        <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-1/2 rounded-card bg-accent md:left-[17%] md:w-[29%]" />
         <table role="table" className="block w-full text-left">
           <caption className="sr-only">{c.caption}</caption>
           <thead role="rowgroup" className="block">
-            <tr role="row" className={cn("grid grid-cols-2", COLUMNS)}>
+            <tr role="row" className={COLUMNS}>
               <th role="columnheader" scope="col" className="max-md:sr-only">
                 <span className="sr-only">{c.question}</span>
               </th>
@@ -68,8 +75,9 @@ export function WaysToGetOne({ data: c }: { data: Data }) {
                   role="columnheader"
                   scope="col"
                   className={cn(
-                    "px-4 py-4 font-display text-body-lg leading-tight font-medium tracking-tight md:px-6 md:py-5 lg:text-[1.375rem]",
-                    i === 0 && "text-white max-md:rounded-btn max-md:bg-accent",
+                    "pt-5 pb-3 font-display text-body leading-tight font-medium tracking-tight md:pt-8 md:text-body-lg",
+                    cellPad,
+                    i === 0 && "text-accent-ink",
                     away(i),
                   )}
                 >
@@ -79,14 +87,22 @@ export function WaysToGetOne({ data: c }: { data: Data }) {
             </tr>
           </thead>
           <tbody role="rowgroup" className="block">
-            {c.rows.map((row) => (
-              <tr key={row.what} role="row" className={cn("grid grid-cols-2 max-md:pt-5 md:items-stretch", COLUMNS)}>
-                <th
-                  role="rowheader"
-                  scope="row"
-                  className="col-span-2 flex items-center gap-2.5 text-body leading-snug font-medium max-md:pb-2 md:col-span-1 md:border-t md:border-light-border md:py-5 md:pr-4"
-                >
-                  <FeatureIcon name={row.icon} className="h-5 w-5 shrink-0 text-light-muted" />
+            <tr role="row" className={COLUMNS}>
+              <th role="rowheader" scope="row" className={cn(rowHead, "md:pt-1.5")}>
+                {c.cost.label}
+              </th>
+              {c.cost.cells.map((cell, i) => (
+                <td key={c.options[i]} role="cell" className={cn("pb-5 md:pb-7", cellPad, i === 0 && "text-accent-ink", away(i))}>
+                  <span className="block font-display text-[1.375rem] leading-[1.15] font-medium tracking-tight text-balance md:text-[1.5rem] lg:text-[1.75rem]">
+                    {money(cell.big)}
+                  </span>
+                  <span className={cn("mt-1 block text-body leading-snug", i === 0 ? "text-white/80" : "text-light-muted")}>{cell.small}</span>
+                </td>
+              ))}
+            </tr>
+            {c.rows.map((row, r) => (
+              <tr key={row.what} role="row" className={COLUMNS}>
+                <th role="rowheader" scope="row" className={cn(rowHead, "md:flex md:items-center md:border-t md:border-light-border md:py-4.5 md:pr-4", r === c.rows.length - 1 && "md:pb-7")}>
                   {row.what}
                 </th>
                 {row.cells.map((cell, i) => (
@@ -94,14 +110,17 @@ export function WaysToGetOne({ data: c }: { data: Data }) {
                     key={c.options[i]}
                     role="cell"
                     className={cn(
-                      "border-t px-4 py-3.5 text-body leading-snug md:flex md:items-center md:px-6 md:py-5",
-                      i === 0
-                        ? "font-medium text-white max-md:rounded-btn max-md:border-transparent max-md:bg-accent md:border-white/20"
-                        : "border-light-border text-light-muted",
+                      "border-t py-3.5 text-body leading-snug md:flex md:items-center md:py-4.5",
+                      cellPad,
+                      i === 0 ? "border-white/15 font-medium text-accent-ink" : "border-light-border text-light-text",
+                      r === c.rows.length - 1 && "max-md:pb-5 md:pb-7",
                       away(i),
                     )}
                   >
-                    <span>{keepLast(cell)}</span>
+                    <span>
+                      {label(row.what, i)}
+                      {keepLast(cell)}
+                    </span>
                   </td>
                 ))}
               </tr>
@@ -110,8 +129,8 @@ export function WaysToGetOne({ data: c }: { data: Data }) {
         </table>
       </div>
 
-      <p className="mt-8 text-center text-[0.875rem] leading-snug text-balance text-light-muted md:mt-12">
-        {c.note}{" "}
+      <p className="mx-auto mt-6 max-w-[72rem] text-[0.875rem] leading-snug text-balance text-light-muted md:mt-8 md:text-center">
+        {money(c.note)}{" "}
         <a href={c.source.href} target="_blank" rel="noopener" className="tap underline underline-offset-4">
           {c.source.label}
         </a>

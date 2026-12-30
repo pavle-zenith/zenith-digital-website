@@ -1,4 +1,4 @@
-import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { keepLastPlain } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import type { LegalDocument } from "@/content/legal";
 
@@ -22,7 +22,7 @@ export function LegalDoc({ doc }: { doc: LegalDocument }) {
           Last updated {doc.updated}
         </p>
         <p className="mt-6 text-body-lg leading-relaxed text-light-muted">
-          {keepLast(doc.intro)}
+          {keepLastPlain(doc.intro)}
         </p>
 
         {doc.sections.map((section) => (
@@ -41,7 +41,7 @@ export function LegalDoc({ doc }: { doc: LegalDocument }) {
                     key={i}
                     className="mt-4 text-body leading-relaxed text-light-muted"
                   >
-                    {keepLast(block.text)}
+                    {keepLastPlain(block.text)}
                   </p>
                 );
               }
@@ -55,7 +55,7 @@ export function LegalDoc({ doc }: { doc: LegalDocument }) {
                         className="flex gap-3 text-body leading-relaxed text-light-muted"
                       >
                         <span aria-hidden className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-light-muted" />
-                        {item}
+                        <span>{keepLastPlain(item)}</span>
                       </li>
                     ))}
                   </ul>
@@ -94,7 +94,7 @@ export function LegalDoc({ doc }: { doc: LegalDocument }) {
                               key={ci}
                               className="border-b border-light-border py-3 pr-6 align-top text-body leading-relaxed text-light-muted"
                             >
-                              {cell}
+                              {keepLastPlain(cell)}
                             </td>
                           ))}
                         </tr>

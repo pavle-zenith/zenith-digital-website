@@ -441,41 +441,41 @@ export const websiteInAWeek = {
       {
         label: "Trades",
         pages: [
-          { name: "Home", job: "What you do, where, and how to reach you", blocks: [{ kind: "photo", text: "Your best job" }, { kind: "line", icon: "map-pin", text: "The areas you cover" }, { kind: "quote", text: "What a customer says" }, { kind: "button", text: "Get a quote" }] },
-          { name: "Services", job: "Every job you take on, in plain words", blocks: [{ kind: "rows", icon: "wrench", text: "What you do", rows: ["The big jobs", "The small jobs", "Emergencies"] }, { kind: "button", text: "Ask about a job" }] },
-          { name: "Our work", job: "Photos that do the convincing", blocks: [{ kind: "grid", text: "Before and after" }, { kind: "line", icon: "clock", text: "How long each one took" }] },
-          { name: "About", job: "Who turns up at the door", blocks: [{ kind: "person", text: "You and your team" }, { kind: "rows", text: "Why people trust you", rows: ["Insurance", "Qualifications", "Guarantee"] }] },
-          { name: "Contact", job: "A form they can finish on a phone", blocks: [{ kind: "form", text: "Get a quote", rows: ["Name", "What's the job?", "Phone"] }, { kind: "button", text: "Send" }, { kind: "line", icon: "clock", text: "Opening hours" }] },
+          { name: "Home", job: "What you do, where, and how to reach you", picture: { icon: "image", text: "Your best job" }, rows: ["What a customer says"], button: "Get a quote" },
+          { name: "Services", job: "Every job you take on, in plain words", rows: ["The big jobs", "The small jobs", "Emergencies"], button: "Ask about a job" },
+          { name: "Our work", job: "Photos that do the convincing", pair: ["Before", "After"], button: "Ask for the same" },
+          { name: "About", job: "Who turns up at the door", picture: { icon: "user", text: "You and your team" }, rows: ["Your insurance"], button: "Get in touch" },
+          { name: "Contact", job: "A form they can finish on a phone", fields: ["Name", "What's the job?", "Phone"], button: "Send" },
         ],
       },
       {
         label: "Lawyers and accountants",
         pages: [
-          { name: "Home", job: "Who you help, and with what", blocks: [{ kind: "photo", icon: "users", text: "You with a client" }, { kind: "line", icon: "briefcase", text: "Who you work with" }, { kind: "quote", text: "What a client says" }, { kind: "button", text: "Ask a question" }] },
-          { name: "Services", job: "What you handle, one by one", blocks: [{ kind: "rows", icon: "file-text", text: "What we handle", rows: ["Your main service", "The one after that", "One-off advice"] }, { kind: "button", text: "Tell us what you need" }] },
-          { name: "Prices", job: "How you charge, so nobody has to guess", blocks: [{ kind: "rows", icon: "receipt", text: "What it costs", rows: ["Fixed prices", "Monthly plans", "First call"] }, { kind: "line", icon: "answer", text: "What's not included" }] },
-          { name: "About", job: "The people they'll be talking to", blocks: [{ kind: "person", text: "You and your team" }, { kind: "rows", text: "Why people trust you", rows: ["Qualifications", "Memberships", "Experience"] }] },
-          { name: "Contact", job: "An easy first step", blocks: [{ kind: "form", text: "Ask a question", rows: ["Name", "How can we help?", "Email"] }, { kind: "button", text: "Send" }, { kind: "line", icon: "map-pin", text: "Where your office is" }] },
+          { name: "Home", job: "Who you help, and with what", picture: { icon: "users", text: "You with a client" }, rows: ["What a client says"], button: "Ask a question" },
+          { name: "Services", job: "What you handle, one by one", rows: ["Your main service", "The one after that", "One-off advice"], button: "Ask about yours" },
+          { name: "Prices", job: "How you charge, so nobody has to guess", rows: ["Fixed prices", "Monthly plans", "First call"], button: "Ask for a price" },
+          { name: "About", job: "The people they'll be talking to", picture: { icon: "user", text: "You and your team" }, rows: ["Your qualifications"], button: "Get in touch" },
+          { name: "Contact", job: "An easy first step", fields: ["Name", "How can we help?", "Email"], button: "Send" },
         ],
       },
       {
         label: "Coaches and trainers",
         pages: [
-          { name: "Home", job: "Who it's for, and what changes", blocks: [{ kind: "photo", icon: "users", text: "You with a client" }, { kind: "line", icon: "check", text: "Who you're right for" }, { kind: "quote", text: "What a client says" }, { kind: "button", text: "Ask about a session" }] },
-          { name: "Sessions", job: "What a session is like", blocks: [{ kind: "rows", icon: "clock", text: "Ways to work with you", rows: ["One-to-one", "Small groups", "Online"] }, { kind: "button", text: "Which one suits me?" }] },
-          { name: "Prices", job: "One look and they know", blocks: [{ kind: "rows", icon: "receipt", text: "What it costs", rows: ["Single session", "Monthly", "First session"] }, { kind: "line", icon: "calendar", text: "How to cancel or move" }] },
-          { name: "About", job: "Your story, kept short", blocks: [{ kind: "person", text: "You" }, { kind: "rows", text: "Why people trust you", rows: ["Your training", "How you work", "Who you've helped"] }] },
-          { name: "Contact", job: "The first message made easy", blocks: [{ kind: "form", text: "Say hello", rows: ["Name", "What's your goal?", "Email"] }, { kind: "button", text: "Send" }, { kind: "line", icon: "map-pin", text: "Where you train" }] },
+          { name: "Home", job: "Who it's for, and what changes", picture: { icon: "users", text: "You with a client" }, rows: ["What a client says"], button: "Ask about a session" },
+          { name: "Sessions", job: "What a session is like", rows: ["One-to-one", "Small groups", "Online"], button: "Which suits me?" },
+          { name: "Prices", job: "One look and they know", rows: ["First session", "Single session", "Monthly"], button: "Ask a question" },
+          { name: "About", job: "Your story, kept short", picture: { icon: "user", text: "You" }, rows: ["Your training"], button: "Say hello" },
+          { name: "Contact", job: "The first message made easy", fields: ["Name", "What's your goal?", "Email"], button: "Send" },
         ],
       },
       {
         label: "Consultants",
         pages: [
-          { name: "Home", job: "The problem you solve, in one line", blocks: [{ kind: "photo", icon: "user", text: "A good photo of you" }, { kind: "line", icon: "building", text: "Who you've worked with" }, { kind: "quote", text: "What a client says" }, { kind: "button", text: "Talk to me" }] },
-          { name: "Services", job: "What they can hire you for", blocks: [{ kind: "rows", icon: "briefcase", text: "Ways to work together", rows: ["A project", "Every month", "One day"] }, { kind: "button", text: "Tell me about yours" }] },
-          { name: "Results", job: "Work you can talk about", blocks: [{ kind: "rows", icon: "chart", text: "One project at a time", rows: ["What was wrong", "What you did", "What changed"] }, { kind: "quote", text: "The client, in their words" }] },
-          { name: "About", job: "Why you, and not a bigger firm", blocks: [{ kind: "person", text: "You" }, { kind: "rows", text: "Why people trust you", rows: ["Where you've worked", "Talks and articles", "How you work"] }] },
-          { name: "Contact", job: "A short way in", blocks: [{ kind: "form", text: "Start a project", rows: ["Name", "What do you need?", "Email"] }, { kind: "button", text: "Send" }, { kind: "line", icon: "clock", text: "When you'll reply" }] },
+          { name: "Home", job: "The problem you solve, in one line", picture: { icon: "user", text: "A good photo of you" }, rows: ["What a client says"], button: "Talk to me" },
+          { name: "Services", job: "What they can hire you for", rows: ["A project", "Every month", "One day"], button: "Ask about yours" },
+          { name: "Results", job: "Work you can talk about", rows: ["What was wrong", "What you did", "What changed"], button: "Ask how it went" },
+          { name: "About", job: "Why you, and not a bigger firm", picture: { icon: "briefcase", text: "Where you've worked" }, rows: ["How you work"], button: "Get in touch" },
+          { name: "Contact", job: "A short way in", fields: ["Name", "What do you need?", "Email"], button: "Send" },
         ],
       },
     ],
@@ -492,17 +492,23 @@ export const websiteInAWeek = {
     caption: `${week.name} compared with a website builder and a freelancer`,
     question: "Question",
     pick: "Compare with",
-    image: "/search-ascent/ranges-night.webp",
     options: [week.name, "Website builder", "Freelancer"],
+    /** Said first and large: `big` is the figure, `small` what it means. */
+    cost: {
+      label: "Cost",
+      cells: [
+        { big: week.price, small: "once" },
+        { big: "A yearly plan", small: "and your evenings" },
+        { big: freelancer, small: "for 5 pages" },
+      ],
+    },
     rows: [
-      { icon: "receipt", what: "What does it cost?", cells: [`${week.price}, once`, "The yearly plan, and your evenings", `Usually ${freelancer}`] },
-      { icon: "pen", what: "Who writes it?", cells: ["We do, from one short form", "You do, or its AI does and you fix it", "Usually you"] },
-      { icon: "palette", what: "Who designs it?", cells: ["We do, for your business", "You do, from a template", "They do"] },
-      { icon: "calendar", what: "When is it live?", cells: [`In ${week.delivery}`, "When you find the time", "Depends on how busy they are"] },
-      { icon: "support", what: "Who helps you after?", cells: [`We do, free for ${support}`, "Help articles and a support chat", "They do, if you agreed on it"] },
-      { icon: "check", what: "Best if", cells: ["You want it done and off your list", "You have the time and enjoy it", "You want one person for years"] },
+      { what: "Who makes it", cells: ["We do. You fill in one short form", "You do, from a template", "They design it, you usually write it"] },
+      { what: "When it's live", cells: [`In ${week.delivery}`, "When you find the time", "When they find the time"] },
+      { what: "Help after", cells: [`From us, free for ${support}`, "Help articles and a support chat", "Only if you agreed on it"] },
+      { what: "Best if", cells: ["You want it off your list", "You have the time and enjoy it", "You want one person for years"] },
     ],
-    note: `Domain and hosting are extra whichever you pick. With us they're about ${weekRunningCost}. Freelancer prices are for 5 pages in the UK, converted to euros.`,
+    note: `With us, domain and hosting are extra, about ${weekRunningCost}. Freelancer prices are typical for the UK.`,
     source: { label: `Source: ${marketSources.whito.name}, 2026`, href: marketSources.whito.href },
   },
 
@@ -679,6 +685,7 @@ export const websiteInAWeek = {
 
   included: {
     heading: ["All of this,", `for ${week.price}`],
+    region: "What you get",
     prev: "Previous cards",
     next: "Next cards",
     items: [
@@ -702,7 +709,7 @@ export const websiteInAWeek = {
     cta: book,
     image: "/book-a-call/snow-night.webp",
     window: {
-      alt: `An example of a missed deadline: on day ${days + 1} the website isn't live yet, the full ${refund} goes back, and we finish it anyway`,
+      alt: `An example of a missed deadline: on day ${days + 1} the website isn't live yet, the full price goes back, and we finish it anyway`,
       title: `Day ${days + 1}`,
       rows: [
         { icon: "globe", what: "Your website", state: "Not live yet" },
@@ -746,7 +753,7 @@ export const websiteInAWeek = {
       },
       {
         q: "What if I don't like the design?",
-        a: `You see the whole website on the Thursday, and you have ${rounds} rounds of changes before it goes live. It also helps to show us a few websites you like on the call, so the first version is already close. The refund is for being late, not for a change of taste, so look through our websites first and check you like how we design.`,
+        a: `You see the whole website on the Thursday, and you have ${rounds} rounds of changes before it goes live. It also helps to show us a few websites you like on the call, so the first version is already close. We can't refund a change of taste, so look through our websites first and check you like how we design.`,
       },
       {
         q: "I already have a website. What happens to it?",

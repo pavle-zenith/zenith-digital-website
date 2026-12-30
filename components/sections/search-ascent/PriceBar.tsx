@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
+import { money } from "@/components/ui/money";
 import { BOOK_ID, searchAscent } from "@/content/search-ascent";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +51,7 @@ export function PriceBar({ after, data = searchAscent.bar }: { after: string; da
       )}
     >
       <p className="leading-tight">
-        <span className="block font-medium whitespace-nowrap">{price}</span>
+        <span className="block font-medium whitespace-nowrap">{money(price)}</span>
         <span className="text-[0.875rem] whitespace-nowrap text-light-muted">{note}</span>
       </p>
       <Button cta={cta} tone="light" className="!w-auto !px-4 whitespace-nowrap" />

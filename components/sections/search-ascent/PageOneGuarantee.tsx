@@ -8,6 +8,7 @@ import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { PlayInView } from "@/components/ui/PlayInView";
 import { Section } from "@/components/ui/Section";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
+import { money } from "@/components/ui/money";
 import { GUARANTEE_ID, searchAscent } from "@/content/search-ascent";
 import type { CtaLink } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -51,8 +52,8 @@ export function PageOneGuarantee() {
             <span className="block text-[0.875rem] text-white/80">{check.why}</span>
           </span>
           <span className="flex items-baseline gap-3 font-display font-medium">
-            <s className="text-body-lg text-white/70">{check.price}</s>
-            <span className="text-[2.25rem] leading-none tracking-tight md:text-[2.75rem]">{check.free}</span>
+            <s className="text-body-lg text-white/70">{money(check.price)}</s>
+            <span className="text-[2.25rem] leading-none tracking-tight md:text-[2.75rem]">{money(check.free)}</span>
           </span>
         </div>
       </div>

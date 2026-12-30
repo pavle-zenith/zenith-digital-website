@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "square-card": "node scripts/square-card.mjs",
-    "test": "node --experimental-strip-types --import ./scripts/test-resolve.mjs --test content/audits/score.test.mjs lib/projectRequest.test.mjs lib/proposalViews.test.mjs lib/documentViewHandler.test.mjs lib/documentManifest.test.mjs lib/spam.test.mjs lib/announcement.test.mjs lib/website-cost.test.mjs lib/auditDue.test.mjs lib/auditFields.test.mjs lib/booking.test.mjs"
+    "test": "node --experimental-strip-types --import ./scripts/test-resolve.mjs --test content/audits/score.test.mjs lib/projectRequest.test.mjs lib/proposalViews.test.mjs lib/documentViewHandler.test.mjs lib/documentManifest.test.mjs lib/spam.test.mjs lib/announcement.test.mjs lib/website-cost.test.mjs lib/currency.test.mjs lib/auditDue.test.mjs lib/auditFields.test.mjs lib/booking.test.mjs"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",

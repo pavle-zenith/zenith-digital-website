@@ -9,9 +9,11 @@ import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { MESSAGE_ID, PLAN_EVENT } from "@/components/sections/search-ascent/PlanLink";
 import { ArrowSwap } from "@/components/ui/ArrowSwap";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
+import { useCurrency } from "@/components/ui/LocalPrice";
 import { bookContact } from "@/content/book-a-call";
 import type { searchAscent } from "@/content/search-ascent";
 import { trackLead } from "@/lib/analytics";
+import { priceText } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 
 const { name, email, website, check } = bookContact.fields;
@@ -28,6 +30,7 @@ const field =
 export function MessagePanel({ copy: c, page }: { copy: typeof searchAscent.booking.message; page: string }) {
   const [state, formAction, pending] = useActionState<ContactFormState, FormData>(submitContact, { status: "idle" });
   const [plan, setPlan] = useState("");
+  const currency = useCurrency();
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -88,7 +91,7 @@ export function MessagePanel({ copy: c, page }: { copy: typeof searchAscent.book
                   <option value="">{c.plan.none}</option>
                   {c.plan.options.map((o) => (
                     <option key={o.id} value={o.id}>
-                      {[o.label, o.price].filter(Boolean).join(", ")}
+                      {[o.label, priceText(o.price, currency)].filter(Boolean).join(", ")}
                     </option>
                   ))}
                 </select>

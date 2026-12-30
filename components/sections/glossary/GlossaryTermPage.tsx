@@ -85,7 +85,7 @@ export function GlossaryTermPage({ term }: { term: GlossaryTerm }) {
           <div className="mt-8 md:mt-10">
             {/* The category doubles as the way into its view of the hub. */}
             {glossaryRoutable ? (
-              <Link href={categoryHref(term.category)} className={cn(eyebrowClass, "transition hover:text-light-text")}>
+              <Link href={categoryHref(term.category)} className={cn(eyebrowClass, "tap transition hover:text-light-text")}>
                 {eyebrow}
               </Link>
             ) : (

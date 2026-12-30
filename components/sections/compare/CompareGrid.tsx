@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
+import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { cn } from "@/lib/utils";
 
 export type GridColumn = { name: string; logo?: string };
@@ -120,7 +121,7 @@ export function CompareGrid({
                 {cell.edge ? (
                   <FeatureIcon name="check" className="mr-2 inline-block h-4 w-4 align-[-2px] text-accent" />
                 ) : null}
-                {cell.text}
+                {keepLast(cell.text)}
                 {cell.edge ? <span className="sr-only"> ({edgeLabel})</span> : null}
               </span>
               {cell.detail ? (

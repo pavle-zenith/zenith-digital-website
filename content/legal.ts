@@ -19,6 +19,8 @@
  *     what a view stores                proposals and audits"
  *                                       (lib/proposalViews.ts,
  *                                       public.document_views)
+ *   - the currency cookie            → §"Cookies and analytics"
+ *                                       (lib/currency.ts, middleware.ts)
  *   - Vercel Web Analytics, or the    → "You view a page" row, §"Cookies and
  *     routes it skips                   analytics", Vercel row, basis and
  *                                       retention (components/analytics/
@@ -45,7 +47,7 @@ const EMAIL = "hello@thezenithdigital.com";
 
 export const privacyPolicy: LegalDocument = {
   title: "Privacy policy",
-  updated: "29 December 2026",
+  updated: "30 December 2026",
   intro:
     "This policy explains what this website collects, why, and what you can do about it. It covers thezenithdigital.com and the enquiry forms on it. It is written to be read, not to be survived.",
   sections: [
@@ -144,6 +146,10 @@ export const privacyPolicy: LegalDocument = {
         {
           type: "p",
           text: "Your answer is remembered in your browser's local storage under the key zd-analytics-consent. Clearing your browser storage for this site makes the banner ask again.",
+        },
+        {
+          type: "p",
+          text: "One small cookie, zd-currency, remembers whether to show you our prices in euros, pounds or dollars. We choose it from the country your connection comes from, which our host works out. It holds the currency and nothing else, it isn't used to follow you, and it goes when you close your browser.",
         },
       ],
     },

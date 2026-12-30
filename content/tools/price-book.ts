@@ -1,7 +1,8 @@
 import { sanity, shopify, vercel, wixStudio } from "@/content/comparisons/vendors";
-import { euros, minimumMonths, websitePackage, type WebsitePackage } from "@/content/packages";
+import { euros, minimumMonths, monthlyWorkOnly, websitePackage, type WebsitePackage } from "@/content/packages";
 import { landingPackage, landingPrices } from "@/content/service-pages/landing-pages";
 import { migrationTimeline, websiteMigration } from "@/content/service-pages/website-migration";
+import { localAmount } from "@/lib/currency";
 import type { PriceBook } from "@/lib/website-cost";
 
 /**
@@ -22,6 +23,7 @@ const oneTime = ({ name, price, terms, delivery, pages }: WebsitePackage) => ({ 
 const plan = (p: { name: string; perMonth: number }) => ({ name: p.name, perMonth: p.perMonth });
 
 export const priceBook: PriceBook = {
+  currency: "EUR",
   week: oneTime(week),
   zenith: oneTime(zenith),
   ascent: { name: ascent.name, perMonth: euros(ascent.price), minimumMonths: minimumMonths(ascent.terms), delivery: ascent.delivery },
@@ -52,6 +54,14 @@ export const priceBook: PriceBook = {
     sanityFree: plan(sanity.plans.free),
   },
 };
+
+// Every price needs its pounds and dollars. Without this, a changed price would quietly
+// stay in euros for everyone in the UK and the US: now the build stops and says which.
+for (const price of [ascent.price, zenith.price, week.price, monthlyWorkOnly.price, priceBook.migration.price]) {
+  localAmount(euros(price), "GBP");
+}
+localAmount(landingPrices.first, "GBP");
+localAmount(landingPrices.second, "GBP");
 
 /** Where each platform price was read, for the "How we estimate" sources. */
 export const planSources = [

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
+import { money } from "@/components/ui/money";
 import { pricingTerms } from "@/lib/pricingTerms";
 import { cn } from "@/lib/utils";
 import { pPricing } from "@/content/partnerships";
@@ -92,7 +93,7 @@ export function PartnerPricing() {
                   <div className="mt-6 flex flex-wrap items-baseline gap-x-2">
                     {tier.priceLead ? <span className="text-body text-light-muted">{tier.priceLead}</span> : null}
                     <span className="font-display text-h2 font-medium leading-[1.05] tracking-tight">
-                      {tier.price}
+                      {money(tier.price)}
                     </span>
                     {terms.unit ? (
                       <span className={cn("text-body", featured ? "text-white/60" : "text-light-muted")}>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { money } from "@/components/ui/money";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { aboutHow, type AboutHowVisual } from "@/content/about";
@@ -66,7 +67,7 @@ function Visual({ visual }: { visual: AboutHowVisual }) {
           {/* A price tag: the entry price, with the tag's eyelet. */}
           <span className="inline-flex h-11 items-center gap-2.5 rounded-[6px] border border-light-border bg-light-bg pl-3 pr-4 font-display text-body-lg font-medium text-light-text">
             <span aria-hidden className="h-2 w-2 rounded-full border border-light-muted/60" />
-            {websitePackage("week").price}
+            {money(websitePackage("week").price)}
           </span>
           <span
             aria-hidden

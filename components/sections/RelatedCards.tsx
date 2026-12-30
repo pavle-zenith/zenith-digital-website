@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Section } from "@/components/ui/Section";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
+import { ArrowLabel } from "@/components/sections/glossary/GlossaryCard";
 import { cn } from "@/lib/utils";
 
 export type RelatedCard = { kind: string; label: string; href: string; icon: string };
@@ -40,10 +41,7 @@ export function RelatedCards({ heading, items }: { heading: string; items: Relat
             <span className="min-w-0 sm:mt-5">
               <span className="block font-mono text-label uppercase track-label text-light-muted">{item.kind}</span>
               <span className="mt-1 block font-display text-body-lg font-medium leading-snug tracking-tight">
-                {item.label}{" "}
-                <span className="btn-arrow whitespace-nowrap" aria-hidden>
-                  &rarr;
-                </span>
+                <ArrowLabel text={item.label} />
               </span>
             </span>
           </Link>

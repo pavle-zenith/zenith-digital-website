@@ -2,6 +2,7 @@ import { glassMuted, glassRimNight, glassRow, glassSolid } from "@/components/se
 import { come, GuaranteeCard } from "@/components/sections/search-ascent/PageOneGuarantee";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { VerifiedCheck } from "@/components/ui/VerifiedCheck";
+import { money } from "@/components/ui/money";
 import { websiteInAWeek } from "@/content/website-in-a-week";
 import { cn } from "@/lib/utils";
 
@@ -32,8 +33,8 @@ export function WeekGuarantee() {
             <span className="block text-[0.875rem] text-white/80">{w.why}</span>
           </span>
           <span className="flex items-baseline gap-3 font-display font-medium">
-            <s className="text-body-lg text-white/70">{w.price}</s>
-            <span className="text-[2.25rem] leading-none tracking-tight md:text-[2.75rem]">{w.free}</span>
+            <s className="text-body-lg text-white/70">{money(w.price)}</s>
+            <span className="text-[2.25rem] leading-none tracking-tight md:text-[2.75rem]">{money(w.free)}</span>
           </span>
         </div>
       </div>

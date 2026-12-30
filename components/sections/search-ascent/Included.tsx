@@ -3,6 +3,7 @@ import { vars } from "@/components/sections/search-ascent/SearchPieces";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { Section } from "@/components/ui/Section";
 import { SnapSlider } from "@/components/ui/SnapSlider";
+import { money } from "@/components/ui/money";
 import { searchAscent } from "@/content/search-ascent";
 import { cn } from "@/lib/utils";
 import css from "./included.module.css";
@@ -21,7 +22,7 @@ const light = [
  * the side line, so the next card always shows.
  */
 export function Included({ data = searchAscent.included }: { data?: typeof searchAscent.included }) {
-  const { heading, items, prev, next } = data;
+  const { heading, region, items, prev, next } = data;
   return (
     <Section tone="light" frameClassName="!py-16 md:!py-24">
       <SnapSlider
@@ -30,10 +31,10 @@ export function Included({ data = searchAscent.included }: { data?: typeof searc
           // One line wherever it fits beside the arrows (owner, 30 Dec 2026). The width is
           // what the arrows leave on a small phone; the price itself never splits.
           <h2 className="max-sm:max-w-[13.6rem] font-display text-statement font-medium tracking-tight text-balance">
-            {heading[0]} <span className="whitespace-nowrap text-light-muted">{heading[1]}</span>
+            {heading[0]} <span className="whitespace-nowrap text-light-muted">{money(heading[1])}</span>
           </h2>
         }
-        labels={{ prev, next, region: heading.join(" ") }}
+        labels={{ prev, next, region }}
         slideClassName="w-[82%] sm:w-[20rem] xl:w-[21.5rem]"
         trackClassName="-mx-[clamp(20px,4vw,64px)] scroll-px-[clamp(20px,4vw,64px)] px-[clamp(20px,4vw,64px)]"
       >

@@ -301,7 +301,7 @@ function Choose({ data }: { data: ComparisonContent }) {
             {/* The label as a quiet caption: no icon tile or pill (owner,
                 20 Nov 2026: less text, fewer boxes). */}
             <p className="font-mono text-label uppercase track-label text-light-muted">{b.label}</p>
-            <h3 className="mt-3 font-display text-h3 font-medium leading-snug tracking-tight">
+            <h3 className="mt-3 font-display text-h3 font-medium leading-snug tracking-tight text-balance">
               {b.title}
             </h3>
             <p className="mt-3 text-body leading-relaxed text-light-muted">{keepLast(b.body)}</p>
@@ -454,7 +454,7 @@ function Sources({ data }: { data: ComparisonContent }) {
       {/* A named group: the links' own `group` drives their arrow nudge. */}
       <details className="group/sources">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-          <h2 className="font-display text-h3 font-medium leading-snug tracking-tight">
+          <h2 className="font-display text-h3 font-medium leading-snug tracking-tight text-balance">
             {keepLast(t.sources.summary(data.sources.length, dayMonthYear(data.checked)))}
           </h2>
           <FeatureIcon

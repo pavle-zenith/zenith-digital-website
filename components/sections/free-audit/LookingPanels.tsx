@@ -7,7 +7,7 @@ import { Icon, ICONS } from "@/components/sections/free-audit/icons";
 import { Glass, glassMuted, glassRow, glassSolid } from "@/components/sections/free-audit/ShowcaseCard";
 import s from "@/components/sections/free-audit/panels.module.css";
 import { usePanelPlay } from "@/components/sections/free-audit/usePanelPlay";
-import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { keepLast, keepLastPlain } from "@/components/sections/free-audit/keepLast";
 import { auditCovers, auditGoals, lookingFor as c } from "@/content/free-website-audit";
 import { cn } from "@/lib/utils";
 
@@ -147,7 +147,7 @@ export function AskedAbout() {
                   <span key={i} className={cn("h-1.5 w-1.5 rounded-full bg-light-text", s.dot)} style={at(i)} />
                 ))}
               </span>
-              {keepLast(c.ai.answer).split(" ").map((word, i) => (
+              {keepLastPlain(c.ai.answer).split(" ").map((word, i) => (
                 <span key={i} className={s.word} style={at(i)}>
                   {word}{" "}
                 </span>

@@ -47,7 +47,7 @@ export function ShortAnswer({
           {link ? (
             <a
               href={link.href}
-              className="font-mono text-label uppercase track-label text-light-muted underline decoration-light-border underline-offset-4 transition hover:text-light-text"
+              className="tap font-mono text-label uppercase track-label text-light-muted underline decoration-light-border underline-offset-4 transition hover:text-light-text"
             >
               {link.label}
             </a>

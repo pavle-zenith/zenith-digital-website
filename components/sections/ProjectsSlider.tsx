@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import { money } from "@/components/ui/money";
 import { Section } from "@/components/ui/Section";
 import { projectShots } from "@/content/project-shots";
 
@@ -61,7 +62,7 @@ export function ProjectsSlider({
               key={chip}
               className="py-3 font-display font-medium first:pt-0 last:pb-0 sm:px-8 sm:py-0 sm:first:pl-0"
             >
-              {chip}
+              {money(chip)}
             </li>
           ))}
         </ul>

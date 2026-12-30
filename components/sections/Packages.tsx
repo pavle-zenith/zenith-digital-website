@@ -11,6 +11,7 @@ import { liveGuarantee } from "@/content/guarantee";
 import { packages, type WebsitePackage } from "@/content/packages";
 import { costCalculatorRoutable } from "@/content/tools/status";
 import { words } from "@/components/ui/words";
+import { money } from "@/components/ui/money";
 import { cn } from "@/lib/utils";
 
 /**
@@ -245,7 +246,7 @@ function SmallPackage({ item }: { item: WebsitePackage }) {
 function Price({ item, className }: { item: WebsitePackage; className: string }) {
   return (
     <p className={cn("flex flex-wrap items-baseline gap-x-2.5 leading-none", className)}>
-      <span className="font-display font-medium tracking-tight tabular-nums">{item.price}</span>
+      <span className="font-display font-medium tracking-tight tabular-nums">{money(item.price)}</span>
       <span className="text-[1.125rem] font-medium leading-none">{item.per}</span>
     </p>
   );

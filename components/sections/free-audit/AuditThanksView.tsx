@@ -8,7 +8,7 @@ import { sendAuditFollowUp } from "@/app/(site)/free-website-audit/actions";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { AuditPerson } from "@/components/sections/free-audit/AuditPerson";
 import { FlowBackdrop } from "@/components/sections/free-audit/FlowBackdrop";
-import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { keepLast, keepLastPlain } from "@/components/sections/free-audit/keepLast";
 import { glassMuted, glassRim, glassRimNight } from "@/components/sections/free-audit/ShowcaseCard";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { MorphPanels } from "@/components/ui/Morph";
@@ -82,7 +82,7 @@ function Letter({ submitted }: { submitted: Submitted }) {
       <h1 id="thanks-heading" className="font-display text-statement font-medium tracking-tight text-balance">
         {fill(c.heading, submitted)}
       </h1>
-      <p className={cn("mt-3 text-body-lg font-medium md:mt-4", glassMuted)}>{fill(keepLast(c.subhead.replace("{verb}", submitted.verb)), submitted, true)}</p>
+      <p className={cn("mt-3 text-body-lg font-medium md:mt-4", glassMuted)}>{fill(keepLastPlain(c.subhead.replace("{verb}", submitted.verb)), submitted, true)}</p>
       <p className={cn("mt-3 text-body md:mt-4", glassMuted)}>{keepLast(c.note)}</p>
       <AuditPerson tone="light" className="mt-5 border-t border-light-text/10 pt-5 md:mt-7 md:pt-6" />
     </section>
@@ -232,7 +232,7 @@ function Next({ submitted }: { submitted: Submitted }) {
                   {step.title}
                 </h3>
                 <p className={cn("mt-1 text-body leading-relaxed [overflow-wrap:anywhere] lg:mt-2", glassMuted)}>
-                  {fill(keepLast(step.text), submitted)}
+                  {fill(keepLastPlain(step.text), submitted)}
                 </p>
               </div>
             </li>

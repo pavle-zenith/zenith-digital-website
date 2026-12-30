@@ -214,7 +214,7 @@ function Card({ card, onPlay }: { card: WallCard; onPlay: () => void }) {
         {card.tag ? (
           <Link
             href={card.tag.href}
-            className="mt-4 inline-flex items-center rounded-full border border-light-border px-3 py-1 font-mono text-[0.75rem] uppercase track-label text-light-muted transition hover:bg-light-surface hover:text-light-text"
+            className="tap mt-4 inline-flex items-center rounded-full border border-light-border px-3 py-1 font-mono text-[0.75rem] uppercase track-label text-light-muted transition hover:bg-light-surface hover:text-light-text"
           >
             {card.tag.label}
           </Link>

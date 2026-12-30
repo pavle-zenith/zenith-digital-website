@@ -1,6 +1,7 @@
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
+import { ArrowLabel } from "@/components/sections/glossary/GlossaryCard";
 import { formatLongDate } from "@/lib/utils";
 
 type Source = { label: string; href: string; note: string };
@@ -58,10 +59,7 @@ export function SourcesGrid({
               <FeatureIcon name="clipboard" />
             </span>
             <h3 className="mt-5 font-display text-body-lg font-medium leading-snug text-light-text">
-              {source.label}{" "}
-              <span className="btn-arrow whitespace-nowrap" aria-hidden>
-                &rarr;
-              </span>
+              <ArrowLabel text={source.label} />
             </h3>
             <p className="mt-2 text-body leading-relaxed text-light-muted">
               {keepLast(source.note)}

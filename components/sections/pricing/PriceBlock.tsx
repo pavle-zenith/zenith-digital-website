@@ -3,6 +3,7 @@ import Link from "next/link";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Ticks } from "@/components/sections/Packages";
 import { Section } from "@/components/ui/Section";
+import { money } from "@/components/ui/money";
 import { priceBlockLabels as l, type PriceBlockData } from "@/content/price-block";
 import type { Tone } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,7 @@ export function PriceBlock({ id = "pricing", data, tone = "dark" }: { id?: strin
 
       <div className={cn("mt-8 grid overflow-hidden rounded-card border md:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]", rule)}>
         <div className="p-5 md:p-8">
-          <p className="font-display text-[3rem] font-medium leading-none tracking-tight md:text-[4rem]">{data.price}</p>
+          <p className="font-display text-[3rem] font-medium leading-none tracking-tight md:text-[4rem]">{money(data.price)}</p>
           <p className={cn("mt-3 text-body first-letter:uppercase", soft)}>{keepLast(data.terms)}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {data.ctas.map((cta, i) => (

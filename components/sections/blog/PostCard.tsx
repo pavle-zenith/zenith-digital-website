@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { money } from "@/components/ui/money";
 import { blogIndex } from "@/content/blog";
 import { blogCover } from "@/content/blog-covers";
 import { readingMinutes } from "@/lib/blog";
@@ -109,7 +110,7 @@ export function PostTile({ post, excerpt = true }: { post: PostCardData; excerpt
         {/* Clamped so a long excerpt cannot make one card taller than the one
             beside it. Off where a page wants titles only (the /compare hub). */}
         {excerpt ? (
-          <p className="mt-2 line-clamp-2 text-body leading-snug text-light-muted">{post.excerpt}</p>
+          <p className="mt-2 line-clamp-2 text-body leading-snug text-light-muted">{money(post.excerpt)}</p>
         ) : null}
         <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-display text-body font-medium transition group-hover:text-accent">
           Read the post{" "}

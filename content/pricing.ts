@@ -32,7 +32,7 @@ import type { CtaLink } from "@/lib/types";
  */
 
 /** ISO date of the last change to this page's prices or copy. */
-export const PRICING_UPDATED = "2026-12-29";
+export const PRICING_UPDATED = "2026-12-30";
 
 const ascent = websitePackage("ascent");
 const zenith = websitePackage("zenith");
@@ -46,8 +46,8 @@ export function priceAmount(price: string): string | null {
 
 const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
-/** What the minimum term of The Search Ascent adds up to: "€3,540". */
 const minimumMonths = minimumOf(ascent.terms);
+/** What The Search Ascent's minimum adds up to: "€3,540". Only for the answer to "How do I pay?", never beside a price (owner, 30 Dec 2026). */
 const minimumTotal = `€${(Number(priceAmount(ascent.price)) * minimumMonths).toLocaleString("en-GB")}`;
 
 // ---------------------------------------------------------------------------
@@ -77,7 +77,6 @@ export const includedMatrix = {
       rows: [
         { label: "Price", cells: [ascent, zenith, week].map((p) => `${p.price} ${p.per}`) },
         { label: "How you pay", cells: [ascent.terms, zenith.terms, week.terms] },
-        { label: `First ${minimumMonths} months in total`, cells: [minimumTotal, zenith.price, week.price] },
       ],
     },
     {
@@ -180,11 +179,12 @@ export const otherServices = {
       // The fixed monthly option is a package, or the monthly work alone for a
       // website that stays. Ads and bigger campaigns have no published number:
       // the scope follows the budget and the audit.
-      price: `${ascent.price} ${ascent.per}`,
-      priceNote: `${ascent.name}: ${lower(ascent.lead)} Or ${monthlyWorkOnly.price} ${monthlyWorkOnly.per} if you keep the website you have. Ads and bigger campaigns are quoted.`,
+      // This service is for a website that stays; a new one with it is The Search Ascent (owner, 30 Dec 2026).
+      price: `${monthlyWorkOnly.price} ${monthlyWorkOnly.per}`,
+      priceNote: `If you keep the website you have. With a new one included, it's ${ascent.name}, ${ascent.price} ${ascent.per}. Ads and bigger campaigns are quoted.`,
       decides: decides(seo.drivers),
       href: "/services/seo-aeo-ppc",
-      offer: false,
+      offer: true,
     },
     {
       service: "For agencies",
@@ -264,7 +264,7 @@ export const pricingPage = {
     heading: "How payment works",
     // One line per package, in the cards' order.
     schedule: [
-      { name: ascent.name, note: `${ascent.price} ${ascent.per}`, due: `${lower(ascent.terms)}, ${minimumTotal} in total` },
+      { name: ascent.name, note: `${ascent.price} ${ascent.per}`, due: lower(ascent.terms) },
       { name: zenith.name, note: `${zenith.price} ${zenith.per}`, due: zenith.terms },
       { name: week.name, note: `${week.price} ${week.per}`, due: lower(week.terms) },
     ],

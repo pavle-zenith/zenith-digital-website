@@ -23,6 +23,9 @@ const NIGHT_MS = 2600;
  * with one the same mountain is in daylight and they pay off. Below 1024px there's
  * no switch: every card shows both ends (owner, same day).
  *
+ * Everything in a card but its scene changes with the switch. The four numbers
+ * don't, so they stand in one row under the picture (owner, same day).
+ *
  * The four scenes are made up. The four numbers are real and name their source:
  * check them again before changing a word. The night picture is the day one,
  * darkened, so the ridges line up.
@@ -105,7 +108,7 @@ export function WhyWebsite({ data: c }: { data: Data }) {
               className="flex flex-col rounded-card border-3 border-white/40 bg-white bg-clip-padding text-light-text lg:grid lg:grid-cols-[10.5rem_minmax(0,1fr)] xl:grid-cols-[14rem_minmax(0,1fr)]"
             >
               <Before kind={item.kind as Kind} text={item.example} photo={c.photo} />
-              <div className="flex grow flex-col p-5 pt-4 lg:p-5 xl:p-6">
+              <div className="flex grow flex-col p-5 pt-4 max-md:pr-3 lg:justify-center lg:p-5 xl:px-6">
                 <h3 className="font-display text-h3 leading-tight font-medium tracking-tight">{keepLast(item.when)}</h3>
                 <ul className="mt-4 grid gap-3.5 lg:mt-3">
                   {[item.without, item.with].map((end, i) => (
@@ -121,30 +124,36 @@ export function WhyWebsite({ data: c }: { data: Data }) {
                       </span>
                       <span className="min-w-0">
                         <span className="block text-[0.875rem] text-light-muted lg:hidden">{c.states[i]}</span>
-                        <span className="block font-medium max-lg:mt-0.5">{keepLast(end.title)}</span>
+                        <span className="block font-medium max-lg:mt-0.5 xl:text-body-lg xl:leading-snug">{keepLast(end.title)}</span>
                         <span className="mt-1 block text-light-muted max-lg:hidden">{keepLast(end.text)}</span>
                       </span>
                     </li>
                   ))}
                 </ul>
-                <div className="pt-5 md:mt-auto">
-                  <div className="border-t border-light-border pt-4">
-                    <p className="font-display text-[2.25rem] leading-none font-medium tracking-tight">{item.stat.value}</p>
-                    <p className="mt-2 leading-snug lg:max-xl:text-balance">{keepLast(item.stat.text)}</p>
-                    <a
-                      href={item.stat.href}
-                      {...(item.stat.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
-                      className="tap mt-2 inline-block text-[0.8125rem] leading-snug text-light-muted underline decoration-light-text/25 underline-offset-3 transition hover:text-light-text"
-                    >
-                      {keepLast(item.stat.by)}
-                    </a>
-                  </div>
-                </div>
               </div>
             </li>
           ))}
         </ul>
       </div>
+
+      {/* Out of the cards because the tabs don't change them (owner, 30 Dec 2026) */}
+      <ul className="max-md:divide-y max-md:divide-light-border max-md:py-3 md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-10 md:py-12 lg:grid-cols-4">
+        {c.stats.map((stat) => (
+          <li key={stat.value} className="max-md:grid max-md:grid-cols-[5.5rem_minmax(0,1fr)] max-md:gap-x-4 max-md:py-5 md:pr-6">
+            <p className="font-display text-[1.75rem] leading-none font-medium tracking-tight md:text-[2.5rem]">{stat.value}</p>
+            <div className="md:mt-3">
+              <p className="leading-snug text-pretty">{stat.text}</p>
+              <a
+                href={stat.href}
+                {...(stat.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                className="tap mt-2 inline-block text-[0.8125rem] leading-snug text-light-muted underline decoration-light-text/25 underline-offset-3 transition hover:text-light-text"
+              >
+                {keepLast(stat.by)}
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
@@ -159,7 +168,7 @@ type Kind = "ad" | "ai" | "friend" | "review";
 
 /** What sets it off, the same with and without a website: along the top of the card, or down its left side. */
 function Before({ kind, text, photo }: { kind: Kind; text: string; photo: string }) {
-  const box = "relative m-1.5 mb-0 flex min-h-32 flex-col justify-center overflow-hidden rounded-[11px] bg-light-surface p-4 leading-snug lg:mr-0 lg:mb-1.5";
+  const box = "relative m-1.5 mb-0 flex min-h-32 flex-col justify-center overflow-hidden rounded-[11px] bg-light-surface p-4 leading-snug xl:min-h-36 lg:mr-0 lg:mb-1.5";
 
   if (kind === "ad") {
     return (

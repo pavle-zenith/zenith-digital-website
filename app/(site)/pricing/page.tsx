@@ -72,11 +72,11 @@ function offer(name: string, description: string, price: string, url: string, pe
 export default function Pricing() {
   const offers = [
     ...packages.items.map((p) =>
-      offer(p.name, `${p.lead} ${p.terms}.`, p.price, `${URL}#packages`, p.id === "ascent"),
+      offer(p.name, `${p.lead} ${p.terms}.`, p.price, p.page ? `${SITE}${p.page.href}` : `${URL}#packages`, p.id === "ascent"),
     ),
     ...otherServices.rows
       .filter((r) => r.offer)
-      .map((r) => offer(r.service, r.decides, r.price, `${SITE}${r.href}`)),
+      .map((r) => offer(r.service, r.decides, r.price, `${SITE}${r.href}`, / a month$/.test(r.price))),
   ].filter(Boolean);
 
   const graph = {

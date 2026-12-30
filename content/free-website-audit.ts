@@ -495,7 +495,7 @@ export const auditFaq = {
     },
     {
       q: "What happens after I get it?",
-      a: "Nothing, unless you want it to. Make the changes yourself, pass the video to your developer, or reply if you'd like our help.",
+      a: "Nothing, unless you want it to. Make the changes yourself, pass the video to your developer, or reply if you'd like our help. If you turn out to need a new website, there's Website in a week for a small one, or The Search Ascent for a website plus monthly work on Google and AI search.",
     },
     {
       q: "Do you only review Wix websites?",

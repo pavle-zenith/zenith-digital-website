@@ -1,4 +1,4 @@
-import { websitePackage } from "../packages";
+import { websiteInAWeekPath, websitePackage } from "../packages";
 import type { CtaLink } from "@/lib/types";
 import type { ServicePageContent } from "./types";
 
@@ -54,9 +54,10 @@ const liveIn = "Live in about a week";
 export const landingPages: ServicePageContent = {
   slug: "landing-pages",
   publish: true,
-  updated: "2026-11-27",
+  updated: "2026-12-30",
   seo: {
-    title: "Wix Landing Page Design | Live in a Week | Zenith Digital",
+    // "In a week" belongs to Website in a week's page (owner, 30 Dec 2026).
+    title: `Wix Landing Page Design, ${price} | Zenith Digital`,
     description:
       "Conversion-first Wix landing pages designed, written, and live in about a week, for €399. 15+ built for MOD Digital's campaigns.",
   },
@@ -361,10 +362,10 @@ export const landingPages: ServicePageContent = {
         desc: "The campaigns that send traffic to the page, managed alongside it.",
       },
       {
-        label: "Wix Studio website design",
-        href: "/services/wix-studio-website-design",
+        label: week.name,
+        href: websiteInAWeekPath,
         image: "/services/web-design.webp",
-        desc: "When the whole site needs the treatment, not just one campaign page.",
+        desc: `Need three pages or more? Get a whole website of up to ${week.pages} for ${week.price}.`,
       },
       {
         label: "White-label for agencies",

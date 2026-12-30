@@ -63,6 +63,11 @@ export const googleIndexing: GlossaryTerm = {
       href: "/services/seo-aeo-ppc",
       desc: "Getting your pages found, indexed and chosen.",
     },
+    {
+      label: "Website and SEO package",
+      href: "/services/website-and-seo",
+      desc: "A new website, then new pages for Google every month, for one price.",
+    },
   ],
   sources: [
     {

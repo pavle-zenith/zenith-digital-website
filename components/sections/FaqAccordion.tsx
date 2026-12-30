@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { withOffers } from "@/components/ui/offers";
 import { MORPH } from "@/lib/morph";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +21,7 @@ export function FaqAccordion({
   className,
   cardClassName,
   firstOpen = false,
+  linkOffers = false,
 }: {
   items: { q: string; a: string }[];
   className?: string;
@@ -27,6 +29,8 @@ export function FaqAccordion({
   cardClassName?: string;
   /** Starts with the first answer showing. */
   firstOpen?: boolean;
+  /** Links the packages an answer names to their own pages. */
+  linkOffers?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(firstOpen ? 0 : null);
 
@@ -69,14 +73,15 @@ export function FaqAccordion({
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
               )}
             >
-              <div className="overflow-hidden">
+              {/* Closed, its links can't be tabbed to. */}
+              <div className="overflow-hidden" inert={!isOpen}>
                 <p
                     className={cn(
                       "px-5 pb-6 text-body sm:px-6 leading-relaxed text-light-muted transition-opacity",
                       isOpen ? "delay-100 duration-300" : "opacity-0 duration-200",
                     )}
                   >
-                  {keepLast(item.a)}
+                  {linkOffers ? withOffers(item.a) : keepLast(item.a)}
                 </p>
               </div>
             </div>

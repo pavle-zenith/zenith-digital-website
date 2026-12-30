@@ -788,6 +788,11 @@ export type CaseStudyDetail = CaseStudyCard & {
   /** One qualitative line under the numbers. */
   resultsNote?: string;
   /**
+   * One sentence at the end of the story naming the package closest to this work;
+   * the package's name in it becomes a link. It mustn't read as what this client bought.
+   */
+  offer?: string;
+  /**
    * Full-page screenshot panned inside a CSS laptop bezel, between the intro
    * and the gallery. RAW capture only, no browser chrome baked in, and the
    * pixel size is required: the component derives the pan distance from it.
@@ -1024,6 +1029,7 @@ const shippedDetails: CaseStudyDetail[] = [
       },
     ],
     testimonial: quoteOf("ivan-belobrajdic"),
+    offer: "Want a new website and the monthly search work for one price? That's The Search Ascent.",
     techUsed: [
       { label: "Wix Studio migration", href: "/services/website-migration" },
       { label: "SEO & AEO campaign", href: "/services/seo-aeo-ppc" },
@@ -1575,6 +1581,7 @@ const shippedDetails: CaseStudyDetail[] = [
         alt: "Design detail from the Katie Hailey build (5 of 5)",
       },
     ],
+    offer: "No design yet, and in a hurry? Website in a week is up to 5 pages, designed and written for you.",
     techUsed: [
       {
         label: "Wix Studio development",
@@ -2198,6 +2205,7 @@ export const techtonnik: CaseStudyDetail = {
   resultsNote:
     "In June 2026, Zenith Digital moved Techtonnik's website from Wix Studio to Astro in one week, and every URL, title and description carried over with its rankings holding steady.",
   testimonial: quoteOf("stevan-radovanovic"),
+  offer: "Need a small website that quickly? Website in a week is up to 5 pages, live in 7 days.",
   techUsed: [
     customCode("Astro (custom code)"),
     { label: "Website migration", href: "/services/website-migration" },

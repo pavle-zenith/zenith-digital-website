@@ -1,6 +1,6 @@
 import { comparison } from "@/content/home";
 import { fx } from "@/content/fx";
-import { packageSentences, websitePackage } from "@/content/packages";
+import { packageSentences, websiteInAWeekPath, websitePackage } from "@/content/packages";
 import { pricingPage } from "@/content/pricing";
 import { migrationWhy, websiteMigration } from "@/content/service-pages/website-migration";
 import { sServices } from "@/content/services";
@@ -288,7 +288,10 @@ export const costCalculatorPage = {
         icon: "layers",
         title: "Pages and templates",
         body: `Up to ${b.week.pages} pages is ${b.week.name}, up to ${b.zenith.pages} is ${b.zenith.name}. Past ${b.zenith.pages}, it's scoped on the call.`,
-        links: [{ label: "See every price", href: "/pricing" }],
+        links: [
+          { label: "See every price", href: "/pricing" },
+          { label: b.week.name, href: websiteInAWeekPath },
+        ],
       },
       {
         icon: "compass",

@@ -1,4 +1,4 @@
-import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { withOffers } from "@/components/ui/offers";
 import { Section } from "@/components/ui/Section";
 
 /**
@@ -54,7 +54,7 @@ export function ShortAnswer({
           ) : null}
         </div>
         <p className="text-body-lg font-medium leading-relaxed text-light-text">
-          {keepLast(text)}
+          {withOffers(text)}
         </p>
       </div>
     </Section>

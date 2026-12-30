@@ -103,7 +103,7 @@ const oneTime = (p: WebsitePackage): Package => ({
   price: p.price,
   timeline: p.delivery,
   scope: `Up to ${p.pages} pages`,
-  href: "/pricing",
+  href: p.page?.href ?? "/pricing",
 });
 
 export const PACKAGES: Record<PackageKey, Package> = {

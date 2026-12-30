@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { withOffers } from "@/components/ui/offers";
 import { Section } from "@/components/ui/Section";
 import { MORPH } from "@/lib/morph";
 import { cn } from "@/lib/utils";
@@ -115,14 +116,14 @@ function CategoryBlock({
                   isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
                 )}
               >
-                <div className="overflow-hidden">
+                <div className="overflow-hidden" inert={!isOpen}>
                   <p
                     className={cn(
                       "px-6 pb-6 text-body leading-relaxed text-light-muted transition-opacity",
                       isOpen ? "delay-100 duration-300" : "opacity-0 duration-200",
                     )}
                   >
-                    {keepLast(item.a)}
+                    {withOffers(item.a)}
                   </p>
                 </div>
               </div>

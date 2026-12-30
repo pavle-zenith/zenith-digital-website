@@ -36,7 +36,7 @@ if (!roas) throw new Error("seo-aeo-ppc: no Average ROAS in content/home stats")
 export const seoAeoPpc: ServicePageContent = {
   slug: "seo-aeo-ppc",
   publish: true,
-  updated: "2026-12-29",
+  updated: "2026-12-30",
   seo: {
     title: "Wix SEO Agency | Search, AEO & PPC | Zenith Digital",
     description:
@@ -274,7 +274,7 @@ export const seoAeoPpc: ServicePageContent = {
 
   pricing: {
     heading: "What SEO and AI search work costs",
-    note: `${packageSentences.ascent} Ads and bigger campaigns are quoted, because the work depends on what you spend and who you're up against.`,
+    note: `${packageSentences.monthlyWorkOnly} Need a new one as well? The Search Ascent includes it. Ads and bigger campaigns are quoted.`,
     aside: keepYourWebsite,
     drivers: [
       {
@@ -334,7 +334,7 @@ export const seoAeoPpc: ServicePageContent = {
       },
       {
         q: "How much does SEO cost with Zenith Digital?",
-        a: `${packageSentences.ascent} ${packageSentences.monthlyWorkOnly} Every month we write and publish 4 new SEO pages and blog articles for you. You also get your existing pages improved, AI search tracking, technical SEO, a report and website support. Google and Meta ads, and bigger campaigns, are quoted after a call, because the work depends on your ad spend and your competition.`,
+        a: `${packageSentences.monthlyWorkOnly} ${packageSentences.ascent} Every month we write and publish 4 new SEO pages and blog articles for you. You also get your existing pages improved, AI search tracking, technical SEO, a report and website support. Google and Meta ads, and bigger campaigns, are quoted after a call, because the work depends on your ad spend and your competition.`,
       },
       {
         q: "How long until SEO results?",

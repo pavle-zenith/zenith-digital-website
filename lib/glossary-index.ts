@@ -14,7 +14,7 @@ import { detailSlugs } from "@/content/case-studies";
 import { routableComparisons } from "@/content/comparisons";
 import { allMigrationGuides, migrationGuideSlugs } from "@/content/migration-guides";
 import { allResources, publishedResources } from "@/content/resources";
-import { routableServicePages } from "@/content/service-pages";
+import { routableServicePages, servicePageSlugs } from "@/content/service-pages";
 import type { RelatedCard } from "@/components/sections/RelatedCards";
 import { ORG_ID, SITE } from "@/lib/schema";
 import { defaultShareImages } from "@/lib/shareImage";
@@ -184,7 +184,8 @@ function hasRoute(href: string): boolean {
     case "compare":
       return routableComparisons.some((c) => c.slug === slug);
     case "services":
-      return routableServicePages.some((p) => p.slug === slug) || migrationGuideSlugs.has(slug);
+      // servicePageSlugs also has the two packages with a page of their own.
+      return routableServicePages.some((p) => p.slug === slug) || servicePageSlugs.has(slug) || migrationGuideSlugs.has(slug);
     case "glossary":
       return Boolean(getRoutableTerm(slug));
     case "case-studies":

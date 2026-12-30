@@ -48,7 +48,7 @@ function packageRow(id: string, p: WebsitePackage, image: string): Row {
     item_id: id,
     title: `${p.name}: website design and build`,
     description: `${p.lead} ${p.list.join("; ")}. ${FIXED} ${p.terms}.`,
-    url: `${SITE}/pricing`,
+    url: `${SITE}${p.page?.href ?? "/pricing"}`,
     image_url: `${SITE}${image}`,
     price: eur(euros(p.price)),
   };

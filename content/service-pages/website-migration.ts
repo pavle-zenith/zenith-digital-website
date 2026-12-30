@@ -1,4 +1,5 @@
 import type { CtaLink } from "@/lib/types";
+import { websiteInAWeekPath, websitePackage } from "../packages";
 import type { ServicePageContent } from "./types";
 import { transformationPlacements } from "../transformations";
 
@@ -32,6 +33,8 @@ const priceFrom = "From €1,250";
 /** Why it starts there (owner, 29 Dec 2026). Wherever the price is explained. */
 export const migrationWhy = "The price covers moving your content, redirects and protecting your Google rankings.";
 
+const week = websitePackage("week");
+
 const ctas: CtaLink[] = [
   { label: "Book a call", href: "/book-a-call", variant: "primary" },
   {
@@ -44,7 +47,7 @@ const ctas: CtaLink[] = [
 export const websiteMigration: ServicePageContent = {
   slug: "website-migration",
   publish: true,
-  updated: "2026-11-27",
+  updated: "2026-12-30",
   seo: {
     // 25 Nov 2026: 608 impressions, 0 clicks, position 38 in 90 days, nearly
     // all on WordPress queries its guide ranks better for. Service-led title,
@@ -391,6 +394,11 @@ export const websiteMigration: ServicePageContent = {
         a: "Not if the redirect work is done properly, and that's most of what you're paying for. We inventory every live URL, map each one to its new address with a permanent redirect, carry the metadata across, and watch Search Console for 30 days after cutover. Bel'Istria moved 35 pages and impressions grew 257% year on year afterwards.",
       },
       {
+        // Where a small site belongs (owner, 30 Dec 2026): migration keeps things, Website in a week starts fresh.
+        q: "Do I need a migration or a new website?",
+        a: `Choose a migration when your pages, addresses and Google rankings are worth keeping: that's what the price covers. If your site is small and hardly anyone finds it on Google, starting fresh costs less. ${week.name} is up to ${week.pages} new pages for ${week.price}. If you're not sure, the free audit will tell you.`,
+      },
+      {
         q: "How long does a migration take?",
         a: "Two to four weeks of active work for most sites, then a 30-day monitoring window that runs after you're already live. Larger archives and multilingual sites sit at the top of that range.",
       },
@@ -417,10 +425,10 @@ export const websiteMigration: ServicePageContent = {
     heading: "Related services",
     items: [
       {
-        label: "Wix Studio website design",
-        href: "/services/wix-studio-website-design",
+        label: week.name,
+        href: websiteInAWeekPath,
         image: "/services/web-design.webp",
-        desc: "No existing site worth carrying over? Start with a new one instead.",
+        desc: `A small site with nothing worth carrying over? Start fresh for ${week.price}.`,
       },
       {
         label: "SEO, AEO & PPC",

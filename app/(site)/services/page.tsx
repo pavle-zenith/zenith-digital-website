@@ -10,12 +10,14 @@ import { Process } from "@/components/sections/Process";
 import { Faq } from "@/components/sections/Faq";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { logos } from "@/content/home";
+import { servicePageSlugs } from "@/content/service-pages";
 import { sFaq, sFinalCta, sServices } from "@/content/services";
+import { ORG_ID } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Wix Studio Design, Migration & SEO | Zenith Digital",
   description:
-    "Wix Studio web design, migrations with every URL redirected, landing pages, SEO and AEO, and white-label production. Websites from €750, landing pages €399.",
+    "Wix Studio web design, migrations with every URL redirected, landing pages, SEO and AEO. A website in a week for €750, or a website and SEO for €590 a month.",
   alternates: { canonical: "/services" },
 };
 
@@ -45,8 +47,9 @@ const serviceListSchema = {
       "@type": "Service",
       name: s.title,
       description: s.when,
-      url: `${SITE}/services#${s.id}`,
-      provider: { "@type": "Organization", name: "Zenith Digital" },
+      // Its own page where it has one, otherwise its section here.
+      url: s.pageSlug && servicePageSlugs.has(s.pageSlug) ? `${SITE}/services/${s.pageSlug}` : `${SITE}/services#${s.id}`,
+      provider: { "@id": ORG_ID },
       areaServed: ["United Kingdom", "European Union", "United States"],
     },
   })),

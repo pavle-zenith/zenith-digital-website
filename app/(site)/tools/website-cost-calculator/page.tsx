@@ -64,14 +64,13 @@ export default function WebsiteCostCalculator() {
         provider: { "@id": ORG_ID },
       },
       {
-        // Home > Tools > Website cost calculator. /tools has no page yet, so
-        // "Tools" carries no URL (brief); add `item` once it exists.
+        // Home > Website cost calculator. "Tools" is left out: /tools has no page,
+        // and Google reports a step without a URL as an error.
         "@type": "BreadcrumbList",
         "@id": `${URL}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: c.breadcrumb.home, item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: c.breadcrumb.tools },
-          { "@type": "ListItem", position: 3, name: c.breadcrumb.page, item: URL },
+          { "@type": "ListItem", position: 2, name: c.breadcrumb.page, item: URL },
         ],
       },
       {

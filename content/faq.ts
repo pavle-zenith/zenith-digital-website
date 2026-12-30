@@ -1,5 +1,5 @@
 import { commercials, bothTracksAnswer } from "./partnerships";
-import { packageSentences, websitePackage } from "./packages";
+import { packageSentences, websitePackage, weekRunningCost } from "./packages";
 import { landingSentence } from "./service-pages/landing-pages";
 
 const ascent = websitePackage("ascent");
@@ -99,7 +99,7 @@ export const fCategories: FaqCategory[] = [
       },
       {
         q: "What's not included?",
-        a: "Content photography, video production, and logo design are scoped separately if you need them. Hosting runs on your own Wix account (~£150/year), so there's nothing to rent from us. With The Search Ascent, your domain and hosting are included.",
+        a: `Content photography, video production, and logo design are scoped separately if you need them. You pay for your domain and hosting yourself, about ${weekRunningCost}, in your own name, so there's nothing to rent from us. With The Search Ascent, both are included.`,
       },
       {
         q: "How do payments work?",

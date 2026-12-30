@@ -1,4 +1,5 @@
 import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { withOffers } from "@/components/ui/offers";
 import { Section } from "@/components/ui/Section";
 import { cn } from "@/lib/utils";
 import type { CaseStudyDetail } from "@/content/case-studies";
@@ -41,7 +42,7 @@ export function CaseStudyStory({ study }: { study: CaseStudyDetail }) {
         </StoryBlock>
       ) : null}
 
-      {study.results.length > 0 || study.resultsNote ? (
+      {study.results.length > 0 || study.resultsNote || study.offer ? (
         <StoryBlock title="Achievements">
           {study.results.length > 0 ? (
             <ul className="flex flex-col gap-3">
@@ -70,6 +71,9 @@ export function CaseStudyStory({ study }: { study: CaseStudyDetail }) {
             <p className="mt-6 text-body-lg leading-relaxed text-light-muted">
               {keepLast(study.resultsNote)}
             </p>
+          ) : null}
+          {study.offer ? (
+            <p className="mt-6 border-t border-light-border pt-6 text-body-lg leading-relaxed">{withOffers(study.offer)}</p>
           ) : null}
         </StoryBlock>
       ) : null}

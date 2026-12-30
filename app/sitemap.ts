@@ -10,6 +10,7 @@ import { publishedResources, resourcesHubLive } from "@/content/resources";
 import { glossaryLive, publishedTerms } from "@/content/glossary";
 import { searchAscent } from "@/content/search-ascent";
 import { websiteInAWeek } from "@/content/website-in-a-week";
+import { PRICING_UPDATED } from "@/content/pricing";
 import { servicePages } from "@/content/service-pages";
 import { sanityFetchSafe } from "@/sanity/lib/client";
 import { postSlugsQuery } from "@/sanity/lib/queries";
@@ -75,6 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...servicePages.map((p) => ({
       url: `${SITE}/services/${p.slug}`,
+      lastModified: new Date(p.updated),
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
@@ -118,6 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE}/pricing`,
+      lastModified: new Date(PRICING_UPDATED),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     },

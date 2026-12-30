@@ -4,7 +4,7 @@ import {
   otherServices,
   pricingPage,
 } from "@/content/pricing";
-import { packages, priceLine } from "@/content/packages";
+import { packages, pageOneGuarantee, priceLine, weekRunningCost, type PackageId } from "@/content/packages";
 import { SITE } from "@/lib/schema";
 
 /**
@@ -14,6 +14,13 @@ import { SITE } from "@/lib/schema";
  * at build like the page, and refreshed with it.
  */
 export const dynamic = "force-static";
+
+const { searches, atLeast, month } = pageOneGuarantee;
+/** What a package's own page adds to its list. The guarantee says the same as content/llms.txt. */
+const more: Partial<Record<PackageId, string>> = {
+  ascent: `- Guarantee: if fewer than ${atLeast} of ${searches} searches agreed with you are on Google's first page after month ${month}, you stop paying and we keep working for free until they are.`,
+  week: `- Domain and hosting: paid by you, about ${weekRunningCost}.`,
+};
 
 export function GET() {
   const lines: string[] = [
@@ -38,6 +45,7 @@ export function GET() {
       `- Website live in: ${p.delivery}`,
       ...(p.included ? [`- ${p.included.title} ${p.included.body}`, `- ${p.included.then}`] : ["- Included:"]),
       ...p.list.map((f) => `  - ${f}`),
+      ...(more[p.id] ? [more[p.id]!] : []),
       ...(p.page ? [`- More: ${SITE}${p.page.href}`] : []),
       "",
     );

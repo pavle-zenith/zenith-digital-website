@@ -58,6 +58,11 @@ export const googleBusinessProfile: GlossaryTerm = {
       desc: "Local search, AI answers and ads for service businesses.",
     },
     {
+      label: "Website and SEO package",
+      href: "/services/website-and-seo",
+      desc: "A new website and monthly work on Google and AI search, for one price.",
+    },
+    {
       label: "Websites for local businesses",
       href: "/industries/local-business",
       desc: "Sites built to turn local searches into calls.",

@@ -2,11 +2,12 @@ import type { CtaLink } from "@/lib/types";
 
 import { caseStudyCards, detailSlugs, getCaseStudyDetail } from "./case-studies";
 import { whyWixItem } from "./faq";
-import { priceLine, websitePackage } from "./packages";
+import { packageSentences, priceLine, websitePackage } from "./packages";
 import { commercials } from "./partnerships";
 import { searchAscent } from "./search-ascent";
 import { customWebsiteDevelopment as custom } from "./service-pages/custom-website-development";
-import { landingPrices } from "./service-pages/landing-pages";
+import { landingPrices, landingSentence } from "./service-pages/landing-pages";
+import { websiteInAWeek } from "./website-in-a-week";
 import { customWebsitesLive } from "./service-pages/status";
 
 /*
@@ -94,8 +95,8 @@ export const sServices: ServiceEntry[] = [
       { text: "“Conversion skyrocketed” · Genroks AI", href: "/case-studies" },
     ],
     meta: [
-      { label: "Timeline: 7 to 30 days" },
-      { label: "From €750", href: "/pricing" },
+      { label: `Timeline: ${websitePackage("zenith").delivery}` },
+      { label: priceLine(websitePackage("zenith")), href: "/pricing" },
     ],
     cta: { label: "Start a build", href: "/book-a-call" },
     slides: [
@@ -143,6 +144,7 @@ export const sServices: ServiceEntry[] = [
     ],
   },
   websiteAndSeoEntry(),
+  websiteInAWeekEntry(),
   // Custom websites, next in the build group, once its page is published.
   ...(customWebsitesLive ? [customWebsitesEntry()] : []),
   {
@@ -527,6 +529,60 @@ function websiteAndSeoEntry(): ServiceEntry {
   };
 }
 
+/** Website in a week's section (owner, 30 Dec 2026), from content/packages.ts and its own page's content. */
+function websiteInAWeekEntry(): ServiceEntry {
+  const week = websitePackage("week");
+  return {
+    id: "website-in-a-week",
+    pageSlug: "website-in-a-week",
+    pageLabel: "How it works, day by day",
+    title: week.name,
+    when: `You run a small business and need a good website soon, without writing it or managing it yourself. You fill in one short form, and we do the rest for ${week.price}.`,
+    deliverables: [
+      `Up to ${week.pages} pages, designed for you`,
+      "Every word written from one short form",
+      "A contact form that emails you",
+      "Page titles and descriptions set up for Google and AI search",
+      "Google Business Profile audit",
+      "30 days of free support",
+    ],
+    proof: [],
+    meta: [{ label: `${priceLine(week)}, live in ${week.delivery}`, href: websiteInAWeek.path }],
+    cta: { label: "Book a call", href: "/book-a-call" },
+    // Real projects that were quick. None of them was this package, so say only how long each took.
+    slides: [
+      {
+        title: "Techtonnik's website, refreshed and moved to custom code in one week.",
+        image: "/service-slides/week-techtonnik.webp",
+        client: "Techtonnik",
+        logo: "/logos-white/techtonnik.png",
+      },
+      {
+        title: "Katie Hailey's website, from a finished design to live in a week and a half.",
+        image: "/service-slides/migration-katie-hailey.webp",
+        client: "Katie Hailey",
+      },
+    ],
+    usps: [
+      {
+        icon: "clock",
+        title: `Live in ${week.delivery}`,
+        text: "Your week starts on a Monday we agree on, once we have your answers and photos.",
+      },
+      {
+        icon: "pen",
+        title: "We write it",
+        text: "You answer a few questions about your business. The words are our job.",
+      },
+      {
+        icon: "shield",
+        title: "Late? Your money back",
+        text: `If it isn't live in time, you get all ${websiteInAWeek.guarantee.window.price} back and we still finish it.`,
+      },
+    ],
+  };
+}
+
 // 12. Proof — the shared tabular Testimonials section renders here (see
 // app/services/page.tsx); no page-specific proof content needed.
 
@@ -559,7 +615,7 @@ export const sFaq = {
     },
     {
       q: "What does it cost?",
-      a: "Fixed prices, published: websites from €750, a landing page for €399, or €590 a month for a new website plus monthly work on Google and AI search. Every price is on the pricing page. No surprise invoices.",
+      a: `Fixed prices, published. ${packageSentences.week} ${packageSentences.zenith} ${packageSentences.ascent} ${landingSentence} Every price is on the pricing page.`,
     },
   ],
 };

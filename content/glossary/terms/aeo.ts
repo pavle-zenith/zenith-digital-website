@@ -57,6 +57,11 @@ export const aeo: GlossaryTerm = {
       desc: "Getting found on Google and in AI answers.",
     },
     {
+      label: "Website and SEO package",
+      href: "/services/website-and-seo",
+      desc: "A new website, then monthly work on Google and AI answers, for one price.",
+    },
+    {
       label: "Is Wix Studio good for SEO?",
       href: "/blog/is-wix-studio-good-for-seo",
       desc: "What Wix Studio handles for you, and what it doesn't.",

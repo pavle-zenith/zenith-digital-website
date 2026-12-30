@@ -10,7 +10,8 @@ import type { ServicePageContent } from "./types";
  * Every figure here already exists elsewhere on the site (Wix Legend Partner,
  * 100+ sites, Knode's raise, Scottish Luxury's pipeline), and the prices are read
  * from content/packages.ts. What the page describes, from the inclusions to the
- * 30 days, is The Zenith; the smaller package only appears by name.
+ * 30 days, is The Zenith, which has no page of its own, so this is it (owner,
+ * 30 Dec 2026). Website in a week only appears by name: it has its own page.
  */
 
 const ctas: CtaLink[] = [
@@ -23,16 +24,15 @@ const ctas: CtaLink[] = [
 ];
 
 const zenith = websitePackage("zenith");
-const week = websitePackage("week");
 
 export const wixStudioWebsiteDesign: ServicePageContent = {
   slug: "wix-studio-website-design",
   publish: true,
-  updated: "2026-12-29",
+  updated: "2026-12-30",
   seo: {
     title: "Wix Studio Website Design Services | Zenith Digital",
     description:
-      `Custom Wix Studio website design from a Wix Legend Partner. Conversion-first builds live in ${zenith.delivery} or less, at fixed prices from ${week.price}. 100+ sites shipped.`,
+      `Custom Wix Studio website design from a Wix Legend Partner. Up to ${zenith.pages} pages, every word written for you, live in ${zenith.delivery} for ${zenith.price}, fixed.`,
   },
 
   hero: {
@@ -42,12 +42,12 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
     // first, then the outcome. Price and proof stay in the subhead.
     h1: "Wix Studio website design that pays for itself",
     subhead:
-      `Designed, written and built by a Wix Legend Partner. Fixed prices from ${week.price}, live in ${zenith.delivery} or less, and you never need a developer to change a headline.`,
-    chips: ["Wix Legend Partner", "100+ sites shipped", `Live in ${zenith.delivery} or less`],
+      `Designed, written and built by a Wix Legend Partner. Up to ${zenith.pages} pages for ${zenith.price}, live in ${zenith.delivery}, and you never need a developer to change a headline.`,
+    chips: ["Wix Legend Partner", "100+ sites shipped", `Live in ${zenith.delivery}`],
     ctas,
   },
 
-  inShort: `Zenith Digital is a Wix Legend Partner that designs and builds Wix Studio websites, for businesses that have outgrown a template or need to look established before launch. Your team can edit the site without a developer, and prices are fixed. ${packageSentences.zenith} ${packageSentences.week}`,
+  inShort: `Zenith Digital is a Wix Legend Partner that designs and builds Wix Studio websites, for businesses that have outgrown a template or need to look established before launch. Your team can edit the site without a developer, and prices are fixed. ${packageSentences.zenith} For a smaller site, ${packageSentences.week}`,
 
   whoFor: {
     heading: "Who this is for",
@@ -275,7 +275,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
 
   pricing: {
     heading: "Wix Studio website pricing",
-    from: `From ${week.price}`,
+    from: zenith.price,
     fromNote: "fixed, one-time",
     note: "The price is agreed before we start and it doesn't move unless you add scope. Pay once, or pay monthly and get found on Google and in AI answers too.",
     // The arithmetic behind "win enquiries", so the reader doesn't have to
@@ -425,7 +425,7 @@ export const wixStudioWebsiteDesign: ServicePageContent = {
 
   schema: {
     description:
-      `Custom Wix Studio website design and build from a Wix Legend Partner. Strategy, conversion copywriting, responsive build, on-page SEO and schema, analytics, and handover. Live in ${zenith.delivery} or less, at fixed prices from ${week.price}.`,
-    priceFrom: String(euros(week.price)),
+      `Custom Wix Studio website design and build from a Wix Legend Partner. Strategy, conversion copywriting, responsive build, on-page SEO and schema, analytics, and handover. Up to ${zenith.pages} pages, live in ${zenith.delivery}, for ${zenith.price}.`,
+    priceFrom: String(euros(zenith.price)),
   },
 };

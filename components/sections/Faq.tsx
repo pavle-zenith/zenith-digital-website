@@ -70,7 +70,7 @@ export function Faq({
         </div>
 
         {/* Right: accordion of bordered cards */}
-        <FaqAccordion items={data.items} firstOpen={firstOpen} cardClassName={cn(pale && "bg-light-bg")} />
+        <FaqAccordion items={data.items} firstOpen={firstOpen} linkOffers cardClassName={cn(pale && "bg-light-bg")} />
       </div>
     </Section>
   );

@@ -343,7 +343,7 @@ export const services = {
     },
     {
       title: "Landing pages",
-      href: "/services",
+      href: "/services/landing-pages",
       description:
         "High-converting pages for campaigns, launches, and lead capture.",
       image: "/services/landing-pages.webp",
@@ -380,7 +380,7 @@ export const services = {
     },
     {
       title: "Wix Studio development",
-      href: "/services",
+      href: "/services/wix-studio-development",
       description:
         "Custom code, CMS architecture, and integrations on top of Wix Studio.",
       image: "/services/wix-studio.webp",
@@ -1061,6 +1061,9 @@ export const footer = {
       heading: "Company",
       links: [
         { label: "Services", href: "/services" },
+        // The two packages with a page of their own (owner, 30 Dec 2026).
+        { label: "Website and SEO", href: websiteAndSeoPath },
+        { label: "Website in a week", href: websiteInAWeekPath },
         // Rendered only once the /industries hub has a route (Footer.tsx),
         // so the footer never links a 404.
         { label: "Industries", href: "/industries", requiresHub: true },
@@ -1196,7 +1199,7 @@ export const servicesMenu = {
           {
             icon: "palette",
             label: "Website design",
-            desc: "Wix Studio builds, from €750",
+            desc: "Up to 12 pages on Wix Studio, written for you, €2,350",
             href: "/services/wix-studio-website-design",
           },
           {

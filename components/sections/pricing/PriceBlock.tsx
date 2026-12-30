@@ -4,6 +4,7 @@ import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Ticks } from "@/components/sections/Packages";
 import { Section } from "@/components/ui/Section";
 import { money } from "@/components/ui/money";
+import { withOffers } from "@/components/ui/offers";
 import { priceBlockLabels as l, type PriceBlockData } from "@/content/price-block";
 import type { Tone } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -56,7 +57,7 @@ export function PriceBlock({ id = "pricing", data, tone = "dark" }: { id?: strin
               {data.timeline}
             </dd>
           </dl>
-          <p className={cn("mt-5 text-body leading-relaxed", soft)}>{keepLast(data.note)}</p>
+          <p className={cn("mt-5 text-body leading-relaxed", soft)}>{withOffers(data.note)}</p>
         </div>
 
         <div className={cn("border-t p-5 md:p-8 lg:border-l lg:border-t-0", rule, dark ? "bg-surface" : "bg-light-surface")}>

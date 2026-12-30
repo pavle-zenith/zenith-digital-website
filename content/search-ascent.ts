@@ -82,7 +82,7 @@ export const searchAscent = {
     offer: `${ascent.price} ${ascent.per}, no website fee upfront.`,
     cta: book,
     proof: hero.proof,
-    guarantee: { label: `No results by month ${checked}? We work for free.`, href: `#${GUARANTEE_ID}` },
+    guarantee: { label: `No results by month\u00a0${checked}? We work for free.`, href: `#${GUARANTEE_ID}` },
     /** Three climbers at a summit under an empty pale sky, AI-generated. The video is the same picture with mist drifting over it. */
     still: `${pictures}/hero-peak.webp`,
     video: `${pictures}/hero-peak.mp4`,
@@ -529,7 +529,8 @@ export const searchAscent = {
 
   pricing: {
     heading: ["Website and search work.", "One monthly price."],
-    line: `${money(total)} over ${months} months, website included. What is one new client worth to you?`,
+    /** Never the six-month total here: only the monthly price and the minimum (owner, 30 Dec 2026). */
+    line: "No big website bill upfront. What\u00a0is\u00a0one new client worth to you?",
     /** Cracked ice, close to black. AI-generated. */
     image: "/home/glacier-dark.webp",
     main: {

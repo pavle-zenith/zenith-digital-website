@@ -403,7 +403,6 @@ export const websiteInAWeek = {
         example: "Garden design near you",
         without: { title: "It opens your Instagram", text: "They scroll a little, then leave." },
         with: { title: "It opens a page about just that", text: "They read it and ask for a quote." },
-        stat: { value: "$521k", text: "in booked trips in 7 months, from ads to a website we built", by: "The Scottish Luxury Experience, with ads by MOD Digital", href: "/case-studies/scottish-luxury-experience" },
       },
       {
         kind: "ai",
@@ -411,7 +410,6 @@ export const websiteInAWeek = {
         example: "Who designs small gardens near me?",
         without: { title: "It has nothing of yours to read", text: "So it talks about somebody else." },
         with: { title: "It can learn from your website", text: "What you do, where, and what it costs." },
-        stat: { value: "42%", text: "of the sources AI uses for local searches are businesses' own websites", by: "BrightLocal, 2026", href: "https://www.brightlocal.com/research/local-ai-visibility-study/" },
       },
       {
         kind: "friend",
@@ -419,7 +417,6 @@ export const websiteInAWeek = {
         example: "You should call them, they did our garden",
         without: { title: "They look you up and find nothing", text: "Now they're not so sure." },
         with: { title: "They see your work and your prices", text: "And a button to get in touch." },
-        stat: { value: "39%", text: "of people have turned a local business down because it had no website", by: "DreamHost, US survey, 2026", href: "https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/" },
       },
       {
         kind: "review",
@@ -427,12 +424,18 @@ export const websiteInAWeek = {
         example: "New review",
         without: { title: "They look for your website", text: "There isn't one, so it ends there." },
         with: { title: "They click through to your website", text: "And the review has done its job." },
-        stat: { value: "54%", text: "of people go to the business's website after reading good reviews", by: "BrightLocal, US survey, 2026", href: "https://www.brightlocal.com/research/local-consumer-review-survey/" },
       },
+    ],
+    /** Under the cards, in the same order. The tabs don't change them. */
+    stats: [
+      { value: "$521k", text: "in booked trips in 7 months, from ads to a website we built", by: "The Scottish Luxury Experience, with ads by MOD Digital", href: "/case-studies/scottish-luxury-experience" },
+      { value: "42%", text: "of the sources AI uses for local searches are businesses' own websites", by: "BrightLocal, 2026", href: "https://www.brightlocal.com/research/local-ai-visibility-study/" },
+      { value: "39%", text: "of people have turned a local business down because it had no website", by: "DreamHost, US survey, 2026", href: "https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/" },
+      { value: "54%", text: "of people go to the business's website after reading good reviews", by: "BrightLocal, US survey, 2026", href: "https://www.brightlocal.com/research/local-consumer-review-survey/" },
     ],
   },
 
-  /** What goes on the five pages, for four kinds of business (FivePages.tsx). Plans, so no invented facts in them. */
+  /** What goes on the five pages, for four kinds of business (FivePages.tsx). One short line each, two lines on a computer. */
   fivePages: {
     heading: [`Is ${week.pages} pages enough?`, "For most small businesses, yes."],
     line: "Pick what you do, and see how we'd use them.",
@@ -441,41 +444,41 @@ export const websiteInAWeek = {
       {
         label: "Trades",
         pages: [
-          { name: "Home", job: "What you do, where, and how to reach you", picture: { icon: "image", text: "Your best job" }, rows: ["What a customer says"], button: "Get a quote" },
-          { name: "Services", job: "Every job you take on, in plain words", rows: ["The big jobs", "The small jobs", "Emergencies"], button: "Ask about a job" },
-          { name: "Our work", job: "Photos that do the convincing", pair: ["Before", "After"], button: "Ask for the same" },
-          { name: "About", job: "Who turns up at the door", picture: { icon: "user", text: "You and your team" }, rows: ["Your insurance"], button: "Get in touch" },
-          { name: "Contact", job: "A form they can finish on a phone", fields: ["Name", "What's the job?", "Phone"], button: "Send" },
+          { name: "Home", text: "What you do, where, and a button to get a quote." },
+          { name: "Services", text: "Every job you take on, big, small or urgent." },
+          { name: "Our work", text: "Before and after photos that do the convincing for you." },
+          { name: "About", text: "Who turns up at the door, and why they can trust you." },
+          { name: "Contact", text: "A short form, your number, and the areas you cover." },
         ],
       },
       {
         label: "Lawyers and accountants",
         pages: [
-          { name: "Home", job: "Who you help, and with what", picture: { icon: "users", text: "You with a client" }, rows: ["What a client says"], button: "Ask a question" },
-          { name: "Services", job: "What you handle, one by one", rows: ["Your main service", "The one after that", "One-off advice"], button: "Ask about yours" },
-          { name: "Prices", job: "How you charge, so nobody has to guess", rows: ["Fixed prices", "Monthly plans", "First call"], button: "Ask for a price" },
-          { name: "About", job: "The people they'll be talking to", picture: { icon: "user", text: "You and your team" }, rows: ["Your qualifications"], button: "Get in touch" },
-          { name: "Contact", job: "An easy first step", fields: ["Name", "How can we help?", "Email"], button: "Send" },
+          { name: "Home", text: "Who you help, with what, and how to ask a question." },
+          { name: "Services", text: "Everything you handle, one by one and in plain words." },
+          { name: "Prices", text: "How you charge, so nobody has to ring up to find out." },
+          { name: "About", text: "The people they'll talk to, and your qualifications." },
+          { name: "Contact", text: "A short form, your number, and where to find you." },
         ],
       },
       {
         label: "Coaches and trainers",
         pages: [
-          { name: "Home", job: "Who it's for, and what changes", picture: { icon: "users", text: "You with a client" }, rows: ["What a client says"], button: "Ask about a session" },
-          { name: "Sessions", job: "What a session is like", rows: ["One-to-one", "Small groups", "Online"], button: "Which suits me?" },
-          { name: "Prices", job: "One look and they know", rows: ["First session", "Single session", "Monthly"], button: "Ask a question" },
-          { name: "About", job: "Your story, kept short", picture: { icon: "user", text: "You" }, rows: ["Your training"], button: "Say hello" },
-          { name: "Contact", job: "The first message made easy", fields: ["Name", "What's your goal?", "Email"], button: "Send" },
+          { name: "Home", text: "Who it's for, what changes, and how to get started." },
+          { name: "Sessions", text: "One-to-one, in a group or online, and what it's like." },
+          { name: "Prices", text: "What each session costs, and which one to start with." },
+          { name: "About", text: "Your story, your training, and who you've helped." },
+          { name: "Contact", text: "A short form about their goal, and your number." },
         ],
       },
       {
         label: "Consultants",
         pages: [
-          { name: "Home", job: "The problem you solve, in one line", picture: { icon: "user", text: "A good photo of you" }, rows: ["What a client says"], button: "Talk to me" },
-          { name: "Services", job: "What they can hire you for", rows: ["A project", "Every month", "One day"], button: "Ask about yours" },
-          { name: "Results", job: "Work you can talk about", rows: ["What was wrong", "What you did", "What changed"], button: "Ask how it went" },
-          { name: "About", job: "Why you, and not a bigger firm", picture: { icon: "briefcase", text: "Where you've worked" }, rows: ["How you work"], button: "Get in touch" },
-          { name: "Contact", job: "A short way in", fields: ["Name", "What do you need?", "Email"], button: "Send" },
+          { name: "Home", text: "The problem you solve, and a button to talk to you." },
+          { name: "Services", text: "What they can hire you for, by the day or by project." },
+          { name: "Results", text: "What was wrong, what you did, and what changed after." },
+          { name: "About", text: "Where you've worked, and why you, not a bigger firm." },
+          { name: "Contact", text: "A short form to say what they need, and your email." },
         ],
       },
     ],
@@ -757,7 +760,7 @@ export const websiteInAWeek = {
       },
       {
         q: "I already have a website. What happens to it?",
-        a: "It stays online while we build the new one on a private link. When the new one is ready, we point your domain to it. You keep the same domain and the same email address.",
+        a: "It stays online while we build the new one on a private link. When the new one is ready, we point your domain to it. You keep the same domain and the same email address. If your pages already bring people in from Google, our website migration service is the better fit, because it moves every page and address across.",
       },
       {
         q: "What if I don't have good photos?",

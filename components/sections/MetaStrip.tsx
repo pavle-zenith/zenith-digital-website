@@ -6,7 +6,7 @@ export type MetaRow = {
   value?: string | null;
   /**
    * Optional mark shown to the LEFT of the label and value, sized to span from
-   * the top of the label to the bottom of the value: the blog's author avatar.
+   * the top of the label to the bottom of the value: a logo or a face.
    * Square, so its width tracks that height. Pass a node that fills its box
    * (`h-full w-full`).
    *
@@ -31,10 +31,9 @@ export type MetaRow = {
  * value right. Rows with no value are dropped, so a caller can list every
  * possible fact and let the data decide which appear.
  *
- * Extracted from the case studies when the blog needed the same object for a
- * post's byline. Two call sites, one implementation, so a case study and an
- * article state their facts in exactly the same voice. `children` is the
- * optional trailing action (the case studies' "View live site" link).
+ * Used by the case studies. `children` is the optional trailing action, their
+ * "View live site" link. Posts had one too until 2 Jan 2027; theirs is the glass
+ * bar in PostHero now.
  */
 export function MetaStrip({
   rows,
@@ -46,7 +45,7 @@ export function MetaStrip({
   /**
    * The width from which the action sits beside the row rather than under
    * it. The case studies hold it under until xl, since five facts and the
-   * live-site link need the room; the blog's three short facts don't.
+   * live-site link need the room.
    */
   actionBeside?: "lg" | "xl";
 }) {

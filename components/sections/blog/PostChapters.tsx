@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-import { glassMuted, glassRimLines } from "@/components/sections/free-audit/ShowcaseCard";
+import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { softRim } from "@/components/sections/free-audit/ShowcaseCard";
 import { Button } from "@/components/ui/Button";
 import { TabMarker } from "@/components/ui/Morph";
 import { post as furniture } from "@/content/blog";
@@ -13,9 +14,9 @@ import { useActiveSection } from "@/lib/useActiveSection";
 import { cn } from "@/lib/utils";
 
 /**
- * The chapters card: what the reader is on, what is left, and one ask. Glass on
- * the contour lines, beside the article's white sheet (owner, 2 Jan 2027). The
- * chapter being read is the one solid row, and it slides from one to the next.
+ * The chapters card: what the reader is on, what is left, and one ask. The
+ * site's soft 3px edge on white (owner, 2 Jan 2027). The chapter being read is the
+ * one filled row, and the fill slides from one to the next.
  *
  * From lg it follows the reader and is never taller than the screen: the list
  * scrolls inside it and the ask stays put. Below lg it is one closed row above
@@ -46,7 +47,7 @@ export function PostChapters({ items, className }: { items: { id: string; label:
   return (
     <nav
       aria-label={chapters.label}
-      className={cn("type-card flex min-h-0 flex-col text-light-text", glassRimLines, className)}
+      className={cn("type-card flex min-h-0 flex-col rounded-card bg-light-bg text-light-text", softRim, className)}
     >
       <p className="px-4 pb-1 pt-4 font-display text-body-lg font-medium max-lg:hidden">{chapters.label}</p>
       <button
@@ -68,7 +69,7 @@ export function PostChapters({ items, className }: { items: { id: string; label:
           !open && "max-lg:hidden",
         )}
       >
-        <TabMarker active={active} className="bg-white!" />
+        <TabMarker active={active} className="bg-light-surface!" />
         <ul>
           {items.map((item) => (
             <li key={item.id}>
@@ -79,10 +80,10 @@ export function PostChapters({ items, className }: { items: { id: string; label:
                 onClick={() => setOpen(false)}
                 className={cn(
                   "block rounded-btn px-3 py-2.5 text-body leading-snug transition-colors lg:py-2",
-                  item.id === active ? "font-medium" : cn(glassMuted, "hover:text-light-text"),
+                  item.id === active ? "font-medium" : "text-light-muted hover:text-light-text",
                 )}
               >
-                {item.label}
+                {keepLast(item.label)}
               </a>
             </li>
           ))}

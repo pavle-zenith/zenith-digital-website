@@ -26,10 +26,8 @@ import type { CtaLink, Tone } from "@/lib/types";
  * read as the site's asks rather than as boxes in an article. It is
  * deliberately NOT a second design: if the two ever diverge, this is a bug.
  *
- * The banner has SQUARE corners and no margin of its own, because it is meant
- * to run edge to edge and a rounded corner against a rail reads as a mistake.
- * Bleeding it is the caller's job: the blog's in-body asks cancel their
- * column's gutter, PostAudit cancels the frame's.
+ * The banner has square corners and no margin of its own. An article's asks are as
+ * wide as its text, so PostBody rounds them like any other card.
  */
 export function CtaBand({
   heading,

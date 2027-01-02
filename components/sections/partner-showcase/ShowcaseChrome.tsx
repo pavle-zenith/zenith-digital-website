@@ -1,3 +1,4 @@
+import { CopyrightText } from "@/components/layout/Copyright";
 import { partnerShowcaseUi } from "@/content/partner-showcase";
 
 /**
@@ -35,7 +36,9 @@ export function ShowcaseFooter({
   return (
     <footer className="tone-light bg-light-bg text-light-text">
       <div className="frame frame-divide py-8">
-        <p className="text-label text-light-muted">{ui.footer}</p>
+        <p className="text-label text-light-muted">
+          <CopyrightText text={ui.footer} builtYear={new Date().getFullYear()} />
+        </p>
       </div>
     </footer>
   );

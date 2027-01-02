@@ -2,19 +2,21 @@
 
 import { useState } from "react";
 
-import { glassRimLines } from "@/components/sections/free-audit/ShowcaseCard";
+import { glassMuted } from "@/components/sections/free-audit/ShowcaseCard";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FilterTab } from "@/components/ui/FilterTab";
 import { MorphPanels, TabMarker } from "@/components/ui/Morph";
+import { BlogHero } from "@/components/sections/blog/BlogHero";
 import { FeaturedPost, PostTile } from "@/components/sections/blog/PostCard";
 import { BLOG_CATEGORIES, blogIndex } from "@/content/blog";
 import { cn } from "@/lib/utils";
 import type { PostCard } from "@/sanity/lib/types";
 
 /**
- * /blog — the list: the lead post on the mountain, then every other post as
- * glass cards on the contour lines (the page puts both behind it).
+ * /blog: the hero with the filters on glass at its foot, then the lead post and
+ * every other post as cards on plain white. The filters sit above the lead post
+ * because they act on it too: it joins the list under its own category.
  *
  * EVERY POST STAYS IN THE DOM. Filtering and "load more" hide rows with a
  * class rather than removing them from the list, so the server-rendered HTML
@@ -52,50 +54,48 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
   }
 
   return (
-    <Section tone="light" divide={false} className="!bg-transparent" frameClassName="!pt-0 !pb-16 md:!pb-24">
-      {lead ? (
-        <FeaturedPost
-          post={lead}
-          label={blogIndex.featuredLabel}
-          className="mb-8 md:mb-12"
-        />
-      ) : null}
-
-      {/* The case studies grid's own bar: one strip of glass, and the tabs in it
-          without outlines. On phones it swipes inside the gutter. */}
-      <div
-        role="group"
-        aria-label={blogIndex.filterLabel}
-        className={cn(
-          "relative isolate flex w-fit max-w-full gap-1 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-          glassRimLines,
-        )}
+    <>
+      <BlogHero
+        // One strip, and the tabs in it without outlines. On phones it swipes.
+        barClassName="w-fit max-w-full overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        bar={
+          <div role="group" aria-label={blogIndex.filterLabel} className="relative isolate flex w-max gap-1">
+            <TabMarker active={category} />
+            {filters.map((item) => (
+              <FilterTab
+                key={item}
+                active={item === category}
+                onClick={() => pick(item)}
+                className="border-transparent!"
+              >
+                {item}
+              </FilterTab>
+            ))}
+          </div>
+        }
       >
-        <TabMarker active={category} />
-        {filters.map((item) => (
-          <FilterTab
-            key={item}
-            active={item === category}
-            onClick={() => pick(item)}
-            className="border-transparent!"
-          >
-            {item}
-          </FilterTab>
-        ))}
-      </div>
+        <h1 className="max-w-3xl font-display text-statement font-medium tracking-tight text-balance">
+          {blogIndex.heading}
+        </h1>
+        <p className={cn("mt-3 max-w-3xl text-body-lg font-medium leading-relaxed md:mt-4", glassMuted)}>
+          {keepLast(blogIndex.intro)}
+        </p>
+      </BlogHero>
 
+      <Section tone="light" frameClassName="!pt-4 !pb-16 md:!pt-8 md:!pb-24">
       {/* The empty line is about the FILTER finding nothing, so it stays quiet
           when a featured post is already on the page and the list below it is
           simply empty. Saying "nothing here" under a visible post reads as a
           bug rather than as an empty category. */}
       <MorphPanels active={category}>
+        {lead ? <FeaturedPost post={lead} label={blogIndex.featuredLabel} className="mb-4 md:mb-6" /> : null}
         {matching.length === 0 && !lead ? (
-          <p className={cn("mt-8 w-fit px-4 py-3 text-body", glassRimLines)}>{keepLast(blogIndex.empty)}</p>
+          <p className="py-8 text-body-lg text-light-muted">{keepLast(blogIndex.empty)}</p>
         ) : (
-          <div className="mt-4 grid grid-cols-1 gap-4 md:mt-6 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
             {listed.map((post) => (
               <div key={post._id} className={cn(!shownIds.has(post._id) && "hidden")}>
-                <PostTile post={post} glass />
+                <PostTile post={post} />
               </div>
             ))}
           </div>
@@ -113,6 +113,7 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
           </button>
         </div>
       ) : null}
-    </Section>
+      </Section>
+    </>
   );
 }

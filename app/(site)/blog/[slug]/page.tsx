@@ -8,7 +8,6 @@ import { PostAudit } from "@/components/sections/blog/PostAudit";
 import { PostRelated } from "@/components/sections/blog/PostRelated";
 import { SourcesGrid } from "@/components/sections/SourcesGrid";
 import { Faq } from "@/components/sections/Faq";
-import { ContourGround } from "@/components/ui/ContourGround";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { post as furniture } from "@/content/blog";
 import { blogOgImage } from "@/content/blog-covers";
@@ -20,7 +19,7 @@ import {
   postSlugsQuery,
   relatedFallbackQuery,
 } from "@/sanity/lib/queries";
-import type { Post, PostCard, PostSitemapEntry } from "@/sanity/lib/types";
+import type { Post, PostCalloutCtaBlock, PostCard, PostSitemapEntry } from "@/sanity/lib/types";
 
 /**
  * Published slugs are prerendered at build; a slug published in Sanity after
@@ -105,6 +104,11 @@ export default async function BlogPostPage({ params }: Props) {
   const { sections } = headingAnchors(data.body);
   const url = `${SITE}/blog/${data.slug}`;
   const hasFaq = Boolean(data.faq && data.faq.length > 0);
+  const bodyAsksForAudit = data.body.some(
+    (block) =>
+      block._type === "calloutCta" &&
+      (block as PostCalloutCtaBlock).ctaHref.startsWith("/free-website-audit"),
+  );
 
   const blogPostingSchema = {
     "@context": "https://schema.org",
@@ -163,12 +167,9 @@ export default async function BlogPostPage({ params }: Props) {
       <JsonLd data={breadcrumbSchema} />
       {faqSchema ? <JsonLd data={faqSchema} /> : null}
 
-      {/* One scene for the title and the article: the mountain, fading into its map. */}
-      <ContourGround summit="h-[32rem] md:h-[44rem]">
-        <PostHero data={data} />
-        {/* The post's own H2 anchors feed the chapters card beside the body. */}
-        <PostBody post={data} chapters={sections} />
-      </ContourGround>
+      <PostHero data={data} />
+      {/* The post's own H2 anchors feed the chapters card beside the body. */}
+      <PostBody post={data} chapters={sections} />
 
       {/* The main ask sits ABOVE the FAQ (owner decision, 20 August 2026).
           The questions are objection handling: a reader still working through
@@ -191,7 +192,8 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       ) : null}
 
-      <PostAudit />
+      {/* Only when the article doesn't already carry the same panel. */}
+      {bodyAsksForAudit ? null : <PostAudit />}
       <PostRelated posts={related} />
 
       {/* Sources close the page, below the asks. They are the citability moat
@@ -204,6 +206,7 @@ export default async function BlogPostPage({ params }: Props) {
           heading={furniture.sources.heading}
           intro={furniture.sources.intro}
           items={data.sources}
+          plain
         />
       ) : null}
     </>

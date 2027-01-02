@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { CopyrightText } from "@/components/layout/Copyright";
 import { AUDIT_PATHS, auditMeta, auditShell as c } from "@/content/free-website-audit";
 import { auditShareImages } from "@/lib/shareImage";
 
@@ -40,7 +41,9 @@ export default function AuditFlowLayout({ children }: { children: React.ReactNod
         {children}
       </main>
       <footer className="frame frame-divide flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 text-[0.875rem] text-light-muted">
-        <span>{c.footer}</span>
+        <span>
+          <CopyrightText text={c.footer} builtYear={new Date().getFullYear()} />
+        </span>
         <Link href={c.privacy.href} className="underline underline-offset-4 transition hover:text-light-text">
           {c.privacy.label}
         </Link>

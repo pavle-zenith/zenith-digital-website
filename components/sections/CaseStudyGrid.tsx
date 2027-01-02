@@ -1,11 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
 import { glassRimLines } from "@/components/sections/free-audit/ShowcaseCard";
-import { ContourGround } from "@/components/ui/ContourGround";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FilterTab } from "@/components/ui/FilterTab";
@@ -214,5 +214,23 @@ function GridInner({
   );
 
   if (!backdrop) return section;
-  return <ContourGround drawing={backdrop}>{section}</ContourGround>;
+  return (
+    <div className="relative isolate bg-light-bg">
+      {/* Between the side rails (px-px leaves the lines themselves clear), never the
+          full screen. overflow-clip, not hidden: a hidden box would stop the drawing
+          sticking. */}
+      <div aria-hidden className="absolute inset-0 -z-10 mx-auto max-w-site overflow-clip px-px">
+        <div className="sticky top-0 h-lvh bg-light-border">
+          <Image
+            src={backdrop}
+            alt=""
+            fill
+            sizes="(min-width: 1440px) 1440px, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </div>
+      {section}
+    </div>
+  );
 }

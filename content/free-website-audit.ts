@@ -525,7 +525,7 @@ export const auditDaysOff: string[] = [];
 // Steps 2 and 3: the slim shell (logo, "Book a call instead", small footer)
 export const auditShell = {
   bookCall: { label: "Book a call instead", href: "/book-a-call" },
-  footer: "© 2026 Zenith Digital, Belgrade",
+  footer: "© {year} Zenith Digital, Belgrade",
   privacy: { label: "Privacy", href: "/privacy" },
 };
 

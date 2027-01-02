@@ -1195,9 +1195,9 @@ export const footer = {
   },
   // The entity qualifier stays (CLAUDE.md §8): "Zenith Digital" alone collides
   // with other companies of that name, so the footer always pairs it with what
-  // the company is and where it is.
+  // the company is and where it is. `{year}` fills itself in (Copyright.tsx).
   copyright:
-    "© 2026 Zenith Digital, a web design and development studio in Belgrade, run by Pavle Maodus, serving the UK, EU, and US.",
+    "© {year} Zenith Digital, a web design and development studio in Belgrade, run by Pavle Maodus, serving the UK, EU, and US.",
   legal: [
     { label: "Privacy policy", href: "/privacy" },
     { label: "Terms of service", href: "/terms" },

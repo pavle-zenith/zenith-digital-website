@@ -2,10 +2,10 @@ import { cn } from "@/lib/utils";
 import type { Tone } from "@/lib/types";
 
 /**
- * THE SHARED ASIDE SYSTEM for the migration guides and the blog.
+ * THE SHARED ASIDE SYSTEM for the migration guides, the glossary and the checklist.
  *
  * Every section that pairs a body of text with a reference list uses this: the
- * status legend beside the transfers rows, and the blog's chapters column. One
+ * status legend beside the transfers rows, a term's facts beside its definition. One
  * component so they cannot drift into several slightly different sidebars.
  *
  * THE RULE IS THE LAYOUT, AND IT RUNS EDGE TO EDGE. The grid bleeds to the
@@ -36,7 +36,7 @@ import type { Tone } from "@/lib/types";
  * WIDTHS. Two literal grid strings rather than one parameterised helper:
  * Tailwind only generates an arbitrary value it can see written out, so a
  * template literal would compile to nothing. The guides use the narrow column
- * for a four-item legend; the blog's chapters take the wide one, because a
+ * for a four-item legend; the glossary takes the wide one, because a
  * chapter label is a sentence fragment and 320px wrapped most of them onto
  * three lines.
  *
@@ -86,9 +86,8 @@ export function GuideContentCol({
   wide?: boolean;
   flush?: boolean;
   /**
-   * Padding overrides for callers whose column opens directly under a hero
-   * rather than after a section rule (the blog body). Use the `!` prefix so
-   * the override beats the default block padding.
+   * Padding overrides for callers that set their own block padding. Use the
+   * `!` prefix so the override beats the default.
    */
   className?: string;
 }) {
@@ -116,26 +115,12 @@ export function GuideAside({
   tone,
   children,
   className,
-  stickyClassName,
-  bodyClassName,
 }: {
   label: string;
   tone: Tone;
   children: React.ReactNode;
   /** Padding overrides, kept in step with the content column's. */
   className?: string;
-  /**
-   * Overrides for the sticky box itself. The blog's chapters column travels a
-   * whole article rather than one section, so it caps its own height and
-   * scrolls internally instead of running off the bottom of a short viewport.
-   */
-  stickyClassName?: string;
-  /**
-   * Overrides for the box holding `children`, under the label. Exists so a
-   * caller can make it the flex track of a capped sticky column: the list
-   * scrolls, the block after it stays put.
-   */
-  bodyClassName?: string;
 }) {
   const rule = tone === "dark" ? "border-border" : "border-light-border";
   const muted = tone === "dark" ? "text-text-muted" : "text-light-muted";
@@ -152,7 +137,7 @@ export function GuideAside({
         className,
       )}
     >
-      <div className={cn("lg:sticky lg:top-[calc(6rem+var(--announce-h))]", stickyClassName)}>
+      <div className="lg:sticky lg:top-[calc(6rem+var(--announce-h))]">
         {/* Horizontal insets sit on the label and the rows, never on the
             column, so every hairline runs from the vertical rule to the rail. */}
         <p
@@ -164,7 +149,7 @@ export function GuideAside({
         >
           {label}
         </p>
-        <div className={cn("mt-6 border-t", rule, bodyClassName)}>
+        <div className={cn("mt-6 border-t", rule)}>
           {children}
         </div>
       </div>

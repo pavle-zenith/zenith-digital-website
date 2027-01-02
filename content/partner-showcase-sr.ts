@@ -269,7 +269,7 @@ export const partnerShowcaseSrUi: typeof partnerShowcaseUi = {
       "Wix partner, nivo Legend",
     ][i] ?? badge.alt,
   })),
-  footer: "© 2026 Zenith Digital",
+  footer: "© {year} Zenith Digital",
   jumpLabel: "Delovi stranice",
   jump: [
     { id: "work", name: "Radovi" },

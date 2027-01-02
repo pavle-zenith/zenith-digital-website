@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { AskAi } from "@/components/layout/AskAi";
+import { CopyrightText } from "@/components/layout/Copyright";
 import { FooterClock } from "@/components/layout/FooterClock";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { footer } from "@/content/home";
@@ -225,7 +226,9 @@ export function Footer() {
           has to break it, so it never leaves one word behind. */}
       <div>
         <div className="frame frame-divide flex flex-col gap-3 py-6 text-[0.875rem] leading-relaxed text-light-muted xl:flex-row xl:items-center xl:justify-between xl:gap-8">
-          <p className="text-balance xl:whitespace-nowrap">{footer.copyright}</p>
+          <p className="text-balance xl:whitespace-nowrap">
+            <CopyrightText text={footer.copyright} builtYear={new Date().getFullYear()} />
+          </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {footer.legal.map((l) => (
               <Link

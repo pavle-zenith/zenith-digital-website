@@ -24,6 +24,9 @@ import { post as furniture } from "@/content/blog";
  * h2 and every inset is a notch tighter. At page scale it was the loudest
  * thing on the article and pushed its own two columns into wrapping.
  *
+ * It lays itself out by ITS OWN width, not the screen's: in an article it is half
+ * as wide as on its own, and the field's button left room for two letters there.
+ *
  * NOT a CtaBand variant. A two-column split with a rendered artefact and a
  * field in it is a different object from a photograph with text on top, and
  * folding it into CtaBand would give that component two layouts and one name.
@@ -46,7 +49,8 @@ export function AuditPanel({
   const [open, setOpen] = useState(0);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-10">
+    <div className="@container">
+    <div className="grid gap-6 @xl:grid-cols-2 @xl:items-center @xl:gap-8 @4xl:gap-10">
       <div>
         <p className="font-display text-body-lg sm:text-h3 font-medium leading-snug tracking-tight text-balance text-light-text">
           {heading}
@@ -77,6 +81,7 @@ export function AuditPanel({
         />
         <GlassAuditReport report={report} />
       </div>
+    </div>
     </div>
   );
 }
@@ -116,7 +121,7 @@ function HandoffField({
         e.preventDefault();
         router.push(target);
       }}
-      className="mt-5 flex flex-col gap-2 rounded-card border border-light-border bg-light-bg p-2 sm:flex-row sm:items-center"
+      className="mt-5 flex flex-col gap-2 rounded-card border border-light-border bg-light-bg p-2 @md:flex-row @md:items-center @xl:flex-col @xl:items-stretch @4xl:flex-row @4xl:items-center"
     >
       <label className="sr-only" htmlFor="audit-panel-site">
         {label}
@@ -136,7 +141,7 @@ function HandoffField({
           Button renders a link, and this has to submit. */}
       <button
         type="submit"
-        className="group btn-animated btn w-full active:scale-[.99] sm:w-auto"
+        className="group btn-animated btn w-full active:scale-[.99] @md:w-auto @xl:w-full @4xl:w-auto"
       >
         {ctaLabel}
         <span aria-hidden className="btn-arrow">

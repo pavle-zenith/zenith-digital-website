@@ -13,7 +13,6 @@ import { CtaBand } from "@/components/sections/migration/CtaBand";
 import { StatusChip } from "@/components/sections/migration/TransfersTable";
 import { PointList } from "@/components/sections/migration/PointList";
 import { money } from "@/components/ui/money";
-import { post as furniture } from "@/content/blog";
 import { withFigures } from "@/content/blog-figures";
 import { headingAnchors, NAV_MIN_SECTIONS } from "@/lib/blog";
 import { cn, isInternal } from "@/lib/utils";
@@ -37,13 +36,9 @@ import type {
  * reader moving from a migration guide to a post cannot tell that one is a
  * file and the other is a CMS document.
  *
- * ONE WHITE SHEET ON THE CONTOUR LINES, with the chapters on glass beside it
- * (owner, 2 Jan 2027: "glassmorphed, cleaner"). The sheet itself is solid white
- * with the soft glass rim: people read for ten minutes on it, and a blur as tall
- * as an article is slow. On phones it has no edges and fills the screen.
- *
- * Everything in it shares one column: paragraphs, lists, tables and pictures end
- * on the same line. Only the two asks break out, to the sheet's own edges.
+ * ONE COLUMN ON PLAIN WHITE, its left edge under the title's, with the chapters
+ * card beside it (owner, 2 Jan 2027: "cleaner"). Paragraphs, lists, tables, pictures
+ * and the two asks all end on the same line.
  */
 
 /**
@@ -52,10 +47,7 @@ import type {
  * `ch`, which depends on the font size, so paragraphs, lists and tables all ended
  * in different places.
  */
-const COLUMN = "mx-auto max-w-[45rem] text-body-lg";
-
-/** From one edge of the sheet to the other. The sheet is the `@container`. */
-const SHEET_WIDE = "ml-[calc((100%-100cqw)/2)] w-[100cqw]";
+const COLUMN = "min-w-0 max-w-[45rem] text-body-lg text-light-text";
 
 /** Clears the sticky site header plus the article navigator when jumping. */
 const ANCHOR_OFFSET = "scroll-mt-[calc(8rem+var(--announce-h))]";
@@ -89,39 +81,30 @@ export function PostBody({
   const hasChapters = chapters.length >= NAV_MIN_SECTIONS;
 
   return (
-    <Section
-      tone="light"
-      divide={false}
-      className="!bg-transparent"
-      frameClassName="!pt-0 !pb-0 lg:!pb-20"
-    >
+    <Section tone="light" frameClassName="!pt-4 !pb-16 md:!pt-8 md:!pb-20 lg:!pt-16">
       <div
         className={cn(
-          "flex flex-col gap-4",
-          hasChapters && "lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_21rem] xl:gap-8",
+          hasChapters &&
+            "lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_21rem]",
         )}
       >
         {hasChapters ? (
           <PostChapters
             items={chapters}
-            className="lg:sticky lg:top-[calc(6rem+var(--announce-h))] lg:order-2 lg:max-h-[calc(100vh-7.5rem-var(--announce-h))] lg:self-start"
+            className="max-lg:mb-10 lg:sticky lg:top-[calc(6rem+var(--announce-h))] lg:order-2 lg:max-h-[calc(100vh-7.5rem-var(--announce-h))] lg:self-start"
           />
         ) : null}
 
-        <article className="@container min-w-0 bg-light-bg bg-clip-padding text-light-text max-lg:-mx-[clamp(20px,4vw,64px)] lg:rounded-card lg:border-3 lg:border-white/60">
-          <div className="px-[clamp(20px,4vw,64px)] py-12 md:py-16 lg:px-10 xl:py-20">
-            <div className={cn(COLUMN, "[&>*:first-child]:mt-0")}>
-              {/* The excerpt opens the article, a step larger than the body: the
-                  sentence a reader met on the card introduces the piece. */}
-              <p className="font-display text-[1.25rem] font-medium leading-snug tracking-tight sm:text-h3">
-                {keepLast(post.excerpt)}
-              </p>
-              {cut > 0 ? <PortableText value={body.slice(0, cut)} components={serializers} /> : null}
-              {/* Second pass, same serializers and the same `byKey` map, so every
-                  heading keeps the id the chapters card is pointing at. */}
-              <PortableText value={body.slice(cut)} components={serializers} />
-            </div>
-          </div>
+        <article className={COLUMN}>
+          {/* The excerpt opens the article, a step larger than the body: the
+              sentence a reader met on the card introduces the piece. */}
+          <p className="font-display text-[1.25rem] font-medium leading-snug tracking-tight sm:text-h3">
+            {keepLast(post.excerpt)}
+          </p>
+          {cut > 0 ? <PortableText value={body.slice(0, cut)} components={serializers} /> : null}
+          {/* Second pass, same serializers and the same `byKey` map, so every
+              heading keeps the id the chapters card is pointing at. */}
+          <PortableText value={body.slice(cut)} components={serializers} />
         </article>
       </div>
     </Section>
@@ -298,12 +281,9 @@ function components(byKey: Record<string, string>): PortableTextComponents {
         const isAudit = value.ctaHref.startsWith("/free-website-audit");
         const cta = { label: value.ctaLabel, href: value.ctaHref };
 
-        // Both run to the sheet's edges, so an ask reads as a band across the
-        // article rather than as a box in the text. The audit's is the pale one,
-        // and its next block starts on white again.
         if (isAudit) {
           return (
-            <div className={cn("mt-12 bg-light-surface px-[clamp(20px,4vw,64px)] py-8 md:py-12 lg:px-10", SHEET_WIDE)}>
+            <div className="mt-12 rounded-card bg-light-surface p-4 sm:p-6 md:p-8">
               <AuditPanel
                 heading={value.heading}
                 paragraph={value.paragraph}
@@ -315,7 +295,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
         }
 
         return (
-          <div className={cn("mt-12", SHEET_WIDE)}>
+          <div className="mt-12 overflow-hidden rounded-card">
             <CtaBand
               heading={value.heading}
               paragraph={value.paragraph}
@@ -424,8 +404,16 @@ function ComparisonBlock({ value }: { value: PostComparisonTableBlock }) {
             {rows.map((row, ri) => (
               <tr key={row.cells?.join("|") ?? ri}>
                 {(row.cells ?? []).map((cell, ci) => (
-                  <td key={ci} className={cn("px-4 py-3.5 align-top sm:px-5", ci === 0 && "font-medium")}>
-                    {keepLast(cell)}
+                  <td
+                    key={ci}
+                    className={cn(
+                      "px-4 py-3.5 align-top sm:px-5",
+                      ci === 0 && "font-medium",
+                      // A few words in a narrow cell split evenly; a sentence fills it.
+                      cell.length < 40 && "text-balance",
+                    )}
+                  >
+                    {cell.length < 40 ? money(cell) : keepLast(cell)}
                   </td>
                 ))}
                 {hasStatus ? (

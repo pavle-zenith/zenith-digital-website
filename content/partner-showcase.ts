@@ -245,7 +245,7 @@ export const partnerShowcaseUi = {
   wordmark: "zenith digital",
   /** The Wix credentials, the same three badges as the homepage hero. */
   badges: homeHero.certifications,
-  footer: "© 2026 Zenith Digital",
+  footer: "© {year} Zenith Digital",
   jumpLabel: "Page sections",
   jump: [
     { id: "work", name: "Work" },

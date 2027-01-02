@@ -14,10 +14,8 @@ import { post as furniture } from "@/content/blog";
  * Rendered as the light AuditPanel, so the one ask that gives something away
  * looks like an offer rather than another closing banner.
  *
- * NOTE: a post whose body already carries an audit `calloutCta` now shows this
- * panel twice, since those render the same component. If that is one too many,
- * this section is the one to drop: the in-body ask is placed at a friction
- * point the reader has just felt, and this one is on a fixed rhythm.
+ * The page leaves it out when the article already carries an audit `calloutCta`:
+ * that is the same panel, placed where the reader has just felt the problem.
  */
 export function PostAudit() {
   const { audit } = furniture;

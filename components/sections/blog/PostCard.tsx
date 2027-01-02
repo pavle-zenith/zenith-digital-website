@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { glassMuted, glassRim, glassRimLines } from "@/components/sections/free-audit/ShowcaseCard";
+import { softRim } from "@/components/sections/free-audit/ShowcaseCard";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { blogIndex } from "@/content/blog";
@@ -11,9 +11,9 @@ import { cn, formatLongDate } from "@/lib/utils";
 import type { PostCard as PostCardData } from "@/sanity/lib/types";
 
 /**
- * Blog cards (owner, 2 Jan 2027: "glassmorphed, cleaner"): the cover set inside a
- * glass card, the title, and one quiet line under it. The whole card is the
- * title's link, with the homepage's arrow square in the corner.
+ * Blog cards (owner, 2 Jan 2027: "cleaner"): the picture set inside a white card
+ * with the site's soft 3px edge, the title, and one quiet line under it. The whole
+ * card is the title's link, with the homepage's arrow square in the corner.
  *
  * THE THUMBNAIL HAS NO TITLE ON IT (owner, 2 Jan 2027): `thumb.webp` is the
  * mountain and the picture only, because the card prints the title as text. So
@@ -28,7 +28,7 @@ import type { PostCard as PostCardData } from "@/sanity/lib/types";
 
 /** The ring goes round the card, not the title. */
 const CARD =
-  "group relative has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent";
+  "group relative rounded-card bg-light-bg p-1.5 text-light-text transition-colors hover:border-light-text/20 md:p-2 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent";
 
 function PostThumb({ post, sizes, lead = false }: { post: PostCardData; sizes: string; lead?: boolean }) {
   const cover = blogCover(post.slug);
@@ -59,9 +59,9 @@ function PostThumb({ post, sizes, lead = false }: { post: PostCardData; sizes: s
 const shortDate = (iso: string) => formatLongDate(iso).replace(/([a-z]{3})[a-z]+/i, "$1");
 
 /** Category, date and read time. */
-function PostFacts({ post, muted, className }: { post: PostCardData; muted: string; className?: string }) {
+function PostFacts({ post, className }: { post: PostCardData; className?: string }) {
   return (
-    <p className={cn("flex flex-wrap gap-x-2 text-[0.875rem] leading-snug", muted, className)}>
+    <p className={cn("flex flex-wrap gap-x-2 text-[0.875rem] leading-snug text-light-muted", className)}>
       <span>{post.category}</span>
       <span aria-hidden>&middot;</span>
       <time dateTime={post.publishedAt}>{shortDate(post.publishedAt)}</time>
@@ -93,27 +93,16 @@ function TitleLink({ post }: { post: PostCardData }) {
   );
 }
 
-/**
- * A card in a grid. `glass` is for a card standing on the contour lines (the
- * index, "Keep reading"); on a plain white section it keeps a hairline.
- */
+/** A card in a grid: the index, "Keep reading" under a post, and /compare. */
 export function PostTile({
   post,
-  glass = false,
   sizes = "(min-width: 1280px) 420px, (min-width: 768px) 46vw, 92vw",
 }: {
   post: PostCardData;
-  glass?: boolean;
   sizes?: string;
 }) {
   return (
-    <article
-      className={cn(
-        CARD,
-        "type-card flex h-full flex-col p-1.5 text-light-text md:p-2",
-        glass ? glassRimLines : "rounded-card border border-light-border bg-light-bg",
-      )}
-    >
+    <article className={cn(CARD, softRim, "type-card flex h-full flex-col")}>
       <PostThumb post={post} sizes={sizes} />
       <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-4 md:px-3 md:pb-3">
         <div className="flex items-start gap-4">
@@ -122,16 +111,16 @@ export function PostTile({
           </h3>
           <CornerArrow />
         </div>
-        <PostFacts post={post} muted={glass ? glassMuted : "text-light-muted"} className="mt-auto pt-3" />
+        <PostFacts post={post} className="mt-auto pt-3" />
       </div>
     </article>
   );
 }
 
-/** The lead post: the same card on its side, on whiter glass because it stands on the mountain. */
+/** The lead post: the same card on its side, and the only one that prints its excerpt. */
 export function FeaturedPost({ post, label, className }: { post: PostCardData; label: string; className?: string }) {
   return (
-    <article className={cn(CARD, "grid p-1.5 text-light-text md:p-2 lg:grid-cols-[1.3fr_1fr]", glassRim, className)}>
+    <article className={cn(CARD, softRim, "grid lg:grid-cols-[1.3fr_1fr]", className)}>
       <PostThumb post={post} sizes="(min-width: 1440px) 960px, (min-width: 1024px) 70vw, 92vw" lead />
       <div className="flex flex-col px-2.5 pb-3 pt-4 md:p-6 lg:p-8">
         <div className="flex items-start justify-between gap-4 max-lg:hidden">
@@ -144,8 +133,8 @@ export function FeaturedPost({ post, label, className }: { post: PostCardData; l
           </h2>
           <CornerArrow className="lg:hidden" />
         </div>
-        <p className={cn("mt-3 text-body leading-relaxed md:text-body-lg", glassMuted)}>{keepLast(post.excerpt)}</p>
-        <PostFacts post={post} muted={glassMuted} className="mt-4 lg:mt-6" />
+        <p className="mt-3 text-body leading-relaxed text-light-muted md:text-body-lg">{keepLast(post.excerpt)}</p>
+        <PostFacts post={post} className="mt-4 lg:mt-6" />
       </div>
     </article>
   );

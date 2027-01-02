@@ -323,7 +323,7 @@ Icons are inline Lucide SVG paths kept in a local `Record<string, ReactNode>` ma
 ### Filter Tabs
 - **Style:** 6px radius (deliberately a control, not a pill), 1px border, `px-4 py-2`, body face at Medium, `shrink-0 whitespace-nowrap` so an overflowing row scrolls rather than compressing.
 - **Active:** Midnight Ink border and fill with white text; the fill slides between tabs (the Morph Rule). **Inactive:** rule border, section text, `light-surface` on hover.
-- **Accessibility:** carries `aria-pressed`. Shared by the case-study grid and the blog index so the two filter bars are one control.
+- **Accessibility:** carries `aria-pressed`. Shared by the case-study grid and the blog index so the two filter bars are one control. Both sit in a glass bar without outlines of their own.
 
 ### Cards
 - **Corner:** 8px. **Background:** `light-bg`. **Border:** 1px `light-border`. **Shadow:** none, ever.
@@ -479,6 +479,17 @@ Owner, 29 Dec 2026.
 - **Elsewhere the grid stays plain white** (`/partner-showcase`, industry pages, the booking confirmation).
 - **"How we compare to AI websites, freelancers, and agencies"** (`ComparisonTable`): one row per option with its yearly cost, time to launch and what you get. Ours is first, on clear glass over mountain layers at night (rail to rail, 60%); the others stand straight on the photo, a little faint, split by hairlines. A filled tick for ours, a circled cross for the rest. Below 1024px each option stacks. Keep faint text at 4.5:1 or better.
 
+### Blog
+Owner, 2 Jan 2027: "glassmorphed, cleaner", then the background in the hero only, "not the whole page".
+- **One hero for all of it** (`BlogHero`): the title in the sky over the pale mountain (`route-ranges.webp`), and one glass bar at its foot. On `/blog` the bar holds the filters, on a post the author, date, read time and sharing. The mountain starts where the words end, so the peak is never behind text.
+- **Everything after the hero is plain white.** No lines, photo or texture behind a list or an article, so no glass there either.
+- **Cards** (`PostTile`, also on `/compare`): white, the soft 3px edge (`softRim`), the picture set inside, the title, then one line with category, date and read time. No tags on the picture and no cut-off excerpt; only the lead post prints its excerpt. The picture is `thumb.webp`, which has no title on it, because the card prints the title.
+- **Articles:** one column, 45rem wide at 18px, its left edge under the title's. Text, lists, tables, pictures and asks all end on the same line. The excerpt opens it, a step larger.
+- **Chapters:** a card with the soft edge that follows the reader from 1024px; the fill slides to the chapter being read. One closed row on smaller screens.
+- **Tables:** one pale tray with white rows set into it and plain column names. They scroll inside their own box on phones.
+- **Audit panel:** once per post. It lays itself out by its own width.
+- **Sources:** plain links under hairlines, no boxes or icons.
+
 ### Square Case Study Pictures
 The case study cards (`CaseStudies.tsx`) take a 1440px square picture with the browser window at about 77% of its width, from `public/portfolio-blocky`. A card can carry one more sentence (`detail`), never a testimonial (owner). A 4:3 `card.webp` gets its sides cut off there and the window touches the edges. Make one with `npm run square-card -- screenshot.png wallpaper.jpg public/portfolio-blocky/client.webp` (`scripts/square-card.mjs`). Never let an AI tool redraw the website itself: it changes the words. Only the wallpaper may be generated.
 
@@ -502,7 +513,7 @@ Three pieces, chosen by where the ask sits (owner, 28 Dec 2026). Copy lives in e
 
 ### Studio Texture
 - **Style:** `/textures/studio-texture.jpg` at `opacity-[0.28]`, `invert` on light sections, `object-cover`, `aria-hidden`, `pointer-events-none`, confined to the frame column via `frame-bleed`.
-- **Where:** page heroes (not the homepage's), the `/pricing` band and behind some screenshots. Never in a call to action. On light sections it carries a left-to-right `color-mix` gradient scrim (92% → 55% → 20% ground) so headline copy stays legible against the busy side.
+- **Where:** page heroes (not the homepage's or the blog's), the `/pricing` band and behind some screenshots. Never in a call to action. On light sections it carries a left-to-right `color-mix` gradient scrim (92% → 55% → 20% ground) so headline copy stays legible against the busy side.
 - **Rule:** content over the texture is never transparent. Cards sitting on a textured band take a solid fill.
 
 ## Do's and Don'ts

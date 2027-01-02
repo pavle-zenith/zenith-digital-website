@@ -13,19 +13,23 @@ type Source = { label: string; href: string; note: string };
  * checkable instead of assertable. Blog posts get the same treatment for the
  * same reason, from the same component.
  *
- * `verified` is optional: the guides print it here, posts print it in the
- * byline under the title and would otherwise say it twice.
+ * `verified` is optional: only the guides print it.
+ *
+ * `plain` is the blog's (owner, 2 Jan 2027: "cleaner"): the same links as lines
+ * under hairlines, without the boxes and the same icon on every one.
  */
 export function SourcesGrid({
   heading,
   intro,
   verified,
   items,
+  plain = false,
 }: {
   heading: string;
   intro: string;
   verified?: string;
   items: Source[];
+  plain?: boolean;
 }) {
   if (items.length === 0) return null;
 
@@ -45,6 +49,24 @@ export function SourcesGrid({
         ) : null}
       </div>
 
+      {plain ? (
+        <ul className="type-card mt-8 grid gap-x-12 md:mt-10 md:grid-cols-2">
+          {items.map((source) => (
+            <li key={source.href} className="border-t border-light-border py-5">
+              <a
+                href={source.href}
+                rel="noopener nofollow"
+                target="_blank"
+                className="font-display text-body-lg font-medium leading-snug underline-offset-4 hover:underline"
+              >
+                <ArrowLabel text={source.label} />
+              </a>
+              <p className="mt-1.5 text-body leading-relaxed text-light-muted">{keepLast(source.note)}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+      <>
       {/* The trailing filler keeps the block rectangular on an odd count. */}
       <div className="type-card mt-10 grid gap-px overflow-hidden rounded-card border border-light-border bg-light-border md:mt-12 md:grid-cols-2">
         {items.map((source) => (
@@ -70,6 +92,8 @@ export function SourcesGrid({
           <div aria-hidden className="hidden bg-light-bg md:block" />
         ) : null}
       </div>
+      </>
+      )}
     </Section>
   );
 }

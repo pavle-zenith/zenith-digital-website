@@ -55,6 +55,15 @@ const BLOG_COVERS = new Set([
   "website-in-a-week",
   "chatgpt-recommends-competitors",
   "block-ai-crawlers-wix",
+  "pay-for-ai-search",
+  "seo-cost-per-month",
+  "seo-first-page-guarantee",
+  "five-page-website-google",
+  "is-seo-worth-it",
+  "seo-or-google-ads",
+  "does-your-business-need-a-blog",
+  "google-reviews-ai-recommendations",
+  "new-website-google-checklist",
 ]);
 
 /** Card thumbnail path for a post (no title on it), or null when no art exists. */

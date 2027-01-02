@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { glassRimLines } from "@/components/sections/free-audit/ShowcaseCard";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FilterTab } from "@/components/ui/FilterTab";
@@ -12,7 +13,8 @@ import { cn } from "@/lib/utils";
 import type { PostCard } from "@/sanity/lib/types";
 
 /**
- * /blog — text-led index.
+ * /blog — the list: the lead post on the mountain, then every other post as
+ * glass cards on the contour lines (the page puts both behind it).
  *
  * EVERY POST STAYS IN THE DOM. Filtering and "load more" hide rows with a
  * class rather than removing them from the list, so the server-rendered HTML
@@ -50,20 +52,24 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
   }
 
   return (
-    <Section tone="light" frameClassName="!py-12 md:!py-20">
+    <Section tone="light" divide={false} className="!bg-transparent" frameClassName="!pt-0 !pb-16 md:!pb-24">
       {lead ? (
         <FeaturedPost
           post={lead}
           label={blogIndex.featuredLabel}
-          className="mb-12 md:mb-16"
+          className="mb-8 md:mb-12"
         />
       ) : null}
 
-      {/* The same tabs the case studies grid uses, so the two filter bars are
-          one control rather than two that resemble each other. */}
+      {/* The case studies grid's own bar: one strip of glass, and the tabs in it
+          without outlines. On phones it swipes inside the gutter. */}
       <div
+        role="group"
         aria-label={blogIndex.filterLabel}
-        className="relative isolate flex flex-wrap items-center gap-2"
+        className={cn(
+          "relative isolate flex w-fit max-w-full gap-1 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          glassRimLines,
+        )}
       >
         <TabMarker active={category} />
         {filters.map((item) => (
@@ -71,6 +77,7 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
             key={item}
             active={item === category}
             onClick={() => pick(item)}
+            className="border-transparent!"
           >
             {item}
           </FilterTab>
@@ -83,20 +90,12 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
           bug rather than as an empty category. */}
       <MorphPanels active={category}>
         {matching.length === 0 && !lead ? (
-          <p className="mt-12 text-body-lg text-light-muted">{keepLast(blogIndex.empty)}</p>
+          <p className={cn("mt-8 w-fit px-4 py-3 text-body", glassRimLines)}>{keepLast(blogIndex.empty)}</p>
         ) : (
-          /* Two across with a real gap between separate bordered cards, the
-             same grid the case studies page uses. */
-          <div className="mt-10 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-4 md:mt-6 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
             {listed.map((post) => (
-              <div
-                key={post._id}
-                className={cn(
-                  "flex flex-col",
-                  !shownIds.has(post._id) && "hidden",
-                )}
-              >
-                <PostTile post={post} />
+              <div key={post._id} className={cn(!shownIds.has(post._id) && "hidden")}>
+                <PostTile post={post} glass />
               </div>
             ))}
           </div>
@@ -104,7 +103,7 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
       </MorphPanels>
 
       {hasMore ? (
-        <div className="mt-10 flex justify-center">
+        <div className="mt-8 flex justify-center md:mt-10">
           <button
             type="button"
             onClick={() => setVisible((v) => v + blogIndex.pageSize)}

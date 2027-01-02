@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * A resource card's 16:10 cover (resources covers brief, 24 Nov 2026), in the
- * blog covers' house frame (public/blog/{slug}/cover.webp): a near-black
+ * blog covers' house frame (public/blog/{slug}/cover-night.webp): a near-black
  * ground with the studio texture's diagonal light streaks, a short white line
  * top left, the `zenith digital` wordmark top right on the same baseline, and
  * a content panel inset from the edges and cropped by the bottom one.

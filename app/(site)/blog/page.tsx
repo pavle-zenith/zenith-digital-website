@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
+import { glassMuted } from "@/components/sections/free-audit/ShowcaseCard";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { ContourGround } from "@/components/ui/ContourGround";
 import { Section } from "@/components/ui/Section";
 import { BlogIndex } from "@/components/sections/blog/BlogIndex";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { blogIndex } from "@/content/blog";
+import { cn } from "@/lib/utils";
 import { sanityFetchSafe } from "@/sanity/lib/client";
 import { postsQuery } from "@/sanity/lib/queries";
 import type { PostCard } from "@/sanity/lib/types";
@@ -36,44 +38,26 @@ export default async function BlogPage() {
 
   return (
     <>
-      <Section
-        tone="light"
-        divide={false}
-        frameClassName="relative !py-12 md:!py-20"
-      >
-        <div
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-          aria-hidden
+      {/* One scene for the heading and the list: the mountain, fading into its map. */}
+      <ContourGround summit="h-[38rem] md:h-[46rem] lg:h-[54rem]">
+        <Section
+          tone="light"
+          divide={false}
+          className="!bg-transparent"
+          frameClassName="!pt-10 !pb-8 md:!pt-20 md:!pb-12"
         >
-          <Image
-            src="/textures/studio-texture.jpg"
-            // The hero texture is the largest paint on a phone: load it first.
-            priority
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover opacity-[0.28] invert"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, color-mix(in srgb, var(--color-light-bg) 92%, transparent) 0%, color-mix(in srgb, var(--color-light-bg) 55%, transparent) 60%, color-mix(in srgb, var(--color-light-bg) 20%, transparent) 100%)",
-            }}
-          />
-        </div>
+          <div className="max-w-3xl">
+            <h1 className="font-display text-statement font-medium tracking-tight text-balance">
+              {blogIndex.heading}
+            </h1>
+            <p className={cn("mt-3 text-body-lg font-medium leading-relaxed md:mt-4", glassMuted)}>
+              {keepLast(blogIndex.intro)}
+            </p>
+          </div>
+        </Section>
 
-        <div className="relative max-w-3xl">
-          <h1 className="font-display text-statement font-medium tracking-tight text-balance">
-            {blogIndex.heading}
-          </h1>
-          <p className="mt-4 text-body-lg font-medium leading-relaxed text-light-muted">
-            {keepLast(blogIndex.intro)}
-          </p>
-        </div>
-      </Section>
-
-      <BlogIndex posts={posts} />
+        <BlogIndex posts={posts} />
+      </ContourGround>
       <ClosingCta data={blogIndex.cta} />
     </>
   );

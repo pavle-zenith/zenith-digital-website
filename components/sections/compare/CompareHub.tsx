@@ -254,7 +254,7 @@ function Guides({ posts }: { posts: PostCard[] }) {
         )}
       >
         {ordered.map((post) => (
-          <PostTile key={post.slug} post={post} excerpt={false} />
+          <PostTile key={post.slug} post={post} />
         ))}
       </div>
     </Section>

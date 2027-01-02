@@ -8,11 +8,11 @@ import { cn } from "@/lib/utils";
 /**
  * Share this article.
  *
- * It lives in the facts strip under the hero, at the right-hand end, so it is
- * available before the read rather than only after it. No visible title: four
+ * It lives at the end of the glass bar under the title, so it is available
+ * before the read rather than only after it. No visible title: four
  * recognisable marks in a byline row do not need a label telling you they are
  * share buttons, and the group carries an accessible name for anyone who
- * cannot see them.
+ * cannot see them. On phones the four share the bar's width.
  *
  * Icon chips in the same register as the founder section's profile links:
  * inline SVG paths in a local map, no icon package, accessible name carried by
@@ -68,7 +68,7 @@ const ICONS: Record<string, React.ReactNode> = {
 };
 
 const CHIP =
-  "flex h-10 w-10 items-center justify-center rounded-[6px] border border-light-border bg-light-bg text-light-text transition hover:border-accent hover:text-accent";
+  "flex h-10 flex-1 items-center justify-center rounded-btn bg-white text-light-text transition-colors hover:bg-accent hover:text-accent-ink sm:w-10 sm:flex-none";
 
 function Glyph({ name }: { name: string }) {
   return (
@@ -138,13 +138,13 @@ export function PostShare({ title }: { title: string }) {
     <div
       role="group"
       aria-label={share.label}
-      className="flex shrink-0 flex-wrap items-center gap-2"
+      className="flex shrink-0 items-center gap-2"
     >
       <button
         type="button"
         onClick={copy}
         aria-label={copied ? share.copied : share.copy}
-        className={cn(CHIP, copied && "border-accent text-accent")}
+        className={cn(CHIP, copied && "bg-accent! text-accent-ink!")}
       >
         <Glyph name={copied ? "check" : "link"} />
       </button>

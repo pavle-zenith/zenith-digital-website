@@ -634,7 +634,7 @@ export const pApply = {
     note: "Applications come straight to the founder. No sales team, no account managers, no queue. If we're a fit, you'll know the same day.",
     name: "Pavle Maoduš",
     role: "Founder, Zenith Digital",
-    photo: "/team/pavle.jpg",
+    photo: "/team/pavle-maodus-face.webp",
   },
   fields: {
     agency: { label: "Agency / company name", placeholder: "Your agency" },

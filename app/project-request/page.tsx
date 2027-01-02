@@ -56,5 +56,5 @@ export default function ProjectRequestPage() {
   const link = (label: string) => founderCore.links.find((l) => l.label === label)?.href ?? "";
   const contact = { email: link("Email"), whatsapp: link("WhatsApp") };
 
-  return <ProjectRequestForm contact={contact} founderImage={founderCore.image} />;
+  return <ProjectRequestForm contact={contact} founderImage={founderCore.face} />;
 }

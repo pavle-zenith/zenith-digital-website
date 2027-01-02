@@ -526,7 +526,7 @@ All paths are in the Zenith website repo. Upload them; don't recreate them.
 | Verified tick | `public/icons/verified.svg` | Testimonial names only, recolour to the text colour |
 | Wix Legend badge | `public/certifications/wix-partner-legend.webp` | Proof slides, small, never as decoration |
 | Wix Studio certifications | `public/certifications/wix-studio-web-designer.webp`, `wix-studio-developer.webp` | Same rule |
-| Founder headshot | `public/team/pavle.jpg` | Rounded square |
+| Founder headshot | `public/team/pavle-maodus-face.webp` | Rounded square |
 | Founder signature | `public/signature-pavle.png` | Dark ink on transparent: invert to white on navy |
 | Client logos, white | `public/logos-white/` | For navy grounds |
 | Client logos, dark | `public/logos-dark/` | For white grounds (`belistria-white.png` in there is white, so use it on navy) |

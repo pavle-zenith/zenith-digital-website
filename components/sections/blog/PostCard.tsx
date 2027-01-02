@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { glassMuted, glassRim, glassRimLines } from "@/components/sections/free-audit/ShowcaseCard";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
-import { money } from "@/components/ui/money";
+import { FeatureIcon } from "@/components/ui/FeatureIcon";
 import { blogIndex } from "@/content/blog";
 import { blogCover } from "@/content/blog-covers";
 import { readingMinutes } from "@/lib/blog";
@@ -10,166 +11,142 @@ import { cn, formatLongDate } from "@/lib/utils";
 import type { PostCard as PostCardData } from "@/sanity/lib/types";
 
 /**
- * Blog cards, built on the case studies card so the two grids are the same
- * object: bordered, rounded, separated by a real gap, thumbnail on top with a
- * hairline under it, body beneath.
+ * Blog cards (owner, 2 Jan 2027: "glassmorphed, cleaner"): the cover set inside a
+ * glass card, the title, and one quiet line under it. The whole card is the
+ * title's link, with the homepage's arrow square in the corner.
  *
- * NOTHING IS DRAWN OVER THE THUMBNAIL except the category chip. An earlier
- * pass put a scrim and the title on it, which made the image decorative and
- * printed the title twice on one card. The image is now just the image.
+ * THE THUMBNAIL HAS NO TITLE ON IT (owner, 2 Jan 2027): `thumb.webp` is the
+ * mountain and the picture only, because the card prints the title as text. So
+ * it shows whole, at its own 16:10, and the mountain stays in view. Covers with
+ * the title on them are for shares. Nothing is drawn on it either:
+ * the category sits in the line below. The excerpt was cut off mid-sentence on
+ * every card; only the lead post prints it now, in full.
  *
- * Cover art lives in the repo, keyed by slug (content/blog-covers.ts). A
- * post without art falls back to the wordmark panel, which is the same thing
- * the case studies grid does for a client with no shot.
+ * Cover art lives in the repo, keyed by slug (content/blog-covers.ts). A post
+ * without art falls back to the wordmark panel.
  */
 
-function PostThumb({
-  post,
-  className,
-}: {
-  post: PostCardData;
-  className?: string;
-}) {
+/** The ring goes round the card, not the title. */
+const CARD =
+  "group relative has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent";
+
+function PostThumb({ post, sizes, lead = false }: { post: PostCardData; sizes: string; lead?: boolean }) {
   const cover = blogCover(post.slug);
   return (
-    <div
-      className={cn(
-        "relative overflow-hidden border-b border-light-border bg-bg",
-        className,
-      )}
-    >
-      {/* Dedicated cover art per post (content/blog-covers.ts), never a
-          borrowed case-study thumbnail: an earlier pass mapped slugs to client
-          shots, which put a client's site on an article that had nothing to do
-          with them. The alt is empty because the art bakes the title in and
-          the card already prints it. A post without art draws the typographic
-          panel: the studio texture with the wordmark over it. */}
+    <div className={cn("relative aspect-[16/10] overflow-hidden rounded-[4px] bg-bg", lead && "lg:aspect-auto")}>
+      {/* The alt is empty because the card prints the same title as text. */}
       {cover ? (
         <Image
           src={cover}
           alt=""
           fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover"
-          aria-hidden
+          sizes={sizes}
+          className="origin-bottom object-cover object-bottom motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02]"
         />
       ) : (
         <>
-          <Image
-            src="/textures/studio-texture.jpg"
-            alt=""
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover opacity-[0.22]"
-            aria-hidden
-          />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="font-display text-body-lg font-medium lowercase tracking-tight text-text">
-              zenith digital
-            </span>
-          </div>
+          <Image src="/textures/studio-texture.jpg" alt="" fill sizes={sizes} className="object-cover opacity-[0.22]" />
+          <span className="absolute inset-0 flex items-center justify-center font-display text-body-lg font-medium lowercase tracking-tight text-text">
+            zenith digital
+          </span>
         </>
       )}
-
-      {/* The category lives here and nowhere else on the card, so the meta row
-          below carries the date and the read time only. */}
-      <span className="absolute right-4 top-4 z-10 inline-flex items-center rounded-[6px] border border-white/25 bg-black/45 px-3 py-1 text-label font-medium text-white backdrop-blur-md">
-        {post.category}
-      </span>
     </div>
   );
 }
 
-/** Date and read time. */
-function PostMeta({ post }: { post: PostCardData }) {
+/** "15 Dec 2026", so the line stays one line on a phone. */
+const shortDate = (iso: string) => formatLongDate(iso).replace(/([a-z]{3})[a-z]+/i, "$1");
+
+/** Category, date and read time. */
+function PostFacts({ post, muted, className }: { post: PostCardData; muted: string; className?: string }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-light-muted">
-      <time dateTime={post.publishedAt}>
-        {formatLongDate(post.publishedAt)}
-      </time>
+    <p className={cn("flex flex-wrap gap-x-2 text-[0.875rem] leading-snug", muted, className)}>
+      <span>{post.category}</span>
+      <span aria-hidden>&middot;</span>
+      <time dateTime={post.publishedAt}>{shortDate(post.publishedAt)}</time>
       <span aria-hidden>&middot;</span>
       <span>{`${readingMinutes(post.bodyChars)} ${blogIndex.readTimeSuffix}`}</span>
-    </div>
+    </p>
   );
 }
 
-/** A card in the two-across grid. */
-export function PostTile({ post, excerpt = true }: { post: PostCardData; excerpt?: boolean }) {
+function CornerArrow({ className }: { className?: string }) {
   return (
-    <Link
-      href={`/blog/${post.slug}`}
-      className="type-card group flex flex-col overflow-hidden rounded-card border border-light-border bg-light-bg transition hover:border-light-muted/40"
+    <span
+      aria-hidden
+      className={cn(
+        "grid h-9 w-9 shrink-0 place-items-center rounded-btn border border-btn-line bg-light-bg text-light-text transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink",
+        className,
+      )}
     >
-      <PostThumb post={post} className="aspect-[16/10]" />
+      <FeatureIcon name="arrow-up-right" className="h-[18px] w-[18px]" />
+    </span>
+  );
+}
 
-      <div className="flex flex-1 flex-col p-6">
-        <PostMeta post={post} />
-        <h3 className="mt-3 font-display text-h3 font-medium leading-snug tracking-tight text-balance transition group-hover:text-accent">
-          {post.title}
-        </h3>
-        {/* Clamped so a long excerpt cannot make one card taller than the one
-            beside it. Off where a page wants titles only (the /compare hub). */}
-        {excerpt ? (
-          <p className="mt-2 line-clamp-2 text-body leading-snug text-light-muted">{money(post.excerpt)}</p>
-        ) : null}
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-display text-body font-medium transition group-hover:text-accent">
-          Read the post{" "}
-          <span aria-hidden className="btn-arrow">
-            &rarr;
-          </span>
-        </span>
-      </div>
+function TitleLink({ post }: { post: PostCardData }) {
+  return (
+    <Link href={`/blog/${post.slug}`} className="outline-none! after:absolute after:inset-0 after:z-10 after:rounded-card">
+      {post.title}
     </Link>
   );
 }
 
 /**
- * The lead post: the same card turned on its side and given the full width, so
- * it reads as the front page rather than as a different kind of object.
+ * A card in a grid. `glass` is for a card standing on the contour lines (the
+ * index, "Keep reading"); on a plain white section it keeps a hairline.
  */
-export function FeaturedPost({
+export function PostTile({
   post,
-  label,
-  className,
+  glass = false,
+  sizes = "(min-width: 1280px) 420px, (min-width: 768px) 46vw, 92vw",
 }: {
   post: PostCardData;
-  label: string;
-  className?: string;
+  glass?: boolean;
+  sizes?: string;
 }) {
   return (
-    <Link
-      href={`/blog/${post.slug}`}
+    <article
       className={cn(
-        "group grid overflow-hidden rounded-card border border-light-border bg-light-bg transition hover:border-light-muted/40 lg:grid-cols-2",
-        className,
+        CARD,
+        "type-card flex h-full flex-col p-1.5 text-light-text md:p-2",
+        glass ? glassRimLines : "rounded-card border border-light-border bg-light-bg",
       )}
     >
-      <PostThumb
-        post={post}
-        className="aspect-[16/10] lg:aspect-auto lg:min-h-[320px] lg:border-b-0 lg:border-r"
-      />
-
-      <div className="flex flex-col justify-center p-8 md:p-10">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center rounded-[6px] border border-accent-line bg-accent-subtle px-3 py-1 text-label font-medium text-accent">
-            {label}
-          </span>
-          <PostMeta post={post} />
+      <PostThumb post={post} sizes={sizes} />
+      <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-4 md:px-3 md:pb-3">
+        <div className="flex items-start gap-4">
+          <h3 className="min-w-0 flex-1 font-display text-h3 font-medium leading-snug tracking-tight text-balance">
+            <TitleLink post={post} />
+          </h3>
+          <CornerArrow />
         </div>
-
-        <h2 className="mt-4 font-display text-h2 font-medium leading-tight tracking-tight text-balance transition group-hover:text-accent">
-          {post.title}
-        </h2>
-        <p className="mt-3 text-body-lg leading-relaxed text-light-muted">
-          {keepLast(post.excerpt)}
-        </p>
-        <span className="mt-6 inline-flex items-center gap-1.5 font-display text-body font-medium transition group-hover:text-accent">
-          Read the post{" "}
-          <span aria-hidden className="btn-arrow">
-            &rarr;
-          </span>
-        </span>
+        <PostFacts post={post} muted={glass ? glassMuted : "text-light-muted"} className="mt-auto pt-3" />
       </div>
-    </Link>
+    </article>
+  );
+}
+
+/** The lead post: the same card on its side, on whiter glass because it stands on the mountain. */
+export function FeaturedPost({ post, label, className }: { post: PostCardData; label: string; className?: string }) {
+  return (
+    <article className={cn(CARD, "grid p-1.5 text-light-text md:p-2 lg:grid-cols-[1.3fr_1fr]", glassRim, className)}>
+      <PostThumb post={post} sizes="(min-width: 1440px) 960px, (min-width: 1024px) 70vw, 92vw" lead />
+      <div className="flex flex-col px-2.5 pb-3 pt-4 md:p-6 lg:p-8">
+        <div className="flex items-start justify-between gap-4 max-lg:hidden">
+          <p className="text-body font-medium">{label}</p>
+          <CornerArrow />
+        </div>
+        <div className="flex items-start gap-4 lg:mt-auto">
+          <h2 className="min-w-0 flex-1 font-display text-h3 font-medium leading-tight tracking-tight text-balance md:text-h2">
+            <TitleLink post={post} />
+          </h2>
+          <CornerArrow className="lg:hidden" />
+        </div>
+        <p className={cn("mt-3 text-body leading-relaxed md:text-body-lg", glassMuted)}>{keepLast(post.excerpt)}</p>
+        <PostFacts post={post} muted={glassMuted} className="mt-4 lg:mt-6" />
+      </div>
+    </article>
   );
 }

@@ -9,7 +9,7 @@ export const wixHarmony: GlossaryTerm = {
   alsoCalled: ["Wix Harmony Editor", "Harmony"],
   category: "wix",
   topics: ["platform"],
-  updated: "2026-11-30",
+  updated: "2027-01-02",
   seo: {
     title: "What is Wix Harmony? Definition, limits and switching",
     description:
@@ -20,7 +20,7 @@ export const wixHarmony: GlossaryTerm = {
   summary:
     "Wix's AI-assisted editor from January 2026. A Harmony site can't move to the Wix Editor or Studio.",
   whyItMatters: [
-    "Harmony is a one-way door. Wix says a site created in the Harmony Editor can't be transferred to the Wix Editor or the Studio Editor, so leaving it means building a new site and moving your Premium plan across.",
+    "Leaving Harmony depends on where you're going. Wix says a Harmony site can't be transferred to the Wix Editor or the Studio Editor, so that means building a new site and moving your Premium plan across. It can move to Studio Two with its pages, design, data and apps, though a Premium site then needs a Studio plan and can't go back.",
     "It also has the lowest ceiling of the three Wix editors. Wix still lists the CMS and Wix Multilingual among the features it's working on, and Harmony doesn't support site code. A business that will need CMS-driven pages, more than one language or custom functionality can outgrow it quickly.",
   ],
   howWeHandle: [
@@ -29,14 +29,14 @@ export const wixHarmony: GlossaryTerm = {
     "Members can't be moved between sites, so we plan how existing members sign up again before launch.",
   ],
   mistakes: [
-    "Starting a business site in Harmony that will need a CMS or multiple languages, then finding there's no path to the Wix Editor or Studio.",
-    "Assuming you can switch editors later. Wix says a Harmony site can't be transferred to the Wix Editor or Studio Editor.",
+    "Starting a business site in Harmony that will need a CMS or multiple languages, then finding there's no path to the Wix Editor or Wix Studio without a rebuild.",
+    "Assuming you can switch to any editor later. Wix only offers a move to Studio Two, and not yet for sites with custom elements generated in Harmony.",
     "Planning custom features around Velo. Harmony doesn't support site code; only snippets added as custom code.",
   ],
   faq: [
     {
       q: "Can I switch from Wix Harmony to the Wix Editor or Wix Studio?",
-      a: "No. Wix says a site created with the Wix Harmony Editor can't be transferred to the Wix Editor or the Studio Editor. You build a new site in the other editor and reassign your Premium plan and domain to it.",
+      a: "No. Wix says a site created with the Wix Harmony Editor can't be transferred to the Wix Editor or the Studio Editor. You build a new site in the other editor and reassign your Premium plan and domain to it. The exception is Studio Two: Wix lets you create a Studio Two version of a Harmony site that keeps its design.",
     },
     {
       q: "Does Wix Harmony have a CMS?",
@@ -71,6 +71,12 @@ export const wixHarmony: GlossaryTerm = {
     },
   ],
   sources: [
+    {
+      label: "Wix Studio blog: moving a Wix Harmony site to Studio Two",
+      href: "https://www.wix.com/studio/blog/move-wix-harmony-site-to-studio-two",
+      note: "Studio Two version created from Site Actions; keeps pages, design, data and apps; Premium sites need a Studio plan to publish; not for sites with custom Harmony elements",
+      checked: "2027-01-02",
+    },
     {
       label: "Wix Help Center: Introducing the Wix Harmony Editor",
       href: "https://support.wix.com/en/article/introducing-the-wix-harmony-editor",

@@ -306,7 +306,7 @@ SERP composition, not by volume. Do not present it as search volume.
 
 ### Blocks before writing starts
 
-1. **Covers.** Four new slugs need entries in `content/blog-covers.ts` plus `cover.webp`
+1. **Covers.** Four new slugs need entries in `content/blog-covers.ts` plus `cover-night.webp`
    (1920×1200) and `og.jpg` (1200×630) under `public/blog/{slug}/`.
 2. **Deploys.** `dynamicParams = false` in `app/blog/[slug]/page.tsx`, confirmed 16 Sept 2026.
    A new slug does not resolve until the site is rebuilt. Each publish date needs a push.

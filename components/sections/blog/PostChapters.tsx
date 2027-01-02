@@ -1,165 +1,113 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
-import { keepLast } from "@/components/sections/free-audit/keepLast";
+import { glassMuted, glassRimLines } from "@/components/sections/free-audit/ShowcaseCard";
 import { Button } from "@/components/ui/Button";
-import { guideAsideRow } from "@/components/sections/migration/GuideAside";
+import { TabMarker } from "@/components/ui/Morph";
 import { post as furniture } from "@/content/blog";
-import {
-  allTestimonials,
-  PLACEHOLDER_AVATAR,
-} from "@/content/testimonials-data";
+import { allTestimonials, PLACEHOLDER_AVATAR } from "@/content/testimonials-data";
+import { MORPH } from "@/lib/morph";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { cn } from "@/lib/utils";
 
 /**
- * The chapters column: what the reader is on, what is left, and one ask.
+ * The chapters card: what the reader is on, what is left, and one ask. Glass on
+ * the contour lines, beside the article's white sheet (owner, 2 Jan 2027). The
+ * chapter being read is the one solid row, and it slides from one to the next.
  *
- * It is the CONTENTS of the guides' shared aside, not a sidebar of its own.
- * GuideAside supplies the rails, the label, the sticky behaviour and the row
- * rhythm; this file supplies the links and the CTA. So the blog and the
- * migration guides have one sidebar between them rather than two that drift.
- *
- * WHY IT REPLACED THE STICKY TOP BAR ON POSTS. GuideNav is a horizontal rail
- * sized for a guide's eight fixed sections. A post's chapters come from its own
- * H2s, so the count and the label lengths vary per document, which is what a
- * vertical list handles and an equal-width rail does not.
+ * From lg it follows the reader and is never taller than the screen: the list
+ * scrolls inside it and the ask stays put. Below lg it is one closed row above
+ * the article, because eleven chapters were a screen of their own before the
+ * first sentence. The ask is left out there: the page already ends on two.
+ */
 
- *
- * Numbers are functional rather than decorative: they tell a reader how much
- * article is left, which is the question a contents list is being asked.
- *
- * The CTA carries proof rather than only a button, because it is the ask a
- * reader passes for the whole length of an article: real client faces from the
- * testimonials, the sitewide project count, and one line on what we are. The
- * faces are read from the testimonial data rather than listed here, so a
- * client whose photo changes changes here too.
- *
- * The CTA is desktop-only. On a phone the aside sits ABOVE the article
- * (GuideAside flips it there), so it would be an ask placed before the reader
- * has read anything, on a page that already closes on two of them.
- */
-/**
- * Five real client faces, in testimonial order, skipping anyone we only have
- * the neutral placeholder for. Listing paths here instead would mean a second
- * copy of the roster to keep in step with the first.
- */
+/** Real client faces, in testimonial order, skipping anyone without a photo. */
 const PROOF_FACES = allTestimonials
   .filter((t) => t.avatar && t.avatar !== PLACEHOLDER_AVATAR)
-  .slice(0, 5)
-  .map((t) => ({ src: t.avatar }));
+  .slice(0, 4)
+  .map((t) => t.avatar);
 
-export function PostChapters({
-  items,
-}: {
-  items: { id: string; label: string }[];
-}) {
+export function PostChapters({ items, className }: { items: { id: string; label: string }[]; className?: string }) {
   const active = useActiveSection(items);
+  const [open, setOpen] = useState(false);
+  const scroller = useRef<HTMLDivElement>(null);
   const { chapters } = furniture;
 
+  // A long list scrolls along with the article. Only this box moves, never the page.
+  useEffect(() => {
+    const box = scroller.current;
+    const row = box?.querySelector<HTMLElement>("[data-tab-on]");
+    if (!box || !row || box.scrollHeight <= box.clientHeight) return;
+    box.scrollTo({ top: row.offsetTop - box.clientHeight / 2 + row.offsetHeight / 2 });
+  }, [active]);
+
   return (
-    <>
-      {/* The only part that scrolls. `min-h-0` is what lets a flex child shrink
-          below its content height; without it the list keeps its full height,
-          the column overflows, and the CTA below is pushed out of view. */}
-      <ul className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:[scrollbar-width:thin]">
-        {items.map((item, i) => (
-          <li
-            key={item.id}
-            // The fill sits on the row, not the link, so an active chapter
-            // reads rail to rail exactly as GuideNav's active cell does.
-            className={cn(
-              guideAsideRow("light"),
-              item.id === active && "bg-light-surface",
-            )}
-          >
-            <a
-              href={`#${item.id}`}
-              aria-current={item.id === active ? "true" : undefined}
-              className={cn(
-                "flex gap-3 py-3 text-body leading-snug transition",
-                item.id === active
-                  ? "font-medium text-light-text"
-                  : "text-light-muted hover:text-light-text",
-              )}
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  "shrink-0 pt-[0.2rem] font-mono text-label track-label tabular-nums",
-                  item.id === active ? "text-accent" : "text-light-muted",
-                )}
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="text-balance">{item.label}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    <nav
+      aria-label={chapters.label}
+      className={cn("type-card flex min-h-0 flex-col text-light-text", glassRimLines, className)}
+    >
+      <p className="px-4 pb-1 pt-4 font-display text-body-lg font-medium max-lg:hidden">{chapters.label}</p>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="flex min-h-12 w-full items-center justify-between px-3.5 text-left text-base font-medium lg:hidden"
+      >
+        {chapters.label}
+        <span aria-hidden className={cn("text-h3 leading-none transition-transform", MORPH, open && "rotate-45")}>
+          +
+        </span>
+      </button>
 
       <div
+        ref={scroller}
         className={cn(
-          guideAsideRow("light"),
-          // `shrink-0` keeps it at full height while the list above gives way.
-          "relative isolate hidden overflow-hidden py-7 lg:block lg:shrink-0",
+          "relative isolate p-1.5 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:[scrollbar-width:thin]",
+          !open && "max-lg:hidden",
         )}
       >
-        {/* The hero's inverted texture wash, so the one loud cell in a column
-            of hairlines still belongs to the same page. */}
-        <span
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-          aria-hidden
-        >
-          <Image
-            src="/textures/studio-texture.jpg"
-            alt=""
-            fill
-            sizes="380px"
-            className="object-cover opacity-[0.28] invert"
-          />
-          <span
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, color-mix(in srgb, var(--color-light-bg) 55%, transparent) 0%, color-mix(in srgb, var(--color-light-bg) 88%, transparent) 100%)",
-            }}
-          />
-        </span>
+        <TabMarker active={active} className="bg-white!" />
+        <ul>
+          {items.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                aria-current={item.id === active ? "true" : undefined}
+                data-tab-on={item.id === active || undefined}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  "block rounded-btn px-3 py-2.5 text-body leading-snug transition-colors lg:py-2",
+                  item.id === active ? "font-medium" : cn(glassMuted, "hover:text-light-text"),
+                )}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-        <div className="relative">
+      <div className="hidden shrink-0 border-t border-light-text/10 p-4 lg:block">
+        <div className="flex items-center gap-3">
           <div className="flex -space-x-2">
             {PROOF_FACES.map((face) => (
               <Image
-                key={face.src}
-                src={face.src}
+                key={face}
+                src={face}
                 alt=""
                 width={64}
                 height={64}
-                className="h-8 w-8 rounded-[6px] border-2 border-light-bg object-cover"
+                className="h-8 w-8 rounded-btn object-cover ring-2 ring-light-bg"
               />
             ))}
           </div>
-          <p className="mt-3 font-mono text-label uppercase track-label text-light-muted">
-            {chapters.cta.stat}
-          </p>
-
-          <p className="mt-4 font-display text-body-lg font-medium leading-snug text-light-text">
-            {keepLast(chapters.cta.heading)}
-          </p>
-          <p className="mt-2 text-body leading-relaxed text-light-muted">
-            {keepLast(chapters.cta.paragraph)}
-          </p>
-          {/* The shared button, forced full width: it is `sm:w-auto` by
-              default, which shrinks it to a stub inside a 380px column. */}
-          <Button
-            cta={chapters.cta.cta}
-            tone="light"
-            className="mt-5 !w-full"
-          />
+          <p className="text-body font-medium">{chapters.cta.stat}</p>
         </div>
+        {/* The shared button is `sm:w-auto` by default, a stub in this column. */}
+        <Button cta={chapters.cta.cta} tone="light" className="mt-3.5 !w-full" />
       </div>
-    </>
+    </nav>
   );
 }

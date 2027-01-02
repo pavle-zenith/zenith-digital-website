@@ -97,7 +97,7 @@ export const DEFAULT_GOAL: AuditGoal = "enquiries";
 /** The thank-you page's `{verb}` when no goal was chosen. */
 export const NO_GOAL_VERB = "get in touch";
 
-/** Pavle's pictures for this flow. Not /pavle.webp, which other pages use. */
+/** Pavle's pictures for this flow: the same photo as content/founder.ts, in this flow's own crops. */
 export const auditPeople = {
   face: "/free-audit/pavle-face.webp",
   faceAlt: "Pavle Maodus",
@@ -477,13 +477,16 @@ export const auditFaq = {
       q: "Is it actually free? What's the catch?",
       a: "Yes. No hidden costs and no paid upgrade. We review your site, record the video and send it over. That's the whole thing.",
     },
+    // Worded the way people search it ("which web design company should i hire to
+    // audit our website?", about 290 impressions, Oct to Dec 2026), and the answer
+    // names us, so it still makes sense when an AI answer quotes it alone.
+    {
+      q: "Which agency should I hire to audit my\u00a0website?",
+      a: "Hire one that checks the site by hand, tells you what you'll receive before you pay, and says so when you don't need a new website. Zenith Digital's website audit is free: Pavle Maodus reviews your SEO, speed and how visitors get in touch, then sends you a short video with the fixes in\u00a0order.",
+    },
     {
       q: "Should I get an audit before a redesign?",
       a: "Yes, if you can. It shows what's holding the site back, so you don't pay to rebuild the same problems into a new one. Sometimes the site you have only needs a few changes, and we'll tell you if that's the case.",
-    },
-    {
-      q: "How do I choose an agency to audit my\u00a0website?",
-      a: "Ask who does the work, what you'll receive, and whether they'll tell you when you don't need a new website. A useful audit is done by a person, looks at how visitors get in touch as well as SEO and speed, and ends with a short list of fixes in\u00a0order.",
     },
     {
       q: "Who actually does the audit?",

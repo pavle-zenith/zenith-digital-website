@@ -7,12 +7,6 @@ import type { PortableTextBlock } from "@portabletext/types";
 import { keepLast } from "@/components/sections/free-audit/keepLast";
 import { Section } from "@/components/ui/Section";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import {
-  GUIDE_ASIDE_GRID_WIDE,
-  GUIDE_SECTION_FRAME,
-  GuideAside,
-  GuideContentCol,
-} from "@/components/sections/migration/GuideAside";
 import { PostChapters } from "@/components/sections/blog/PostChapters";
 import { AuditPanel } from "@/components/sections/blog/AuditPanel";
 import { CtaBand } from "@/components/sections/migration/CtaBand";
@@ -20,6 +14,7 @@ import { StatusChip } from "@/components/sections/migration/TransfersTable";
 import { PointList } from "@/components/sections/migration/PointList";
 import { money } from "@/components/ui/money";
 import { post as furniture } from "@/content/blog";
+import { withFigures } from "@/content/blog-figures";
 import { headingAnchors, NAV_MIN_SECTIONS } from "@/lib/blog";
 import { cn, isInternal } from "@/lib/utils";
 import type {
@@ -42,44 +37,28 @@ import type {
  * reader moving from a migration guide to a post cannot tell that one is a
  * file and the other is a CMS document.
  *
- * The measure and rhythm are the guides' long-form treatment: a single
- * reading column, H2s opening a new stretch of reading at 64px, and hairlines
- * only where a block genuinely ends a thought.
+ * ONE WHITE SHEET ON THE CONTOUR LINES, with the chapters on glass beside it
+ * (owner, 2 Jan 2027: "glassmorphed, cleaner"). The sheet itself is solid white
+ * with the soft glass rim: people read for ten minutes on it, and a blur as tall
+ * as an article is slow. On phones it has no edges and fills the screen.
+ *
+ * Everything in it shares one column: paragraphs, lists, tables and pictures end
+ * on the same line. Only the two asks break out, to the sheet's own edges.
  */
 
 /**
- * Reading measure, shared by the body and the blocks that sit inside it.
- *
- * WIDER THAN THE §7 DEFAULT OF 68ch, and only here. A post's column has the
- * chapters sidebar beside it, which already narrows the text; capping the
- * prose at 68ch on top of that left a band of dead space between the last
- * word and the divider. 78ch closes most of it and still stops well short of
- * the full column. Pages without a sidebar keep 68ch.
- *
- * Kept as a literal rather than composed, because Tailwind only generates an
- * arbitrary value it can read in the source.
+ * The reading column. 45rem at 18px is about 67ch, so a line is easy to follow
+ * back. The text size is set here, once: each block used to carry its own limit in
+ * `ch`, which depends on the font size, so paragraphs, lists and tables all ended
+ * in different places.
  */
-const MEASURE = "max-w-[78ch]";
+const COLUMN = "mx-auto max-w-[45rem] text-body-lg";
+
+/** From one edge of the sheet to the other. The sheet is the `@container`. */
+const SHEET_WIDE = "ml-[calc((100%-100cqw)/2)] w-[100cqw]";
 
 /** Clears the sticky site header plus the article navigator when jumping. */
 const ANCHOR_OFFSET = "scroll-mt-[calc(8rem+var(--announce-h))]";
-
-/**
- * BODY PROSE IS 18px HERE, one step up from the sitewide 16px.
- *
- * `body-lg` rather than an off-scale value, so this stays inside the §7 type
- * scale. A post is a thousand words of continuous reading in a single column;
- * the rest of the site is short blocks of copy inside layouts, where 16px is
- * right. Only running prose moves: table cells, captions and code keep 16px,
- * because those are scanned rather than read and denser suits them.
- */
-const PROSE = "text-body-lg";
-
-/**
- * The article now follows the byline strip rather than sitting straight under
- * the hero, so it opens on a rule and takes the padding that goes with one.
- */
-const COLUMN_PAD = "!pt-10 !pb-14 md:!pt-14 md:!pb-20";
 
 export function PostBody({
   post,
@@ -96,76 +75,54 @@ export function PostBody({
   // author, and no per-post configuration to keep in step with the prose. A
   // post with no H2 at all has no introduction to sit under, so the image
   // leads (cut of 0) rather than being stranded at the end.
-  const firstH2 = post.body.findIndex(
+  const withPictures = withFigures(post.slug, post.body);
+  const firstH2 = withPictures.findIndex(
     (block) =>
       block._type === "block" && (block as PortableTextBlock).style === "h2",
   );
   const cut = firstH2 === -1 ? 0 : firstH2;
   const serializers = components(byKey);
-  const body = post.body.map(keepBlockEnd);
+  const body = withPictures.map(keepBlockEnd);
 
-  const article = (
-    // THE MEASURE MOVED OFF THE COLUMN AND ONTO EACH CHILD. The column now
-    // runs full width, and every direct child of this div is capped at the
-    // reading measure instead. That lets one block opt out with `!max-w-none`
-    // and span the whole column, which is what the CTA banners do: an ask
-    // reads as a band across the article rather than a box inside the text.
-    <div className="[&>*:first-child]:mt-0 [&>*]:max-w-[78ch]">
-      {/* The excerpt as a standfirst, opening the article rather than the
-          hero. One step up in size from the body and nothing else: it is the
-          same sentence a reader met on the index card, so it introduces the
-          piece instead of competing with the title above it. */}
-      <p className="text-body-lg font-medium leading-relaxed text-light-text">
-        {keepLast(post.excerpt)}
-      </p>
-      {cut > 0 ? (
-        <PortableText
-          value={body.slice(0, cut)}
-          components={serializers}
-        />
-      ) : null}
-      {/* Second pass, same serializers and the same `byKey` map, so every
-          heading keeps the id the chapters column is pointing at. */}
-      <PortableText value={body.slice(cut)} components={serializers} />
-    </div>
-  );
-
-  // Under three chapters there is nothing to orient in and the column would be
-  // a column for its own sake, so the body keeps the full frame to itself.
-  // Same threshold, and the same reasoning, as the guides' navigator.
-  if (chapters.length < NAV_MIN_SECTIONS) {
-    return (
-      <Section tone="light" frameClassName="!py-14 md:!py-20">
-        <div className={MEASURE}>{article}</div>
-      </Section>
-    );
-  }
+  // Under three chapters there is nothing to orient in, and the card would be a
+  // card for its own sake. Same threshold as the guides' navigator.
+  const hasChapters = chapters.length >= NAV_MIN_SECTIONS;
 
   return (
-    <Section tone="light" frameClassName={GUIDE_SECTION_FRAME}>
-      {/* The guides' aside system, unchanged: article left at the reading
-          measure, chapters right, one hairline running the full height between
-          them, and the whole thing stacked below lg. */}
-      <div className={GUIDE_ASIDE_GRID_WIDE}>
-        <GuideContentCol wide className={COLUMN_PAD}>
-          {article}
-        </GuideContentCol>
+    <Section
+      tone="light"
+      divide={false}
+      className="!bg-transparent"
+      frameClassName="!pt-0 !pb-0 lg:!pb-20"
+    >
+      <div
+        className={cn(
+          "flex flex-col gap-4",
+          hasChapters && "lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_21rem] xl:gap-8",
+        )}
+      >
+        {hasChapters ? (
+          <PostChapters
+            items={chapters}
+            className="lg:sticky lg:top-[calc(6rem+var(--announce-h))] lg:order-2 lg:max-h-[calc(100vh-7.5rem-var(--announce-h))] lg:self-start"
+          />
+        ) : null}
 
-        <GuideAside
-          label={furniture.chapters.label}
-          tone="light"
-          className={COLUMN_PAD}
-          // A post is longer than a guide section, so the sticky box caps
-          // itself to the viewport height. It is a flex COLUMN rather than one
-          // scrolling box: scrolling the whole thing took the CTA with it, so
-          // a long enough contents list pushed the ask off screen and it never
-          // came back. Now only the list scrolls (see PostChapters) and the CTA
-          // is pinned under it.
-          stickyClassName="lg:flex lg:max-h-[calc(100vh-8rem-var(--announce-h))] lg:flex-col"
-          bodyClassName="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"
-        >
-          <PostChapters items={chapters} />
-        </GuideAside>
+        <article className="@container min-w-0 bg-light-bg bg-clip-padding text-light-text max-lg:-mx-[clamp(20px,4vw,64px)] lg:rounded-card lg:border-3 lg:border-white/60">
+          <div className="px-[clamp(20px,4vw,64px)] py-12 md:py-16 lg:px-10 xl:py-20">
+            <div className={cn(COLUMN, "[&>*:first-child]:mt-0")}>
+              {/* The excerpt opens the article, a step larger than the body: the
+                  sentence a reader met on the card introduces the piece. */}
+              <p className="font-display text-[1.25rem] font-medium leading-snug tracking-tight sm:text-h3">
+                {keepLast(post.excerpt)}
+              </p>
+              {cut > 0 ? <PortableText value={body.slice(0, cut)} components={serializers} /> : null}
+              {/* Second pass, same serializers and the same `byKey` map, so every
+                  heading keeps the id the chapters card is pointing at. */}
+              <PortableText value={body.slice(cut)} components={serializers} />
+            </div>
+          </div>
+        </article>
       </div>
     </Section>
   );
@@ -222,7 +179,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
   return {
     block: {
       normal: ({ children }) => (
-        <p className={cn("mt-6 leading-relaxed text-light-text", PROSE)}>
+        <p className="mt-6 leading-relaxed">
           {inline(children)}
         </p>
       ),
@@ -248,10 +205,9 @@ function components(byKey: Record<string, string>): PortableTextComponents {
           {inline(children)}
         </h3>
       ),
-      // A pulled quote, marked by a single accent hairline rather than quote
-      // glyphs or a tinted card. Elevation comes from rules here (CLAUDE.md §15).
+      // A pulled quote is set larger, and that is all: no bar, no card, no glyphs.
       blockquote: ({ children }) => (
-        <blockquote className="mt-8 border-l-2 border-accent-line pl-6 text-body-lg font-medium leading-relaxed text-light-text">
+        <blockquote className="mt-10 font-display text-[1.25rem] font-medium leading-snug tracking-tight text-balance sm:text-h3">
           {inline(children)}
         </blockquote>
       ),
@@ -270,7 +226,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
       // Same marker as PointList, so a plain bullet and a labelled point read
       // as one list system rather than two.
       bullet: ({ children }) => (
-        <li className={cn("flex gap-3 leading-relaxed text-light-text", PROSE)}>
+        <li className="flex gap-3 leading-relaxed">
           <span
             aria-hidden
             className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
@@ -279,15 +235,12 @@ function components(byKey: Record<string, string>): PortableTextComponents {
         </li>
       ),
       number: ({ children, index }) => (
-        <li className={cn("flex gap-3 leading-relaxed text-light-text", PROSE)}>
+        <li className="flex gap-3 leading-relaxed">
           {/* Body-sized rather than a mono label: an inline marker has to sit
               on the same baseline as the sentence it numbers. */}
           <span
             aria-hidden
-            className={cn(
-              "w-5 shrink-0 font-medium leading-relaxed text-light-text",
-              PROSE,
-            )}
+            className="w-5 shrink-0 font-medium"
           >
             {`${(index ?? 0) + 1}.`}
           </span>
@@ -329,7 +282,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
       pointsList: ({ value }: { value: PostPointsListBlock }) => (
         <div className="mt-8">
           {value.lead ? (
-            <p className={cn("leading-relaxed text-light-text", PROSE)}>
+            <p className="leading-relaxed">
               {keepLast(value.lead)}
             </p>
           ) : null}
@@ -345,17 +298,12 @@ function components(byKey: Record<string, string>): PortableTextComponents {
         const isAudit = value.ctaHref.startsWith("/free-website-audit");
         const cta = { label: value.ctaLabel, href: value.ctaHref };
 
-        // THE AUDIT PANEL DOES NOT BLEED, the dark band does. A photo band
-        // gains from running to the rail: the image is the point and it has
-        // its own generous inset. The audit panel is a column of type, and
-        // bleeding it put the heading hard against the frame rail with nothing
-        // between them. It keeps the column's padding and spans the text
-        // column instead.
+        // Both run to the sheet's edges, so an ask reads as a band across the
+        // article rather than as a box in the text. The audit's is the pale one,
+        // and its next block starts on white again.
         if (isAudit) {
           return (
-            // `!max-w-none` still opts it out of the per-child reading measure,
-            // so it fills the column rather than stopping at 78ch.
-            <div className="mt-12 !max-w-none">
+            <div className={cn("mt-12 bg-light-surface px-[clamp(20px,4vw,64px)] py-8 md:py-12 lg:px-10", SHEET_WIDE)}>
               <AuditPanel
                 heading={value.heading}
                 paragraph={value.paragraph}
@@ -367,19 +315,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
         }
 
         return (
-          // Two escapes, both needed. `!max-w-none` opts the block out of the
-          // per-child reading measure, and the negative margins cancel the
-          // column's own padding so the band runs from the frame rail to the
-          // vertical divider instead of stopping inside the text column.
-          //
-          // NOT `frame-bleed`. That utility is declared unlayered in
-          // globals.css, so it outranks every Tailwind margin utility no matter
-          // what order they are written in, and the `lg` override that should
-          // have pulled the right edge back to the column's narrower pr-14
-          // padding silently lost. The band then ran 8px past the divider and
-          // sat on top of the chapters column. Both sides are plain utilities
-          // here so they sort in the same layer and the override actually wins.
-          <div className="mt-12 !max-w-none mx-[calc(clamp(20px,4vw,64px)*-1)] lg:mr-[-3.5rem]">
+          <div className={cn("mt-12", SHEET_WIDE)}>
             <CtaBand
               heading={value.heading}
               paragraph={value.paragraph}
@@ -405,13 +341,14 @@ function components(byKey: Record<string, string>): PortableTextComponents {
         if (!value.url) return null;
         return (
           <figure className="mt-10">
-            <div className="overflow-hidden rounded-card border border-light-border">
+            {/* The soft 3px edge, as on the homepage's pictures. */}
+            <div className="overflow-hidden rounded-card border-3 border-light-text/10 bg-light-surface bg-clip-padding">
               <Image
                 src={value.url}
                 alt={value.alt ?? ""}
                 width={value.width ?? 1600}
                 height={value.height ?? 900}
-                sizes="(max-width: 1024px) 100vw, 700px"
+                sizes="(min-width: 800px) 720px, 92vw"
                 className="h-auto w-full"
                 {...(value.lqip
                   ? { placeholder: "blur" as const, blurDataURL: value.lqip }
@@ -419,7 +356,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
               />
             </div>
             {value.caption ? (
-              <figcaption className="mt-3 text-body text-light-muted">
+              <figcaption className="mt-3 text-[0.875rem] leading-relaxed text-light-muted">
                 {keepLast(value.caption)}
               </figcaption>
             ) : null}
@@ -432,7 +369,7 @@ function components(byKey: Record<string, string>): PortableTextComponents {
       // that will print the odd redirect rule.
       codeBlock: ({ value }: { value: PostCodeBlock }) => (
         <pre
-          className="mt-8 overflow-x-auto rounded-card border border-light-border bg-light-surface p-5 font-mono text-label leading-relaxed text-light-text"
+          className="mt-8 overflow-x-auto rounded-card bg-light-surface p-5 font-mono text-[0.875rem] leading-relaxed"
           {...(value.language ? { "data-language": value.language } : {})}
         >
           <code>{value.code}</code>
@@ -443,9 +380,9 @@ function components(byKey: Record<string, string>): PortableTextComponents {
 }
 
 /**
- * A columnar table at the body's measure. It scrolls inside its own container
- * so a wide table never makes the page scroll sideways on a phone, which is
- * the same rule the legal pages and the homepage matrix follow.
+ * A table as one pale tray: the column names stand on the tray, and the rows are
+ * the white panel set into it, the way a cover sits in its card. It scrolls inside
+ * its own box, so a wide table never makes the page scroll sideways on a phone.
  *
  * When any row carries a status, the four-state chip gets a trailing column of
  * its own rather than being crammed into the first cell. The header for it is
@@ -461,51 +398,38 @@ function ComparisonBlock({ value }: { value: PostComparisonTableBlock }) {
     <figure className="mt-10">
       {/* `contain:paint` alongside the scroll. Measured on a 390px viewport: a
           table forced to 34rem leaked 15px of scrollable overflow past every
-          ancestor, so the whole PAGE scrolled sideways. `overflow-x:auto` on
-          this wrapper did not stop it and neither did `overflow:hidden` on the
-          figure; only paint containment did, which is the declaration that
-          actually says "descendants do not paint outside this box". */}
-      <div className="overflow-x-auto rounded-card border border-light-border [contain:paint]">
-        <table className="w-full min-w-[34rem] border-collapse text-left">
+          ancestor, so the whole PAGE scrolled sideways, and only paint
+          containment stopped it. */}
+      <div className="overflow-x-auto rounded-card bg-light-surface p-1.5 [contain:paint]">
+        <table className="w-full min-w-[34rem] border-separate border-spacing-0 text-left text-body leading-snug">
           <thead>
-            <tr className="border-b border-light-border bg-light-surface">
+            <tr>
               {columns.map((col) => (
                 <th
                   key={col}
                   scope="col"
-                  className="px-5 py-3 font-mono text-label font-normal uppercase track-label text-light-muted"
+                  className="px-4 pb-3 pt-2.5 align-bottom text-[0.875rem] font-medium text-light-muted sm:px-5"
                 >
                   {col}
                 </th>
               ))}
               {hasStatus ? (
-                <th scope="col" className="px-5 py-3">
+                <th scope="col" className="px-4 pb-3 pt-2.5 sm:px-5">
                   <span className="sr-only">Status</span>
                 </th>
               ) : null}
             </tr>
           </thead>
-          <tbody className="divide-y divide-light-border">
+          <tbody className="[&>tr:first-child>td:first-child]:rounded-tl-[4px] [&>tr:first-child>td:last-child]:rounded-tr-[4px] [&>tr:last-child>td:first-child]:rounded-bl-[4px] [&>tr:last-child>td:last-child]:rounded-br-[4px] [&>tr:not(:first-child)>td]:border-t [&_td]:border-light-border [&_td]:bg-light-bg">
             {rows.map((row, ri) => (
               <tr key={row.cells?.join("|") ?? ri}>
                 {(row.cells ?? []).map((cell, ci) => (
-                  <td
-                    key={ci}
-                    className={cn(
-                      "px-5 py-4 align-top text-body leading-relaxed",
-                      // Table cells are prose too, so the row's first column
-                      // is distinguished by weight rather than by being the
-                      // only legible one.
-                      ci === 0
-                        ? "font-medium text-light-text"
-                        : "text-light-text",
-                    )}
-                  >
+                  <td key={ci} className={cn("px-4 py-3.5 align-top sm:px-5", ci === 0 && "font-medium")}>
                     {keepLast(cell)}
                   </td>
                 ))}
                 {hasStatus ? (
-                  <td className="px-5 py-4 align-top">
+                  <td className="px-4 py-3.5 align-top sm:px-5">
                     {row.status ? <StatusChip status={row.status} /> : null}
                   </td>
                 ) : null}
@@ -515,7 +439,7 @@ function ComparisonBlock({ value }: { value: PostComparisonTableBlock }) {
         </table>
       </div>
       {value.caption ? (
-        <figcaption className="mt-3 text-body text-light-muted">
+        <figcaption className="mt-3 text-[0.875rem] leading-relaxed text-light-muted">
           {keepLast(value.caption)}
         </figcaption>
       ) : null}

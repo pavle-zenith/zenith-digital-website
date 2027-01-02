@@ -638,9 +638,9 @@ function Intro({ founderImage }: { founderImage: string }) {
         <Image
           src={founderImage}
           alt=""
-          width={80}
-          height={100}
-          className="h-12 w-12 shrink-0 rounded-[6px] object-cover object-top"
+          width={96}
+          height={96}
+          className="h-12 w-12 shrink-0 rounded-[6px] object-cover"
         />
         <div>
           <p className="text-body font-medium text-light-text">{keepLast(c.intro.founder.name)}</p>

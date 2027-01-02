@@ -49,7 +49,8 @@ export const blogIndex = {
   loadMoreLabel: "Load more",
   // Suffix on every card's read-time chip.
   readTimeSuffix: "min read",
-  pageSize: 10,
+  // Fills whole rows at two and at three across.
+  pageSize: 12,
   empty: "Nothing here yet under that topic. Try another one.",
   cta: {
     heading: ["Got a website problem", "worth writing about?"],
@@ -70,35 +71,18 @@ export const post = {
   breadcrumbLabel: "Blog",
 
   /**
-   * The byline, as the facts strip under the title rather than a run-on line
-   * of dot-separated text. Same object the case studies use for their project
-   * facts, and the same argument for it: who wrote this, when, and how long it
-   * takes to read are separate facts, so they get labelled cells rather than
-   * one sentence.
+   * The byline, in the glass bar under the title: "By" and the founder's name,
+   * then the date and the read time. The author is the FOUNDER, not the agency
+   * (owner decision, 20 August 2026). His name and photo are read from
+   * `founderCore`, so the byline, the founder section and the Person schema can
+   * never name slightly different people. Posts have no author field: there is
+   * one author on this blog.
    *
-   * The author is the FOUNDER, not the agency (owner decision, 20 August 2026),
-   * and he sits in the strip with his photo rather than up in the hero. The
-   * name and photo are read from `founderCore` rather than repeated here, so
-   * the byline, the founder section and the Person schema can never end up
-   * naming three slightly different people. Posts have no per-post author
-   * field: there is one author on this blog.
-   *
-   * Because the visible byline now names a person, `BlogPosting.author` points
-   * at the Person node rather than the Organization, and the post page emits
-   * that node. A byline and its markup disagreeing is the thing Google asks
-   * you not to do.
-   *
-   * "Reviewed by" and "Last verified" were dropped from the strip. The
-   * document still carries both fields: `lastVerified` continues to drive
-   * `dateModified` in the BlogPosting markup and `modifiedTime` in the Open
-   * Graph tags, so the freshness signal survives even though the line no
-   * longer prints.
+   * `BlogPosting.author` points at the same Person, because a byline and its
+   * markup disagreeing is the thing Google asks you not to do. "Reviewed by" and
+   * "Last verified" aren't printed; `lastVerified` still drives `dateModified`.
    */
-  meta: {
-    writtenByLabel: "Written by",
-    publishedLabel: "Published",
-    readTimeLabel: "Read time",
-  },
+  byline: "By",
 
   /**
    * Share. Copy link leads because it is the one people use; the rest are
@@ -115,28 +99,15 @@ export const post = {
   },
 
   /**
-   * The sticky chapters column beside the body. The label names the object
-   * (a post has chapters, a guide has sections), and the CTA is the standing
-   * ask that travels the whole article.
-   *
-   * It asks for the CALL, deliberately. The audit block further down the page
-   * asks for the audit, so the two are different offers rather than the same
-   * one printed twice. Desktop only: see PostChapters.
+   * The chapters card beside the article, with one ask under it: real client
+   * faces, the sitewide count and a button (owner, 2 Jan 2027: "cleaner"; it had a
+   * heading and a paragraph too). It asks for the CALL, because the audit panel
+   * further down asks for the audit. Desktop only: see PostChapters.
    */
   chapters: {
     label: "Chapters",
-    /**
-     * The standing ask in the sidebar. It travels the whole article, so it
-     * carries proof rather than just a button: real client faces, the sitewide
-     * count, and what we actually are. Every claim here is one the rest of the
-     * site already makes (see content/home.ts), so nothing new is asserted in
-     * a sidebar where nobody would think to check it.
-     */
     cta: {
       stat: "100+ websites built",
-      heading: "Your Wix Studio build partner",
-      paragraph:
-        "Design, build, migration and search, handled by one senior team. Wix Legend Partner, shipping since 2021.",
       cta: { label: "Book a call", href: "/book-a-call" } as CtaLink,
     },
   },

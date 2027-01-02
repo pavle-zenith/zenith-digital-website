@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/JsonLd";
 import { PostHero } from "@/components/sections/blog/PostHero";
-import { PostMeta } from "@/components/sections/blog/PostMeta";
 import { PostBody } from "@/components/sections/blog/PostBody";
 import { PostAudit } from "@/components/sections/blog/PostAudit";
 import { PostRelated } from "@/components/sections/blog/PostRelated";
 import { SourcesGrid } from "@/components/sections/SourcesGrid";
 import { Faq } from "@/components/sections/Faq";
+import { ContourGround } from "@/components/ui/ContourGround";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { post as furniture } from "@/content/blog";
 import { blogOgImage } from "@/content/blog-covers";
@@ -163,17 +163,12 @@ export default async function BlogPostPage({ params }: Props) {
       <JsonLd data={breadcrumbSchema} />
       {faqSchema ? <JsonLd data={faqSchema} /> : null}
 
-      <PostHero data={data} />
-      {/* The byline as a facts strip, the same object the case studies use.
-          It sits between the hero and the article so the title gets the full
-          frame and the facts get their own band. */}
-      <PostMeta data={data} />
-      {/* The post's own H2 anchors feed the chapters column beside the body.
-          A post replaces the guides' sticky top rail with that column: the
-          rail is sized for a guide's eight fixed sections, and a post's
-          chapters vary in count and label length per document, which is what a
-          vertical list handles and an equal-width rail does not. */}
-      <PostBody post={data} chapters={sections} />
+      {/* One scene for the title and the article: the mountain, fading into its map. */}
+      <ContourGround summit="h-[32rem] md:h-[44rem]">
+        <PostHero data={data} />
+        {/* The post's own H2 anchors feed the chapters card beside the body. */}
+        <PostBody post={data} chapters={sections} />
+      </ContourGround>
 
       {/* The main ask sits ABOVE the FAQ (owner decision, 20 August 2026).
           The questions are objection handling: a reader still working through

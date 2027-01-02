@@ -13,9 +13,9 @@ import {
 } from "@/content/testimonials";
 
 export const metadata: Metadata = {
-  title: "Testimonials | Zenith Digital client reviews & results",
+  title: "Zenith Digital reviews from web design clients",
   description:
-    "What business owners say after Zenith launches their website. Real names, real companies, video testimonials, and the numbers behind them.",
+    "What business owners say after Zenith Digital, a web design agency, launches their website. Real names, real companies, video reviews, and the numbers behind them.",
   alternates: { canonical: "/testimonials" },
 };
 

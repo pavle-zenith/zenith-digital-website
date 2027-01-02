@@ -349,7 +349,7 @@ export const websiteMigration: ServicePageContent = {
         name: "Wix Harmony",
         logo: "/platforms/wix.svg",
         href: "/services/wix-harmony-to-wix-studio",
-        desc: "Harmony has no CMS and can't be transferred to Studio, so here's how the rebuild works.",
+        desc: "Harmony has no CMS and can't be transferred to Wix Studio. How the rebuild works, and when Studio Two is enough.",
       },
       {
         name: "WordPress",

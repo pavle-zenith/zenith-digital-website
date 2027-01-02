@@ -39,8 +39,9 @@
  *     FAQ using `founderServices`; /book-a-call above its FAQ using
  *     `founderBookACall`; /free-website-audit beside/after the form using
  *     `founderFreeAudit`. All three variants share `founderCore`.
- *   - Photo committed at /pavle.webp (1200x1500, 71KB). The original
- *     Pavle.jpg in /public can be deleted; nothing references it.
+ *   - Photo (owner, 2 Jan 2027: one photo of Pavle everywhere): /team/pavle-maodus-portrait.webp
+ *     (1200x1500), and /team/pavle-maodus-face.webp (640x640) for avatars.
+ *     The audit and booking pages have their own crops of the same photo.
  *
  * OWNER — profile links are live (Wix Partner, Trustpilot, LinkedIn) and feed
  * Person/Organization `sameAs`.
@@ -63,7 +64,10 @@ export const founderCore = {
   role: "Founder, Zenith Digital",
   /** The founder's direct address (owner, 20 Nov 2026), for /llm-info and llms.txt. */
   email: "pavle@thezenithdigital.com",
-  image: "/pavle.webp",
+  /** The 4:5 portrait: the founder section and Person schema. */
+  image: "/team/pavle-maodus-portrait.webp",
+  /** The same photo cropped square to the face, for anything small. */
+  face: "/team/pavle-maodus-face.webp",
   imageAlt: "Pavle Maodus, founder of Zenith Digital, Wix Legend Partner",
   // Rendered as the stat bar overlaid on the portrait.
   stats: [

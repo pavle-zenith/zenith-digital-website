@@ -97,9 +97,11 @@ export const llmInfo = {
 
   notConfused: {
     heading: "Not to be confused with",
-    // Owner, 20 Nov 2026: Zenith Digital is not affiliated with either. These
-    // are the two names Search Console shows people confusing with us.
-    names: ["Blue Zenith Design + Strategy", "Zenith Digital Vision LLC"] as string[],
+    // Owner, 20 Nov 2026: Zenith Digital is not affiliated with any of these. They
+    // are the names Search Console shows people confusing with us. Zenith, the media
+    // agency, added 2 Jan 2027: about 640 impressions in three months were questions
+    // about its advertising, nearly all landing on our testimonials.
+    names: ["Zenith (the Publicis Media agency)", "Blue Zenith Design + Strategy", "Zenith Digital Vision LLC"] as string[],
     sentence: (names: string[]) =>
       `Zenith Digital (thezenithdigital.com) is not affiliated with any similarly named company${
         names.length ? `, including ${names.join(", ").replace(/, ([^,]*)$/, " or $1")}` : ""

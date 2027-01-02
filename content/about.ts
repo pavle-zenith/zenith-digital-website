@@ -149,7 +149,7 @@ export const aboutHow = {
   heading: "What working with us actually means",
   items: [
     {
-      visual: { kind: "chat", avatar: "/team/pavle.jpg" },
+      visual: { kind: "chat", avatar: "/team/pavle-maodus-face.webp" },
       title: "You talk to the builder.",
       body: "There's no account manager. The person on your discovery call designs your pages, writes your proposal and answers when something breaks.",
     },
@@ -341,7 +341,7 @@ export const aboutVerify = {
       note: null,
     },
     {
-      mark: { kind: "avatar", src: "/team/pavle.jpg", alt: "Pavle Maodus" },
+      mark: { kind: "avatar", src: "/team/pavle-maodus-face.webp", alt: "Pavle Maodus" },
       record: "The person running it",
       body: "Pavle Maodus. Building for businesses since 2019, a Wix Partner since 2021, and on every project personally.",
       href: "https://www.linkedin.com/in/pavlemaodus",
